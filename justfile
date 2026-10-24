@@ -2,7 +2,7 @@ setup:
     bun install
 
 demo:
-    bun run demo
+    bun run docs
 
 build:
     bun run build
@@ -10,8 +10,11 @@ build:
 test *args:
     bun test {{ args }}
 
-typecheck:
-    bun check
-
 clean:
     rm -rf dist node_modules
+
+lint:
+    bunx @biomejs/biome check
+
+fix:
+    bunx @biomejs/biome check --write

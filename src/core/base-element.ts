@@ -1,4 +1,4 @@
-import { LitElement, type CSSResultGroup } from "lit";
+import { type CSSResultGroup, LitElement } from "lit";
 import { baseStyles } from "./base.styles.ts";
 
 export class KallistoElement extends LitElement {

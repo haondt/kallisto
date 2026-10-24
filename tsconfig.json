@@ -26,5 +26,5 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
   },
-  "include": ["src", "demo", "scripts", "tests"]
+  "include": ["src", "docs", "scripts", "tests"]
 }

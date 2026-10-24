@@ -7,9 +7,10 @@ const utils = () => Bun.file(new URL("../../src/styles/lib/utils.css", import.me
 /** Margin (.m*) and padding (.p*) utilities: every side times every size of the spacing scale. */
 export function spacingCss(): string {
     const spacing: [string, string][] = [
-        ...["2xs", "xs", "s", "m", "l", "xl", "2xl"].map(
-            (q): [string, string] => [q, `calc(var(--k-spacing-multiplier-${q}) * var(--k-spacing-base))`],
-        ),
+        ...["2xs", "xs", "s", "m", "l", "xl", "2xl"].map((q): [string, string] => [
+            q,
+            `calc(var(--k-spacing-multiplier-${q}) * var(--k-spacing-base))`,
+        ]),
         ["0", "0"],
         ["panel", "var(--k-panel-spacing)"],
         ["card", "var(--k-card-spacing)"],
@@ -27,7 +28,10 @@ export function spacingCss(): string {
     ];
 
     let css = "";
-    for (const [property, prefix] of [["margin", "m"], ["padding", "p"]] as const) {
+    for (const [property, prefix] of [
+        ["margin", "m"],
+        ["padding", "p"],
+    ] as const) {
         const values = property === "margin" ? [...spacing, ["auto", "auto"] as [string, string]] : spacing;
         for (const [properties, suffix] of sides) {
             for (const [name, value] of values) {

@@ -1,0 +1,32 @@
+{
+    "files": {
+        "includes": ["src/**", "tests/**", "docs/**", "scripts/**", "!docs/vendor", "!**/*.md", "!**/*.html"]
+    },
+    "formatter": {
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 120
+    },
+    "assist": {
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    },
+    "linter": {
+        "rules": {
+            "preset": "recommended",
+            "correctness": {
+                "noUnusedImports": "error",
+                "noUnknownMediaFeatureName": "off"
+            },
+            "complexity": {
+                "noImportantStyles": "off"
+            },
+            "style": {
+                "noNonNullAssertion": "off"
+            }
+        }
+    }
+}

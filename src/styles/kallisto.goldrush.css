@@ -2,30 +2,30 @@
     color-scheme: dark;
 
     --k-color-primary: #a48836;
-    --k-color-accent: #CEBA7D;
+    --k-color-accent: #ceba7d;
     --k-color-secret: #8f71d2;
 
-    --k-color-background-strong: #1C1B1D;
+    --k-color-background-strong: #1c1b1d;
     --k-color-background: #161418;
 
-    --k-color-text: #BFBCC3;
-    --k-color-text-weak: #7E788E;
+    --k-color-text: #bfbcc3;
+    --k-color-text-weak: #7e788e;
 
-    --k-color-title: #F9F5FF;
-    --k-color-subtitle: #F9F5FF;
+    --k-color-title: #f9f5ff;
+    --k-color-subtitle: #f9f5ff;
 
-    --k-color-border-strong: #837E8B;
+    --k-color-border-strong: #837e8b;
     --k-color-border: #434149;
     --k-color-border-weak: #242327;
 
     --k-color-danger: #d04343;
     --k-color-success: #48c78d;
-    --k-color-warning: #C7BC48;
+    --k-color-warning: #c7bc48;
 
-    --k-color-chip-background: #302E33;
+    --k-color-chip-background: #302e33;
 }
 
-@media(prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
     html {
         color-scheme: dark;
     }
