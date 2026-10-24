@@ -1,1 +1,9 @@
-export { KButton } from "./button.ts";
+export {
+    type ButtonColor,
+    type ButtonType,
+    type ButtonVariant,
+    buttonColors,
+    buttonTypes,
+    buttonVariants,
+    KButton,
+} from "./button.ts";

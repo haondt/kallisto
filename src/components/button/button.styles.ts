@@ -2,46 +2,110 @@ import { css } from "lit";
 import { KallistoElement } from "../../core/base-element.ts";
 
 export const styles = [
-  KallistoElement.styles,
-  css`
-    @layer k-component {
-      :host {
-        display: inline-block;
-      }
-      :host([disabled]) {
-        pointer-events: none;
-        opacity: 0.5;
-      }
-      button {
-        --button-fg: var(--k-color-text);
-        --button-bg: var(--k-color-background-strong);
-        height: var(--k-control-height);
-        padding: 0 var(--k-control-padding-x);
-        white-space: nowrap;
-        color: var(--button-fg);
-        background: var(--button-bg);
-        border: var(--k-border-width) solid var(--k-color-border);
-        border-radius: var(--k-border-radius);
-        cursor: pointer;
-        transition: border-color var(--k-hover-transition-duration-leave) var(--k-hover-transition-timing);
-      }
-      button:hover {
-        border-color: var(--k-color-border-strong);
-        transition-duration: var(--k-hover-transition-duration-enter);
-      }
-      button:focus-visible {
-        outline: var(--k-border-focus-width) solid var(--k-color-primary);
-        outline-offset: 1px;
-      }
-      :host([variant="primary"]) button {
-        --button-fg: var(--k-color-background);
-        --button-bg: var(--k-color-primary);
-        border-color: transparent;
-        font-weight: 400;
-      }
-      :host([variant="primary"]) button:hover {
-        --button-bg: hsl(from var(--k-color-primary) h s calc(l + var(--k-button-hover-delta)));
-      }
-    }
-  `,
+    KallistoElement.styles,
+    css`
+        @layer k-component {
+            :host {
+                display: inline-block;
+                /* Read by the code: how long a show event waits before the spinner appears. */
+                --button-loading-delay: var(--k-loading-delay);
+            }
+            :host([disabled]),
+            :host([loading]) {
+                pointer-events: none;
+            }
+            :host([disabled]) {
+                opacity: 0.5;
+            }
+            button {
+                position: relative;
+                height: var(--k-control-height);
+                padding: 0 var(--k-control-padding-x);
+                white-space: nowrap;
+                color: var(--button-fg);
+                background: var(--button-bg);
+                border-radius: var(--k-border-radius);
+                cursor: pointer;
+            }
+
+            :host([color="text"]) button {
+                --button-color: var(--k-color-subtitle);
+            }
+            :host([color="text-weak"]) button {
+                --button-color: var(--k-color-text-weak);
+            }
+            :host([color="primary"]) button {
+                --button-color: var(--k-color-primary);
+            }
+            :host([color="accent"]) button {
+                --button-color: var(--k-color-accent);
+            }
+            :host([color="danger"]) button {
+                --button-color: var(--k-color-danger);
+            }
+            :host([color="success"]) button {
+                --button-color: var(--k-color-success);
+            }
+            :host([color="secret"]) button {
+                --button-color: var(--k-color-secret);
+            }
+            :host([color="text"]:is([variant="fill"], [variant="outline"])) button {
+                --button-color: var(--k-color-text);
+            }
+
+            :host([variant="fill"]) button {
+                --button-fg: var(--k-color-background);
+                --button-bg: var(--button-color);
+                font-weight: 400;
+            }
+            :host([variant="fill"]) button:hover {
+                --button-bg: hsl(from var(--button-color) h s calc(l + var(--k-button-hover-delta)));
+            }
+            :host(:not([variant="fill"]):not([color="text"])) button {
+                font-weight: 400;
+            }
+            :host([variant="ghost"]) button {
+                --button-fg: var(--button-color);
+            }
+            :host([variant="skeleton"]) button {
+                --button-fg: var(--button-color);
+                --k-control-padding-x: 0;
+                --k-control-height: initial;
+            }
+            :host([variant="outline"]) button {
+                --button-fg: var(--button-color);
+                --button-bg: var(--k-color-background);
+                border: var(--k-border-width) solid var(--button-color);
+            }
+            :host([variant="border"]) button {
+                --button-fg: var(--button-color);
+                --button-bg: var(--k-color-background);
+                border: var(--k-border-width) solid var(--k-color-border);
+            }
+            :host([variant="borderless"]) button {
+                --button-fg: var(--button-color);
+                --button-bg: var(--k-color-background);
+            }
+            :host(:is([variant="outline"], [variant="border"], [variant="borderless"])) button:hover {
+                --button-bg: var(--k-color-background-strong);
+            }
+
+            :host([loading]) button {
+                color: transparent;
+            }
+            :host([loading]) k-icon {
+                --icon-size: calc(var(--k-text-font-size) * 1.25);
+                position: absolute;
+                inset: 0;
+                margin: auto;
+                color: var(--button-fg);
+                animation: k-button-spin 0.8s linear infinite;
+            }
+            @keyframes k-button-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+        }
+    `,
 ];
