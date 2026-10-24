@@ -1,0 +1,52 @@
+{
+  "name": "kallisto",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/components/button/index.d.ts",
+      "default": "./dist/components/button/index.js"
+    },
+    "./page": {
+      "types": "./dist/components/page/index.d.ts",
+      "default": "./dist/components/page/index.js"
+    },
+    "./sidebar": {
+      "types": "./dist/components/sidebar/index.d.ts",
+      "default": "./dist/components/sidebar/index.js"
+    },
+    "./sidebar-item": {
+      "types": "./dist/components/sidebar-item/index.d.ts",
+      "default": "./dist/components/sidebar-item/index.js"
+    },
+    "./kallisto.css": "./dist/styles/kallisto.css",
+    "./kallisto.goldrush.css": "./dist/styles/kallisto.goldrush.css",
+    "./kallisto.utils.css": "./dist/styles/kallisto.utils.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "private": true,
+  "scripts": {
+    "demo": "bun demo/serve.ts",
+    "build": "bun scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@types/bun": "latest",
+    "happy-dom": "^21.0.4",
+    "lit": "^3.3.3",
+    "typescript": "^7"
+  },
+  "peerDependencies": {
+    "lit": "^3.3.3"
+  }
+}

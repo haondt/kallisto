@@ -1,0 +1,47 @@
+// Builds dist/ for the two ways Kallisto is consumed:
+//
+// 1. Bundler users (npm): `import "kallisto/button"`, Lit peer dependency, .d.ts files.
+// 2. Vendoring (cdn): kallisto.min.js: every component, Lit and the stylesheets
+//
+import { Glob } from "bun";
+import { cssPlugin } from "./css/plugin.ts";
+
+const common = {
+    outdir: "./dist",
+    sourcemap: "external",
+    minify: true,
+    target: "browser",
+    define: { "process.env.NODE_ENV": '"production"' },
+} as const;
+
+await Bun.$`rm -rf dist`;
+
+const components = [...new Glob("src/components/*/index.ts").scanSync()].sort().map((p) => `./${p}`);
+
+const stylesheets = [...new Glob("src/styles/kallisto*.css").scanSync()].sort().map((p) => `./${p}`);
+
+const builds = await Promise.all([
+    Bun.build({
+        ...common,
+        root: "./src",
+        entrypoints: ["./src/index.ts", ...components],
+        format: "esm",
+        splitting: true,
+        external: ["lit", "lit/*"],
+    }),
+    // target "bun" to avoid flattened selectors, which would make kallisto.utils.css huge.
+    // Nesting works in Chrome 120+, Safari 17.2+ and Firefox 117+.
+    Bun.build({ ...common, target: "bun", root: "./src", entrypoints: stylesheets, plugins: [cssPlugin] }),
+    Bun.build({ ...common, entrypoints: ["./src/index.ts"], format: "iife", naming: "kallisto.min.[ext]" }),
+]);
+for (const result of builds) {
+    if (result.success) continue;
+    for (const log of result.logs) console.error(log);
+    process.exit(1);
+}
+
+for (const path of new Glob("dist/styles/kallisto*.css").scanSync()) {
+    await Bun.write(path.replace("dist/styles/", "dist/").replace(/\.css$/, ".min.css"), Bun.file(path));
+}
+
+await Bun.$`bunx tsc -p tsconfig.build.json`;

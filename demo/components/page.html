@@ -1,0 +1,18 @@
+<h1 class="title mb-card">Page</h1>
+
+<h2 class="subtitle mb-line">Header, sidebar and body</h2>
+<div class="mb-panel" style="height: 16rem; border: 1px solid var(--k-color-border)">
+  <k-page>
+    <span slot="header">Header</span>
+    <k-sidebar slot="sidebar">
+      <k-sidebar-item active>One</k-sidebar-item>
+      <k-sidebar-item>Two</k-sidebar-item>
+    </k-sidebar>
+    <p>Body content</p>
+  </k-page>
+</div>
+
+<h2 class="subtitle mb-line">Body only</h2>
+<div style="height: 8rem; border: 1px solid var(--k-color-border)">
+  <k-page><p>Body content</p></k-page>
+</div>
