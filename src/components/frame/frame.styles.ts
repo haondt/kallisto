@@ -1,0 +1,240 @@
+import { css, unsafeCSS } from "lit";
+import { KallistoElement } from "../../core/base-element.ts";
+import { breakpoints } from "../../core/breakpoints.ts";
+
+const lteS = unsafeCSS(breakpoints["lte-s"]);
+
+// Later rules win, so the order is: spacing, then template defaults, then the explicit attributes.
+export const styles = [
+    KallistoElement.styles,
+    css`
+        @layer k-component {
+            :host {
+                display: block;
+                min-width: 0;
+                min-height: 0;
+                border-radius: var(--frame-radius);
+            }
+            :host([hidden]) {
+                display: none;
+            }
+
+            :host([spacing="none"]) {
+                gap: 0;
+                padding: 0;
+            }
+            :host([spacing="line"]) {
+                gap: var(--k-line-spacing);
+                padding: var(--k-line-spacing);
+            }
+            :host([spacing="card"]) {
+                gap: var(--k-card-spacing);
+                padding: var(--k-card-spacing);
+            }
+            :host([spacing="panel"]) {
+                gap: var(--k-panel-spacing);
+                padding: var(--k-panel-spacing);
+            }
+            :host([spacing="article"]) {
+                gap: var(--k-card-spacing);
+                padding: var(--k-card-spacing) var(--k-card-spacing) var(--k-article-end-spacing);
+            }
+            :host([spacing="s"]) {
+                gap: calc(var(--k-spacing-multiplier-s) * var(--k-spacing-base));
+                padding: calc(var(--k-spacing-multiplier-s) * var(--k-spacing-base));
+            }
+            :host([spacing="m"]) {
+                gap: calc(var(--k-spacing-multiplier-m) * var(--k-spacing-base));
+                padding: calc(var(--k-spacing-multiplier-m) * var(--k-spacing-base));
+            }
+            :host([spacing="l"]) {
+                gap: calc(var(--k-spacing-multiplier-l) * var(--k-spacing-base));
+                padding: calc(var(--k-spacing-multiplier-l) * var(--k-spacing-base));
+            }
+            :host([spacing="xl"]) {
+                gap: calc(var(--k-spacing-multiplier-xl) * var(--k-spacing-base));
+                padding: calc(var(--k-spacing-multiplier-xl) * var(--k-spacing-base));
+            }
+            :host([spacing="2xl"]) {
+                gap: calc(var(--k-spacing-multiplier-2xl) * var(--k-spacing-base));
+                padding: calc(var(--k-spacing-multiplier-2xl) * var(--k-spacing-base));
+            }
+
+            :host([template="panel"]) {
+                gap: var(--k-panel-spacing);
+                padding: var(--k-panel-spacing);
+                border: var(--k-border-width) solid var(--frame-border-color, var(--k-color-border));
+                --frame-radius: var(--k-panel-border-radius);
+            }
+            :host([template="card"]) {
+                gap: var(--k-card-spacing);
+                padding: var(--k-card-spacing);
+                border: var(--k-border-width) solid var(--frame-border-color, var(--k-color-border));
+                --frame-radius: var(--k-card-border-radius);
+            }
+
+            :host([border="none"]) {
+                border: 0;
+                --frame-radius: 0;
+            }
+            :host(:is([border="card"], [border="panel"])) {
+                border: var(--k-border-width) solid var(--frame-border-color, var(--k-color-border));
+            }
+            :host([border="card"]) {
+                --frame-radius: var(--k-card-border-radius);
+            }
+            :host([border="panel"]) {
+                --frame-radius: var(--k-panel-border-radius);
+            }
+
+            :host([radius="none"]) {
+                --frame-radius: 0;
+            }
+            :host([radius="default"]) {
+                --frame-radius: var(--k-border-radius);
+            }
+            :host([radius="card"]) {
+                --frame-radius: var(--k-card-border-radius);
+            }
+            :host([radius="panel"]) {
+                --frame-radius: var(--k-panel-border-radius);
+            }
+
+            :host([gap="none"]) {
+                gap: 0;
+            }
+            :host([gap="line"]) {
+                gap: var(--k-line-spacing);
+            }
+            :host([gap="card"]) {
+                gap: var(--k-card-spacing);
+            }
+            :host([gap="panel"]) {
+                gap: var(--k-panel-spacing);
+            }
+            :host([gap="article"]) {
+                gap: var(--k-card-spacing);
+            }
+            :host([gap="s"]) {
+                gap: calc(var(--k-spacing-multiplier-s) * var(--k-spacing-base));
+            }
+            :host([gap="m"]) {
+                gap: calc(var(--k-spacing-multiplier-m) * var(--k-spacing-base));
+            }
+            :host([gap="l"]) {
+                gap: calc(var(--k-spacing-multiplier-l) * var(--k-spacing-base));
+            }
+            :host([gap="xl"]) {
+                gap: calc(var(--k-spacing-multiplier-xl) * var(--k-spacing-base));
+            }
+            :host([gap="2xl"]) {
+                gap: calc(var(--k-spacing-multiplier-2xl) * var(--k-spacing-base));
+            }
+
+            :host([padding="none"]) {
+                padding: 0;
+            }
+            :host([padding="line"]) {
+                padding: var(--k-line-spacing);
+            }
+            :host([padding="card"]) {
+                padding: var(--k-card-spacing);
+            }
+            :host([padding="panel"]) {
+                padding: var(--k-panel-spacing);
+            }
+            :host([padding="article"]) {
+                padding: var(--k-card-spacing) var(--k-card-spacing) var(--k-article-end-spacing);
+            }
+            :host([padding="s"]) {
+                padding: calc(var(--k-spacing-multiplier-s) * var(--k-spacing-base));
+            }
+            :host([padding="m"]) {
+                padding: calc(var(--k-spacing-multiplier-m) * var(--k-spacing-base));
+            }
+            :host([padding="l"]) {
+                padding: calc(var(--k-spacing-multiplier-l) * var(--k-spacing-base));
+            }
+            :host([padding="xl"]) {
+                padding: calc(var(--k-spacing-multiplier-xl) * var(--k-spacing-base));
+            }
+            :host([padding="2xl"]) {
+                padding: calc(var(--k-spacing-multiplier-2xl) * var(--k-spacing-base));
+            }
+
+            :host([flex]) {
+                display: flex;
+            }
+            :host([flex="col"]) {
+                flex-flow: column nowrap;
+            }
+            :host([flex="row"]) {
+                flex-flow: row nowrap;
+            }
+            :host([flex="col-wrap"]) {
+                flex-flow: column wrap;
+            }
+            :host([flex="row-wrap"]) {
+                flex-flow: row wrap;
+            }
+            :host([flex="responsive"]) {
+                flex-flow: row nowrap;
+            }
+            @media screen and ${lteS} {
+                :host([flex="responsive"]) {
+                    flex-direction: column;
+                }
+            }
+
+            :host([grid]) {
+                display: grid;
+            }
+            :host(:is([grid="fill-two"], [grid="collapsible-fill-two"])) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            @media screen and ${lteS} {
+                :host([grid="collapsible-fill-two"]) {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            :host([justify="start"]) {
+                justify-content: flex-start;
+            }
+            :host([justify="end"]) {
+                justify-content: flex-end;
+            }
+            :host([justify="center"]) {
+                justify-content: center;
+            }
+            :host([justify="space-between"]) {
+                justify-content: space-between;
+            }
+            :host([justify="space-around"]) {
+                justify-content: space-around;
+            }
+
+            :host([align="start"]) {
+                align-items: flex-start;
+            }
+            :host([align="end"]) {
+                align-items: flex-end;
+            }
+            :host([align="center"]) {
+                align-items: center;
+            }
+            :host([align="stretch"]) {
+                align-items: stretch;
+            }
+
+            :host([clickable]) {
+                cursor: pointer;
+                transition: border-color var(--k-hover-transition-duration-leave) var(--k-hover-transition-timing);
+            }
+            :host([clickable]:hover) {
+                --frame-border-color: var(--k-color-accent);
+                transition-duration: var(--k-hover-transition-duration-enter);
+            }
+        }
+    `,
+];
