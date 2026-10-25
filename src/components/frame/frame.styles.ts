@@ -73,6 +73,21 @@ export const styles = [
                 --frame-radius: var(--k-card-border-radius);
             }
 
+            /* Rows that wrap: what k-buttons and k-chips are. */
+            :host([template="button-container"]) {
+                display: flex;
+                flex-flow: row wrap;
+                justify-content: flex-end;
+                align-items: center;
+                gap: var(--k-line-spacing);
+            }
+            :host([template="chip-container"]) {
+                display: flex;
+                flex-flow: row wrap;
+                align-items: center;
+                gap: var(--k-line-spacing);
+            }
+
             :host([border="none"]) {
                 border: 0;
                 --frame-radius: 0;
