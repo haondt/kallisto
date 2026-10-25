@@ -1,6 +1,7 @@
 import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base-element.ts";
+import "../sidebar-hr/sidebar-hr.ts";
 import { KSidebarItem } from "../sidebar-item/sidebar-item.ts";
 import { styles } from "./sidebar.styles.ts";
 
