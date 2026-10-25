@@ -36,7 +36,7 @@ export const styles = [
                 padding: var(--k-panel-spacing);
             }
             :host([spacing="article"]) {
-                gap: var(--k-card-spacing);
+                gap: var(--k-panel-spacing);
                 padding: var(--k-card-spacing) var(--k-card-spacing) var(--k-article-end-spacing);
             }
             :host([spacing="s"]) {
@@ -128,7 +128,7 @@ export const styles = [
                 gap: var(--k-panel-spacing);
             }
             :host([gap="article"]) {
-                gap: var(--k-card-spacing);
+                gap: var(--k-panel-spacing);
             }
             :host([gap="s"]) {
                 gap: calc(var(--k-spacing-multiplier-s) * var(--k-spacing-base));
