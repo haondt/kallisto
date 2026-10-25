@@ -1,6 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base-element.ts";
+import { KDeleteEvent } from "../../core/events.ts";
 import "../icon/icon.ts";
 import { styles } from "./chip.styles.ts";
 
@@ -54,9 +55,7 @@ export class KChip extends KallistoElement {
     }
 
     #onDelete() {
-        const proceed = this.dispatchEvent(
-            new CustomEvent("k:delete", { detail: { chip: this }, bubbles: true, composed: true, cancelable: true }),
-        );
+        const proceed = this.dispatchEvent(new KDeleteEvent(this));
         if (proceed) this.remove();
     }
 
@@ -88,8 +87,5 @@ export class KChip extends KallistoElement {
 declare global {
     interface HTMLElementTagNameMap {
         "k-chip": KChip;
-    }
-    interface HTMLElementEventMap {
-        "k:delete": CustomEvent<{ chip: KChip }>;
     }
 }
