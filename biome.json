@@ -1,6 +1,15 @@
 {
     "files": {
-        "includes": ["src/**", "tests/**", "docs/**", "scripts/**", "!docs/vendor", "!**/*.md", "!**/*.html"]
+        "includes": [
+            "src/**",
+            "tests/**",
+            "docs/**",
+            "scripts/**",
+            "!docs/vendor",
+            "!**/*.md",
+            "!**/*.html",
+            "!src/components/code/languages"
+        ]
     },
     "formatter": {
         "indentStyle": "space",

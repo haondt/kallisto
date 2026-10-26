@@ -1,14 +1,18 @@
 setup:
     bun install
+    bun scripts/prism-languages.ts
 
 demo:
-    bun run docs
+    bun --watch docs/serve.ts
 
 build:
-    bun run build
+    bun scripts/build.ts
 
 test *args:
     bun test {{ args }}
+
+typecheck:
+    bun check
 
 clean:
     rm -rf dist node_modules

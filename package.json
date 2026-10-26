@@ -1,52 +1,46 @@
 {
   "name": "kallisto",
-  "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.3",
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@types/bun": "latest",
+    "@types/prismjs": "^1.26.6",
+    "happy-dom": "^21.0.4",
+    "lit": "^3.3.3",
+    "lucide-static": "^1.61.0",
+    "prismjs": "^1.30.0",
+    "typescript": "^7"
+  },
+  "peerDependencies": {
+    "lit": "^3.3.3"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./button": {
-      "types": "./dist/components/button/index.d.ts",
-      "default": "./dist/components/button/index.js"
-    },
-    "./page": {
-      "types": "./dist/components/page/index.d.ts",
-      "default": "./dist/components/page/index.js"
-    },
-    "./sidebar": {
-      "types": "./dist/components/sidebar/index.d.ts",
-      "default": "./dist/components/sidebar/index.js"
-    },
-    "./sidebar-item": {
-      "types": "./dist/components/sidebar-item/index.d.ts",
-      "default": "./dist/components/sidebar-item/index.js"
-    },
     "./kallisto.css": "./dist/styles/kallisto.css",
-    "./kallisto.goldrush.css": "./dist/styles/kallisto.goldrush.css",
-    "./kallisto.utils.css": "./dist/styles/kallisto.utils.css"
+    "./kallisto.ichor.css": "./dist/styles/kallisto.ichor.css",
+    "./kallisto.anemone.css": "./dist/styles/kallisto.anemone.css",
+    "./kallisto.forge.css": "./dist/styles/kallisto.forge.css",
+    "./kallisto.coral.css": "./dist/styles/kallisto.coral.css",
+    "./kallisto.halcyon.css": "./dist/styles/kallisto.halcyon.css",
+    "./kallisto.hex.css": "./dist/styles/kallisto.hex.css",
+    "./kallisto.utils.css": "./dist/styles/kallisto.utils.css",
+    "./kallisto.elements.css": "./dist/styles/kallisto.elements.css",
+    "./kallisto.complete.css": "./dist/styles/kallisto.complete.css",
+    "./*": {
+      "types": "./dist/components/*/index.d.ts",
+      "default": "./dist/components/*/index.js"
+    }
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_LICENSES.md"
   ],
-  "private": true,
-  "scripts": {
-    "demo": "bun demo/serve.ts",
-    "build": "bun scripts/build.ts",
-    "test": "bun test",
-    "typecheck": "bun check"
-  },
-  "devDependencies": {
-    "@happy-dom/global-registrator": "^21.0.4",
-    "@types/bun": "latest",
-    "happy-dom": "^21.0.4",
-    "lit": "^3.3.3",
-    "typescript": "^7"
-  },
-  "peerDependencies": {
-    "lit": "^3.3.3"
-  }
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "license": "MIT"
 }
