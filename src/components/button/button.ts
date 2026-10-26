@@ -7,7 +7,16 @@ import { styles } from "./button.styles.ts";
 
 export const buttonVariants = ["fill", "ghost", "skeleton", "outline", "border", "borderless"] as const;
 export type ButtonVariant = (typeof buttonVariants)[number];
-export const buttonColors = ["text", "text-weak", "primary", "accent", "danger", "success", "secret"] as const;
+export const buttonColors = [
+    "text-strong",
+    "text",
+    "text-weak",
+    "primary",
+    "accent",
+    "danger",
+    "success",
+    "secret",
+] as const;
 export type ButtonColor = (typeof buttonColors)[number];
 export const buttonTypes = ["button", "submit", "reset"] as const;
 export type ButtonType = (typeof buttonTypes)[number];
@@ -15,6 +24,7 @@ export type ButtonType = (typeof buttonTypes)[number];
 @customElement("k-button")
 export class KButton extends KallistoElement {
     static override styles = styles;
+    static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
 
     @property({ reflect: true }) accessor variant: ButtonVariant = "fill";
     @property({ reflect: true }) accessor color: ButtonColor = "text";

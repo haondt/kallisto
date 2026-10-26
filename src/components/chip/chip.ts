@@ -5,13 +5,13 @@ import { KDeleteEvent } from "../../core/events.ts";
 import "../icon/icon.ts";
 import { styles } from "./chip.styles.ts";
 
-export const chipVariants = ["default", "fill", "outline"] as const;
+export const chipVariants = ["default", "fill", "border", "outline", "ghost", "borderless"] as const;
 export type ChipVariant = (typeof chipVariants)[number];
 export const chipColors = [
+    "text-strong",
     "text",
     "text-weak",
     "primary",
-    "subtitle",
     "border",
     "background-strong",
     "chip-background",
@@ -35,8 +35,6 @@ export class KChip extends KallistoElement {
     @property() accessor label: string | null = null;
     @property({ type: Boolean, reflect: true }) accessor monospace = false;
     @property({ type: Boolean, reflect: true }) accessor deletable = false;
-    /** Width in px of a placeholder shown instead of the text, for loading states. */
-    @property({ type: Number }) accessor skeleton: number | null = null;
     @property({ reflect: true }) accessor name: string | null = null;
     @property() accessor value: string | null = null;
 
@@ -44,10 +42,6 @@ export class KChip extends KallistoElement {
 
     get form() {
         return this.#internals.form;
-    }
-
-    protected override willUpdate(changed: Map<PropertyKey, unknown>) {
-        if (changed.has("skeleton") && this.skeleton !== null && !this.hasAttribute("variant")) this.variant = "fill";
     }
 
     protected override updated(changed: Map<PropertyKey, unknown>) {
@@ -63,11 +57,7 @@ export class KChip extends KallistoElement {
         return html`${this.label === null ? nothing : html`<span part="label" class="segment label">${this.label}</span>`}<span
                 part="text"
                 class="segment text"
-                >${
-                    this.skeleton === null
-                        ? html`<slot></slot>`
-                        : html`<span class="skeleton" style="width: ${this.skeleton}px"></span>`
-                }</span
+                ><slot></slot></span
             >${
                 this.deletable
                     ? html`<button

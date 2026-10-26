@@ -28,8 +28,11 @@ export const styles = [
                 cursor: pointer;
             }
 
+            :host([color="text-strong"]) button {
+                --button-color: var(--k-color-text-strong);
+            }
             :host([color="text"]) button {
-                --button-color: var(--k-color-subtitle);
+                --button-color: var(--k-color-text);
             }
             :host([color="text-weak"]) button {
                 --button-color: var(--k-color-text-weak);
@@ -49,9 +52,6 @@ export const styles = [
             :host([color="secret"]) button {
                 --button-color: var(--k-color-secret);
             }
-            :host([color="text"]:is([variant="fill"], [variant="outline"])) button {
-                --button-color: var(--k-color-text);
-            }
 
             :host([variant="fill"]) button {
                 --button-fg: var(--k-color-background);
@@ -61,7 +61,7 @@ export const styles = [
             :host([variant="fill"]) button:hover {
                 --button-bg: hsl(from var(--button-color) h s calc(l + var(--k-button-hover-delta)));
             }
-            :host(:not([variant="fill"]):not([color="text"])) button {
+            :host(:not([variant="fill"]):not([color="text-strong"])) button {
                 font-weight: 400;
             }
             :host([variant="ghost"]) button {
