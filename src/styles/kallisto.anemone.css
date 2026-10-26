@@ -1,0 +1,37 @@
+:root {
+    color-scheme: dark;
+
+    --k-color-primary: #c46692;
+    --k-color-accent: #dfa0bd;
+    --k-color-secret: #ad73be;
+
+    --k-color-background-strong: #463239;
+    --k-color-background: #3b272c;
+
+    --k-color-text-strong: #eacfda;
+    --k-color-text: #f3c6b1;
+    --k-color-text-weak: #b89f8b;
+
+    --k-color-title: var(--k-color-text-strong);
+    --k-color-subtitle: var(--k-color-text-strong);
+
+    --k-color-border-strong: #8e6c51;
+    --k-color-border: #6e4952;
+    --k-color-border-weak: #4f3a41;
+
+    --k-color-danger: #d44e45;
+    --k-color-success: #7daf69;
+    --k-color-warning: #fcb685;
+
+    --k-color-chip-background: #3e2d34;
+
+    /* syntax highlighting, in k-code, as in Neovim */
+    --k-color-syntax-comment: #f3c6b1;
+    --k-color-syntax-keyword: #b89f8b;
+    --k-color-syntax-name: #eacfda;
+    --k-color-syntax-definition: #c46692;
+    --k-color-syntax-number: #fcd1b3;
+    --k-color-syntax-string: #cc6666;
+    --k-color-syntax-punctuation: #b89f8b;
+    --k-color-syntax-operator: #b89f8b;
+}

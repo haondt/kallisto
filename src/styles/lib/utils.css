@@ -306,6 +306,11 @@
     top: 0 !important;
 }
 
+.sticky-bottom {
+    position: sticky !important;
+    bottom: 0 !important;
+}
+
 .opacity-0 {
     opacity: 0 !important;
 }
@@ -329,9 +334,14 @@
     display: none !important;
 }
 
-.blend-shadow {
+.blend-shadow-top {
     box-shadow: var(--k-blend-box-shadow) !important;
     clip-path: var(--k-blend-clip-path) !important;
+}
+
+.blend-shadow-bottom {
+    box-shadow: var(--k-blend-box-shadow) !important;
+    clip-path: var(--k-blend-clip-path-bottom) !important;
 }
 
 /* z-index */
@@ -371,4 +381,110 @@
     font-size: var(--k-hint-font-size);
     font-weight: var(--k-text-font-weight);
     color: var(--k-color-text);
+}
+
+/* Styles the bare HTML inside it (from Markdown or a CMS), where you can't add classes to the elements. */
+.prose {
+    > * + * {
+        margin-top: var(--k-prose-block-spacing);
+    }
+    > :first-child {
+        margin-top: 0;
+    }
+    h1 {
+        font-size: var(--k-title-font-size);
+        font-weight: var(--k-title-font-weight);
+        color: var(--k-color-title);
+    }
+    h2 {
+        margin-top: var(--k-prose-section-spacing);
+        font-size: var(--k-subtitle-font-size);
+        font-weight: var(--k-subtitle-font-weight);
+        color: var(--k-color-subtitle);
+    }
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: var(--k-subtitle-font-weight);
+        color: var(--k-color-text);
+    }
+    a {
+        color: var(--k-color-accent);
+    }
+    em {
+        font-style: italic;
+    }
+    strong {
+        font-weight: 500;
+    }
+    ul,
+    ol {
+        padding-left: 1.25rem;
+    }
+    ul {
+        list-style: disc;
+    }
+    ol {
+        list-style: decimal;
+    }
+    li + li {
+        margin-top: var(--k-line-spacing);
+    }
+    dt {
+        font-weight: 500;
+        color: var(--k-color-title);
+    }
+    dd {
+        margin-left: var(--k-card-spacing);
+    }
+    blockquote {
+        padding-left: var(--k-card-spacing);
+        color: var(--k-color-text-weak);
+        border-left: var(--k-prose-blockquote-border-width) solid var(--k-color-border);
+    }
+    hr {
+        height: var(--k-border-width);
+        background: var(--k-color-border);
+    }
+    table {
+        width: 100%;
+    }
+    th,
+    td {
+        padding: var(--k-line-spacing);
+        text-align: left;
+        vertical-align: top;
+        border-bottom: var(--k-border-width) solid var(--k-color-border);
+    }
+    th {
+        font-weight: 500;
+        color: var(--k-color-title);
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    figcaption {
+        font-size: var(--k-hint-font-size);
+        color: var(--k-color-text-weak);
+    }
+    pre {
+        padding: var(--k-card-spacing);
+        overflow-x: auto;
+        font-family: var(--k-monospace-fonts);
+        font-size: var(--k-hint-font-size);
+        line-height: 1.5;
+        tab-size: 4;
+        color: var(--k-color-syntax-name);
+        background: var(--k-color-background-strong);
+        border-radius: var(--k-card-border-radius);
+    }
+    :not(pre) > code {
+        font-family: var(--k-monospace-fonts);
+        font-size: var(--k-code-font-size);
+        padding: var(--k-code-padding-y) var(--k-code-padding-x);
+        border-radius: var(--k-code-border-radius);
+        background-color: var(--k-color-background-strong);
+    }
 }

@@ -1,0 +1,37 @@
+:root {
+    color-scheme: dark;
+
+    --k-color-primary: hsl(1 52% 69%);
+    --k-color-accent: hsl(0 74% 82%);
+    --k-color-secret: hsl(255 42% 72%);
+
+    --k-color-background-strong: hsl(221 14% 13%);
+    --k-color-background: hsl(221 14% 9%);
+
+    --k-color-text-strong: hsl(221 14% 93%);
+    --k-color-text: hsl(221 14% 71%);
+    --k-color-text-weak: hsl(221 14% 53%);
+
+    --k-color-title: var(--k-color-text-strong);
+    --k-color-subtitle: var(--k-color-text-strong);
+
+    --k-color-border-strong: hsl(221 14% 45%);
+    --k-color-border: hsl(221 14% 24%);
+    --k-color-border-weak: hsl(221 14% 21%);
+
+    --k-color-danger: hsl(4 62% 55%);
+    --k-color-success: hsl(103 30% 55%);
+    --k-color-warning: hsl(42 100% 53%);
+
+    --k-color-chip-background: hsl(221 14% 20%);
+
+    /* syntax highlighting, in k-code */
+    --k-color-syntax-comment: hsl(221 14% 53%);
+    --k-color-syntax-keyword: hsl(1 52% 69%);
+    --k-color-syntax-name: hsl(221 14% 71%);
+    --k-color-syntax-definition: hsl(0 74% 82%);
+    --k-color-syntax-number: hsl(42 100% 53%);
+    --k-color-syntax-string: hsl(103 30% 55%);
+    --k-color-syntax-punctuation: hsl(221 14% 53%);
+    --k-color-syntax-operator: hsl(0 50% 60%);
+}

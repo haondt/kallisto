@@ -31,11 +31,12 @@
     --k-color-background-strong: #1c1b1d;
     --k-color-background: #161418;
 
+    --k-color-text-strong: #f9f5ff;
     --k-color-text: #bfbcc3;
     --k-color-text-weak: #7e788e;
 
-    --k-color-title: #f9f5ff;
-    --k-color-subtitle: #f9f5ff;
+    --k-color-title: var(--k-color-text-strong);
+    --k-color-subtitle: var(--k-color-text-strong);
 
     --k-color-border-strong: #837e8b;
     --k-color-border: #434149;
@@ -47,6 +48,16 @@
 
     --k-color-chip-background: #302e33;
 
+    /* syntax highlighting, in k-code */
+    --k-color-syntax-comment: #c1bc8c;
+    --k-color-syntax-keyword: #656565;
+    --k-color-syntax-name: #a8adad;
+    --k-color-syntax-definition: #9f9436;
+    --k-color-syntax-number: #e3d2f5;
+    --k-color-syntax-string: #77617d;
+    --k-color-syntax-punctuation: #6c6856;
+    --k-color-syntax-operator: #666666;
+
     /* bases */
     --k-card-border-radius-base: 10px;
     --k-card-spacing-base: 16px;
@@ -57,7 +68,7 @@
     --k-border-radius-base: 6px;
     --k-border-width-base: 1px;
 
-    --k-line-spacing-base: 0.5rem;
+    --k-line-spacing-base: 0.5em;
 
     --k-content-width-base: 1300px;
 
@@ -70,10 +81,19 @@
     --k-subtitle-font-size: var(--k-text-font-size);
     --k-subtitle-font-weight: 500;
 
+    --k-brand-font-size: calc(2 * var(--k-text-font-size));
+    --k-brand-font-weight: 400;
+
     --k-chip-font-size-base: 0.8rem;
     --k-chip-font-weight: 400;
 
     --k-hint-font-size-base: 0.875rem;
+
+    --k-code-font-size: 85%;
+    --k-code-font-weight: 400;
+    --k-code-padding-x: 0.4em;
+    --k-code-padding-y: 0.075em;
+    --k-code-border-radius: 0.45em;
 
     --k-monospace-fonts: Roboto Mono, Inconsolata, Hack, SF Mono, Source Code Pro, Ubuntu Mono, monospace;
     --k-font-family: sans-serif;
@@ -96,15 +116,32 @@
 
     --k-loading-delay: 10ms;
 
+    /* How long short-lived feedback stays on screen: a check after copying, a notification. */
+    --k-ephemeral-state-duration-s: 1.5s;
+    --k-ephemeral-state-duration-m: 2s;
+    --k-ephemeral-state-duration-l: 3s;
+
     --k-blend-height: 16px;
     --k-blend-box-shadow-h-offset: 0;
     --k-blend-box-shadow-v-offset: 0;
-    --k-blend-box-shadow-blur: 9px;
-    --k-blend-box-shadow-spread: 10px;
+    --k-blend-box-shadow-blur: calc(var(--k-blend-height) * 0.5625);
+    --k-blend-box-shadow-spread: calc(var(--k-blend-height) * 0.625);
+
+    /* How far a scrolling container fades out at an edge with more to scroll to. */
+    --k-fade-size: 24px;
+    /* Overlay scrollbars sit on the content and have no width to measure, so this much of the edge is kept unfaded. */
+    --k-fade-overlay-scrollbar-width: 12px;
 
     --k-button-hover-delta: 5;
 
     --k-sidebar-width-base: 14rem;
+    /* The padding either side of a 16px icon, before the border. A classic scrollbar needs more. */
+    --k-sidebar-rail-width: calc(2 * var(--k-card-spacing) + 16px);
+
+    --k-tooltip-delay: 0.4s;
+    --k-menu-min-width: 12rem;
+    --k-scrim-color: rgb(0 0 0 / 0.5);
+    --k-drawer-z-index: 100;
 
     /* derived */
     --k-card-border-radius: var(--k-card-border-radius-base);
@@ -115,13 +152,21 @@
 
     --k-border-radius: var(--k-border-radius-base);
     --k-border-width: var(--k-border-width-base);
+    --k-page-border-width: var(--k-border-width);
+    --k-sidebar-border-width: var(--k-border-width);
     --k-border-focus-width: calc(2 * var(--k-border-width-base));
 
     --k-line-spacing: var(--k-line-spacing-base);
 
+    --k-prose-block-spacing: var(--k-card-spacing);
+    --k-prose-section-spacing: var(--k-panel-spacing);
+    --k-prose-blockquote-border-width: 4px;
+    --k-article-end-spacing: 100px;
+
     --k-content-width-s: calc(0.3 * var(--k-content-width-base));
-    --k-content-width: var(--k-content-width-base);
+    --k-content-width-m: var(--k-content-width-base);
     --k-content-width-l: calc(1.3 * var(--k-content-width-base));
+    --k-content-width-xl: calc(1.6 * var(--k-content-width-base));
 
     --k-text-font-size: var(--k-text-font-size-base);
     --k-title-font-size: var(--k-title-font-size-base);
@@ -136,6 +181,10 @@
     --k-control-padding-x: calc(0.625 * var(--k-control-padding-base));
 
     --k-sidebar-width: var(--k-sidebar-width-base);
+    --k-sidebar-group-spacing: var(--k-panel-spacing);
+
+    --k-popover-offset: var(--k-line-spacing);
+    --k-popover-padding: var(--k-line-spacing);
 
     --k-blend-box-shadow-color: var(--k-color-background);
     --k-blend-box-shadow: var(--k-blend-box-shadow-h-offset) var(--k-blend-box-shadow-v-offset)
@@ -143,7 +192,9 @@
     --k-blend-clip-path-size: calc(-1 * var(--k-blend-height));
     --k-blend-clip-path: inset(
         0 var(--k-blend-clip-path-size) var(--k-blend-clip-path-size) var(--k-blend-clip-path-size)
-            var(--k-blend-clip-path-size)
+    );
+    --k-blend-clip-path-bottom: inset(
+        var(--k-blend-clip-path-size) var(--k-blend-clip-path-size) 0 var(--k-blend-clip-path-size)
     );
 
     --k-checkbox-size: var(--k-text-font-size);
