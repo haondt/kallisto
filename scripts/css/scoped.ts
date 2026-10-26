@@ -1,4 +1,4 @@
-import { reset } from "../../src/core/reset.ts";
+import { reset } from "../../src/core/base/reset.ts";
 import { withBreakpoints } from "./breakpoints.ts";
 import { componentTags } from "./tags.ts";
 

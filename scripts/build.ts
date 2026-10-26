@@ -5,6 +5,7 @@
 //
 import { Glob } from "bun";
 import { cssPlugin } from "./css/plugin.ts";
+import { generateLanguages } from "./prism-languages.ts";
 
 const common = {
     outdir: "./dist",
@@ -16,6 +17,8 @@ const common = {
 
 await Bun.$`rm -rf dist`;
 
+const languages = await generateLanguages();
+
 const components = [...new Glob("src/components/*/index.ts").scanSync()].sort().map((p) => `./${p}`);
 
 const stylesheets = [...new Glob("src/styles/kallisto*.css").scanSync()].sort().map((p) => `./${p}`);
@@ -24,7 +27,7 @@ const builds = await Promise.all([
     Bun.build({
         ...common,
         root: "./src",
-        entrypoints: ["./src/index.ts", ...components],
+        entrypoints: ["./src/index.ts", ...components, ...languages],
         format: "esm",
         splitting: true,
         external: ["lit", "lit/*"],

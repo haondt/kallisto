@@ -1,5 +1,5 @@
-// Replaces `(-k-breakpoint: name)` inside @media queries with the condition from src/core/breakpoints.ts.
-import { type Breakpoint, breakpoints } from "../../src/core/breakpoints.ts";
+// Replaces `(-k-breakpoint: name)` inside @media queries with the condition from src/core/responsive/breakpoints.ts.
+import { type Breakpoint, breakpoints } from "../../src/core/responsive/breakpoints.ts";
 
 export function withBreakpoints(css: string): string {
     return css.replace(/@media[^{;]*/g, (query) =>
