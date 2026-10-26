@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { KallistoElement } from "../../core/base-element.ts";
-import type { RowWrap } from "../../core/row.ts";
+import { KallistoElement } from "../../core/base/element.ts";
+import type { RowWrap } from "../../core/layout.ts";
 import "../frame/frame.ts";
 import type { FrameJustify } from "../frame/frame.ts";
 import { styles } from "./buttons.styles.ts";

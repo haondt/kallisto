@@ -1,13 +1,13 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { KallistoElement } from "../../core/base-element.ts";
+import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./frame.styles.ts";
 
 export const frameSpacings = ["none", "line", "card", "panel", "article", "s", "m", "l", "xl", "2xl"] as const;
 export type FrameSpacing = (typeof frameSpacings)[number];
 export const frameTemplates = ["panel", "card", "button-container", "chip-container"] as const;
 export type FrameTemplate = (typeof frameTemplates)[number];
-export const frameFlexes = ["col", "row", "col-wrap", "row-wrap", "responsive"] as const;
+export const frameFlexes = ["column", "row", "column-wrap", "row-wrap", "responsive"] as const;
 export type FrameFlex = (typeof frameFlexes)[number];
 export const frameGrids = ["fill-two", "collapsible-fill-two"] as const;
 export type FrameGrid = (typeof frameGrids)[number];

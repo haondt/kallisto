@@ -1,7 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
-import { KallistoElement } from "../../core/base-element.ts";
+import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./icon.styles.ts";
 import { lookupIcon } from "./icons.ts";
 

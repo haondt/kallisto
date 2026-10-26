@@ -1,5 +1,5 @@
 import { customElement, property } from "lit/decorators.js";
-import { KallistoElement } from "../../core/base-element.ts";
+import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./hr.styles.ts";
 
 export const hrSpacings = ["none", "line", "card", "panel", "s", "m", "l", "xl"] as const;

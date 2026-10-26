@@ -1,6 +1,6 @@
 import { css, unsafeCSS } from "lit";
-import { KallistoElement } from "../../core/base-element.ts";
-import { breakpoints } from "../../core/breakpoints.ts";
+import { KallistoElement } from "../../core/base/element.ts";
+import { breakpoints } from "../../core/responsive/breakpoints.ts";
 
 const lteS = unsafeCSS(breakpoints["lte-s"]);
 
@@ -180,13 +180,13 @@ export const styles = [
             :host([flex]) {
                 display: flex;
             }
-            :host([flex="col"]) {
+            :host([flex="column"]) {
                 flex-flow: column nowrap;
             }
             :host([flex="row"]) {
                 flex-flow: row nowrap;
             }
-            :host([flex="col-wrap"]) {
+            :host([flex="column-wrap"]) {
                 flex-flow: column wrap;
             }
             :host([flex="row-wrap"]) {

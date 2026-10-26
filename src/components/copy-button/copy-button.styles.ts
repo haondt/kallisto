@@ -1,5 +1,5 @@
 import { css } from "lit";
-import { KallistoElement } from "../../core/base-element.ts";
+import { KallistoElement } from "../../core/base/element.ts";
 
 export const styles = [
     KallistoElement.styles,

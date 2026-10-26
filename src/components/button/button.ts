@@ -1,7 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { KallistoElement } from "../../core/base-element.ts";
-import { parseDuration } from "../../core/duration.ts";
+import { KallistoElement } from "../../core/base/element.ts";
+import { parseDuration } from "../../core/humanize.ts";
 import "../icon/icon.ts";
 import { styles } from "./button.styles.ts";
 

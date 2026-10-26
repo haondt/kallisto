@@ -1,6 +1,6 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { KallistoElement } from "../../core/base-element.ts";
+import { KallistoElement } from "../../core/base/element.ts";
 import "../button/button.ts";
 import type { ButtonColor, ButtonVariant } from "../button/button.ts";
 import "../icon/icon.ts";

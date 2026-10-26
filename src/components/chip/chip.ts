@@ -1,6 +1,6 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { KallistoElement } from "../../core/base-element.ts";
+import { KallistoElement } from "../../core/base/element.ts";
 import { KDeleteEvent } from "../../core/events.ts";
 import "../icon/icon.ts";
 import { styles } from "./chip.styles.ts";
