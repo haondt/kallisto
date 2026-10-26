@@ -12,6 +12,7 @@ import { styles } from "./icon-button.styles.ts";
 @customElement("k-icon-button")
 export class KIconButton extends KallistoElement {
     static override styles = styles;
+    static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
 
     /** The name of a `k-icon`. */
     @property() accessor icon = "";
