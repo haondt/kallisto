@@ -6,6 +6,7 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                position: relative;
                 display: inline-flex;
                 /* Read by the code: how long the check stays after a copy. */
                 --copy-button-copied-duration: var(--k-ephemeral-state-duration-s);
