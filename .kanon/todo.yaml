@@ -1,0 +1,119 @@
+sections:
+  backlog:
+    name: Backlog
+    items:
+    - |-
+      ## `k-more` and `k-tabs wrap="collapse"`
+
+      An idea, not started. `k-more` would be Hermes' `MoreButton`: a ghost `k-button` (label, default "More", and a chevron)
+      that opens a `k-menu`. `wrap="collapse"` on `k-tabs` (a third value next to `wrap` and `nowrap`) would move the tabs
+      that don't fit into one.
+
+      - Tabs are light DOM, so hide the overflowing ones with an internal `collapsed` property on `k-tab` and list proxy
+        items in the menu, which forward their clicks to the real tab (keeping `k:select`, `multi` and links working).
+      - Measure with a `ResizeObserver`, `slotchange` and content changes, in one frame, to avoid flicker.
+      - Tabs in the `end` slot never collapse.
+      - Open: highlight the More button when the active tab is hidden, or promote the active tab into the row? Menu items as a
+        plain list or as tabs? Should `k-more` take any content, or only items?
+      - `k-menu` and `k-popover` exist now; `k-more` would be a trigger for a `k-menu`.
+    - |-
+      ## Accessibility
+
+      Not a priority yet, and some choices work against it. A searchable `k-select`'s list is operated from the search box, a
+      `k-text-input` with its own shadow root, so `aria-activedescendant` can't point at the options. The form controls' htmx `hx-include`
+      behaviour was only checked for `k-text-input` (see `docs/htmx`). The slotted reset in `kallisto.utils.css` (`src/core/base/reset.ts`) removes focus
+      outlines (`outline: 0`, `:focus { outline: 0 }`) for everything inside Kallisto elements, including the app's own
+      links and form controls. Components define their own `:focus-visible` styles, but the app's elements get nothing
+      unless the app styles them. Revisit before anyone else depends on this.
+    - |-
+      ## Pieces of the old `base.css` for future components
+
+      The page-wide layer was removed; some of what was in it belongs in components that don't exist yet:
+      `.input` (control height, padding, border, focus ring) for a field/input component, `.validation-error`,
+      `[data-loading]`, and the `spin` keyframes for a loading button or field.
+    - |-
+      ## Trim unused tokens
+
+      `src/styles/lib/variables.css` still has tokens only the removed layer used (`--k-blend-*`,
+      `--k-checkbox-size`, `--k-content-width-*`, ...). Keep what future components will want and drop the rest.
+    - |-
+      ## Flash of unstyled content before components upgrade
+
+      Partly done. The cloak CSS in `kallisto.css` (`internal-docs/development/distribution.md`) hides undefined
+      elements on the first paint. Remaining ideas:
+
+      - Reserve dimensions for undefined structural elements (`k-page`, `k-sidebar`) in the global CSS, so the
+        layout doesn't shift when they upgrade.
+      - Load the script early: a module script in `<head>` plus `<link rel="modulepreload">` for the npm flavor.
+      - Where a flash on an above-the-fold layout is unacceptable, consider a light-DOM component styled by the
+        global CSS, so the server's markup is already styled.
+    - |-
+      ## Verify the vendored build in a real browser
+
+      happy-dom can't upgrade elements that were already in the page when `customElements.define` runs (its
+      `upgrade` is not implemented), so that path is only tested by reasoning from the HTML spec. Load a page
+      with `<k-button color="primary">` before the `kallisto.min.js` tag and confirm it renders as a styled
+      primary button.
+    - |-
+      ## Form controls: browser support
+
+      Verified in Chromium only, with htmx 4.0.0 and 2.0.11. Form controls style their error state with the custom state
+      `:state(touched)` (`:user-invalid` doesn't match custom elements), which needs a browser with `CustomStateSet`.
+      `k-button` submits through a temporary real `<button>` that it clicks, because htmx 2 learns the submitter from a
+      click on a real button. Not covered: labels from the page (`<label for>`), autofill, `<select>`/checkbox controls.
+    - |-
+      ## Keep `bun.lock` in sync
+
+      `lit` and `typescript` moved between dependency groups in `package.json`. Run `bun install` to update
+      `bun.lock` (the sandbox the change was made in couldn't reach the registry).
+    - |-
+      ## Optional: gate htmx swaps on lazily loaded components (deferred)
+
+      Only relevant if a lazy loader is ever added. What was learned with htmx 4.0.0:
+
+      - `htmx:before:swap` listeners are not awaited (`if(!this.#trigger(...)) return`), so an async listener cannot
+        delay the swap. `preventDefault()` only cancels the swap when called synchronously, before the first `await`.
+      - `evt.detail.tasks[i]` is `{ type, fragment, target, swapSpec, sourceElement, transition }`, so the incoming
+        content is already parsed (`fragment`) and can be scanned for `k-*` tags without a regex.
+      - A possible gate: cancel synchronously, load the definitions, then call `htmx.swap(ctx)` again. Catch:
+        `swap` starts with the history update, so `hx-push-url` responses would apply it twice. Untested.
+    - |-
+      ## Optional: Lit SSR for Node frameworks (deferred)
+
+      Real server rendering (declarative shadow DOM plus hydration) only works where JavaScript runs on the server,
+      e.g. Next.js. Importing the components without a DOM works (Lit provides server-side stand-ins), but real
+      rendering needs the framework integration, hydration support loaded first, and every `render()` free of
+      browser-only APIs. Not planned for the .NET and Python servers.
+    - |-
+      ## Declaration files and older TypeScript
+
+      The shipped `.d.ts` files keep the `.ts` extensions from our source imports (TypeScript doesn't rewrite them in
+      declaration files). Checked with TypeScript 7.0.2 as a consumer, under `bundler` and `nodenext` resolution with
+      `skipLibCheck` on and off: types resolve and nothing is reported. Older TypeScript (5.x) is untested.
+    - |-
+      ## TypeScript consumers importing the stylesheet
+
+      TypeScript 7 reports TS2882 for `import "kallisto/kallisto.css"` unless a `*.css` module declaration exists (the demo has one in `docs/css.d.ts`). Decide whether the package should ship a declaration for `kallisto/kallisto.css`.
+    - |-
+      ## React
+
+      - JSX typings for the `k-*` tags.
+      - Our event names contain a colon (`k:select`), which JSX can't bind. React users need a ref and
+        `addEventListener`, or generated wrappers (`@lit/react`).
+    - |-
+      ## WYSIWYG editor
+
+      A `k-editor`: a rich text control, form-associated like `k-text-input` (its value in `FormData`, `form.reset()`, `required`), used inside a `k-field`.
+
+      - Hestia uses Quill 2 (snow theme) in `Recipes/Components/EditRecipe.razor`. It isn't light: `dist/quill.js` is 209 KB raw /
+        59 KB gzip, plus 25 KB of snow CSS, more than all of Kallisto's components together. Hestia keeps the HTML in a hidden
+        input, updated on `text-change`, and empties `root.innerHTML` on teardown, since Quill has no destroy.
+      - Pick the editor first. To compare: size, HTML output (not a document model), styling through the `--k-*` tokens, and
+        whether editing and selection work inside a shadow root. Candidates: Quill, Tiptap (ProseMirror), Lexical, Trix.
+      - Whichever it is, it should be an optional import like `k-code-block`, so it isn't in the aggregate bundle by default.
+    - |-
+      Add date/time input components: k-date-input, k-time-input, k-datetime-input (plus month/week if wanted), form-participating like k-text-input, with min/max/step. k-text-input's TextInputType excludes date/time types.
+    - |-
+      ## `k-cron-input` builder
+
+      A popover on `k-cron-input` for building an expression without typing it: a frequency picker (every minute, hour, day, week, month, year), time fields and weekday toggles, which write the expression back into the text input. Compose `k-popover`, `k-select` and `k-number-input`.

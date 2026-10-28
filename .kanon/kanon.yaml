@@ -1,0 +1,15 @@
+meta:
+  kanon_version: 0.0.0
+  kanon_sha: 42a7375a7fe7198981859e4801101b3953147dcd
+  integrations:
+  - claude
+  profile: base/project
+kanons:
+- haondt::javascript/bun/base
+- haondt::javascript/bun/extended
+- docs/structure
+- project::conventions
+- project::docs-vs-notes
+stances: []
+sources:
+  haondt: local::~/projects/kanons
