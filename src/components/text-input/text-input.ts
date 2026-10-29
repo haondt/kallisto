@@ -1,0 +1,78 @@
+import { html } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
+import { KallistoFormElement } from "../../core/form/element.ts";
+import { type TextType, textProblems } from "../../core/form/validity.ts";
+import { styles } from "./text-input.styles.ts";
+
+export type TextInputType = TextType;
+
+/**
+ * A single line of text that takes part in its form.
+ *
+ * @fires change - when the value is committed, like a native input
+ * @csspart input - the input
+ */
+@customElement("k-text-input")
+export class KTextInput extends KallistoFormElement {
+    static override styles = styles;
+
+    @property() accessor value = "";
+    @property() accessor placeholder = "";
+    @property({ reflect: true }) accessor type: TextInputType = "text";
+    @property() accessor autocomplete = "";
+    @property() accessor inputmode = "";
+    @property() accessor pattern: string | undefined;
+    @property({ type: Number }) accessor minlength: number | undefined;
+    @property({ type: Number }) accessor maxlength: number | undefined;
+    @property({ type: Boolean }) accessor autoselect = false;
+    @property({ type: Boolean, reflect: true }) accessor seamless = false;
+
+    protected get anchor() {
+        return this.renderRoot.querySelector("input");
+    }
+
+    protected check() {
+        return textProblems(this.value, this);
+    }
+
+    protected get formValue() {
+        return this.value;
+    }
+
+    protected resetValue() {
+        this.value = this.getAttribute("value") ?? "";
+    }
+
+    select() {
+        this.anchor?.select();
+    }
+
+    protected override firstUpdated(changed: Map<PropertyKey, unknown>) {
+        super.firstUpdated(changed);
+        if (this.autoselect) this.select();
+    }
+
+    protected renderControl() {
+        return html`<input
+            class="control"
+            part="input"
+            type=${this.type}
+            .value=${this.value}
+            placeholder=${this.placeholder}
+            autocomplete=${ifDefined(this.autocomplete || "off")}
+            inputmode=${ifDefined(this.inputmode || undefined)}
+            maxlength=${ifDefined(this.maxlength)}
+            ?required=${this.required}
+            ?disabled=${this.disabled}
+            @input=${(e: Event) => (this.value = (e.target as HTMLInputElement).value)}
+            @change=${this.emitChange}
+        />`;
+    }
+}
+
+declare global {
+    interface HTMLElementTagNameMap {
+        "k-text-input": KTextInput;
+    }
+}
