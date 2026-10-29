@@ -28,6 +28,21 @@ export const formStyles = [
             :host(:state(touched):invalid) .control {
                 border-color: var(--k-color-danger);
             }
+            :host([seamless]) {
+                display: inline-block;
+                font: inherit;
+                color: inherit;
+            }
+            :host([seamless]) .control {
+                width: auto;
+                height: auto;
+                padding: 0;
+                border-width: 0;
+                border-radius: 0;
+                color: inherit;
+                background: transparent;
+                field-sizing: content;
+            }
         }
     `,
 ];

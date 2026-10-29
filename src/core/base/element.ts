@@ -5,9 +5,8 @@ import { baseStyles } from "./styles.ts";
 export class KallistoElement extends LitElement {
     static override styles: CSSResultGroup = baseStyles;
 
-    /** If true, the element still fires its cancelable `k:` events, but skips what it does next. The changes to the html state is left to the consumer. */
+    /** If true, the element will fire cancelable `k:` events, but it wont manipulate its own DOM. Those changes are left to the consumer. */
     @property({ type: Boolean, reflect: true }) accessor controlled = false;
-
     /** `controlled` for this element and its descendants. */
     @property({ type: Boolean, reflect: true, attribute: "controlled:inherited" }) accessor controlledInherited = false;
 
