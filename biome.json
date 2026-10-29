@@ -6,6 +6,7 @@
             "docs/**",
             "scripts/**",
             "!docs/vendor",
+            "!docs/dist",
             "!**/*.md",
             "!**/*.html",
             "!src/components/code/languages"
