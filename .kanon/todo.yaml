@@ -101,6 +101,27 @@ sections:
       - Our event names contain a colon (`k:select`), which JSX can't bind. React users need a ref and
         `addEventListener`, or generated wrappers (`@lit/react`).
     - |-
+      Add date/time input components: k-date-input, k-time-input, k-datetime-input (plus month/week if wanted), form-participating like k-text-input, with min/max/step. k-text-input's TextInputType excludes date/time types.
+    - |-
+      ## `k-cron-input` builder
+
+      A popover on `k-cron-input` for building an expression without typing it: a frequency picker (every minute, hour, day, week, month, year), time fields and weekday toggles, which write the expression back into the text input. Compose `k-popover`, `k-select` and `k-number-input`.
+    - |-
+      ## Extensions: a separate package per heavy component
+
+      Components with a heavy dependency (the WYSIWYG editor, charts) would each ship as their own package, for example `kallisto-editor`, with Kallisto as a peer dependency, instead of being part of `kallisto` and `kallisto.min.js`.
+
+      - Decide how an extension registers itself and picks up the themes and `--k-*` tokens, and how the vendored (`kallisto.min.js`) flavor loads one.
+      - Consider moving `k-code` and `k-code-block` into one too. Prism and its language modules (`src/components/code/languages`, `scripts/prism-languages.ts`) are the heaviest part of the core package today. Open: the aggregate bundle would no longer highlight code by default, and other components or the docs site may depend on it.
+    - |-
+      ## Charts
+
+      A chart component (a `k-chart`, or one per kind: line, bar, pie) coloured through the `--k-*` tokens so it follows the themes and dark mode.
+
+      - Pick the approach first: hand-rolled SVG in Lit, or a library (uPlot, Chart.js, Apache ECharts). To compare: size, styling through the tokens, accessibility (a table or text alternative) and whether it works inside a shadow root.
+      - A library is big enough to leave out of the aggregate bundle (`kallisto`, `kallisto.min.js`); hand-rolled SVG could stay in it.
+      - Probably an extension rather than part of the core package; see "Extensions: a separate package per heavy component".
+    - |-
       ## WYSIWYG editor
 
       A `k-editor`: a rich text control, form-associated like `k-text-input` (its value in `FormData`, `form.reset()`, `required`), used inside a `k-field`.
@@ -110,10 +131,17 @@ sections:
         input, updated on `text-change`, and empties `root.innerHTML` on teardown, since Quill has no destroy.
       - Pick the editor first. To compare: size, HTML output (not a document model), styling through the `--k-*` tokens, and
         whether editing and selection work inside a shadow root. Candidates: Quill, Tiptap (ProseMirror), Lexical, Trix.
-      - Whichever it is, it should be an optional import like `k-code-block`, so it isn't in the aggregate bundle by default.
+      - Its size is enough to leave it out of the aggregate bundle (`kallisto`, `kallisto.min.js`).
+      - Probably an extension rather than part of the core package; see "Extensions: a separate package per heavy component".
     - |-
-      Add date/time input components: k-date-input, k-time-input, k-datetime-input (plus month/week if wanted), form-participating like k-text-input, with min/max/step. k-text-input's TextInputType excludes date/time types.
-    - |-
-      ## `k-cron-input` builder
+      ## `k-table` sorting, filtering and horizontal scroll
 
-      A popover on `k-cron-input` for building an expression without typing it: a frequency picker (every minute, hour, day, week, month, year), time fields and weekday toggles, which write the expression back into the text input. Compose `k-popover`, `k-select` and `k-number-input`.
+      Give `k-table` column sorting and filtering, and make it scroll horizontally when its parent is narrower than the table.
+    - |-
+      ## Mobile address bar doesn't collapse in `k-page`
+
+      On Firefox Android the address bar stays put while scrolling the docs site, unlike sites whose document scrolls. `k-page` is `height: 100%` and `k-content` is `overflow: auto`, so only an inner container scrolls; mobile browsers collapse the bar when the document scrolls. Seen on Firefox Android, not checked elsewhere.
+
+      - Idea: on `mobile`, let the document scroll. `k-page` gets `min-height: 100dvh`, `k-content` reads its overflow from a custom property that `k-page` sets (`overflow: var(--k-content-overflow, auto)`), the header becomes `position: sticky; top: 0`, and the drawer sidebar becomes `position: fixed` instead of `absolute` (the host's `overflow: clip` would need to change so the off-screen drawer doesn't scroll sideways).
+      - Costs: the edge fade and blend on `k-content` rely on it being the scroll container, and the `show:top` note in the htmx docs about `k-content` keeping its scroll position would no longer apply.
+      - Open: automatic on `mobile`, or an opt-in attribute such as `scroll="document"` at all sizes (which also needs a sticky sidebar on desktop).

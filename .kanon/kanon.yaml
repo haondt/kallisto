@@ -3,13 +3,56 @@ meta:
   kanon_sha: 42a7375a7fe7198981859e4801101b3953147dcd
   integrations:
   - claude
-  profile: base/project
+  profile: haondt::base/base
 kanons:
+- haondt::ai/coding/prefer-reuse
+- haondt::ai/coding/verify-before-use
+- haondt::ai/communication/prefer-brevity
+- haondt::ai/safety/processes
+- haondt::ai/style/confirm-before-acting
+- haondt::ai/style/shared-workspace
+- haondt::ai/style/stay-in-scope
+- haondt::code/hygiene
+- haondt::code/refactoring
+- haondt::docs/lean-content
+- haondt::docs/readme
+- haondt::docs/style
+- haondt::git/branch-base
+- haondt::git/commit-base
+- haondt::git/commit-short
 - haondt::javascript/bun/base
 - haondt::javascript/bun/extended
 - docs/structure
+- systems/base
+- tools/kanon/kanons
+- tools/kanon/ref
+- tools/kanon/session
+- tools/kanon/source
+- tools/kanon/table
+- tools/kanon/todo
+- workflow/base
+- workflow/kanon-amend
+- workflow/kanon-audit
+- workflow/kanon-build
+- workflow/kanon-detour
+- workflow/kanon-fix
+- workflow/kanon-iterate
+- workflow/kanon-onboard
+- workflow/kanon-plan
+- workflow/kanon-reconcile
+- workflow/kanon-retro
+- workflow/kanon-review
+- workflow/kanon-sketch
+- workflow/kanon-stance
+- workflow/kanon-table
+- workflow/kanon-think
+- workflow/kanon-todo
+- workflow/kanon-why
 - project::conventions
 - project::docs-vs-notes
-stances: []
+stances:
+- haondt::autonomous
+- haondt::collaborative
+- haondt::critic
 sources:
   haondt: local::~/projects/kanons
