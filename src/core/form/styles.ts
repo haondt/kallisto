@@ -1,0 +1,33 @@
+import { css } from "lit";
+import { KallistoElement } from "../base/element.ts";
+
+/** What every form control shares: the control's own look. */
+export const formStyles = [
+    KallistoElement.styles,
+    css`
+        @layer k-component {
+            :host {
+                display: block;
+            }
+            :host([disabled]) {
+                opacity: 0.5;
+            }
+            .control {
+                color: var(--k-color-text);
+                background: var(--k-color-background);
+                border: var(--k-border-width) solid var(--k-color-border);
+                border-radius: var(--k-border-radius);
+            }
+            .control:hover {
+                border-color: var(--k-color-border-strong);
+            }
+            .control:focus,
+            .control:focus-within {
+                border-color: var(--k-color-primary);
+            }
+            :host(:state(touched):invalid) .control {
+                border-color: var(--k-color-danger);
+            }
+        }
+    `,
+];
