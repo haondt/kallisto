@@ -145,3 +145,11 @@ sections:
       - Idea: on `mobile`, let the document scroll. `k-page` gets `min-height: 100dvh`, `k-content` reads its overflow from a custom property that `k-page` sets (`overflow: var(--k-content-overflow, auto)`), the header becomes `position: sticky; top: 0`, and the drawer sidebar becomes `position: fixed` instead of `absolute` (the host's `overflow: clip` would need to change so the off-screen drawer doesn't scroll sideways).
       - Costs: the edge fade and blend on `k-content` rely on it being the scroll container, and the `show:top` note in the htmx docs about `k-content` keeping its scroll position would no longer apply.
       - Open: automatic on `mobile`, or an opt-in attribute such as `scroll="document"` at all sizes (which also needs a sticky sidebar on desktop).
+    - |-
+      ## `k-dial-input` / `k-stepper-input`
+
+      A value picker over either a numeric range (min, max, step) or a static list of options like a `k-select`. On mobile it is a vertical scroll wheel through the values; on desktop the scroll wheel or up/down buttons move the value. On both, the value can also be typed in directly.
+
+      - Idea: scrolling long or fast enough increases the step size.
+      - Form-participating like `k-number-input` and `k-select`; see those for the value, validation and `FormData` handling.
+      - Open: one component with a `values` list and a range mode, or two components. Name: dial or stepper.
