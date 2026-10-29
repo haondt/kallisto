@@ -2,6 +2,7 @@ import type { TemplateResult } from "lit";
 import { property } from "lit/decorators.js";
 import { KallistoElement } from "../base/element.ts";
 import { KValidateEvent } from "../events.ts";
+import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
 import { formStyles } from "./styles.ts";
 import type { Problem } from "./validity.ts";
@@ -22,7 +23,6 @@ export abstract class KallistoFormElement extends KallistoElement {
     static override styles = formStyles;
     static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
     static formAssociated = true;
-    static override translated = true;
 
     // Properties only so Lit observes these attributes and updates; `updated` copies them to the inner control.
     static {
@@ -80,7 +80,11 @@ export abstract class KallistoFormElement extends KallistoElement {
 
     constructor() {
         super();
-        // provides a css hook for styling the invalid state, only after the input has been interacted with
+        new LanguageController(this, () => {
+            this.requestUpdate();
+            this.#syncValidity();
+        });
+        // `:user-invalid` doesn't apply to custom elements, so the error styling waits for the `touched` state instead.
         this.addEventListener("invalid", this.#touch);
         this.addEventListener(KValidateEvent.type, this.#touch);
         this.addEventListener("focusout", this.#touch);
@@ -95,11 +99,6 @@ export abstract class KallistoFormElement extends KallistoElement {
     override connectedCallback() {
         super.connectedCallback();
         this.#internals.setFormValue(this.formValue);
-    }
-
-    protected override languageChanged() {
-        super.languageChanged();
-        this.#syncValidity();
     }
 
     protected override firstUpdated(changed: Map<PropertyKey, unknown>) {

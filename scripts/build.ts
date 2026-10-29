@@ -21,13 +21,16 @@ const languages = await generateLanguages();
 
 const components = [...new Glob("src/components/*/index.ts").scanSync()].sort().map((p) => `./${p}`);
 
+// Optional translations: `import "kallisto/i18n/languages/fr"`.
+const translations = [...new Glob("src/core/i18n/languages/*/index.ts").scanSync()].sort().map((p) => `./${p}`);
+
 const stylesheets = [...new Glob("src/styles/kallisto*.css").scanSync()].sort().map((p) => `./${p}`);
 
 const builds = await Promise.all([
     Bun.build({
         ...common,
         root: "./src",
-        entrypoints: ["./src/index.ts", ...components, ...languages],
+        entrypoints: ["./src/index.ts", ...components, ...translations, ...languages],
         format: "esm",
         splitting: true,
         external: ["lit", "lit/*"],
