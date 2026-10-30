@@ -57,15 +57,14 @@ sections:
     - |-
       ## Form controls: browser support
 
-      Verified in Chromium only, with htmx 4.0.0 and 2.0.11. Form controls style their error state with the custom state
+      Verified in Chromium only, with htmx 4.0.0. Form controls style their error state with the custom state
       `:state(touched)` (`:user-invalid` doesn't match custom elements), which needs a browser with `CustomStateSet`.
-      `k-button` submits through a temporary real `<button>` that it clicks, because htmx 2 learns the submitter from a
-      click on a real button. Not covered: labels from the page (`<label for>`), autofill, `<select>`/checkbox controls.
-    - |-
-      ## Keep `bun.lock` in sync
-
-      `lit` and `typescript` moved between dependency groups in `package.json`. Run `bun install` to update
-      `bun.lock` (the sandbox the change was made in couldn't reach the registry).
+      `k-button` submits through a temporary real `<button>` that it clicks, so `event.submitter`, `name=value` and `formnovalidate`
+      work as for a native button. `hx-include` of a single checkbox, `multiple` select or file control sends what the native one
+      would. Address autofill fills a `k-text-input` in Chromium (triggered with the DevTools `Autofill.trigger`, with explicit
+      `autocomplete` tokens: the control's `autocomplete` is `off` unless the page sets it). A `<label for>` or a wrapping `<label>`
+      focuses the control when clicked but doesn't name the `<input>` inside it, so use `k-field` or `aria-label`. Not covered:
+      credential managers, autofill without `autocomplete` tokens, the suggestion dropdown, and Firefox and Safari.
     - |-
       ## Optional: gate htmx swaps on lazily loaded components (deferred)
 
@@ -133,10 +132,6 @@ sections:
         whether editing and selection work inside a shadow root. Candidates: Quill, Tiptap (ProseMirror), Lexical, Trix.
       - Its size is enough to leave it out of the aggregate bundle (`kallisto`, `kallisto.min.js`).
       - Probably an extension rather than part of the core package; see "Extensions: a separate package per heavy component".
-    - |-
-      ## `k-table` sorting, filtering and horizontal scroll
-
-      Give `k-table` column sorting and filtering, and make it scroll horizontally when its parent is narrower than the table.
     - |-
       ## Mobile address bar doesn't collapse in `k-page`
 

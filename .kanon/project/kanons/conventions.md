@@ -7,5 +7,12 @@ kanon:
 
 - Tunables follow the token pattern: a `--k-*` token, read in the component through a local alias
 - Compose components rather than extending them
-- htmx is used by the docs site and the htmx pages only, never in component page examples
+
+# Pulling from other projects
+
 - When told to match Hermes, Odyssey or Bulma, match the idea and the feature coverage, not the implementation
+
+# On htmx
+- htmx is used by the docs site and the htmx pages only, never in component page examples
+- htmx is optional, and only htmx 4 is supported. Don't mention other versions of htmx
+- Behavior that exists only for compatibility with htmx (e.g. methods that read a form control), and that Kallisto itself doesn't need (e.g. native forms and `k-form` don't need them), is documented in `docs/htmx` under the relevant component(s)
