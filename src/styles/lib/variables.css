@@ -142,6 +142,8 @@
     --k-sidebar-width-base: 14rem;
     /* The padding either side of a 16px icon, before the border. A classic scrollbar needs more. */
     --k-sidebar-rail-width: calc(2 * var(--k-card-spacing) + 16px);
+    /* `auto` shows the sidebar's scrollbar, `thin` a slimmer one and `none` hides it. The sidebar still scrolls. */
+    --k-sidebar-scrollbar-width: auto;
 
     --k-tooltip-delay: 0.4s;
     --k-menu-min-width: 12rem;
@@ -165,7 +167,7 @@
 
     --k-prose-block-spacing: var(--k-card-spacing);
     --k-prose-section-spacing: var(--k-panel-spacing);
-    --k-prose-blockquote-border-width: 4px;
+    --k-prose-blockquote-border-width: 1px;
     --k-article-end-spacing: 100px;
 
     --k-content-width-s: calc(0.3 * var(--k-content-width-base));

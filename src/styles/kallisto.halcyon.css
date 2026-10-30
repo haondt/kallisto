@@ -37,4 +37,8 @@
 
     /* Hover darkens instead of lightening. */
     --k-button-hover-delta: -5;
+
+    /* no blends */
+    --k-blend-box-shadow-color: transparent;
+    --k-fade-size: 0;
 }

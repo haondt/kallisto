@@ -447,8 +447,11 @@
         height: var(--k-border-width);
         background: var(--k-color-border);
     }
+    /* A block, so that a table wider than its parent scrolls sideways. */
     table {
-        width: 100%;
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
     }
     th,
     td {
@@ -460,6 +463,12 @@
     th {
         font-weight: 500;
         color: var(--k-color-title);
+    }
+    thead :is(th, td) {
+        border-bottom-color: var(--k-color-border-strong);
+    }
+    :is(thead, tbody, tfoot):last-child > tr:last-child > :is(th, td) {
+        border-bottom: 0;
     }
     img {
         max-width: 100%;

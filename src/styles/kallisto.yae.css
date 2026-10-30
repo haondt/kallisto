@@ -1,5 +1,5 @@
 :root {
-    color-scheme: dark;
+    color-scheme: light;
 
     --k-color-primary: #c46692;
     --k-color-accent: #dfa0bd;
@@ -34,4 +34,11 @@
     --k-color-syntax-string: #cc6666;
     --k-color-syntax-punctuation: #b89f8b;
     --k-color-syntax-operator: #b89f8b;
+
+    /* no blends */
+    --k-blend-box-shadow-color: transparent;
+    --k-fade-size: 0;
+
+    /* hide sidebar scrollbar */
+    --k-sidebar-scrollbar-width: none;
 }

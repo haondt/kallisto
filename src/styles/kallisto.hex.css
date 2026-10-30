@@ -34,4 +34,7 @@
     --k-color-syntax-string: #d9926a;
     --k-color-syntax-punctuation: #587182;
     --k-color-syntax-operator: #d0553f;
+
+    /* hide sidebar scrollbar */
+    --k-sidebar-scrollbar-width: none;
 }
