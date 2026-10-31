@@ -101,8 +101,9 @@ export class KField extends KallistoElement {
         return this.querySelector(':scope > [slot="description"]');
     }
 
-    protected override firstUpdated() {
-        this.#sync();
+    protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+        super.willUpdate(changed);
+        if (!this.hasUpdated) this.#sync();
     }
 
     protected override updated() {
