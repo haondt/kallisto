@@ -110,7 +110,7 @@ export class KField extends KallistoElement {
         const next = {
             label: this.label,
             description: this.description || this.#slottedDescription?.textContent?.trim() || "",
-            seamless: this.seamless
+            seamless: this.seamless,
         };
         if (next.label !== label || next.description !== description || next.seamless !== seamless)
             this.#provider.setValue(next);

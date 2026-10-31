@@ -12,6 +12,10 @@ export const styles = [
             :host([seamless]) .field {
                 display: contents;
             }
+            :host([seamless]) {
+                font: inherit;
+                color: inherit;
+            }
             .field {
                 display: flex;
                 flex-direction: column;
