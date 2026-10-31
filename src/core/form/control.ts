@@ -1,0 +1,226 @@
+import type { TemplateResult } from "lit";
+import { property } from "lit/decorators.js";
+import { KallistoElement } from "../base/element.ts";
+import { KValidateEvent } from "../events.ts";
+import { LanguageController } from "../i18n/controller.ts";
+import { t } from "../i18n/index.ts";
+import type { FormAssociated, ReportsProblems } from "./contracts.ts";
+import { CONTROL_STATES } from "./control-states.ts";
+import { formStyles } from "./styles.ts";
+import { type Trigger, validationTriggerMatches } from "./triggers.ts";
+import type { LanguageLocalizedProblem, Problem } from "./validity.ts";
+
+const VALIDATION_SETTINGS = {
+    validateOn: { attribute: "validate-on", fallback: "valid:blur invalid:input" },
+    clearValidationOn: { attribute: "clear-validation-on", fallback: "none" },
+} as const;
+
+/** The control's `error`, and whether a change to it is reported. */
+interface FormControlError {
+    message: string;
+    reportChanges: boolean;
+}
+
+/**
+ * The base of Kallisto's form controls.
+ */
+export abstract class KallistoFormControl extends KallistoElement implements FormAssociated, ReportsProblems {
+    static override styles = formStyles;
+    static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
+    static readonly formAssociated = true;
+
+    @property({ reflect: true }) accessor name = "";
+    @property({ type: Boolean, reflect: true }) accessor required = false;
+    @property({ type: Boolean, reflect: true }) accessor disabled = false;
+    // An error from outside, such as a server's. A write through here is the page's own.
+    @property()
+    set error(value: string) {
+        this.#setError({ message: value, reportChanges: true });
+    }
+    get error() {
+        return this.#error.message;
+    }
+
+    #internals = this.attachInternals();
+    // Live list of problems with the control
+    #problems: LanguageLocalizedProblem[] = [];
+    // What the control last emitted as its visible list of problems
+    #reportedProblems: LanguageLocalizedProblem[] = [];
+    #error: FormControlError = { message: "", reportChanges: true };
+
+    /** The element a user focuses, which the validation message points at and which the ARIA attributes go on. */
+    protected abstract get anchor(): HTMLElement | null;
+    /** Everything wrong with the current value, most important first. */
+    protected abstract check(): Problem[];
+    protected abstract get formValue(): File | string | FormData | null;
+    protected abstract resetValue(): void;
+    protected abstract renderControl(): TemplateResult;
+
+    get form() {
+        return this.#internals.form;
+    }
+    /** Everything wrong with the current value, most important first, with the messages in the page's language. */
+    get problems() {
+        return [...this.#problems];
+    }
+    /** The problems the control is showing, or has told its field to show. */
+    get reportedProblems() {
+        return [...this.#reportedProblems];
+    }
+    /** Whether or not the control participates in form validation */
+    get willValidate() {
+        return this.#internals.willValidate;
+    }
+    /** Called by htmx */
+    reportValidity() {
+        this.#syncValidity();
+        return this.#internals.reportValidity();
+    }
+
+    constructor() {
+        super();
+        new LanguageController(this, () => {
+            this.requestUpdate();
+            this.#syncValidity();
+        });
+        // sent by the control (#elementInternals) when one of the following occurs:
+        // form is submitted
+        // form.reportValidity() / this.reportValidity() / #elementInternals.reportValidity()
+        // We catch it, and publish all the problems with the control as a k:validate event.
+        this.addEventListener("invalid", (e) => {
+            e.preventDefault();
+            // `:user-invalid` doesn't apply to custom elements, so the error styling waits for the `touched` state instead.
+            this.#touch();
+            this.#report(this.#problems, true);
+        });
+        this.addEventListener("input", () => this.#onTrigger("input"));
+        this.addEventListener("focusin", () => this.#onTrigger("focus"));
+        this.addEventListener("focusout", () => {
+            this.#touch();
+            this.#onTrigger("blur");
+        });
+    }
+
+    /** Custom states for `:state()`, where the browser has them. */
+    protected get states() {
+        return this.#internals.states;
+    }
+
+    #touch = () => this.#internals.states?.add(CONTROL_STATES.touched);
+
+    #tryGetAttributeFromAncestor(attribute: string, fallback: string): string {
+        return this.closest(`[${attribute}]`)?.getAttribute(attribute) ?? fallback;
+    }
+
+    // Report the given problems via k:validate event
+    #report(problems: LanguageLocalizedProblem[], requestsFocus = false) {
+        this.#reportedProblems = problems;
+        this.dispatchEvent(new KValidateEvent(this.#problems.length === 0, problems, requestsFocus));
+    }
+
+    async #onTrigger(trigger: Trigger) {
+        // A control inside another control's shadow root is part of it, and the outer control answers for the events.
+        const root = this.getRootNode();
+        if (root instanceof ShadowRoot && root.host instanceof KallistoFormControl) return;
+
+        const hasReportedProblems = this.#reportedProblems.length > 0;
+        const shouldClear = validationTriggerMatches(
+            this.#tryGetAttributeFromAncestor(
+                VALIDATION_SETTINGS.clearValidationOn.attribute,
+                VALIDATION_SETTINGS.clearValidationOn.fallback,
+            ),
+            trigger,
+            hasReportedProblems,
+        );
+        const shouldValidate = validationTriggerMatches(
+            this.#tryGetAttributeFromAncestor(
+                VALIDATION_SETTINGS.validateOn.attribute,
+                VALIDATION_SETTINGS.validateOn.fallback,
+            ),
+            trigger,
+            hasReportedProblems,
+        );
+        if (!shouldClear && !shouldValidate) return;
+        if (this.#error.message) this.#setError({ message: "", reportChanges: false });
+        // The control revalidates itself when it updates, which is after the event that changed it.
+        await this.updateComplete;
+        if (shouldValidate) {
+            this.#touch();
+            this.#report(this.#problems);
+        } else if (this.#reportedProblems.length) {
+            this.#report([]);
+        }
+    }
+
+    protected emitChange() {
+        this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+    }
+
+    override connectedCallback() {
+        super.connectedCallback();
+        this.#internals.setFormValue(this.formValue);
+    }
+
+    protected override firstUpdated(changed: Map<PropertyKey, unknown>) {
+        super.firstUpdated(changed);
+        if (this.autofocus) this.focus();
+    }
+
+    protected override updated(changed: Map<PropertyKey, unknown>) {
+        super.updated(changed);
+        this.#internals.setFormValue(this.formValue);
+        this.#syncValidity();
+        if (changed.has("error")) this.#errorChanged();
+    }
+
+    // Called whenever something changes the error property.
+    #errorChanged() {
+        if (!this.#error.reportChanges) return;
+        if (this.#error.message) {
+            this.#touch();
+            this.#report(this.#problems, true);
+        } else {
+            const rest = this.#reportedProblems.filter((problem) => !problem.fromErrorProperty);
+            if (rest.length !== this.#reportedProblems.length) this.#report(rest);
+        }
+    }
+
+    #setError(error: FormControlError) {
+        const previous = this.#error.message;
+        this.#error = error;
+        this.requestUpdate("error", previous);
+    }
+
+    // Sync the `error` and result of `check()` into `#problems` and `#internals`
+    #syncValidity() {
+        if (!this.hasUpdated) return;
+        const problems = this.#error.message
+            ? [
+                  { flag: "customError", message: this.#error.message, fromErrorProperty: true } satisfies Problem,
+                  ...this.check(),
+              ]
+            : this.check();
+        this.#problems = problems.map(({ message, ...rest }) => ({
+            ...rest,
+            message: typeof message === "string" ? message : t(message),
+        }));
+        const [first] = this.#problems;
+        if (first === undefined) return this.#internals.setValidity({});
+        const flags: ValidityStateFlags = {};
+        for (const { flag } of problems) flags[flag] = true;
+        this.#internals.setValidity(flags, first.message, this.anchor ?? undefined);
+    }
+
+    formResetCallback() {
+        this.resetValue();
+        this.#internals.states?.delete(CONTROL_STATES.touched);
+    }
+
+    formDisabledCallback(disabled: boolean) {
+        this.disabled = disabled;
+    }
+
+    protected override render() {
+        return this.renderControl();
+    }
+}

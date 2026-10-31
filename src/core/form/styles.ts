@@ -1,5 +1,6 @@
-import { css } from "lit";
+import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../base/element.ts";
+import { CONTROL_STATES } from "./control-states.ts";
 
 /** What every form control shares: the control's own look. */
 export const formStyles = [
@@ -25,15 +26,15 @@ export const formStyles = [
             .control:focus-within {
                 border-color: var(--k-color-primary);
             }
-            :host(:state(touched):invalid) .control {
+            :host(:state(${unsafeCSS(CONTROL_STATES.touched)}):invalid) .control {
                 border-color: var(--k-color-danger);
             }
-            :host([seamless]) {
+            :host(:state(${unsafeCSS(CONTROL_STATES.seamless)})) {
                 display: inline-block;
                 font: inherit;
                 color: inherit;
             }
-            :host([seamless]) .control {
+            :host(:state(${unsafeCSS(CONTROL_STATES.seamless)})) .control {
                 width: auto;
                 height: auto;
                 padding: 0;

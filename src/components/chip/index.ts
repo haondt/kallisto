@@ -1,2 +1,2 @@
 export { KDeleteEvent } from "../../core/events.ts";
-export { type ChipColor, type ChipVariant, chipColors, chipVariants, KChip } from "./chip.ts";
+export { CHIP_COLORS, CHIP_VARIANTS, type ChipColor, type ChipVariant, KChip } from "./chip.ts";

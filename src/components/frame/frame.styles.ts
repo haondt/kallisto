@@ -1,8 +1,8 @@
 import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
-import { breakpoints } from "../../core/responsive/breakpoints.ts";
+import { BREAKPOINTS } from "../../core/responsive/breakpoints.ts";
 
-const lteS = unsafeCSS(breakpoints["lte-s"]);
+const lteS = unsafeCSS(BREAKPOINTS["lte-s"]);
 
 // Later rules win, so the order is: spacing, then template defaults, then the explicit attributes.
 export const styles = [

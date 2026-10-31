@@ -40,7 +40,7 @@ async function build() {
             entrypoints: ["./src/index.ts", ...components, ...translations, ...languages],
             format: "esm",
             splitting: true,
-            external: ["lit", "lit/*"],
+            external: ["lit", "lit/*", "@lit/*"],
         }),
         // target "bun" to avoid flattened selectors, which would make kallisto.utils.css huge.
         // Nesting works in Chrome 120+, Safari 17.2+ and Firefox 117+.

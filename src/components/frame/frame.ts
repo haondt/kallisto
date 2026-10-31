@@ -3,22 +3,22 @@ import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./frame.styles.ts";
 
-export const frameSpacings = ["none", "line", "card", "panel", "article", "s", "m", "l", "xl", "2xl"] as const;
-export type FrameSpacing = (typeof frameSpacings)[number];
-export const frameTemplates = ["panel", "card", "button-container", "chip-container"] as const;
-export type FrameTemplate = (typeof frameTemplates)[number];
-export const frameFlexes = ["column", "row", "column-wrap", "row-wrap", "responsive"] as const;
-export type FrameFlex = (typeof frameFlexes)[number];
-export const frameGrids = ["fill-two", "collapsible-fill-two"] as const;
-export type FrameGrid = (typeof frameGrids)[number];
-export const frameJustifies = ["start", "end", "center", "space-between", "space-around"] as const;
-export type FrameJustify = (typeof frameJustifies)[number];
-export const frameAligns = ["start", "end", "center", "stretch"] as const;
-export type FrameAlign = (typeof frameAligns)[number];
-export const frameBorders = ["none", "card", "panel"] as const;
-export type FrameBorder = (typeof frameBorders)[number];
-export const frameRadii = ["none", "default", "card", "panel"] as const;
-export type FrameRadius = (typeof frameRadii)[number];
+export const FRAME_SPACINGS = ["none", "line", "card", "panel", "article", "s", "m", "l", "xl", "2xl"] as const;
+export type FrameSpacing = (typeof FRAME_SPACINGS)[number];
+export const FRAME_TEMPLATES = ["panel", "card", "button-container", "chip-container"] as const;
+export type FrameTemplate = (typeof FRAME_TEMPLATES)[number];
+export const FRAME_FLEXES = ["column", "row", "column-wrap", "row-wrap", "responsive"] as const;
+export type FrameFlex = (typeof FRAME_FLEXES)[number];
+export const FRAME_GRIDS = ["fill-two", "collapsible-fill-two"] as const;
+export type FrameGrid = (typeof FRAME_GRIDS)[number];
+export const FRAME_JUSTIFIES = ["start", "end", "center", "space-between", "space-around"] as const;
+export type FrameJustify = (typeof FRAME_JUSTIFIES)[number];
+export const FRAME_ALIGNS = ["start", "end", "center", "stretch"] as const;
+export type FrameAlign = (typeof FRAME_ALIGNS)[number];
+export const FRAME_BORDERS = ["none", "card", "panel"] as const;
+export type FrameBorder = (typeof FRAME_BORDERS)[number];
+export const FRAME_RADII = ["none", "default", "card", "panel"] as const;
+export type FrameRadius = (typeof FRAME_RADII)[number];
 
 /**
  * Layout box: flex or grid, spacing, border. A template sets defaults that the other attributes override.

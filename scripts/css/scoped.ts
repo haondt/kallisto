@@ -2,7 +2,9 @@ import { reset } from "../../src/core/base/reset.ts";
 import { withBreakpoints } from "./breakpoints.ts";
 import { componentTags } from "./tags.ts";
 
-const utils = () => Bun.file(new URL("../../src/styles/lib/utils.css", import.meta.url)).text();
+function utils() {
+    return Bun.file(new URL("../../src/styles/lib/utils.css", import.meta.url)).text();
+}
 
 /** Margin (.m*) and padding (.p*) utilities: every side times every size of the spacing scale. */
 export function spacingCss(): string {

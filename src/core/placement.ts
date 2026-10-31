@@ -1,7 +1,7 @@
-export const placements = ["top", "bottom", "start", "end"] as const;
-export type Placement = (typeof placements)[number];
-export const aligns = ["start", "center", "end"] as const;
-export type Align = (typeof aligns)[number];
+export const PLACEMENTS = ["top", "bottom", "start", "end"] as const;
+export type Placement = (typeof PLACEMENTS)[number];
+export const ALIGNS = ["start", "center", "end"] as const;
+export type Align = (typeof ALIGNS)[number];
 /** The physical edge of the surface that faces the anchor. */
 export type Side = "top" | "right" | "bottom" | "left";
 
@@ -42,7 +42,9 @@ export function place(
         left = right ? anchor.right : anchor.left - surface.width;
         side = right ? "left" : "right";
     }
-    const clamp = (value: number, size: number, max: number) => Math.max(0, Math.min(value, max - size));
+    function clamp(value: number, size: number, max: number) {
+        return Math.max(0, Math.min(value, max - size));
+    }
     return {
         left: clamp(left, surface.width, viewport.width),
         top: clamp(top, surface.height, viewport.height),

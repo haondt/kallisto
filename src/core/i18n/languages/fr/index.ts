@@ -2,17 +2,30 @@ import type { CronSchedule } from "../../../cron.ts";
 import { consecutive, full, step } from "../../../cron-sets.ts";
 import { type CompleteTranslation, plural, registerTranslation } from "../../index.ts";
 
-const two = (n: number) => String(n).padStart(2, "0");
-const list = (items: string[]) =>
-    items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} et ${items.at(-1)}`;
-const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-const recurring = (text: string) => /chaque|toutes les|tous les/.test(text);
+function two(n: number) {
+    return String(n).padStart(2, "0");
+}
+function list(items: string[]) {
+    return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} et ${items.at(-1)}`;
+}
+function sentence(text: string) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+function recurring(text: string) {
+    return /chaque|toutes les|tous les/.test(text);
+}
 
 // A schedule in French. 2023-01-01 was a Sunday, so a weekday is a day of that January.
-const weekdayName = (locale: string, day: number) =>
-    new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2023, 0, 1 + day)));
-const monthName = (locale: string, month: number) =>
-    new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2023, month - 1, 1)));
+function weekdayName(locale: string, day: number) {
+    return new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(
+        new Date(Date.UTC(2023, 0, 1 + day)),
+    );
+}
+function monthName(locale: string, month: number) {
+    return new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" }).format(
+        new Date(Date.UTC(2023, month - 1, 1)),
+    );
+}
 
 // Splits sorted values into runs of three or more in a row and the values left over.
 function runs(values: number[]) {
@@ -34,12 +47,13 @@ function atTime(s: CronSchedule) {
     const hAll = full(h, 0, 23);
     const mStep = step(m, 0, 59);
     const hStep = step(h, 0, 23);
-    const when = (minute: string) =>
-        hStep
+    function when(minute: string) {
+        return hStep
             ? `${minute} toutes les ${hStep} heures`
             : consecutive(h)
               ? `${minute}, entre ${two(h[0]!)}:00 et ${two(h.at(-1)!)}:59`
               : `${minute}, pendant les heures ${list(h.map(String))}`;
+    }
     if (mAll && hAll) return "chaque minute";
     if (hAll) {
         if (mStep) return `toutes les ${mStep} minutes`;
@@ -60,20 +74,20 @@ function atTime(s: CronSchedule) {
 function inTheDay(s: CronSchedule, locale: string) {
     const dayFull = full(s.days, 1, 31);
     const weekdayFull = full(s.weekdays, 0, 6);
-    const days = () => {
+    function days() {
         const by = step(s.days, 1, 31, false);
         if (consecutive(s.days)) return `les jours ${s.days[0]} à ${s.days.at(-1)} du mois`;
         if (by) return `tous les ${by} jours`;
         return `${s.days.length > 1 ? "les jours" : "le jour"} ${list(s.days.map(String))} du mois`;
-    };
-    const weekdays = () => {
+    }
+    function weekdays() {
         if (s.weekdays.length === 2 && s.weekdays[0] === 0 && s.weekdays[1] === 6) return "le week-end";
         const { ranges, singles } = runs(s.weekdays);
         return list([
             ...ranges.map(([from, to]) => `du ${weekdayName(locale, from)} au ${weekdayName(locale, to)}`),
             ...singles.map((day) => `le ${weekdayName(locale, day)}`),
         ]);
-    };
+    }
     if (dayFull && weekdayFull) return "chaque jour";
     if (weekdayFull) return days();
     if (dayFull) return weekdays();
@@ -113,7 +127,9 @@ function describe(s: CronSchedule, locale: string): string {
     return sentence(parts.join(", "));
 }
 
-const characters = (locale: string, n: number) => plural(locale, n, { one: "caractère", other: "caractères" });
+function characters(locale: string, n: number) {
+    return plural(locale, n, { one: "caractère", other: "caractères" });
+}
 
 const fr = {
     valueMissing: "Ce champ est obligatoire.",

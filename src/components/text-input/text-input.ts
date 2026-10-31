@@ -1,7 +1,10 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
-import { KallistoFormElement } from "../../core/form/element.ts";
+import { bindAriaToContext, bindSeamlessToContext } from "../../core/form/bind.ts";
+import type { Htmx4FormElement } from "../../core/form/contracts.ts";
+import { KallistoFormControl } from "../../core/form/control.ts";
+import { forwardTextHints } from "../../core/form/forward.ts";
 import { type TextType, textProblems } from "../../core/form/validity.ts";
 import { styles } from "./text-input.styles.ts";
 
@@ -14,7 +17,7 @@ export type TextInputType = TextType;
  * @csspart input - the input
  */
 @customElement("k-text-input")
-export class KTextInput extends KallistoFormElement {
+export class KTextInput extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
 
     @property() accessor value = "";
@@ -26,7 +29,13 @@ export class KTextInput extends KallistoFormElement {
     @property({ type: Number }) accessor minlength: number | undefined;
     @property({ type: Number }) accessor maxlength: number | undefined;
     @property({ type: Boolean }) accessor autoselect = false;
-    @property({ type: Boolean, reflect: true }) accessor seamless = false;
+
+    constructor() {
+        super();
+        bindAriaToContext(this, () => this.anchor);
+        forwardTextHints(this, () => this.anchor);
+        bindSeamlessToContext(this, () => this.states);
+    }
 
     protected get anchor() {
         return this.renderRoot.querySelector("input");

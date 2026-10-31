@@ -36,6 +36,12 @@
             },
             "style": {
                 "noNonNullAssertion": "off"
+            },
+            "nursery": {
+                "useConsistentFunctionStyle": {
+                    "level": "info",
+                    "options": { "style": "declaration" }
+                }
             }
         }
     }

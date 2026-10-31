@@ -4,41 +4,54 @@ import { type Message, msg } from "../i18n/index.ts";
 export interface Problem {
     flag: keyof ValidityStateFlags;
     message: Message | string;
+    /** Set on the problem that is the control's `error`, however that was set. */
+    fromErrorProperty?: true;
 }
 
-export const problem = (flag: Problem["flag"], message: Problem["message"]): Problem => ({ flag, message });
+/** A problem with its message already in the page's language. */
+export interface LanguageLocalizedProblem extends Problem {
+    message: string;
+}
 
-export const missing = (key: "valueMissing" | "valueMissingCheckbox" | "valueMissingFile" | "valueMissingSelect") =>
-    problem("valueMissing", msg(key));
+export function problem(flag: Problem["flag"], message: Problem["message"]): Problem {
+    return { flag, message };
+}
+
+export function missingProblem(
+    key: "valueMissing" | "valueMissingCheckbox" | "valueMissingFile" | "valueMissingSelect",
+) {
+    return problem("valueMissing", msg(key));
+}
 
 // Something, one @, then something, none of it spaces.
-const email = /^[^\s@]+@[^\s@]+$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+$/;
 
-const isUrl = (text: string) => {
+function isUrl(text: string) {
     try {
         new URL(text);
         return true;
     } catch {
         return false;
     }
-};
+}
 
 // A pattern must match the whole value. An invalid one is ignored, and said so once.
 const patterns = new Map<string, RegExp | null>();
-const matcher = (pattern: string) => {
-    if (!patterns.has(pattern)) {
+export function matcher(pattern: string, ignoreCase = false) {
+    const key = `${ignoreCase ? "i" : "-"}${pattern}`;
+    if (!patterns.has(key)) {
         try {
-            patterns.set(pattern, new RegExp(`^(?:${pattern})$`, "u"));
+            patterns.set(key, new RegExp(`^(?:${pattern})$`, ignoreCase ? "iu" : "u"));
         } catch {
             console.warn(`Kallisto: "${pattern}" is not a valid pattern`);
-            patterns.set(pattern, null);
+            patterns.set(key, null);
         }
     }
-    return patterns.get(pattern);
-};
+    return patterns.get(key);
+}
 
-export const textTypes = ["text", "email", "url", "tel", "password", "search"] as const;
-export type TextType = (typeof textTypes)[number];
+export const TEXT_TYPES = ["text", "email", "url", "tel", "password", "search"] as const;
+export type TextType = (typeof TEXT_TYPES)[number];
 
 export interface TextRules {
     required: boolean;
@@ -50,9 +63,9 @@ export interface TextRules {
 
 /** Everything wrong with some text, most important first. An empty value is only checked for `required`. */
 export function textProblems(value: string, { required, type, pattern, minlength, maxlength }: TextRules): Problem[] {
-    if (!value) return required ? [missing("valueMissing")] : [];
+    if (!value) return required ? [missingProblem("valueMissing")] : [];
     const found: Problem[] = [];
-    if (type === "email" && !email.test(value)) found.push(problem("typeMismatch", msg("typeMismatchEmail")));
+    if (type === "email" && !EMAIL_PATTERN.test(value)) found.push(problem("typeMismatch", msg("typeMismatchEmail")));
     if (type === "url" && !isUrl(value)) found.push(problem("typeMismatch", msg("typeMismatchUrl")));
     if (pattern && matcher(pattern)?.test(value) === false)
         found.push(problem("patternMismatch", msg("patternMismatch")));

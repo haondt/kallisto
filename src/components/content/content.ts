@@ -4,10 +4,10 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { styles } from "./content.styles.ts";
 
-export const contentLayouts = ["top", "center", "hero", "fill", "stretch"] as const;
-export type ContentLayout = (typeof contentLayouts)[number];
-export const contentMaxWidths = ["s", "m", "l", "xl", "full"] as const;
-export type ContentMaxWidth = (typeof contentMaxWidths)[number];
+export const CONTENT_LAYOUTS = ["top", "center", "hero", "fill", "stretch"] as const;
+export type ContentLayout = (typeof CONTENT_LAYOUTS)[number];
+export const CONTENT_MAX_WIDTHS = ["s", "m", "l", "xl", "full"] as const;
+export type ContentMaxWidth = (typeof CONTENT_MAX_WIDTHS)[number];
 
 /**
  * Positions its content: fills its parent (a flex column) and controls the behavior of its content.

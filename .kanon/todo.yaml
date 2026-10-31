@@ -17,15 +17,6 @@ sections:
         plain list or as tabs? Should `k-more` take any content, or only items?
       - `k-menu` and `k-popover` exist now; `k-more` would be a trigger for a `k-menu`.
     - |-
-      ## Accessibility
-
-      Not a priority yet, and some choices work against it. A searchable `k-select`'s list is operated from the search box, a
-      `k-text-input` with its own shadow root, so `aria-activedescendant` can't point at the options. The form controls' htmx `hx-include`
-      behaviour was only checked for `k-text-input` (see `docs/htmx`). The slotted reset in `kallisto.utils.css` (`src/core/base/reset.ts`) removes focus
-      outlines (`outline: 0`, `:focus { outline: 0 }`) for everything inside Kallisto elements, including the app's own
-      links and form controls. Components define their own `:focus-visible` styles, but the app's elements get nothing
-      unless the app styles them. Revisit before anyone else depends on this.
-    - |-
       ## Pieces of the old `base.css` for future components
 
       The page-wide layer was removed; some of what was in it belongs in components that don't exist yet:
@@ -48,24 +39,6 @@ sections:
       - Where a flash on an above-the-fold layout is unacceptable, consider a light-DOM component styled by the
         global CSS, so the server's markup is already styled.
     - |-
-      ## Verify the vendored build in a real browser
-
-      happy-dom can't upgrade elements that were already in the page when `customElements.define` runs (its
-      `upgrade` is not implemented), so that path is only tested by reasoning from the HTML spec. Load a page
-      with `<k-button color="primary">` before the `kallisto.min.js` tag and confirm it renders as a styled
-      primary button.
-    - |-
-      ## Form controls: browser support
-
-      Verified in Chromium only, with htmx 4.0.0. Form controls style their error state with the custom state
-      `:state(touched)` (`:user-invalid` doesn't match custom elements), which needs a browser with `CustomStateSet`.
-      `k-button` submits through a temporary real `<button>` that it clicks, so `event.submitter`, `name=value` and `formnovalidate`
-      work as for a native button. `hx-include` of a single checkbox, `multiple` select or file control sends what the native one
-      would. Address autofill fills a `k-text-input` in Chromium (triggered with the DevTools `Autofill.trigger`, with explicit
-      `autocomplete` tokens: the control's `autocomplete` is `off` unless the page sets it). A `<label for>` or a wrapping `<label>`
-      focuses the control when clicked but doesn't name the `<input>` inside it, so use `k-field` or `aria-label`. Not covered:
-      credential managers, autofill without `autocomplete` tokens, the suggestion dropdown, and Firefox and Safari.
-    - |-
       ## Optional: gate htmx swaps on lazily loaded components (deferred)
 
       Only relevant if a lazy loader is ever added. What was learned with htmx 4.0.0:
@@ -77,28 +50,9 @@ sections:
       - A possible gate: cancel synchronously, load the definitions, then call `htmx.swap(ctx)` again. Catch:
         `swap` starts with the history update, so `hx-push-url` responses would apply it twice. Untested.
     - |-
-      ## Optional: Lit SSR for Node frameworks (deferred)
-
-      Real server rendering (declarative shadow DOM plus hydration) only works where JavaScript runs on the server,
-      e.g. Next.js. Importing the components without a DOM works (Lit provides server-side stand-ins), but real
-      rendering needs the framework integration, hydration support loaded first, and every `render()` free of
-      browser-only APIs. Not planned for the .NET and Python servers.
-    - |-
-      ## Declaration files and older TypeScript
-
-      The shipped `.d.ts` files keep the `.ts` extensions from our source imports (TypeScript doesn't rewrite them in
-      declaration files). Checked with TypeScript 7.0.2 as a consumer, under `bundler` and `nodenext` resolution with
-      `skipLibCheck` on and off: types resolve and nothing is reported. Older TypeScript (5.x) is untested.
-    - |-
       ## TypeScript consumers importing the stylesheet
 
       TypeScript 7 reports TS2882 for `import "kallisto/kallisto.css"` unless a `*.css` module declaration exists (the demo has one in `docs/css.d.ts`). Decide whether the package should ship a declaration for `kallisto/kallisto.css`.
-    - |-
-      ## React
-
-      - JSX typings for the `k-*` tags.
-      - Our event names contain a colon (`k:select`), which JSX can't bind. React users need a ref and
-        `addEventListener`, or generated wrappers (`@lit/react`).
     - |-
       Add date/time input components: k-date-input, k-time-input, k-datetime-input (plus month/week if wanted), form-participating like k-text-input, with min/max/step. k-text-input's TextInputType excludes date/time types.
     - |-

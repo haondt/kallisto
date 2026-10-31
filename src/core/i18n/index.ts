@@ -23,10 +23,12 @@ export class Message {
     ) {}
 }
 
-export const msg = <K extends MessageKey>(
+export function msg<K extends MessageKey>(
     key: K,
     ...args: ParamsOf<K> extends undefined ? [] : [params: Loose<ParamsOf<K>>]
-) => new Message(key, args[0]);
+) {
+    return new Message(key, args[0]);
+}
 
 /** What a translation gives for the keys it covers. The rest fall back to English. */
 export type Translation = {
@@ -45,10 +47,14 @@ type Entry = string | ((params: object, locale: string) => string);
 const translations = new Map<string, Translation>([["en", en]]);
 const changes = new EventTarget();
 
-const locale = () => (typeof document === "undefined" ? "" : document.documentElement.lang.toLowerCase());
+function locale() {
+    return document.documentElement.lang.toLowerCase();
+}
 
 // The tags a lookup tries, in order.
-const lookup = (tag: string) => [tag, tag.split("-")[0] ?? "", "en"];
+function lookup(tag: string) {
+    return [tag, tag.split("-")[0] ?? "", "en"];
+}
 
 /**
  * Adds a translation for a language, like `"fr"` or `"pt-br"`, over any already there. Messages are looked up by the
@@ -69,7 +75,7 @@ let listeners = 0;
  */
 export function onLanguageChange(listener: () => void) {
     changes.addEventListener("change", listener);
-    if (listeners++ === 0 && typeof document !== "undefined") {
+    if (listeners++ === 0) {
         observer = new MutationObserver(() => changes.dispatchEvent(new Event("change")));
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     }

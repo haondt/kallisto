@@ -2,12 +2,15 @@ import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { KDeleteEvent } from "../../core/events.ts";
+import type { Htmx4FormElement } from "../../core/form/contracts.ts";
+import { LanguageController } from "../../core/i18n/controller.ts";
+import { msg, t } from "../../core/i18n/index.ts";
 import "../icon/icon.ts";
 import { styles } from "./chip.styles.ts";
 
-export const chipVariants = ["default", "fill", "border", "outline", "ghost", "borderless"] as const;
-export type ChipVariant = (typeof chipVariants)[number];
-export const chipColors = [
+export const CHIP_VARIANTS = ["default", "fill", "border", "outline", "ghost", "borderless"] as const;
+export type ChipVariant = (typeof CHIP_VARIANTS)[number];
+export const CHIP_COLORS = [
     "text-strong",
     "text",
     "text-weak",
@@ -16,7 +19,7 @@ export const chipColors = [
     "background-strong",
     "chip-background",
 ] as const;
-export type ChipColor = (typeof chipColors)[number];
+export type ChipColor = (typeof CHIP_COLORS)[number];
 
 /**
  * A small tag: optional label segment, the text, and an optional delete button.
@@ -26,7 +29,7 @@ export type ChipColor = (typeof chipColors)[number];
  * @fires k:delete - before a delete-button click removes the chip; cancelable
  */
 @customElement("k-chip")
-export class KChip extends KallistoElement {
+export class KChip extends KallistoElement implements Htmx4FormElement {
     static override styles = styles;
     static formAssociated = true;
 
@@ -40,6 +43,11 @@ export class KChip extends KallistoElement {
 
     #internals = this.attachInternals();
 
+    constructor() {
+        super();
+        new LanguageController(this);
+    }
+
     get form() {
         return this.#internals.form;
     }
@@ -49,8 +57,7 @@ export class KChip extends KallistoElement {
     }
 
     #onDelete() {
-        const proceed = this.dispatchEvent(new KDeleteEvent(this));
-        if (proceed) this.remove();
+        if (this.shouldProceed(new KDeleteEvent(this))) this.remove();
     }
 
     protected override render() {
@@ -64,7 +71,7 @@ export class KChip extends KallistoElement {
                           part="delete"
                           class="segment delete"
                           type="button"
-                          aria-label="Remove"
+                          aria-label=${t(msg("chipRemove"))}
                           @click=${this.#onDelete}
                       >
                           <k-icon name="x"></k-icon>

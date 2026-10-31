@@ -1,1 +1,1 @@
-export { type HrSpacing, hrSpacings, KHr } from "./hr.ts";
+export { HR_SPACINGS, type HrSpacing, KHr } from "./hr.ts";

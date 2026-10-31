@@ -12,7 +12,7 @@ ${selectors.join(",\n")} {
 }
 
 @keyframes k-uncloak {
-    to { visibility: visible; }
+    to { visibility: inherit; }
 }
 `;
 }

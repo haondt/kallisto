@@ -2,8 +2,8 @@ import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./hr.styles.ts";
 
-export const hrSpacings = ["none", "line", "card", "panel", "s", "m", "l", "xl"] as const;
-export type HrSpacing = (typeof hrSpacings)[number];
+export const HR_SPACINGS = ["none", "line", "card", "panel", "s", "m", "l", "xl"] as const;
+export type HrSpacing = (typeof HR_SPACINGS)[number];
 
 /** A horizontal divider line. */
 @customElement("k-hr")

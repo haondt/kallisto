@@ -5,9 +5,9 @@ import { parseDuration } from "../../core/humanize.ts";
 import "../icon/icon.ts";
 import { styles } from "./button.styles.ts";
 
-export const buttonVariants = ["fill", "ghost", "skeleton", "outline", "border", "borderless"] as const;
-export type ButtonVariant = (typeof buttonVariants)[number];
-export const buttonColors = [
+export const BUTTON_VARIANTS = ["fill", "ghost", "skeleton", "outline", "border", "borderless"] as const;
+export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
+export const BUTTON_COLORS = [
     "text-strong",
     "text",
     "text-weak",
@@ -17,9 +17,9 @@ export const buttonColors = [
     "success",
     "secret",
 ] as const;
-export type ButtonColor = (typeof buttonColors)[number];
-export const buttonTypes = ["button", "submit", "reset"] as const;
-export type ButtonType = (typeof buttonTypes)[number];
+export type ButtonColor = (typeof BUTTON_COLORS)[number];
+export const BUTTON_TYPES = ["button", "submit", "reset"] as const;
+export type ButtonType = (typeof BUTTON_TYPES)[number];
 
 @customElement("k-button")
 export class KButton extends KallistoElement {

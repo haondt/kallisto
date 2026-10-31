@@ -1,4 +1,4 @@
-import { builtin } from "./builtin.ts";
+import { BUILTIN } from "./builtin.ts";
 
 const NAME = /^[a-z0-9_-]+$/;
 
@@ -20,7 +20,7 @@ function clean(svg: string) {
 }
 
 const registry = new Map<string, string>();
-for (const [name, svg] of Object.entries(builtin)) {
+for (const [name, svg] of Object.entries(BUILTIN)) {
     const cleaned = clean(svg);
     if (cleaned) registry.set(name, cleaned);
 }

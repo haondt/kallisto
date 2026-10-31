@@ -1,0 +1,22 @@
+---
+kanon:
+  description: "Kallisto's TypeScript naming and style"
+---
+
+# Names
+
+- A function's name says what it does and to what: a verb phrase, not a bare noun or a short verb. Prefer `bindAriaToContext` to `forwardAria`, because a reader of the call site should not need the definition
+- A name that takes its meaning from the file it lives in will be imported into others: make it carry the meaning on its own
+- Use one verb for one kind of thing. `forward` copies a host attribute onto a target, `bind` sets up callbacks driven by context state. Don't stretch a verb to cover a different job
+- PascalCase is for types and classes
+- A module-level value that is never mutated is `CONSTANT_CASE`: primitives, regexes, `as const` lists, and object or array literals that are only read. Mutated collections, instances and call results are camelCase
+- A set of related string values is one `as const` object with lowercase keys that match the values: `CONTROL_STATES.seamless`
+
+# Magic strings
+
+- A string that two places must agree on (a custom state in JS and in a `:state()` selector, an event type) is a named constant, imported by both
+- Interpolate such a constant into CSS with `unsafeCSS`
+
+# Comments
+
+- Document a member above the member, not in its type's header comment. The header says what the type is for and what its members can't express

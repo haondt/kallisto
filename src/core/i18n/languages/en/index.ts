@@ -35,12 +35,17 @@ export function plural(
     return forms[rules.select(count)] ?? forms.other;
 }
 
-const characters = (locale: string, n: number) => plural(locale, n, { one: "character", other: "characters" });
+function characters(locale: string, n: number) {
+    return plural(locale, n, { one: "character", other: "characters" });
+}
 
 // What a cron schedule means, in English. A translation writes its own, since the sentences differ by language.
-const two = (n: number) => String(n).padStart(2, "0");
-const list = (items: string[]) =>
-    items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+function two(n: number) {
+    return String(n).padStart(2, "0");
+}
+function list(items: string[]) {
+    return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
 
 const NAMES = {
     weekdays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -79,12 +84,13 @@ function atTime(s: CronSchedule) {
     const hAll = full(h, 0, 23);
     const mStep = step(m, 0, 59);
     const hStep = step(h, 0, 23);
-    const when = (minute: string) =>
-        hStep
+    function when(minute: string) {
+        return hStep
             ? `${minute} every ${hStep} hours`
             : consecutive(h)
               ? `${minute}, between ${two(h[0]!)}:00 and ${two(h.at(-1)!)}:59`
               : `${minute}, during hours ${list(h.map(String))}`;
+    }
     if (mAll && hAll) return "every minute";
     if (hAll) {
         if (mStep) return `every ${mStep} minutes`;
@@ -105,24 +111,26 @@ function atTime(s: CronSchedule) {
 function inTheDay(s: CronSchedule) {
     const dayFull = full(s.days, 1, 31);
     const weekdayFull = full(s.weekdays, 0, 6);
-    const days = () => {
+    function days() {
         const by = step(s.days, 1, 31, false);
         if (consecutive(s.days)) return `on days ${s.days[0]} through ${s.days.at(-1)} of the month`;
         if (by) return `every ${by} days`;
         return `on day${s.days.length > 1 ? "s" : ""} ${list(s.days.map(String))} of the month`;
-    };
-    const weekdays = () => {
+    }
+    function weekdays() {
         const text = names(s.weekdays, NAMES.weekdays, 0);
         if (text === "Sunday and Saturday") return "on weekends";
         return / through /.test(text) && !/,| and /.test(text) ? text : `on ${text}`;
-    };
+    }
     if (dayFull && weekdayFull) return "every day";
     if (weekdayFull) return days();
     if (dayFull) return weekdays();
     return s.either ? `${days()} or ${weekdays()}` : `${days()}, ${weekdays()}`;
 }
 
-const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+function sentence(text: string) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 function describe(s: CronSchedule): string {
     let time = atTime(s);

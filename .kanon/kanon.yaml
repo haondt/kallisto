@@ -50,6 +50,8 @@ kanons:
 - workflow/kanon-why
 - project::conventions
 - project::docs-vs-notes
+- project::style
+- project::pre-alpha
 stances:
 - haondt::autonomous
 - haondt::collaborative

@@ -8,8 +8,8 @@ import "../icon-button/icon-button.ts";
 import { styles } from "./code-block.styles.ts";
 import { dedent, splitLines } from "./lines.ts";
 
-export const codeControls = ["copy", "wrap"] as const;
-export type CodeControl = (typeof codeControls)[number];
+export const CODE_CONTROLS = ["copy", "wrap"] as const;
+export type CodeControl = (typeof CODE_CONTROLS)[number];
 
 /**
  * A highlighted block of code.
@@ -62,7 +62,7 @@ export class KCodeBlock extends KallistoElement {
 
     #controls() {
         const wanted = this.controls.split(/\s+/);
-        if (!codeControls.some((c) => wanted.includes(c))) return nothing;
+        if (!CODE_CONTROLS.some((c) => wanted.includes(c))) return nothing;
         return html`<div part="controls" class="controls">
             ${
                 wanted.includes("wrap")

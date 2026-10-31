@@ -42,7 +42,7 @@ export class EdgeFade implements ReactiveController {
     #enabled: () => boolean;
     #element: HTMLElement | null = null;
     #listeners: AbortController | null = null;
-    #resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => this.update());
+    #resize = new ResizeObserver(() => this.update());
 
     constructor(
         host: ReactiveControllerHost & HTMLElement,
@@ -79,7 +79,7 @@ export class EdgeFade implements ReactiveController {
 
     // The scroller and what's in it, including slotted content, which isn't its child.
     #observe() {
-        if (!this.#element || !this.#resize) return;
+        if (!this.#element) return;
         this.#resize.disconnect();
         const observed = new Set<Element>([this.#element, ...this.#element.children, ...this.#host.children]);
         for (const slot of this.#host.shadowRoot?.querySelectorAll("slot") ?? [])
@@ -109,7 +109,10 @@ export class EdgeFade implements ReactiveController {
         const width = Math.max(0, element.offsetWidth - element.clientWidth - borderX);
         const height = Math.max(0, element.offsetHeight - element.clientHeight - borderY);
 
-        const set = (name: string, value: string) => element.style.setProperty(name, value);
+        const target = element.style;
+        function set(name: string, value: string) {
+            return target.setProperty(name, value);
+        }
         set("--fade-scrollbar-x", width ? `${width}px` : vertical && shown && (start || end) ? overlay : "0px");
         set("--fade-scrollbar-y", height ? `${height}px` : !vertical && shown && (start || end) ? overlay : "0px");
         set("--fade-scrollbar-side", rtl ? "left" : "right");
@@ -122,7 +125,7 @@ export class EdgeFade implements ReactiveController {
     #detach() {
         this.#listeners?.abort();
         this.#listeners = null;
-        this.#resize?.disconnect();
+        this.#resize.disconnect();
         const element = this.#element;
         if (element) {
             for (const name of ["scrollbar-x", "scrollbar-y", "scrollbar-side", "to", "start", "end"])
