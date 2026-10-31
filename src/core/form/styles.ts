@@ -26,7 +26,7 @@ export const formStyles = [
             .control:focus-within {
                 border-color: var(--k-color-primary);
             }
-            :host(:state(${unsafeCSS(CONTROL_STATES.touched)}):invalid) .control {
+            :host(:state(${unsafeCSS(CONTROL_STATES.reporting)})) .control {
                 border-color: var(--k-color-danger);
             }
             :host(:state(${unsafeCSS(CONTROL_STATES.seamless)})) {

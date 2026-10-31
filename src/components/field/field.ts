@@ -1,0 +1,140 @@
+import { ContextProvider } from "@lit/context";
+import { html, nothing } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { KallistoElement } from "../../core/base/element.ts";
+import { KValidateEvent } from "../../core/events.ts";
+import { KallistoFormControl } from "../../core/form/control.ts";
+import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
+import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
+import { styles } from "./field.styles.ts";
+
+type Control = KallistoFormControl;
+
+/**
+ * A container with a label, a description and an error message. Integrates deeply with k-* controls:
+ * - shows error messages of inner controls
+ *
+ * @slot - the controls, or any content
+ * @slot description - the description, in place of the `description` attribute
+ * @csspart field - the column around everything
+ * @csspart label - the label
+ * @csspart description - the description
+ * @csspart error - the error messages, one to a line
+ */
+@customElement("k-field")
+export class KField extends KallistoElement {
+    static override styles = styles;
+
+    @property() accessor label = "";
+    @property() accessor description = "";
+    /**
+     * An error of the field's own. Purely aesthetic, and completly unmanaged and disconnected from k-form and k-* controls.
+     */
+    @property() accessor error = "";
+    /**
+     * Shows no label, description or messages, and tells the controls inside to look like the text around them. The
+     * controls are still named and described.
+     */
+    @property({ type: Boolean, reflect: true }) accessor seamless = false;
+
+    // What the field says about itself to the controls inside it, which decide what to do with it.
+    #provider = new ContextProvider(this, {
+        context: CONTROL_CONTEXT,
+        initialValue: { label: "", description: "", seamless: false },
+    });
+
+    // What each control last told the field to show. A new `k:validate` from the control replaces it.
+    #reportedProblems = new Map<Control, LanguageLocalizedProblem[]>();
+
+    constructor() {
+        super();
+        this.addEventListener(KValidateEvent.type, this.#onValidate);
+    }
+
+    #controlOf(target: EventTarget | null) {
+        return this.#controls.find((c) => c === target);
+    }
+
+    #onValidate = (e: KValidateEvent) => {
+        const control = this.#controlOf(e.target);
+        if (control) this.#recordReportedProblems(control, e.detail.reportedProblems);
+    };
+
+    #recordReportedProblems(control: Control, problems: LanguageLocalizedProblem[]) {
+        if (problems.length) this.#reportedProblems.set(control, problems);
+        else this.#reportedProblems.delete(control);
+        this.requestUpdate();
+    }
+
+    // Resets the list to what the controls are reporting now. That picks up a control that reported before this was
+    // listening, such as one the server rendered with an `error`, or while it was outside the field.
+    #sync() {
+        const controls = this.#controls;
+        for (const control of controls) {
+            const problems = control.reportedProblems;
+            if (problems.length) this.#reportedProblems.set(control, problems);
+            else this.#reportedProblems.delete(control);
+        }
+        for (const control of this.#reportedProblems.keys()) {
+            if (!controls.includes(control)) this.#reportedProblems.delete(control);
+        }
+        this.requestUpdate();
+    }
+
+    // The controls' messages in document order, then the field's own.
+    get #errorMessages() {
+        const own = this.error ? [this.error] : [];
+        const reported = this.#controls.flatMap((control) =>
+            (this.#reportedProblems.get(control) ?? []).map((problem) => problem.message),
+        );
+        return [...reported, ...own];
+    }
+
+    // The controls this field answers for: those inside it that no nearer field claims.
+    get #controls() {
+        return [...this.querySelectorAll("*")].filter(
+            (el): el is Control => el instanceof KallistoFormControl && el.closest(this.localName) === this,
+        );
+    }
+
+    get #slottedDescription() {
+        return this.querySelector(':scope > [slot="description"]');
+    }
+
+    protected override firstUpdated() {
+        this.#sync();
+    }
+
+    protected override updated() {
+        const { label, description, seamless } = this.#provider.value;
+        const next = {
+            label: this.label,
+            description: this.description || this.#slottedDescription?.textContent?.trim() || "",
+            seamless: this.seamless
+        };
+        if (next.label !== label || next.description !== description || next.seamless !== seamless)
+            this.#provider.setValue(next);
+    }
+
+    #focus() {
+        this.#controls[0]?.focus();
+    }
+
+    protected override render() {
+        const errorMessages = this.#errorMessages;
+        return html`<div part="field" class="field">
+            ${this.label && !this.seamless ? html`<label part="label" @click=${this.#focus}>${this.label}</label>` : nothing}
+            <p part="description" ?hidden=${(!this.description && !this.#slottedDescription) || this.seamless}>
+                <slot name="description" @slotchange=${() => this.requestUpdate()}>${this.description}</slot>
+            </p>
+            <slot @slotchange=${() => this.#sync()}></slot>
+            <p part="error" role="alert" ?hidden=${!errorMessages.length || this.seamless}>${errorMessages.map((message, i) => html`${i ? html`<br />` : nothing}${message}`)}</p>
+        </div>`;
+    }
+}
+
+declare global {
+    interface HTMLElementTagNameMap {
+        "k-field": KField;
+    }
+}

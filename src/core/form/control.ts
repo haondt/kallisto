@@ -11,7 +11,7 @@ import { type Trigger, validationTriggerMatches } from "./triggers.ts";
 import type { LanguageLocalizedProblem, Problem } from "./validity.ts";
 
 const VALIDATION_SETTINGS = {
-    validateOn: { attribute: "validate-on", fallback: "valid:blur invalid:input" },
+    validateOn: { attribute: "validate-on", fallback: "valid:blur input" },
     clearValidationOn: { attribute: "clear-validation-on", fallback: "none" },
 } as const;
 
@@ -89,24 +89,17 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         // We catch it, and publish all the problems with the control as a k:validate event.
         this.addEventListener("invalid", (e) => {
             e.preventDefault();
-            // `:user-invalid` doesn't apply to custom elements, so the error styling waits for the `touched` state instead.
-            this.#touch();
             this.#report(this.#problems, true);
         });
         this.addEventListener("input", () => this.#onTrigger("input"));
         this.addEventListener("focusin", () => this.#onTrigger("focus"));
-        this.addEventListener("focusout", () => {
-            this.#touch();
-            this.#onTrigger("blur");
-        });
+        this.addEventListener("focusout", () => this.#onTrigger("blur"));
     }
 
     /** Custom states for `:state()`, where the browser has them. */
     protected get states() {
         return this.#internals.states;
     }
-
-    #touch = () => this.#internals.states?.add(CONTROL_STATES.touched);
 
     #tryGetAttributeFromAncestor(attribute: string, fallback: string): string {
         return this.closest(`[${attribute}]`)?.getAttribute(attribute) ?? fallback;
@@ -115,6 +108,9 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     // Report the given problems via k:validate event
     #report(problems: LanguageLocalizedProblem[], requestsFocus = false) {
         this.#reportedProblems = problems;
+        // `:user-invalid` doesn't apply to custom elements, and the error styling follows what the control shows.
+        if (problems.length) this.#internals.states?.add(CONTROL_STATES.reporting);
+        else this.#internals.states?.delete(CONTROL_STATES.reporting);
         this.dispatchEvent(new KValidateEvent(this.#problems.length === 0, problems, requestsFocus));
     }
 
@@ -145,7 +141,6 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         // The control revalidates itself when it updates, which is after the event that changed it.
         await this.updateComplete;
         if (shouldValidate) {
-            this.#touch();
             this.#report(this.#problems);
         } else if (this.#reportedProblems.length) {
             this.#report([]);
@@ -177,7 +172,6 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     #errorChanged() {
         if (!this.#error.reportChanges) return;
         if (this.#error.message) {
-            this.#touch();
             this.#report(this.#problems, true);
         } else {
             const rest = this.#reportedProblems.filter((problem) => !problem.fromErrorProperty);
@@ -213,7 +207,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
 
     formResetCallback() {
         this.resetValue();
-        this.#internals.states?.delete(CONTROL_STATES.touched);
+        this.#internals.states?.delete(CONTROL_STATES.reporting);
     }
 
     formDisabledCallback(disabled: boolean) {
