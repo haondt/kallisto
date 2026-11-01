@@ -109,3 +109,11 @@ sections:
       - the browser's native date/time picker
       - text: human readable, a pattern, RFC 3339, Unix time, Unix time in nanoseconds
       - text with autodetect: a combobox over all the text formats, which detects the format typed
+    - |-
+      ## `k-code-editor` (CodeMirror)
+
+      A code editor component built on CodeMirror, for editing code with syntax highlighting. The first use would be the docs playground, whose markup box is a plain `<textarea>` now.
+
+      - Form-associated like `k-text-input` (its value in `FormData`, `form.reset()`, `required`), used inside a `k-field`.
+      - CodeMirror is big enough to leave out of the aggregate bundle (`kallisto`, `kallisto.min.js`). Probably an extension rather than part of the core package; see "Extensions: a separate package per heavy component".
+      - Pick the languages and extensions first. To compare: size, styling through the `--k-*` tokens (the editor and its highlighting colours, matching `k-code`), and whether editing and selection work inside a shadow root.

@@ -30,7 +30,7 @@
     "./kallisto.hex.css": "./dist/styles/kallisto.hex.css",
     "./kallisto.utils.css": "./dist/styles/kallisto.utils.css",
     "./kallisto.elements.css": "./dist/styles/kallisto.elements.css",
-    "./kallisto.complete.css": "./dist/styles/kallisto.complete.css",
+    "./kallisto.extras.css": "./dist/styles/kallisto.extras.css",
     "./i18n/languages/*": {
       "types": "./dist/core/i18n/languages/*/index.d.ts",
       "default": "./dist/core/i18n/languages/*/index.js"

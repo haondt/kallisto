@@ -9,13 +9,18 @@
     body {
         display: flex;
         flex-direction: column;
+        font-family: var(--k-font-family);
+        font-size: var(--k-text-font-size);
+        font-weight: var(--k-text-font-weight);
+        font-style: normal;
+        font-optical-sizing: auto;
+        color: var(--k-color-text);
     }
 
     html {
         background: var(--k-color-background);
     }
 
-    body,
     div,
     span,
     applet,
@@ -97,20 +102,7 @@
     video,
     button,
     input {
-        font-family: var(--k-font-family);
-        font-size: var(--k-text-font-size);
-        font-weight: var(--k-text-font-weight);
-        font-style: normal;
-        font-optical-sizing: auto;
-    }
-
-    p,
-    h1,
-    h2,
-    h3,
-    h4,
-    h5 {
-        color: var(--k-color-text);
+        font: inherit;
     }
 
     a,

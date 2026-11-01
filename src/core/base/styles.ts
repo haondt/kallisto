@@ -1,6 +1,12 @@
 import { css, unsafeCSS } from "lit";
 import { reset } from "./reset.ts";
 
+/** For a container that takes its text from what it sits in, not from the tokens. Goes inside `:host`. */
+export const INHERIT_TYPOGRAPHY = css`
+    font: inherit;
+    color: inherit;
+`;
+
 export const baseStyles = css`
     @layer k-component {
         ${unsafeCSS(reset)}
@@ -11,6 +17,10 @@ export const baseStyles = css`
             font-size: var(--k-text-font-size);
             font-weight: var(--k-text-font-weight);
             color: var(--k-color-text);
+        }
+        /* Chrome turns the legacy align attribute into text-align, so align="end" would right-align the text. */
+        :host([align]) {
+            text-align: inherit;
         }
         *,
         *::before,

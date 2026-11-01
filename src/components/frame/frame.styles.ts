@@ -1,5 +1,6 @@
 import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
+import { INHERIT_TYPOGRAPHY } from "../../core/base/styles.ts";
 import { BREAKPOINTS } from "../../core/responsive/breakpoints.ts";
 
 const lteS = unsafeCSS(BREAKPOINTS["lte-s"]);
@@ -10,6 +11,7 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                ${INHERIT_TYPOGRAPHY}
                 display: block;
                 min-width: 0;
                 min-height: 0;

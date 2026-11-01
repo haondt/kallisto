@@ -1,5 +1,6 @@
 import { css } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
+import { INHERIT_TYPOGRAPHY } from "../../core/base/styles.ts";
 import { fade } from "../../core/scroll/edge-fade.ts";
 
 export const styles = [
@@ -7,6 +8,7 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                ${INHERIT_TYPOGRAPHY}
                 display: flex;
                 flex-direction: column;
                 align-items: center;
