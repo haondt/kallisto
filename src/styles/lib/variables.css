@@ -161,7 +161,7 @@
     --k-border-width: var(--k-border-width-base);
     --k-page-border-width: var(--k-border-width);
     --k-sidebar-border-width: var(--k-border-width);
-    --k-border-focus-width: calc(2 * var(--k-border-width-base));
+    --k-border-focus-width: var(--k-border-width-base);
 
     --k-line-spacing: var(--k-line-spacing-base);
 

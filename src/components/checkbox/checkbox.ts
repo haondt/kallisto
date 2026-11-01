@@ -1,0 +1,72 @@
+import { html, nothing } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { bindAriaToContext } from "../../core/form/bind.ts";
+import type { Htmx4Checkable } from "../../core/form/contracts.ts";
+import { KallistoFormControl } from "../../core/form/control.ts";
+import { missingProblem } from "../../core/form/validity.ts";
+import { styles } from "./checkbox.styles.ts";
+
+/**
+ * A checkbox that takes part in its form (see `KallistoFormControl`). Checked, it submits its `value`; unchecked, it
+ * submits nothing. With `required` it must be checked.
+ *
+ * @fires change - when it is checked or unchecked
+ * @csspart box - the box
+ */
+@customElement("k-checkbox")
+export class KCheckbox extends KallistoFormControl implements Htmx4Checkable {
+    static override styles = styles;
+
+    /** The `checked` attribute is the default state, so it isn't reflected from the property. */
+    @property({ type: Boolean }) accessor checked = false;
+    @property() accessor value = "on";
+    /** Text beside the box. Clicking it toggles the box. */
+    @property() accessor label = "";
+
+    constructor() {
+        super();
+        bindAriaToContext(
+            this,
+            () => this.anchor,
+            () => !this.label,
+        );
+    }
+
+    protected get anchor() {
+        return this.renderRoot.querySelector("input");
+    }
+
+    protected check() {
+        return this.required && !this.checked ? [missingProblem("valueMissingCheckbox")] : [];
+    }
+
+    protected get formValue() {
+        return this.checked ? this.value : null;
+    }
+
+    protected resetValue() {
+        this.checked = this.hasAttribute("checked");
+    }
+
+    protected renderControl() {
+        return html`<label class="check">
+            <input
+                type="checkbox"
+                .checked=${this.checked}
+                ?required=${this.required}
+                ?disabled=${this.disabled}
+                @change=${(e: Event) => {
+                    this.checked = (e.target as HTMLInputElement).checked;
+                    this.emitChange();
+                }}
+            /><span class="box control" part="box"></span
+            >${this.label ? html`<span part="label">${this.label}</span>` : nothing}
+        </label>`;
+    }
+}
+
+declare global {
+    interface HTMLElementTagNameMap {
+        "k-checkbox": KCheckbox;
+    }
+}
