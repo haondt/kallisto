@@ -199,6 +199,9 @@ export const en = {
     selectSearch: "Search",
     selectCount: ({ count }: { count: number }) => `${count} selected`,
     chipRemove: "Remove",
+    copyButtonLabel: "Copy",
+    copyButtonCopied: "Copied",
+    tocLabel: "Table of contents",
     // Units and numbers, for `k-number-input`
     numberFormat,
     units,

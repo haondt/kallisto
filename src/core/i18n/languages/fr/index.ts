@@ -172,6 +172,9 @@ const fr = {
     selectCount: ({ count }, locale) =>
         `${count} ${plural(locale, count, { one: "sélectionné", other: "sélectionnés" })}`,
     chipRemove: "Retirer",
+    copyButtonLabel: "Copier",
+    copyButtonCopied: "Copié",
+    tocLabel: "Table des matières",
     numberFormat: { decimal: "," },
     units: {
         bytes: {

@@ -2,6 +2,8 @@ import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { parseDuration } from "../../core/humanize.ts";
+import { LanguageController } from "../../core/i18n/controller.ts";
+import { msg, t } from "../../core/i18n/index.ts";
 import "../icon-button/icon-button.ts";
 import { styles } from "./copy-button.styles.ts";
 
@@ -35,11 +37,16 @@ export class KCopyButton extends KallistoElement {
 
     /** What to copy. */
     @property() accessor text = "";
-    /** Accessible name of the button. */
-    @property() accessor label = "Copy";
+    /** Accessible name of the button. Without one it is "Copy", in the page's language. */
+    @property() accessor label = "";
     @property({ type: Boolean, reflect: true }) accessor copied = false;
 
     #timer: ReturnType<typeof setTimeout> | undefined;
+
+    constructor() {
+        super();
+        new LanguageController(this);
+    }
 
     override disconnectedCallback() {
         super.disconnectedCallback();
@@ -59,11 +66,11 @@ export class KCopyButton extends KallistoElement {
     protected override render() {
         return html`<k-icon-button
                 icon=${this.copied ? "check" : "copy"}
-                label=${this.label}
+                label=${this.label || t(msg("copyButtonLabel"))}
                 color=${this.copied ? "success" : "text-weak"}
                 @click=${this.#onClick}
             ></k-icon-button>
-            <span class="status" role="status">${this.copied ? "Copied" : ""}</span>`;
+            <span class="status" role="status">${this.copied ? t(msg("copyButtonCopied")) : ""}</span>`;
     }
 }
 
