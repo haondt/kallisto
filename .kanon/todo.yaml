@@ -54,8 +54,6 @@ sections:
 
       TypeScript 7 reports TS2882 for `import "kallisto/kallisto.css"` unless a `*.css` module declaration exists (the demo has one in `docs/css.d.ts`). Decide whether the package should ship a declaration for `kallisto/kallisto.css`.
     - |-
-      Add date/time input components: k-date-input, k-time-input, k-datetime-input (plus month/week if wanted), form-participating like k-text-input, with min/max/step. k-text-input's TextInputType excludes date/time types.
-    - |-
       ## `k-cron-input` builder
 
       A popover on `k-cron-input` for building an expression without typing it: a frequency picker (every minute, hour, day, week, month, year), time fields and weekday toggles, which write the expression back into the text input. Compose `k-popover`, `k-select` and `k-number-input`.
@@ -102,3 +100,12 @@ sections:
       - Idea: scrolling long or fast enough increases the step size.
       - Form-participating like `k-number-input` and `k-select`; see those for the value, validation and `FormData` handling.
       - Open: one component with a `values` list and a range mode, or two components. Name: dial or stepper.
+    - |-
+      Add date/time input components: k-date-input, k-time-input, k-datetime-input (plus month/week if wanted), form-participating like k-text-input, with min/max/step. k-text-input's TextInputType excludes date/time types.
+
+      Each has several ways to enter and show the value, chosen by one `type` attribute, as on `k-number-input` and `k-text-input` (`variant` is for looks only, e.g. on `k-button`):
+      - calendar picker
+      - segmented input
+      - the browser's native date/time picker
+      - text: human readable, a pattern, RFC 3339, Unix time, Unix time in nanoseconds
+      - text with autodetect: a combobox over all the text formats, which detects the format typed

@@ -193,6 +193,10 @@
     --k-popover-offset: var(--k-line-spacing);
     --k-popover-padding: var(--k-line-spacing);
 
+    --k-select-list-max-height: 16rem;
+
+    --k-disabled-opacity: 0.5;
+
     --k-blend-box-shadow-color: var(--k-color-background);
     --k-blend-box-shadow: var(--k-blend-box-shadow-h-offset) var(--k-blend-box-shadow-v-offset)
         var(--k-blend-box-shadow-blur) var(--k-blend-box-shadow-spread) var(--k-blend-box-shadow-color);

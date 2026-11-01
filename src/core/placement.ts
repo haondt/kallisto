@@ -3,7 +3,8 @@ export type Placement = (typeof PLACEMENTS)[number];
 export const ALIGNS = ["start", "center", "end"] as const;
 export type Align = (typeof ALIGNS)[number];
 /** The physical edge of the surface that faces the anchor. */
-export type Side = "top" | "right" | "bottom" | "left";
+export const SIDES = { top: "top", right: "right", bottom: "bottom", left: "left" } as const;
+export type Side = (typeof SIDES)[keyof typeof SIDES];
 
 type Box = { left: number; top: number; right: number; bottom: number };
 

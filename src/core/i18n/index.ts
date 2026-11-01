@@ -6,7 +6,7 @@ type Text = string | ((params: never, locale: string) => string);
 type Key = keyof typeof en;
 /** The keys of messages, which `t` turns into text. */
 export type MessageKey = { [K in Key]: (typeof en)[K] extends Text ? K : never }[Key];
-/** The keys of data that is not text, which `data` reads. */
+/** The keys of data that is not text, which `getLanguageData` reads. */
 export type DataKey = Exclude<Key, MessageKey>;
 
 type ParamsOf<K extends MessageKey> = (typeof en)[K] extends (params: infer P, locale: string) => string
@@ -92,7 +92,7 @@ export function onLanguageChange(listener: () => void) {
 }
 
 /** The data of the page's language, like `numberFormat`: the exact tag, then the language alone, then English. */
-export function data<K extends DataKey>(key: K): (typeof en)[K] {
+export function getLanguageData<K extends DataKey>(key: K): (typeof en)[K] {
     const found = lookup(locale())
         .map((candidate) => translations.get(candidate)?.[key])
         .find((entry) => entry !== undefined);

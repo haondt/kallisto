@@ -9,13 +9,14 @@ export const styles = [
                 display: inline-block;
                 /* Read by the code: how long a show event waits before the spinner appears. */
                 --button-loading-delay: var(--k-loading-delay);
+                --button-disabled-opacity: var(--k-disabled-opacity);
             }
             :host([disabled]),
             :host([loading]) {
                 pointer-events: none;
             }
             :host([disabled]) {
-                opacity: 0.5;
+                opacity: var(--button-disabled-opacity);
             }
             button {
                 position: relative;
