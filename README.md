@@ -1,4 +1,8 @@
-# kallisto
+<div align="center">
+    <br>
+        <img src="docs/logo.svg" height="50">
+    <br>
+</div>
 
 
 
