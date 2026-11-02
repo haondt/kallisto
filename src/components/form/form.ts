@@ -5,10 +5,13 @@ import { KValidateEvent } from "../../core/events.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { styles } from "./form.styles.ts";
 
+const MULTIPART_FORM_DATA = "multipart/form-data";
+
 /**
- * Wraps a `<form>` and, when it is submitted with invalid controls, focuses the first one.
- * Kallisto controls halt `invalid` events to prevent the native bubble from showing, so <k-form>
- * must listen for k:valid envents handle focusing the first invalid control.
+ * The way to use Kallisto controls in a form: it contains the `<form>`, which the page supplies. It
+ * - focuses the first invalid control when the form is submitted. Kallisto controls halt `invalid` events to prevent
+ *   the native bubble from showing, so it listens for `k:validate` to do that itself
+ * - sends the form as `multipart/form-data` when it holds a file, unless the form or its submitter has an `enctype`
  *
  * @slot - the form
  */
@@ -19,7 +22,18 @@ export class KForm extends KallistoElement {
     constructor() {
         super();
         this.addEventListener(KValidateEvent.type, this.#onValidate);
+        // Capturing, so the encoding is set before anything that reads it, such as htmx, handles the submit.
+        this.addEventListener("submit", this.#onSubmit, { capture: true });
     }
+
+    // A file only travels as multipart/form-data, which the browser otherwise sends as the file's name.
+    #onSubmit = (e: SubmitEvent) => {
+        const form = e.target;
+        if (!(form instanceof HTMLFormElement) || form.closest(this.localName) !== this) return;
+        if (form.hasAttribute("enctype") || e.submitter?.hasAttribute("formenctype")) return;
+        if ([...new FormData(form).values()].some((value) => typeof value !== "string"))
+            form.enctype = MULTIPART_FORM_DATA;
+    };
 
     // The browser checks every invalid control in tree order, so the first one is the one to focus.
     #onValidate = (e: KValidateEvent) => {
