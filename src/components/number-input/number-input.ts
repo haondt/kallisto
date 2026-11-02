@@ -1,8 +1,8 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { CommitEdits } from "../../core/form/commit.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
+import { EditCommitListener } from "../../core/form/edit-commit-listener.ts";
 import { forwardTextHints } from "../../core/form/forward.ts";
 import { provideValidation } from "../../core/form/validation-context.ts";
 import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
@@ -175,15 +175,15 @@ export class KNumberInput extends KallistoFormControl implements Htmx4FormElemen
         this.value = (e.target as KTextInput).value;
     };
 
-    #editCommitter = new CommitEdits(this, {
+    #editCommitListener = new EditCommitListener(this, {
         value: () => this.value,
-        normalize: () => this.#normalize(),
-        changed: () => this.emitChange(),
+        onCommit: () => this.#normalize(),
+        onChanged: () => this.emitChange(),
     });
 
     #onChange = (e: Event) => {
         e.stopPropagation();
-        this.#editCommitter.commit();
+        this.#editCommitListener.commit();
     };
 
     protected renderControl() {

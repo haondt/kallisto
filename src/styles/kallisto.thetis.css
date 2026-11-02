@@ -1,0 +1,37 @@
+:root {
+    color-scheme: dark;
+
+    --k-color-primary: #f290b1;
+    --k-color-accent: #6adbbc;
+    --k-color-secret: #b3ed67;
+
+    --k-color-background-strong: #272637;
+    --k-color-background: #1b1a26;
+
+    --k-color-text-strong: #dff6f0;
+    --k-color-text: #a9d2c9;
+    --k-color-text-weak: #96a3c3;
+
+    --k-color-border-strong: #797792;
+    --k-color-border: #444254;
+    --k-color-border-weak: #2f2e3f;
+
+    --k-color-danger: #ec6050;
+    --k-color-success: #6ce8a3;
+    --k-color-warning: #f0c04a;
+
+    --k-color-chip-background: #353449;
+
+    /* syntax highlighting, in k-code */
+    --k-color-syntax-comment: #96a3c3;
+    --k-color-syntax-keyword: #f290b1;
+    --k-color-syntax-name: #a9d2c9;
+    --k-color-syntax-definition: #6adbbc;
+    --k-color-syntax-number: #b3ed67;
+    --k-color-syntax-string: #6ce8a3;
+    --k-color-syntax-punctuation: #797792;
+    --k-color-syntax-operator: #96a7c5;
+
+    /* hide sidebar scrollbar */
+    --k-sidebar-scrollbar-width: none;
+}

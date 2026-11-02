@@ -28,6 +28,8 @@
     "./kallisto.coral.css": "./dist/styles/kallisto.coral.css",
     "./kallisto.halcyon.css": "./dist/styles/kallisto.halcyon.css",
     "./kallisto.hex.css": "./dist/styles/kallisto.hex.css",
+    "./kallisto.thetis.css": "./dist/styles/kallisto.thetis.css",
+    "./kallisto.thetis-light.css": "./dist/styles/kallisto.thetis-light.css",
     "./kallisto.utils.css": "./dist/styles/kallisto.utils.css",
     "./kallisto.elements.css": "./dist/styles/kallisto.elements.css",
     "./kallisto.extras.css": "./dist/styles/kallisto.extras.css",

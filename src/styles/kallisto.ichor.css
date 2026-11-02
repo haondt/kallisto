@@ -12,9 +12,6 @@
     --k-color-text: #bfbcc3;
     --k-color-text-weak: #7e788e;
 
-    --k-color-title: var(--k-color-text-strong);
-    --k-color-subtitle: var(--k-color-text-strong);
-
     --k-color-border-strong: #837e8b;
     --k-color-border: #434149;
     --k-color-border-weak: #242327;

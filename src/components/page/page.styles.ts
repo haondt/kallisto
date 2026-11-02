@@ -1,5 +1,6 @@
 import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
+import { INHERIT_TYPOGRAPHY } from "../../core/base/styles.ts";
 import { BREAKPOINTS } from "../../core/responsive/breakpoints.ts";
 
 export const styles = [
@@ -7,6 +8,7 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                ${INHERIT_TYPOGRAPHY}
                 position: relative;
                 display: flex;
                 flex-direction: column;
@@ -25,6 +27,9 @@ export const styles = [
             .middle,
             .column {
                 flex: 1;
+            }
+            .middle {
+                min-height: 0;
             }
             ::slotted([slot="sidebar"]) {
                 flex-shrink: 0;

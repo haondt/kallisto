@@ -12,9 +12,6 @@
     --k-color-text: hsl(14 5% 71%);
     --k-color-text-weak: hsl(14 5% 53%);
 
-    --k-color-title: var(--k-color-text-strong);
-    --k-color-subtitle: var(--k-color-text-strong);
-
     --k-color-border-strong: hsl(14 5% 45%);
     --k-color-border: hsl(14 5% 24%);
     --k-color-border-weak: hsl(14 5% 21%);

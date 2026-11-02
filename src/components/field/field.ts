@@ -2,7 +2,7 @@ import { ContextProvider } from "@lit/context";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KValidateEvent } from "../../core/events.ts";
+import { KStatusEvent, KValidateEvent } from "../../core/events.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
@@ -19,6 +19,7 @@ type Control = KallistoFormControl;
  * @csspart field - the column around everything
  * @csspart label - the label
  * @csspart description - the description
+ * @csspart status - what the controls last said about their values, such as what a cron expression means
  * @csspart error - the error messages, one to a line
  */
 @customElement("k-field")
@@ -46,18 +47,30 @@ export class KField extends KallistoElement {
     // What each control last told the field to show. A new `k:validate` from the control replaces it.
     #reportedProblems = new Map<Control, LanguageLocalizedProblem[]>();
 
+    // What the controls last said about their values: the latest one, and the control that said it.
+    #status: { control: Control; text: string } | null = null;
+
     constructor() {
         super();
         this.addEventListener(KValidateEvent.type, this.#onValidate);
+        this.addEventListener(KStatusEvent.type, this.#onStatus);
     }
 
+    // The control an event came from, if this is the nearest field around it.
     #controlOf(target: EventTarget | null) {
-        return this.#controls.find((c) => c === target);
+        return target instanceof KallistoFormControl && target.closest(this.localName) === this ? target : undefined;
     }
 
     #onValidate = (e: KValidateEvent) => {
         const control = this.#controlOf(e.target);
         if (control) this.#recordReportedProblems(control, e.detail.reportedProblems);
+    };
+
+    #onStatus = (e: KStatusEvent) => {
+        const control = this.#controlOf(e.target);
+        if (!control) return;
+        this.#status = { control, text: e.detail.status };
+        this.requestUpdate();
     };
 
     #recordReportedProblems(control: Control, problems: LanguageLocalizedProblem[]) {
@@ -78,7 +91,15 @@ export class KField extends KallistoElement {
         for (const control of this.#reportedProblems.keys()) {
             if (!controls.includes(control)) this.#reportedProblems.delete(control);
         }
+        // A control that left can't say its status is gone.
+        if (this.#status && !controls.includes(this.#status.control)) this.#status = null;
         this.requestUpdate();
+    }
+
+    // A control that said something before this was listening: the last one in document order.
+    #initializeStatus() {
+        const control = this.#controls.findLast((c) => c.status);
+        this.#status = control ? { control, text: control.status } : null;
     }
 
     // The controls' messages in document order, then the field's own.
@@ -103,7 +124,10 @@ export class KField extends KallistoElement {
 
     protected override willUpdate(changed: Map<PropertyKey, unknown>) {
         super.willUpdate(changed);
-        if (!this.hasUpdated) this.#sync();
+        if (!this.hasUpdated) {
+            this.#sync();
+            this.#initializeStatus();
+        }
     }
 
     protected override updated() {
@@ -123,12 +147,14 @@ export class KField extends KallistoElement {
 
     protected override render() {
         const errorMessages = this.#errorMessages;
+        const status = this.#status?.text ?? "";
         return html`<div part="field" class="field">
             ${this.label && !this.seamless ? html`<label part="label" @click=${this.#focus}>${this.label}</label>` : nothing}
             <p part="description" ?hidden=${(!this.description && !this.#slottedDescription) || this.seamless}>
                 <slot name="description" @slotchange=${() => this.requestUpdate()}>${this.description}</slot>
             </p>
             <slot @slotchange=${() => this.#sync()}></slot>
+            <p part="status" ?hidden=${!status || this.seamless}>${status}</p>
             <p part="error" role="alert" ?hidden=${!errorMessages.length || this.seamless}>${errorMessages.map((message, i) => html`${i ? html`<br />` : nothing}${message}`)}</p>
         </div>`;
     }

@@ -1,7 +1,7 @@
 import type { TemplateResult } from "lit";
 import { property } from "lit/decorators.js";
 import { KallistoElement } from "../base/element.ts";
-import { KValidateEvent } from "../events.ts";
+import { KStatusEvent, KValidateEvent } from "../events.ts";
 import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
 import type { FormAssociated, ReportsProblems } from "./contracts.ts";
@@ -47,6 +47,8 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     // What the control last emitted as its visible list of problems
     #reportedProblems: LanguageLocalizedProblem[] = [];
     #error: FormControlError = { message: "", reportChanges: true };
+    // What the control last told its field its status was
+    #reportedStatus = "";
 
     /** The element a user focuses, which the validation message points at and which the ARIA attributes go on. */
     protected abstract get anchor(): HTMLElement | null;
@@ -55,6 +57,10 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     protected abstract get formValue(): File | string | FormData | null;
     protected abstract resetValue(): void;
     protected abstract renderControl(): TemplateResult;
+    /** What the control says about its current value, such as what a cron expression means. Empty if nothing. */
+    protected getStatus(): string {
+        return "";
+    }
 
     get form() {
         return this.#internals.form;
@@ -66,6 +72,10 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     /** The problems the control is showing, or has told its field to show. */
     get reportedProblems() {
         return [...this.#reportedProblems];
+    }
+    /** What the control says about its current value, for the field around it to show. Empty if nothing. */
+    get status() {
+        return this.getStatus();
     }
     /** Whether or not the control participates in form validation */
     get willValidate() {
@@ -154,6 +164,9 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     override connectedCallback() {
         super.connectedCallback();
         this.#internals.setFormValue(this.formValue);
+        // A control that moves into a field tells it again, since the new field hasn't heard it.
+        this.#reportedStatus = "";
+        if (this.hasUpdated) this.#reportStatus();
     }
 
     protected override firstUpdated(changed: Map<PropertyKey, unknown>) {
@@ -166,6 +179,15 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         this.#internals.setFormValue(this.formValue);
         this.#syncValidity();
         if (changed.has("error")) this.#errorChanged();
+        this.#reportStatus();
+    }
+
+    // Tells the field the control's status when it has changed
+    #reportStatus() {
+        const status = this.status;
+        if (status === this.#reportedStatus) return;
+        this.#reportedStatus = status;
+        this.dispatchEvent(new KStatusEvent(status));
     }
 
     // Called whenever something changes the error property.

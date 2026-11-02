@@ -1,0 +1,140 @@
+import { html } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { type CronSchedule, nextRuns, normalizeCron, parseCron } from "../../core/cron.ts";
+import type { Htmx4FormElement } from "../../core/form/contracts.ts";
+import { KallistoFormControl } from "../../core/form/control.ts";
+import { EditCommitListener } from "../../core/form/edit-commit-listener.ts";
+import { forwardTextHints as forwardTextHintAttributes } from "../../core/form/forward.ts";
+import { provideValidation } from "../../core/form/validation-context.ts";
+import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
+import { msg, t } from "../../core/i18n/index.ts";
+import "../text-input/text-input.ts";
+import type { KTextInput } from "../text-input/text-input.ts";
+import { styles } from "./cron-input.styles.ts";
+
+/**
+ * A cron expression. Its status, which a `k-field` shows, is what it means and when it next runs. It takes part in its
+ * form (see `KallistoFormControl`) and submits the normalized expression. When the user finishes, the text is normalized: single
+ * spaces, aliases like `@daily` written out, and names in capitals.
+ *
+ * @fires input - on every edit
+ * @fires change - when the user finishes, after the text is normalized
+ * @csspart input - the text input
+ */
+@customElement("k-cron-input")
+export class KCronInput extends KallistoFormControl implements Htmx4FormElement {
+    static override styles = styles;
+
+    /** The expression. The `value` attribute is the starting text, and what reset restores. */
+    @property() accessor value = "";
+    @property() accessor placeholder = "";
+    /** A seconds field in front of the usual five. */
+    @property({ type: Boolean }) accessor seconds = false;
+    /** An IANA time zone for the next runs, like `America/New_York`. It is the browser's by default. */
+    @property() accessor timezone = "";
+    /** How many next runs to show. */
+    @property({ type: Number }) accessor preview = 0;
+
+    get #result() {
+        return this.value.trim() ? parseCron(this.value, { seconds: this.seconds }) : null;
+    }
+
+    /** What the expression means, or null if it is empty or isn't one. */
+    get schedule(): CronSchedule | null {
+        const result = this.#result;
+        return result && "schedule" in result ? result.schedule : null;
+    }
+
+    /** The next times it runs. */
+    nextRuns(count = this.preview, from = new Date()): Date[] {
+        const schedule = this.schedule;
+        return schedule ? nextRuns(schedule, count, from, this.timezone) : [];
+    }
+
+    constructor() {
+        super();
+        provideValidation(this);
+        forwardTextHintAttributes(this, () => this.anchor);
+    }
+
+    protected get anchor() {
+        return this.renderRoot.querySelector<HTMLElement>("k-text-input");
+    }
+
+    protected get formValue() {
+        return this.schedule?.text ?? "";
+    }
+
+    protected check(): Problem[] {
+        const result = this.#result;
+        if (!result) return this.required ? [missingProblem("valueMissing")] : [];
+        return "error" in result ? [problem("badInput", result.error)] : [];
+    }
+
+    #normalizeValue() {
+        const text = normalizeCron(this.value, { seconds: this.seconds });
+        if (text !== null) this.value = text;
+    }
+
+    protected resetValue() {
+        this.value = this.getAttribute("value") ?? "";
+        this.#normalizeValue();
+    }
+
+    protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+        super.willUpdate(changed);
+        if (!this.hasUpdated) this.#normalizeValue();
+    }
+
+    #onInput = (e: Event) => {
+        this.value = (e.target as KTextInput).value;
+    };
+
+    #editCommitListener = new EditCommitListener(this, {
+        value: () => this.value,
+        onCommit: () => this.#normalizeValue(),
+        onChanged: () => this.emitChange(),
+    });
+
+    #onChange = (e: Event) => {
+        e.stopPropagation();
+        this.#editCommitListener.commit();
+    };
+
+    // What the expression means, then each next run on a line of its own.
+    protected override getStatus() {
+        const schedule = this.schedule;
+        if (!schedule) return "";
+        const lines = [t(msg("describeCron", { schedule }))];
+        if (this.preview > 0) {
+            const format = new Intl.DateTimeFormat(undefined, {
+                dateStyle: "medium",
+                timeStyle: this.seconds ? "medium" : "short",
+                timeZone: this.timezone || undefined,
+            });
+            lines.push(...this.nextRuns().map((run) => format.format(run)));
+        }
+        return lines.join("\n");
+    }
+
+    protected renderControl() {
+        return html`<k-text-input
+            exportparts="input"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            .value=${this.value}
+            placeholder=${this.placeholder}
+            ?disabled=${this.disabled}
+            @input=${this.#onInput}
+            @change=${this.#onChange}
+        ></k-text-input>`;
+    }
+}
+
+declare global {
+    interface HTMLElementTagNameMap {
+        "k-cron-input": KCronInput;
+    }
+}

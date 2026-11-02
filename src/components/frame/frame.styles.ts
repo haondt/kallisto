@@ -14,7 +14,6 @@ export const styles = [
                 ${INHERIT_TYPOGRAPHY}
                 display: block;
                 min-width: 0;
-                min-height: 0;
                 border-radius: var(--frame-radius);
             }
             :host([hidden]) {

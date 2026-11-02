@@ -27,8 +27,14 @@ export const styles = [
                 color: var(--k-color-label);
             }
             [part="description"],
+            [part="status"],
             [part="error"] {
                 margin: 0;
+            }
+            [part="status"] {
+                font-size: var(--k-hint-font-size);
+                color: var(--k-color-text-weak);
+                white-space: pre-line;
             }
             [part="description"] {
                 color: var(--k-color-text);
