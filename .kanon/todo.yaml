@@ -54,9 +54,9 @@ sections:
 
       TypeScript 7 reports TS2882 for `import "kallisto/kallisto.css"` unless a `*.css` module declaration exists (the demo has one in `docs/css.d.ts`). Decide whether the package should ship a declaration for `kallisto/kallisto.css`.
     - |-
-      ## `k-cron-input` builder
+      ## `k-cron-control` builder
 
-      A popover on `k-cron-input` for building an expression without typing it: a frequency picker (every minute, hour, day, week, month, year), time fields and weekday toggles, which write the expression back into the text input. Compose `k-popover`, `k-select` and `k-number-input`.
+      A popover on `k-cron-control` for building an expression without typing it: a frequency picker (every minute, hour, day, week, month, year), time fields and weekday toggles, which write the expression back into the text input. Compose `k-popover`, `k-select-control` and `k-number-control`.
     - |-
       ## Extensions: a separate package per heavy component
 
@@ -75,7 +75,7 @@ sections:
     - |-
       ## WYSIWYG editor
 
-      A `k-editor`: a rich text control, form-associated like `k-text-input` (its value in `FormData`, `form.reset()`, `required`), used inside a `k-field`.
+      A `k-editor`: a rich text control, form-associated like `k-text-control` (its value in `FormData`, `form.reset()`, `required`), used inside a `k-field`.
 
       - Hestia uses Quill 2 (snow theme) in `Recipes/Components/EditRecipe.razor`. It isn't light: `dist/quill.js` is 209 KB raw /
         59 KB gzip, plus 25 KB of snow CSS, more than all of Kallisto's components together. Hestia keeps the HTML in a hidden
@@ -93,27 +93,29 @@ sections:
       - Costs: the edge fade and blend on `k-content` rely on it being the scroll container, and the `show:top` note in the htmx docs about `k-content` keeping its scroll position would no longer apply.
       - Open: automatic on `mobile`, or an opt-in attribute such as `scroll="document"` at all sizes (which also needs a sticky sidebar on desktop).
     - |-
-      ## `k-dial-input` / `k-stepper-input`
+      ## `k-dial-control` / `k-stepper-control`
 
-      A value picker over either a numeric range (min, max, step) or a static list of options like a `k-select`. On mobile it is a vertical scroll wheel through the values; on desktop the scroll wheel or up/down buttons move the value. On both, the value can also be typed in directly.
+      A value picker over either a numeric range (min, max, step) or a static list of options like a `k-select-control`. On mobile it is a vertical scroll wheel through the values; on desktop the scroll wheel or up/down buttons move the value. On both, the value can also be typed in directly.
 
       - Idea: scrolling long or fast enough increases the step size.
-      - Form-participating like `k-number-input` and `k-select`; see those for the value, validation and `FormData` handling.
+      - Form-participating like `k-number-control` and `k-select-control`; see those for the value, validation and `FormData` handling.
       - Open: one component with a `values` list and a range mode, or two components. Name: dial or stepper.
-    - |-
-      Add date/time input components: k-date-input, k-time-input, k-datetime-input (plus month/week if wanted), form-participating like k-text-input, with min/max/step. k-text-input's TextInputType excludes date/time types.
-
-      Each has several ways to enter and show the value, chosen by one `type` attribute, as on `k-number-input` and `k-text-input` (`variant` is for looks only, e.g. on `k-button`):
-      - calendar picker
-      - segmented input
-      - the browser's native date/time picker
-      - text: human readable, a pattern, RFC 3339, Unix time, Unix time in nanoseconds
-      - text with autodetect: a combobox over all the text formats, which detects the format typed
     - |-
       ## `k-code-editor` (CodeMirror)
 
       A code editor component built on CodeMirror, for editing code with syntax highlighting. The first use would be the docs playground, whose markup box is a plain `<textarea>` now.
 
-      - Form-associated like `k-text-input` (its value in `FormData`, `form.reset()`, `required`), used inside a `k-field`.
+      - Form-associated like `k-text-control` (its value in `FormData`, `form.reset()`, `required`), used inside a `k-field`.
       - CodeMirror is big enough to leave out of the aggregate bundle (`kallisto`, `kallisto.min.js`). Probably an extension rather than part of the core package; see "Extensions: a separate package per heavy component".
       - Pick the languages and extensions first. To compare: size, styling through the `--k-*` tokens (the editor and its highlighting colours, matching `k-code`), and whether editing and selection work inside a shadow root.
+    - |-
+      Add date/time input components: k-date-control, k-time-input, k-datetime-input (plus month/week if wanted), form-participating like k-text-control, with min/max/step. k-text-control's TextInputType excludes date/time types.
+
+      Each has several ways to enter and show the value, chosen by one `type` attribute, as on `k-number-control` and `k-text-control` (`variant` is for looks only, e.g. on `k-button`):
+      - calendar picker
+      - segmented input
+      - the browser's native date/time picker
+      - text: human readable, a pattern, RFC 3339, Unix time, Unix time in nanoseconds
+      - text with autodetect: a combobox over all the text formats, which detects the format typed
+
+      The input can be pinned to a locale and/or a timezone, so the format shown and the instant submitted don't depend on the user's browser. Open: attribute names (`locale`, `timezone`), the default (the browser's, or the page's `lang`), and what is submitted (the zoned text, or UTC).

@@ -166,7 +166,7 @@ export const en = {
     patternMismatch: "Doesn't match the required format.",
     tooShort: ({ min }: { min: number }, locale: string) => `Must be at least ${min} ${characters(locale, min)}.`,
     tooLong: ({ max }: { max: number }, locale: string) => `Must be at most ${max} ${characters(locale, max)}.`,
-    // `k-number-input`: what to enter, for each type
+    // `k-number-control`: what to enter, for each type
     enterNumber: "Enter a number",
     enterPercent: "Enter a percentage",
     enterBytes: "Enter a size (12G)",
@@ -175,7 +175,7 @@ export const en = {
     enterVolume: "Enter a volume (250ml)",
     rangeUnderflow: ({ limit }: { limit: string }) => `Must be at least ${limit}`,
     rangeOverflow: ({ limit }: { limit: string }) => `Must be at most ${limit}`,
-    // `k-cron-input`
+    // `k-cron-control`
     fieldSecond: "Second",
     fieldMinute: "Minute",
     fieldHour: "Hour",
@@ -202,7 +202,7 @@ export const en = {
     copyButtonLabel: "Copy",
     copyButtonCopied: "Copied",
     tocLabel: "Table of contents",
-    // Units and numbers, for `k-number-input`
+    // Units and numbers, for `k-number-control`
     numberFormat,
     units,
 } satisfies Record<string, Entry>;

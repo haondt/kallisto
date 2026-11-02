@@ -17,9 +17,9 @@ import {
     readQuantity,
     type Unit,
 } from "../../core/quantity.ts";
-import "../text-input/text-input.ts";
-import type { KTextInput } from "../text-input/text-input.ts";
-import { styles } from "./number-input.styles.ts";
+import "../text-control/text-control.ts";
+import type { KTextControl } from "../text-control/text-control.ts";
+import { styles } from "./number-control.styles.ts";
 
 const warned = new Set<string>();
 
@@ -33,8 +33,8 @@ const warned = new Set<string>();
  * @csspart input - the text input
  * @csspart suffix - the resolved unit
  */
-@customElement("k-number-input")
-export class KNumberInput extends KallistoFormControl implements Htmx4FormElement {
+@customElement("k-number-control")
+export class KNumberControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
 
     /** The text shown. The `value` attribute is the starting text, and what reset restores. */
@@ -75,7 +75,7 @@ export class KNumberInput extends KallistoFormControl implements Htmx4FormElemen
         const note = `${this.#type}:${unit}`;
         if (!resolved && !warned.has(note)) {
             warned.add(note);
-            console.warn(`k-number-input: "${unit}" is not a unit of ${this.#type}`);
+            console.warn(`k-number-control: "${unit}" is not a unit of ${this.#type}`);
         }
         return resolved;
     }
@@ -100,7 +100,7 @@ export class KNumberInput extends KallistoFormControl implements Htmx4FormElemen
     }
 
     protected get anchor() {
-        return this.renderRoot.querySelector<HTMLElement>("k-text-input");
+        return this.renderRoot.querySelector<HTMLElement>("k-text-control");
     }
 
     protected get formValue() {
@@ -172,7 +172,7 @@ export class KNumberInput extends KallistoFormControl implements Htmx4FormElemen
     }
 
     #onInput = (e: Event) => {
-        this.value = (e.target as KTextInput).value;
+        this.value = (e.target as KTextControl).value;
     };
 
     #editCommitListener = new EditCommitListener(this, {
@@ -189,7 +189,7 @@ export class KNumberInput extends KallistoFormControl implements Htmx4FormElemen
     protected renderControl() {
         const label = this.#label;
         return html`<div class="wrap">
-            <k-text-input
+            <k-text-control
                 exportparts="input"
                 autocomplete="off"
                 .value=${this.value}
@@ -198,7 +198,7 @@ export class KNumberInput extends KallistoFormControl implements Htmx4FormElemen
                 ?disabled=${this.disabled}
                 @input=${this.#onInput}
                 @change=${this.#onChange}
-            ></k-text-input>
+            ></k-text-control>
             ${label ? html`<span class="suffix" part="suffix">${label}</span>` : nothing}
         </div>`;
     }
@@ -206,6 +206,6 @@ export class KNumberInput extends KallistoFormControl implements Htmx4FormElemen
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-number-input": KNumberInput;
+        "k-number-control": KNumberControl;
     }
 }

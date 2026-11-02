@@ -6,7 +6,7 @@ import type { Htmx4FileControl } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
-import { styles } from "./file.styles.ts";
+import { styles } from "./file-control.styles.ts";
 
 /**
  * A file picker that takes part in its form (see `KallistoFormControl`): the chosen file is submitted under `name`.
@@ -15,8 +15,8 @@ import { styles } from "./file.styles.ts";
  * @csspart picker - the box that shows the file's name
  * @csspart preview - the thumbnail of an image file, when `preview` is set
  */
-@customElement("k-file")
-export class KFile extends KallistoFormControl implements Htmx4FileControl {
+@customElement("k-file-control")
+export class KFileControl extends KallistoFormControl implements Htmx4FileControl {
     static override styles = styles;
 
     /** The types the picker offers, as for a native file input. */
@@ -94,9 +94,9 @@ export class KFile extends KallistoFormControl implements Htmx4FileControl {
                 ?required=${this.required}
                 ?disabled=${this.disabled}
                 @change=${(e: Event) => {
-                this.file = (e.target as HTMLInputElement).files?.[0] ?? null;
-                this.emitChange();
-            }}
+                    this.file = (e.target as HTMLInputElement).files?.[0] ?? null;
+                    this.emitChange();
+                }}
             />
         </div>`;
     }
@@ -104,6 +104,6 @@ export class KFile extends KallistoFormControl implements Htmx4FileControl {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-file": KFile;
+        "k-file-control": KFileControl;
     }
 }

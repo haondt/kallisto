@@ -8,9 +8,9 @@ import { forwardTextHints as forwardTextHintAttributes } from "../../core/form/f
 import { provideValidation } from "../../core/form/validation-context.ts";
 import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
-import "../text-input/text-input.ts";
-import type { KTextInput } from "../text-input/text-input.ts";
-import { styles } from "./cron-input.styles.ts";
+import "../text-control/text-control.ts";
+import type { KTextControl } from "../text-control/text-control.ts";
+import { styles } from "./cron-control.styles.ts";
 
 /**
  * A cron expression. Its status, which a `k-field` shows, is what it means and when it next runs. It takes part in its
@@ -21,8 +21,8 @@ import { styles } from "./cron-input.styles.ts";
  * @fires change - when the user finishes, after the text is normalized
  * @csspart input - the text input
  */
-@customElement("k-cron-input")
-export class KCronInput extends KallistoFormControl implements Htmx4FormElement {
+@customElement("k-cron-control")
+export class KCronControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
 
     /** The expression. The `value` attribute is the starting text, and what reset restores. */
@@ -58,7 +58,7 @@ export class KCronInput extends KallistoFormControl implements Htmx4FormElement 
     }
 
     protected get anchor() {
-        return this.renderRoot.querySelector<HTMLElement>("k-text-input");
+        return this.renderRoot.querySelector<HTMLElement>("k-text-control");
     }
 
     protected get formValue() {
@@ -87,7 +87,7 @@ export class KCronInput extends KallistoFormControl implements Htmx4FormElement 
     }
 
     #onInput = (e: Event) => {
-        this.value = (e.target as KTextInput).value;
+        this.value = (e.target as KTextControl).value;
     };
 
     #editCommitListener = new EditCommitListener(this, {
@@ -118,7 +118,7 @@ export class KCronInput extends KallistoFormControl implements Htmx4FormElement 
     }
 
     protected renderControl() {
-        return html`<k-text-input
+        return html`<k-text-control
             exportparts="input"
             autocomplete="off"
             autocapitalize="off"
@@ -129,12 +129,12 @@ export class KCronInput extends KallistoFormControl implements Htmx4FormElement 
             ?disabled=${this.disabled}
             @input=${this.#onInput}
             @change=${this.#onChange}
-        ></k-text-input>`;
+        ></k-text-control>`;
     }
 }
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-cron-input": KCronInput;
+        "k-cron-control": KCronControl;
     }
 }

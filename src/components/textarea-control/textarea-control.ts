@@ -6,16 +6,16 @@ import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { forwardTextHints } from "../../core/form/forward.ts";
 import { textProblems } from "../../core/form/validity.ts";
-import { styles } from "./textarea.styles.ts";
+import { styles } from "./textarea-control.styles.ts";
 
 /**
- * Multi-line text that takes part in its form (see `KallistoFormControl`), with the same constraints as `k-text-input`.
+ * Multi-line text that takes part in its form (see `KallistoFormControl`), with the same constraints as `k-text-control`.
  *
  * @fires change - when the value is committed, like a native textarea
  * @csspart textarea - the textarea
  */
-@customElement("k-textarea")
-export class KTextarea extends KallistoFormControl implements Htmx4FormElement {
+@customElement("k-textarea-control")
+export class KTextareaControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
 
     @property() accessor value = "";
@@ -80,6 +80,6 @@ export class KTextarea extends KallistoFormControl implements Htmx4FormElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-textarea": KTextarea;
+        "k-textarea-control": KTextareaControl;
     }
 }

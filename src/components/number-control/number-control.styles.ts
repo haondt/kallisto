@@ -9,10 +9,10 @@ export const styles = [
             .wrap {
                 position: relative;
             }
-            k-text-input::part(input) {
+            k-text-control::part(input) {
                 padding-inline-end: calc(var(--k-control-padding-x) + var(--suffix-width, 0px));
             }
-            :host(:state(${unsafeCSS(CONTROL_STATES.reporting)})) k-text-input::part(input) {
+            :host(:state(${unsafeCSS(CONTROL_STATES.reporting)})) k-text-control::part(input) {
                 border-color: var(--k-color-danger);
             }
             .suffix {

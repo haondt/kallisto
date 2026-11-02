@@ -195,6 +195,8 @@
 
     --k-select-list-max-height: 16rem;
 
+    --k-file-preview-inset: 0.2em;
+
     --k-disabled-opacity: 0.5;
 
     --k-blend-box-shadow-color: var(--k-color-background);

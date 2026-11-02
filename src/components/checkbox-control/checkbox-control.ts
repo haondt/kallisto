@@ -4,7 +4,7 @@ import { bindAriaToContext } from "../../core/form/bind.ts";
 import type { Htmx4Checkable } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { missingProblem } from "../../core/form/validity.ts";
-import { styles } from "./checkbox.styles.ts";
+import { styles } from "./checkbox-control.styles.ts";
 
 /**
  * A checkbox that takes part in its form (see `KallistoFormControl`). Checked, it submits its `value`; unchecked, it
@@ -13,8 +13,8 @@ import { styles } from "./checkbox.styles.ts";
  * @fires change - when it is checked or unchecked
  * @csspart box - the box
  */
-@customElement("k-checkbox")
-export class KCheckbox extends KallistoFormControl implements Htmx4Checkable {
+@customElement("k-checkbox-control")
+export class KCheckboxControl extends KallistoFormControl implements Htmx4Checkable {
     static override styles = styles;
 
     /** The `checked` attribute is the default state, so it isn't reflected from the property. */
@@ -67,6 +67,6 @@ export class KCheckbox extends KallistoFormControl implements Htmx4Checkable {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-checkbox": KCheckbox;
+        "k-checkbox-control": KCheckboxControl;
     }
 }

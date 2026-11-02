@@ -6,10 +6,10 @@ export const styles = [
     formStyles,
     css`
         @layer k-component {
-            k-text-input::part(input) {
+            k-text-control::part(input) {
                 font-family: var(--k-monospace-fonts);
             }
-            :host(:state(${unsafeCSS(CONTROL_STATES.reporting)})) k-text-input::part(input) {
+            :host(:state(${unsafeCSS(CONTROL_STATES.reporting)})) k-text-control::part(input) {
                 border-color: var(--k-color-danger);
             }
         }
