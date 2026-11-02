@@ -1,11 +1,14 @@
 import { css, type ReactiveController, type ReactiveControllerHost, unsafeCSS } from "lit";
 
+/** The attribute `EdgeFade` sets on the scroller while either edge fades. */
+export const FADING_ATTRIBUTE = "data-k-fading";
+
 export type FadeAxis = "x" | "y";
 
 /**
  * Fades `selector` out at an edge that has more to scroll to. Use it with `EdgeFade`, which sets `--fade-start` and
- * `--fade-end` (0 or 1) and the scrollbar sizes on the scroller and `data-fading` while either edge fades, so the mask only exists then.
- * The selector should match the scroller while it has `data-fading`, e.g. `main[data-fading]`.
+ * `--fade-end` (0 or 1) and the scrollbar sizes on the scroller and `FADING_ATTRIBUTE` while either edge fades, so the mask only exists then.
+ * The selector should match the scroller while it has `FADING_ATTRIBUTE`, e.g. `main[data-k-fading]`.
  * A mask would fade the scrollbar too, so a second layer keeps the scrollbar's strip opaque. `EdgeFade` measures its
  * size (`--fade-scrollbar-x` for a vertical scrollbar, `--fade-scrollbar-y` for a horizontal one) and, for a vertical
  * one, which side it is on. A scrollbar that overlays the content has no width to measure, so it gets
@@ -119,7 +122,7 @@ export class EdgeFade implements ReactiveController {
         set("--fade-to", vertical ? "to bottom" : rtl ? "to left" : "to right");
         set("--fade-start", start ? "1" : "0");
         set("--fade-end", end ? "1" : "0");
-        element.toggleAttribute("data-fading", start || end);
+        element.toggleAttribute(FADING_ATTRIBUTE, start || end);
     }
 
     #detach() {
@@ -130,7 +133,7 @@ export class EdgeFade implements ReactiveController {
         if (element) {
             for (const name of ["scrollbar-x", "scrollbar-y", "scrollbar-side", "to", "start", "end"])
                 element.style.removeProperty(`--fade-${name}`);
-            element.removeAttribute("data-fading");
+            element.removeAttribute(FADING_ATTRIBUTE);
         }
         this.#element = null;
     }
