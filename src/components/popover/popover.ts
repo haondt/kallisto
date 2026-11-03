@@ -68,7 +68,7 @@ export class KPopover extends KallistoElement {
             right: document.documentElement.clientWidth,
             bottom: document.documentElement.clientHeight,
         };
-        for (let node: Element | null = anchor.parentElement ?? null; node;) {
+        for (let node: Element | null = anchor.parentElement ?? null; node; ) {
             const { overflowX, overflowY } = getComputedStyle(node);
             if (SCROLLING_OVERFLOW.test(overflowX + overflowY)) {
                 const box = node.getBoundingClientRect();

@@ -1,7 +1,7 @@
 import { css } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
 import { INHERIT_TYPOGRAPHY } from "../../core/base/styles.ts";
-import { fade } from "../../core/scroll/edge-fade.ts";
+import { FADING_ATTRIBUTE, fade } from "../../core/scroll/edge-fade.ts";
 
 export const styles = [
     KallistoElement.styles,
@@ -17,26 +17,26 @@ export const styles = [
                 width: 100%;
                 overflow: auto;
             }
-            ${fade(":host([data-fading])")}
+            ${fade(`:host([${FADING_ATTRIBUTE}])`)}
             [part="container"] {
                 flex: 0 0 auto;
                 width: 100%;
                 max-width: var(--content-max-width);
             }
 
-            :host([max-width="s"]) {
+            :host([maxwidth="s"]) {
                 --content-max-width: var(--k-content-width-s);
             }
-            :host([max-width="m"]) {
+            :host([maxwidth="m"]) {
                 --content-max-width: var(--k-content-width-m);
             }
-            :host([max-width="l"]) {
+            :host([maxwidth="l"]) {
                 --content-max-width: var(--k-content-width-l);
             }
-            :host([max-width="xl"]) {
+            :host([maxwidth="xl"]) {
                 --content-max-width: var(--k-content-width-xl);
             }
-            :host([max-width="full"]) {
+            :host([maxwidth="full"]) {
                 --content-max-width: none;
             }
 

@@ -20,7 +20,7 @@ export class KContent extends KallistoElement {
     static override styles = styles;
 
     @property({ reflect: true }) accessor layout: ContentLayout = "top";
-    @property({ attribute: "max-width", reflect: true }) accessor maxWidth: ContentMaxWidth = "m";
+    @property({ reflect: true }) accessor maxWidth: ContentMaxWidth = "m";
     /** Fades the content out at an edge that has more to scroll to. */
     @property({ type: Boolean, reflect: true }) accessor fade = false;
 

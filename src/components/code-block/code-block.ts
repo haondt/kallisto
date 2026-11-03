@@ -28,7 +28,7 @@ export class KCodeBlock extends KallistoElement {
     @property({ reflect: true }) accessor language = "";
     /** The code, instead of the element's content. */
     @property() accessor code: string | null = null;
-    @property({ type: Boolean, reflect: true, attribute: "line-numbers" }) accessor lineNumbers = false;
+    @property({ type: Boolean, reflect: true }) accessor lineNumbers = false;
     @property() accessor controls = "";
 
     @state() accessor wrapped = false;

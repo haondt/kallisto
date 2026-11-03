@@ -16,7 +16,7 @@ export class KSkeletonChip extends KallistoElement {
     @property({ reflect: true }) accessor variant: ChipVariant = "fill";
     @property({ reflect: true }) accessor color: ChipColor = "text";
     /** Width of a blank label before the placeholder, as a CSS length. */
-    @property({ attribute: "label-width" }) accessor labelWidth: string | null = null;
+    @property() accessor labelWidth: string | null = null;
 
     protected override render() {
         return html`<k-chip

@@ -11,8 +11,8 @@ import { type Trigger, validationTriggerMatches } from "./triggers.ts";
 import type { LanguageLocalizedProblem, Problem } from "./validity.ts";
 
 const VALIDATION_SETTINGS = {
-    validateOn: { attribute: "validate-on", fallback: "valid:blur input" },
-    clearValidationOn: { attribute: "clear-validation-on", fallback: "none" },
+    validateOn: { attribute: "validateon", fallback: "valid:blur input" },
+    clearValidationOn: { attribute: "clearvalidationon", fallback: "none" },
 } as const;
 
 /** The control's `error`, and whether a change to it is reported. */

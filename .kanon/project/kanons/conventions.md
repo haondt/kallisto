@@ -7,6 +7,7 @@ kanon:
 
 - Tunables follow the token pattern: a `--k-*` token, read in the component through a local alias
 - Compose components rather than extending them
+- Attribute names are lowercase with no hyphens, native or invented (`readonly`, `validateon`). Leave the property's `attribute` option out and let Lit derive the name. `data-k-*` is the one exception, for markers the library sets itself
 
 # Pulling from other projects
 

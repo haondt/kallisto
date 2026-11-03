@@ -36,14 +36,14 @@ export class KButton extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor disabled = false;
     @property({ type: Boolean, reflect: true }) accessor loading = false;
     /** Space-separated events that turn `loading` on. */
-    @property({ attribute: "show-loading" }) accessor showLoading = "";
+    @property() accessor showLoading = "";
     /** Space-separated events that turn `loading` off. */
-    @property({ attribute: "hide-loading" }) accessor hideLoading = "";
+    @property() accessor hideLoading = "";
     /** Selector for the elements whose loading events count. Defaults to this button. */
-    @property({ attribute: "loading-source" }) accessor loadingSource: string | null = null;
+    @property() accessor loadingSource: string | null = null;
     /** How long a show event waits before the spinner appears, so fast work never shows it: "200ms", "0.2s" or 200.
      * Defaults to --k-loading-delay. */
-    @property({ attribute: "loading-delay" }) accessor loadingDelay: string | null = null;
+    @property() accessor loadingDelay: string | null = null;
 
     // "waiting" is between a show event and the spinner appearing; a hide event in that window cancels it.
     #loadingState: "idle" | "waiting" = "idle";
