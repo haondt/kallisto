@@ -66,7 +66,7 @@ export const styles = [
                 :host(:dir(rtl)) ::slotted([slot="sidebar"]) {
                     translate: -100% 0;
                 }
-                :host([open]) ::slotted([slot="sidebar"]) {
+                :host([sidebaropen]) ::slotted([slot="sidebar"]) {
                     translate: 0 0;
                     visibility: visible;
                     transition: translate 0.2s ease-out, visibility 0s;
