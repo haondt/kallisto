@@ -96,10 +96,10 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
     constructor() {
         super();
         provideValidation(this);
-        forwardTextHints(this, () => this.anchor);
+        forwardTextHints(this, () => this.anchorElement);
     }
 
-    protected get anchor() {
+    protected get anchorElement() {
         return this.renderRoot.querySelector<HTMLElement>("k-text-control");
     }
 

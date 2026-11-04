@@ -1,8 +1,8 @@
 import { ContextProvider } from "@lit/context";
-import { html, nothing } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KStatusEvent, KValidateEvent } from "../../core/events.ts";
+import { type ControlStatus, KStatusEvent, KValidateEvent } from "../../core/events.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
@@ -48,7 +48,7 @@ export class KField extends KallistoElement {
     #reportedProblems = new Map<Control, LanguageLocalizedProblem[]>();
 
     // What the controls last said about their values: the latest one, and the control that said it.
-    #status: { control: Control; text: string } | null = null;
+    #status: { control: Control; content: string | TemplateResult } | null = null;
 
     constructor() {
         super();
@@ -69,7 +69,7 @@ export class KField extends KallistoElement {
     #onStatus = (e: KStatusEvent) => {
         const control = this.#controlOf(e.target);
         if (!control) return;
-        this.#status = { control, text: e.detail.status };
+        this.#status = this.#statusOf(control, e.detail.status);
         this.requestUpdate();
     };
 
@@ -99,7 +99,7 @@ export class KField extends KallistoElement {
     // A control that said something before this was listening: the last one in document order.
     #initializeStatus() {
         const control = this.#controls.findLast((c) => c.status);
-        this.#status = control ? { control, text: control.status } : null;
+        this.#status = control ? this.#statusOf(control, control.status) : null;
     }
 
     // The controls' messages in document order, then the field's own.
@@ -145,16 +145,21 @@ export class KField extends KallistoElement {
         this.#controls[0]?.focus();
     }
 
+    #statusOf(control: Control, status: ControlStatus | null) {
+        if (!status) return null;
+        return { control, content: typeof status === "string" ? status : status.template };
+    }
+
     protected override render() {
         const errorMessages = this.#errorMessages;
-        const status = this.#status?.text ?? "";
+        const status = this.#status?.content;
         return html`<div part="field" class="field">
             ${this.label && !this.seamless ? html`<label part="label" @click=${this.#focus}>${this.label}</label>` : nothing}
             <p part="description" ?hidden=${(!this.description && !this.#slottedDescription) || this.seamless}>
                 <slot name="description" @slotchange=${() => this.requestUpdate()}>${this.description}</slot>
             </p>
             <slot @slotchange=${() => this.#sync()}></slot>
-            <p part="status" ?hidden=${!status || this.seamless}>${status}</p>
+            <div part="status" ?hidden=${!status || this.seamless}>${status}</div>
             <p part="error" role="alert" ?hidden=${!errorMessages.length || this.seamless}>${errorMessages.map((message, i) => html`${i ? html`<br />` : nothing}${message}`)}</p>
         </div>`;
     }

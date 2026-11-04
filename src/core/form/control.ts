@@ -1,7 +1,7 @@
 import type { TemplateResult } from "lit";
 import { property } from "lit/decorators.js";
 import { KallistoElement } from "../base/element.ts";
-import { KStatusEvent, KValidateEvent } from "../events.ts";
+import { type ControlStatus, KStatusEvent, KValidateEvent } from "../events.ts";
 import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
 import type { FormAssociated, ReportsProblems } from "./contracts.ts";
@@ -15,11 +15,17 @@ const VALIDATION_SETTINGS = {
     clearValidationOn: { attribute: "clearvalidationon", fallback: "none" },
 } as const;
 
+// The key of a control with no status.
+const EMPTY_STATUS_KEY = "";
+
 /** The control's `error`, and whether a change to it is reported. */
 interface FormControlError {
     message: string;
     reportChanges: boolean;
 }
+
+/** What a control submits. */
+export type FormValue = File | string | FormData | null;
 
 /**
  * The base of Kallisto's form controls.
@@ -48,18 +54,18 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     #reportedProblems: LanguageLocalizedProblem[] = [];
     #error: FormControlError = { message: "", reportChanges: true };
     // What the control last told its field its status was
-    #reportedStatus = "";
+    #reportedStatus = EMPTY_STATUS_KEY;
 
     /** The element a user focuses, which the validation message points at and which the ARIA attributes go on. */
-    protected abstract get anchor(): HTMLElement | null;
+    protected abstract get anchorElement(): HTMLElement | null;
     /** Everything wrong with the current value, most important first. */
     protected abstract check(): Problem[];
-    protected abstract get formValue(): File | string | FormData | null;
+    protected abstract get formValue(): FormValue;
     protected abstract resetValue(): void;
     protected abstract renderControl(): TemplateResult;
-    /** What the control says about its current value, such as what a cron expression means. Empty if nothing. */
-    protected getStatus(): string {
-        return "";
+    /** What the control says about its current value, such as what a cron expression means. `null` if nothing. */
+    protected getStatus(): ControlStatus | null {
+        return null;
     }
 
     get form() {
@@ -73,9 +79,9 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     get reportedProblems() {
         return [...this.#reportedProblems];
     }
-    /** What the control says about its current value, for the field around it to show. Empty if nothing. */
+    /** What the control says about its current value, for the field around it to show. `null` if nothing. */
     get status() {
-        return this.getStatus();
+        return this.getStatus() || null;
     }
     /** Whether or not the control participates in form validation */
     get willValidate() {
@@ -165,7 +171,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         super.connectedCallback();
         this.#internals.setFormValue(this.formValue);
         // A control that moves into a field tells it again, since the new field hasn't heard it.
-        this.#reportedStatus = "";
+        this.#reportedStatus = EMPTY_STATUS_KEY;
         if (this.hasUpdated) this.#reportStatus();
     }
 
@@ -185,8 +191,9 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     // Tells the field the control's status when it has changed
     #reportStatus() {
         const status = this.status;
-        if (status === this.#reportedStatus) return;
-        this.#reportedStatus = status;
+        const key = typeof status === "string" ? status : (status?.key ?? EMPTY_STATUS_KEY);
+        if (key === this.#reportedStatus) return;
+        this.#reportedStatus = key;
         this.dispatchEvent(new KStatusEvent(status));
     }
 
@@ -224,7 +231,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         if (first === undefined) return this.#internals.setValidity({});
         const flags: ValidityStateFlags = {};
         for (const { flag } of problems) flags[flag] = true;
-        this.#internals.setValidity(flags, first.message, this.anchor ?? undefined);
+        this.#internals.setValidity(flags, first.message, this.anchorElement ?? undefined);
     }
 
     formResetCallback() {

@@ -34,7 +34,6 @@ export const styles = [
             [part="status"] {
                 font-size: var(--k-hint-font-size);
                 color: var(--k-color-text-weak);
-                white-space: pre-line;
             }
             [part="description"] {
                 color: var(--k-color-text);

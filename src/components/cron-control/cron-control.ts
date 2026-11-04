@@ -1,6 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { type CronSchedule, nextRuns, normalizeCron, parseCron } from "../../core/cron.ts";
+import type { ControlStatus } from "../../core/events.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { EditCommitListener } from "../../core/form/edit-commit-listener.ts";
@@ -8,6 +9,7 @@ import { forwardTextHints as forwardTextHintAttributes } from "../../core/form/f
 import { provideValidation } from "../../core/form/validation-context.ts";
 import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
+import "../section/section.ts";
 import "../text-control/text-control.ts";
 import type { KTextControl } from "../text-control/text-control.ts";
 import { styles } from "./cron-control.styles.ts";
@@ -54,10 +56,10 @@ export class KCronControl extends KallistoFormControl implements Htmx4FormElemen
     constructor() {
         super();
         provideValidation(this);
-        forwardTextHintAttributes(this, () => this.anchor);
+        forwardTextHintAttributes(this, () => this.anchorElement);
     }
 
-    protected get anchor() {
+    protected get anchorElement() {
         return this.renderRoot.querySelector<HTMLElement>("k-text-control");
     }
 
@@ -101,20 +103,26 @@ export class KCronControl extends KallistoFormControl implements Htmx4FormElemen
         this.#editCommitListener.commit();
     };
 
-    // What the expression means, then each next run on a line of its own.
-    protected override getStatus() {
+    // What the expression means, then the next runs under a heading.
+    protected override getStatus(): ControlStatus | null {
         const schedule = this.schedule;
-        if (!schedule) return "";
-        const lines = [t(msg("describeCron", { schedule }))];
-        if (this.preview > 0) {
-            const format = new Intl.DateTimeFormat(undefined, {
-                dateStyle: "medium",
-                timeStyle: this.seconds ? "medium" : "short",
-                timeZone: this.timezone || undefined,
-            });
-            lines.push(...this.nextRuns().map((run) => format.format(run)));
-        }
-        return lines.join("\n");
+        if (!schedule) return null;
+        const text = t(msg("describeCron", { schedule }));
+        if (this.preview <= 0) return text;
+        const format = new Intl.DateTimeFormat(undefined, {
+            dateStyle: "medium",
+            timeStyle: this.seconds ? "medium" : "short",
+            timeZone: this.timezone || undefined,
+        });
+        const label = t(msg("nextRuns"));
+        // The field renders this, so its styles can't reach it. The heading and runs take the status's text style.
+        const listStyle =
+            "--section-title: currentColor; --section-font-size: 1em; --section-font-weight: var(--k-text-font-weight); gap: 0";
+        const runs = this.nextRuns().map((run) => format.format(run));
+        return {
+            key: [text, label, ...runs].join("\n"),
+            template: html`${text}<k-section label=${label} indent style=${listStyle}>${runs.map((run) => html`<div>${run}</div>`)}</k-section>`,
+        };
     }
 
     protected renderControl() {

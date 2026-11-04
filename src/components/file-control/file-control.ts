@@ -52,10 +52,10 @@ export class KFileControl extends KallistoFormControl implements Htmx4FileContro
 
     constructor() {
         super();
-        bindAriaToContext(this, () => this.anchor);
+        bindAriaToContext(this, () => this.anchorElement);
     }
 
-    protected get anchor() {
+    protected get anchorElement() {
         return this.renderRoot.querySelector("input");
     }
 
@@ -79,7 +79,7 @@ export class KFileControl extends KallistoFormControl implements Htmx4FileContro
     }
 
     protected resetValue() {
-        const input = this.anchor;
+        const input = this.anchorElement;
         if (input) input.value = "";
         this.file = null;
     }

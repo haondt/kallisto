@@ -91,7 +91,12 @@ export class KMenu extends KallistoElement {
         if (e.key === "Tab") return this.#close(false);
         const items = this.#items;
         const current = items.indexOf(document.activeElement as KMenuItem);
-        const next = { ArrowDown: current + 1, ArrowUp: current < 0 ? items.length - 1 : current - 1, Home: 0, End: items.length - 1 }[e.key];
+        const next = {
+            ArrowDown: current + 1,
+            ArrowUp: current < 0 ? items.length - 1 : current - 1,
+            Home: 0,
+            End: items.length - 1,
+        }[e.key];
         if (next === undefined || !items.length) return;
         e.preventDefault();
         items[(next + items.length) % items.length]!.focus();

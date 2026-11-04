@@ -1,3 +1,5 @@
+import type { TemplateResult } from "lit";
+import type { FormValue } from "./form/control.ts";
 import type { LanguageLocalizedProblem } from "./form/validity.ts";
 // Base for Kallisto's events. They bubble out of shadow roots, and cancelling one stops what the component does next.
 // A subclass fixes its event's name and detail shape, so the dispatching code and the listeners' types can't drift.
@@ -94,12 +96,27 @@ export class KValidateEvent extends KallistoEvent<{
     }
 }
 
+/**
+ * What a control says about its current value: text, or markup. Markup comes with a `key` that changes whenever the
+ * markup would, since two templates can't be compared. Text is its own key.
+ */
+export type ControlStatus = string | { key: string; template: TemplateResult };
+
 // A control's status changed: what it says about its current value, such as what a cron expression means. `status` is
-// empty when it has nothing to say, which clears what the field was showing.
-export class KStatusEvent extends KallistoEvent<{ status: string }> {
+// `null` when it has nothing to say, which clears what the field was showing.
+export class KStatusEvent extends KallistoEvent<{ status: ControlStatus | null }> {
     static readonly type = "k:status";
-    constructor(status: string) {
+    constructor(status: ControlStatus | null) {
         super(KStatusEvent.type, { status });
+    }
+}
+
+// Content inside a `k-custom-control` has a new value for the control to submit. `detail` is the value, and `null` submits
+// nothing. The control handles it and stops it there.
+export class KValueEvent extends KallistoAfterEvent<FormValue> {
+    static readonly type = "k:value";
+    constructor(value: FormValue) {
+        super(KValueEvent.type, value);
     }
 }
 
@@ -114,5 +131,6 @@ declare global {
         [KSearchEvent.type]: KSearchEvent;
         [KValidateEvent.type]: KValidateEvent;
         [KStatusEvent.type]: KStatusEvent;
+        [KValueEvent.type]: KValueEvent;
     }
 }

@@ -27,12 +27,12 @@ export class KCheckboxControl extends KallistoFormControl implements Htmx4Checka
         super();
         bindAriaToContext(
             this,
-            () => this.anchor,
+            () => this.anchorElement,
             () => !this.label,
         );
     }
 
-    protected get anchor() {
+    protected get anchorElement() {
         return this.renderRoot.querySelector("input");
     }
 

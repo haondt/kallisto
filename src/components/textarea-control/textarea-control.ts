@@ -29,12 +29,12 @@ export class KTextareaControl extends KallistoFormControl implements Htmx4FormEl
 
     constructor() {
         super();
-        bindAriaToContext(this, () => this.anchor);
-        forwardTextHints(this, () => this.anchor);
+        bindAriaToContext(this, () => this.anchorElement);
+        forwardTextHints(this, () => this.anchorElement);
         bindSeamlessToContext(this, () => this.states);
     }
 
-    protected get anchor() {
+    protected get anchorElement() {
         return this.renderRoot.querySelector("textarea");
     }
 
@@ -53,7 +53,7 @@ export class KTextareaControl extends KallistoFormControl implements Htmx4FormEl
 
     /** Selects the text. */
     select() {
-        this.anchor?.select();
+        this.anchorElement?.select();
     }
 
     protected override firstUpdated(changed: Map<PropertyKey, unknown>) {

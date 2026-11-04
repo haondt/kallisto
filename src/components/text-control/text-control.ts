@@ -32,12 +32,12 @@ export class KTextControl extends KallistoFormControl implements Htmx4FormElemen
 
     constructor() {
         super();
-        bindAriaToContext(this, () => this.anchor);
-        forwardTextHints(this, () => this.anchor);
+        bindAriaToContext(this, () => this.anchorElement);
+        forwardTextHints(this, () => this.anchorElement);
         bindSeamlessToContext(this, () => this.states);
     }
 
-    protected get anchor() {
+    protected get anchorElement() {
         return this.renderRoot.querySelector("input");
     }
 
@@ -54,7 +54,7 @@ export class KTextControl extends KallistoFormControl implements Htmx4FormElemen
     }
 
     select() {
-        this.anchor?.select();
+        this.anchorElement?.select();
     }
 
     protected override firstUpdated(changed: Map<PropertyKey, unknown>) {
