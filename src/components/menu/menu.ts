@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KAfterSelectEvent, KBeforeSelectEvent, type SelectState } from "../../core/events.ts";
+import { KAfterSelectEvent, KBeforeSelectEvent, type SelectState } from "../../core/events/common.ts";
 import { DismissOnOutsidePress } from "../../core/outside-press.ts";
 import type { Align, Placement } from "../../core/placement.ts";
 import "../frame/frame.ts";

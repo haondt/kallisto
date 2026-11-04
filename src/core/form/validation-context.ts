@@ -1,5 +1,5 @@
 import { ContextProvider, createContext } from "@lit/context";
-import { KValidateEvent } from "../events.ts";
+import { KValidateEvent } from "../events/common.ts";
 import type { KallistoFormControl } from "./control.ts";
 
 /** Whether the control that surrounds a native element, which does the validating, has something to report. */

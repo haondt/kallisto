@@ -1,6 +1,6 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { KValueEvent } from "../../core/events.ts";
+import { KValueEvent } from "../../core/events/common.ts";
 import { bindAriaToContext } from "../../core/form/bind.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { type FormValue, KallistoFormControl } from "../../core/form/control.ts";

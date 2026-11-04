@@ -2,7 +2,7 @@ import { ContextProvider } from "@lit/context";
 import { html, nothing, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { type ControlStatus, KStatusEvent, KValidateEvent } from "../../core/events.ts";
+import { type ControlStatus, KStatusEvent, KValidateEvent } from "../../core/events/common.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";

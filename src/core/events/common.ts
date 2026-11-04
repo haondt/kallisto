@@ -1,20 +1,7 @@
 import type { TemplateResult } from "lit";
-import type { FormValue } from "./form/control.ts";
-import type { LanguageLocalizedProblem } from "./form/validity.ts";
-// Base for Kallisto's events. They bubble out of shadow roots, and cancelling one stops what the component does next.
-// A subclass fixes its event's name and detail shape, so the dispatching code and the listeners' types can't drift.
-export class KallistoEvent<Detail> extends CustomEvent<Detail> {
-    constructor(type: string, detail: Detail) {
-        super(type, { detail, bubbles: true, composed: true, cancelable: true });
-    }
-}
-
-// Base for the events that follow a change a component has made. They bubble out of shadow roots, and can't be cancelled.
-export class KallistoAfterEvent<Detail> extends CustomEvent<Detail> {
-    constructor(type: string, detail: Detail) {
-        super(type, { detail, bubbles: true, composed: true });
-    }
-}
+import type { FormValue } from "../form/control.ts";
+import type { LanguageLocalizedProblem } from "../form/validity.ts";
+import { KallistoAfterEvent, KallistoEvent } from "./base.ts";
 
 // A collapsible thing is about to open or close. `collapsed` is the state it is about to have.
 export class KBeforeToggleEvent extends KallistoEvent<{ collapsed: boolean }> {
@@ -73,6 +60,31 @@ export class KAfterDeleteEvent<Item extends HTMLElement = HTMLElement> extends K
     }
 }
 
+export const SORT_DIRECTIONS = ["ascending", "descending"] as const;
+export type SortDirection = (typeof SORT_DIRECTIONS)[number];
+
+// A sortable header is about to change its sort. `direction` is the state it is about to have, `null` for unsorted.
+export class KBeforeSortEvent<Item extends HTMLElement = HTMLElement> extends KallistoEvent<{
+    item: Item;
+    direction: SortDirection | null;
+}> {
+    static readonly type = "k:before:sort";
+    constructor(item: Item, direction: SortDirection | null) {
+        super(KBeforeSortEvent.type, { item, direction });
+    }
+}
+
+// A sortable header changed its sort. `direction` is its new state, `null` for unsorted.
+export class KAfterSortEvent<Item extends HTMLElement = HTMLElement> extends KallistoAfterEvent<{
+    item: Item;
+    direction: SortDirection | null;
+}> {
+    static readonly type = "k:after:sort";
+    constructor(item: Item, direction: SortDirection | null) {
+        super(KAfterSortEvent.type, { item, direction });
+    }
+}
+
 // The user typed in a searchable thing, or opened it. `query` is what is typed, so the page can supply matching options.
 export class KSearchEvent extends KallistoEvent<{ query: string }> {
     static readonly type = "k:search";
@@ -128,6 +140,8 @@ declare global {
         [KAfterToggleEvent.type]: KAfterToggleEvent;
         [KBeforeDeleteEvent.type]: KBeforeDeleteEvent;
         [KAfterDeleteEvent.type]: KAfterDeleteEvent;
+        [KBeforeSortEvent.type]: KBeforeSortEvent;
+        [KAfterSortEvent.type]: KAfterSortEvent;
         [KSearchEvent.type]: KSearchEvent;
         [KValidateEvent.type]: KValidateEvent;
         [KStatusEvent.type]: KStatusEvent;

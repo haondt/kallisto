@@ -1,7 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KBeforeSelectEvent } from "../../core/events.ts";
+import { KPageCloseSidebarEvent } from "../../core/events/page.ts";
 import { MediaQuery } from "../../core/responsive/media-query.ts";
 import "../frame/frame.ts";
 import "../icon-button/icon-button.ts";
@@ -12,11 +12,12 @@ import { styles } from "./page.styles.ts";
  * footer. The main column is main-header, the main area, and main-footer. Fills its parent's height, so
  * give the parent one. Every region but the main area only shows when slotted.
  * On mobile a slotted sidebar becomes a drawer on the inline end, opened by a menu button at the end of the header.
+ * The drawer closes on Escape, on a click on the scrim, and on a `k:page:closesidebar` event from inside the page.
  *
  * @slot banner - full-width strip above everything
  * @slot header - top bar, with a bottom border
  * @slot subheader - full-width strip under the header
- * @slot sidebar - left column, typically a `<k-sidebar>`
+ * @slot sidebar - left column, usually a navigation menu such as `<k-sidebar>`
  * @slot main-header - above the main area
  * @slot - the main area; put a `<k-content>` in it to scroll
  * @slot main-footer - below the main area
@@ -36,8 +37,8 @@ export class KPage extends KallistoElement {
         this.addEventListener("keydown", (e: KeyboardEvent) => {
             if (e.key === "Escape" && this.sidebaropen) this.sidebaropen = false;
         });
-        this.addEventListener(KBeforeSelectEvent.type, (e: Event) => {
-            if (this.sidebaropen && this.getSlotted("sidebar")?.contains(e.target as Node)) this.sidebaropen = false;
+        this.addEventListener(KPageCloseSidebarEvent.type, () => {
+            this.sidebaropen = false;
         });
     }
 
@@ -50,14 +51,7 @@ export class KPage extends KallistoElement {
     }
 
     protected override updated(changed: Map<PropertyKey, unknown>) {
-        if (!changed.has("sidebaropen")) return;
-        if (this.sidebaropen) {
-            const sidebar = this.getSlotted("sidebar");
-            (
-                sidebar?.querySelector<HTMLElement>("k-sidebar-item[active]") ??
-                sidebar?.querySelector<HTMLElement>("k-sidebar-item")
-            )?.focus();
-        } else if (changed.get("sidebaropen")) {
+        if (changed.has("sidebaropen") && !this.sidebaropen && changed.get("sidebaropen")) {
             this.renderRoot.querySelector<HTMLElement>(".menu")?.focus();
         }
     }
@@ -67,6 +61,7 @@ export class KPage extends KallistoElement {
         const renderSlot = (name: string) => html`<slot name=${name} @slotchange=${requestUpdate}></slot>`;
         const useSidebarDrawer = this.#shouldUseSidebarDrawer;
         const showSidebarDrawer = useSidebarDrawer && this.sidebaropen;
+        const hideSidebarDrawer = useSidebarDrawer && !this.sidebaropen;
         return html`
             <div part="banner" ?hidden=${!this.hasSlotted("banner")} ?inert=${showSidebarDrawer}>${renderSlot("banner")}</div>
             <header part="header" ?hidden=${!this.hasSlotted("header") && !useSidebarDrawer}>
@@ -83,7 +78,7 @@ export class KPage extends KallistoElement {
             </header>
             <div part="subheader" ?hidden=${!this.hasSlotted("subheader")} ?inert=${showSidebarDrawer}>${renderSlot("subheader")}</div>
             <k-frame class="middle" flex="row">
-                ${renderSlot("sidebar")}
+                <slot name="sidebar" ?inert=${hideSidebarDrawer} @slotchange=${requestUpdate}></slot>
                 <div class="scrim" part="scrim" ?hidden=${!showSidebarDrawer} @click=${() => (this.sidebaropen = false)}></div>
                 <k-frame class="column" flex="column" ?inert=${showSidebarDrawer}>
                     <div part="main-header" ?hidden=${!this.hasSlotted("main-header")}>${renderSlot("main-header")}</div>

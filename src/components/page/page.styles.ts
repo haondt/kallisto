@@ -58,18 +58,15 @@ export const styles = [
                     max-width: 85%;
                     background: var(--k-color-background);
                     border-inline-end: 0;
-                    border-inline-start: var(--k-sidebar-border-width) solid var(--k-color-border);
+                    border-inline-start: var(--k-border-width) solid var(--k-color-border);
                     translate: 100% 0;
-                    visibility: hidden;
-                    transition: translate 0.2s ease-out, visibility 0s 0.2s;
+                    transition: translate 0.2s ease-out;
                 }
                 :host(:dir(rtl)) ::slotted([slot="sidebar"]) {
                     translate: -100% 0;
                 }
                 :host([sidebaropen]) ::slotted([slot="sidebar"]) {
                     translate: 0 0;
-                    visibility: visible;
-                    transition: translate 0.2s ease-out, visibility 0s;
                 }
             }
             @media (prefers-reduced-motion: reduce) {

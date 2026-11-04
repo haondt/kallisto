@@ -1,7 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KAfterDeleteEvent, KBeforeDeleteEvent } from "../../core/events.ts";
+import { KAfterDeleteEvent, KBeforeDeleteEvent } from "../../core/events/common.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";

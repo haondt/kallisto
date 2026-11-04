@@ -20,3 +20,7 @@ kanon:
 # Comments
 
 - Document a member above the member, not in its type's header comment. The header says what the type is for and what its members can't express
+
+# Modules
+
+- Import from the file that defines a thing. Outside `src/index.ts` and the `index.ts` of each component folder, which are the package's entry points, don't write an `index.ts` that re-exports a folder

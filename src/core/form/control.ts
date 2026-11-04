@@ -1,7 +1,7 @@
 import type { TemplateResult } from "lit";
 import { property } from "lit/decorators.js";
 import { KallistoElement } from "../base/element.ts";
-import { type ControlStatus, KStatusEvent, KValidateEvent } from "../events.ts";
+import { type ControlStatus, KStatusEvent, KValidateEvent } from "../events/common.ts";
 import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
 import type { FormAssociated, ReportsProblems } from "./contracts.ts";

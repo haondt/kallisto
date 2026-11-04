@@ -1,7 +1,7 @@
 import { ContextConsumer } from "@lit/context";
 import type { ReactiveControllerHost } from "lit";
 import "../context.ts";
-import { KValidateEvent } from "../events.ts";
+import { KValidateEvent } from "../events/common.ts";
 import type { KallistoFormControl } from "./control.ts";
 import { CONTROL_CONTEXT } from "./control-context.ts";
 import { CONTROL_STATES } from "./control-states.ts";
