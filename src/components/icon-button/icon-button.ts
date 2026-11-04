@@ -16,14 +16,14 @@ export class KIconButton extends KallistoElement {
 
     /** The name of a `k-icon`. */
     @property() accessor icon = "";
-    /** The button's accessible name. There is no visible text, so set it. */
+    /** The button's accessible name. There is no visible text, so it defaults to the icon's name. */
     @property() accessor label = "";
     @property() accessor color: ButtonColor = "text-weak";
     @property() accessor variant: ButtonVariant = "ghost";
 
     protected override render() {
         return html`<k-button variant="${this.variant}" color=${this.color}>
-            <k-icon name=${this.icon} label=${this.label}></k-icon>
+            <k-icon name=${this.icon} label=${this.label || this.icon}></k-icon>
         </k-button>`;
     }
 }
