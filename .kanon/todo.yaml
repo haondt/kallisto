@@ -10,7 +10,7 @@ sections:
       that don't fit into one.
 
       - Tabs are light DOM, so hide the overflowing ones with an internal `collapsed` property on `k-tab` and list proxy
-        items in the menu, which forward their clicks to the real tab (keeping `k:select`, `multi` and links working).
+        items in the menu, which forward their clicks to the real tab (keeping `k:before:select`, `multi` and links working).
       - Measure with a `ResizeObserver`, `slotchange` and content changes, in one frame, to avoid flicker.
       - Tabs in the `end` slot never collapse.
       - Open: highlight the More button when the active tab is hidden, or promote the active tab into the row? Menu items as a

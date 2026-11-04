@@ -2,6 +2,7 @@ import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { parseDuration } from "../../core/humanize.ts";
+import { EventListeners } from "../../core/listeners.ts";
 import "../icon/icon.ts";
 import { styles } from "./button.styles.ts";
 
@@ -47,7 +48,7 @@ export class KButton extends KallistoElement {
 
     // "waiting" is between a show event and the spinner appearing; a hide event in that window cancels it.
     #loadingState: "idle" | "waiting" = "idle";
-    #listeners: AbortController | null = null;
+    #listeners = new EventListeners(this);
 
     get form(): HTMLFormElement | null {
         if (this.formId === null) return this.closest("form");
@@ -60,27 +61,19 @@ export class KButton extends KallistoElement {
         this.#listen();
     }
 
-    override disconnectedCallback() {
-        super.disconnectedCallback();
-        this.#listeners?.abort();
-        this.#listeners = null;
-    }
-
     protected override updated(changed: Map<PropertyKey, unknown>) {
         const rebind = changed.has("showLoading") || changed.has("hideLoading") || changed.has("loadingSource");
         if (rebind && this.isConnected) this.#listen();
     }
 
     #listen() {
-        this.#listeners?.abort();
-        this.#listeners = new AbortController();
-        const { signal } = this.#listeners;
+        this.#listeners.clear();
         // A source selector means listening on the document, so those events must bubble.
         const target = this.loadingSource === null ? this : document;
         for (const name of this.showLoading.split(/\s+/).filter(Boolean))
-            target.addEventListener(name, this.#onShow, { signal });
+            this.#listeners.add(target, name, this.#onShow);
         for (const name of this.hideLoading.split(/\s+/).filter(Boolean))
-            target.addEventListener(name, this.#onHide, { signal });
+            this.#listeners.add(target, name, this.#onHide);
     }
 
     #isFromSource(event: Event) {

@@ -9,6 +9,11 @@ kanon:
 - Compose components rather than extending them
 - Attribute names are lowercase with no hyphens, native or invented (`readonly`, `validateon`). Leave the property's `attribute` option out and let Lit derive the name. `data-k-*` is the one exception, for markers the library sets itself
 
+## Attributes vs tokens
+- When it comes to styling, attribute selects which token to use, from a fixed set of values (enumerations, bools, etc)
+- The attribute selections is reflected by a token (`maxwidth="m"` -> `max-width: --max-width-m;`).
+- Themes/user styling can override the tokens and the attributes remain functional.
+
 # Pulling from other projects
 
 - When told to match Hermes, Odyssey or Bulma, match the idea and the feature coverage, not the implementation

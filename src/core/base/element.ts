@@ -6,13 +6,22 @@ export class KallistoElement extends LitElement {
     static override styles: CSSResultGroup = baseStyles;
 
     /** If true, the element will fire cancelable `k:` events, but it wont manipulate its own DOM. Those changes are left to the consumer. */
-    @property({ type: Boolean, reflect: true }) accessor controlled = false;
-    /** `controlled` for this element and its descendants. */
-    @property({ type: Boolean, reflect: true, attribute: "controlled:inherited" }) accessor controlledInherited = false;
+    @property({ type: Boolean, reflect: true }) accessor passive = false;
+    /** `passive` for this element and its descendants. */
+    @property({ type: Boolean, reflect: true, attribute: "passive:inherited" }) accessor passiveInherited = false;
+
+    /** The direct child that fills the named slot, or null. A nested element's slotted child doesn't count. */
+    protected getSlotted<T extends Element = Element>(name: string): T | null {
+        return this.querySelector<T>(`:scope > [slot="${name}"]`);
+    }
+
+    protected hasSlotted(name: string) {
+        return this.getSlotted(name) !== null;
+    }
 
     /** Fires a cancelable event, and returns true if the component should perform the associated self-manipulation */
     protected shouldProceed(event: Event) {
         const proceed = this.dispatchEvent(event);
-        return proceed && !this.controlled && !this.closest("[controlled\\:inherited]");
+        return proceed && !this.passive && !this.closest("[passive\\:inherited]");
     }
 }

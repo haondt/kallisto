@@ -28,6 +28,10 @@ export const styles = [
                 gap: var(--k-line-spacing);
                 padding: var(--k-line-spacing);
             }
+            :host([spacing="control"]) {
+                gap: var(--k-line-spacing);
+                padding-inline: var(--k-control-padding-x);
+            }
             :host([spacing="card"]) {
                 gap: var(--k-card-spacing);
                 padding: var(--k-card-spacing);
@@ -93,8 +97,11 @@ export const styles = [
                 border: 0;
                 --frame-radius: 0;
             }
-            :host(:is([border="card"], [border="panel"])) {
+            :host(:is([border="control"], [border="card"], [border="panel"])) {
                 border: var(--k-border-width) solid var(--frame-border-color, var(--k-color-border));
+            }
+            :host([border="control"]) {
+                --frame-radius: var(--k-border-radius);
             }
             :host([border="card"]) {
                 --frame-radius: var(--k-card-border-radius);
@@ -120,6 +127,9 @@ export const styles = [
                 gap: 0;
             }
             :host([gap="line"]) {
+                gap: var(--k-line-spacing);
+            }
+            :host([gap="control"]) {
                 gap: var(--k-line-spacing);
             }
             :host([gap="card"]) {
@@ -152,6 +162,9 @@ export const styles = [
             }
             :host([padding="line"]) {
                 padding: var(--k-line-spacing);
+            }
+            :host([padding="control"]) {
+                padding-inline: var(--k-control-padding-x);
             }
             :host([padding="card"]) {
                 padding: var(--k-card-spacing);

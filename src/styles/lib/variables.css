@@ -147,6 +147,7 @@
 
     --k-tooltip-delay: 0.4s;
     --k-menu-min-width: 12rem;
+    --k-menu-item-height: var(--k-control-height);
     --k-scrim-color: rgb(0 0 0 / 0.5);
     --k-drawer-z-index: 100;
 
@@ -191,7 +192,6 @@
     --k-sidebar-group-spacing: var(--k-panel-spacing);
 
     --k-popover-offset: var(--k-line-spacing);
-    --k-popover-padding: var(--k-line-spacing);
 
     --k-select-list-max-height: 16rem;
 

@@ -1,6 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { EventListeners } from "../../core/listeners.ts";
 import { type Align, type Placement, place } from "../../core/placement.ts";
 import { styles } from "./popover.styles.ts";
 
@@ -12,7 +13,7 @@ const SCROLLING_OVERFLOW = /auto|scroll/;
  * is scrolled out of it. `k-tooltip` and `k-menu` are built on it.
  *
  * @slot - the content
- * @csspart surface - the floating box
+ * @csspart surface - the floating surface
  */
 @customElement("k-popover")
 export class KPopover extends KallistoElement {
@@ -23,10 +24,13 @@ export class KPopover extends KallistoElement {
     @property({ reflect: true }) accessor placement: Placement = "bottom";
     /** The anchor's edge it lines up with. */
     @property({ reflect: true }) accessor align: Align = "start";
+    /** Turns off the soft fade around the surface. */
+    @property({ type: Boolean, reflect: true }) accessor nofade = false;
     /** The element it sits next to. Set it in script, or it uses the element it is inside. */
     @property({ attribute: false }) accessor anchor: Element | null = null;
 
-    #listening: AbortController | null = null;
+    #shown = false;
+    #whileOpen = new EventListeners(this);
 
     get #surface() {
         return this.renderRoot.querySelector<HTMLElement>(".surface")!;
@@ -43,21 +47,20 @@ export class KPopover extends KallistoElement {
     }
 
     #show() {
-        if (!this.#listening) {
+        if (!this.#shown) {
             this.#surface.showPopover();
-            this.#listening = new AbortController();
-            const { signal } = this.#listening;
-            window.addEventListener("resize", this.#positionSurface, { signal });
-            window.addEventListener("scroll", this.#positionSurface, { capture: true, passive: true, signal });
+            this.#shown = true;
+            this.#whileOpen.add(window, "resize", this.#positionSurface);
+            this.#whileOpen.add(window, "scroll", this.#positionSurface, { capture: true, passive: true });
         }
         this.#positionSurface();
     }
 
     #hide() {
-        if (!this.#listening) return;
+        if (!this.#shown) return;
         this.#surface.hidePopover();
-        this.#listening.abort();
-        this.#listening = null;
+        this.#shown = false;
+        this.#whileOpen.clear();
     }
 
     // The window, narrowed to the anchor's nearest scrolling ancestor, which may be across a shadow root.
@@ -98,7 +101,7 @@ export class KPopover extends KallistoElement {
                 align: this.align,
                 rtl: getComputedStyle(anchor).direction === "rtl",
                 offset: Number.parseFloat(style.scrollMarginTop) || 0,
-                reach: Number.parseFloat(style.scrollMarginBottom) || 0,
+                reach: this.nofade ? 0 : Number.parseFloat(style.scrollMarginBottom) || 0,
             },
         );
         surface.style.left = `${spot.left}px`;

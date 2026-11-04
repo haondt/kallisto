@@ -1,4 +1,5 @@
 import { css, type ReactiveController, type ReactiveControllerHost, unsafeCSS } from "lit";
+import { EventListeners } from "../listeners.ts";
 
 /** The attribute `EdgeFade` sets on the scroller while either edge fades. */
 export const FADING_ATTRIBUTE = "data-k-fading";
@@ -44,7 +45,7 @@ export class EdgeFade implements ReactiveController {
     #axis: FadeAxis;
     #enabled: () => boolean;
     #element: HTMLElement | null = null;
-    #listeners: AbortController | null = null;
+    #listeners: EventListeners;
     #resize = new ResizeObserver(() => this.update());
 
     constructor(
@@ -54,6 +55,7 @@ export class EdgeFade implements ReactiveController {
         enabled: () => boolean = () => true,
     ) {
         this.#host = host;
+        this.#listeners = new EventListeners(host);
         this.#scroller = scroller;
         this.#axis = axis;
         this.#enabled = enabled;
@@ -66,10 +68,9 @@ export class EdgeFade implements ReactiveController {
             this.#detach();
             this.#element = element;
             if (element) {
-                this.#listeners = new AbortController();
-                const options = { passive: true, signal: this.#listeners.signal };
-                element.addEventListener("scroll", () => this.update(), options);
-                this.#host.shadowRoot?.addEventListener("slotchange", () => this.#observe(), options);
+                this.#listeners.add(element, "scroll", () => this.update(), { passive: true });
+                const root = this.#host.shadowRoot;
+                if (root) this.#listeners.add(root, "slotchange", () => this.#observe(), { passive: true });
             }
         }
         this.#observe();
@@ -126,8 +127,7 @@ export class EdgeFade implements ReactiveController {
     }
 
     #detach() {
-        this.#listeners?.abort();
-        this.#listeners = null;
+        this.#listeners.clear();
         this.#resize.disconnect();
         const element = this.#element;
         if (element) {

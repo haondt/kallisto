@@ -119,7 +119,7 @@ export class KField extends KallistoElement {
     }
 
     get #slottedDescription() {
-        return this.querySelector(':scope > [slot="description"]');
+        return this.getSlotted("description");
     }
 
     protected override willUpdate(changed: Map<PropertyKey, unknown>) {

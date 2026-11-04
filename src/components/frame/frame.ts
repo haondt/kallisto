@@ -3,7 +3,19 @@ import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./frame.styles.ts";
 
-export const FRAME_SPACINGS = ["none", "line", "card", "panel", "article", "s", "m", "l", "xl", "2xl"] as const;
+export const FRAME_SPACINGS = [
+    "none",
+    "line",
+    "control",
+    "card",
+    "panel",
+    "article",
+    "s",
+    "m",
+    "l",
+    "xl",
+    "2xl",
+] as const;
 export type FrameSpacing = (typeof FRAME_SPACINGS)[number];
 export const FRAME_TEMPLATES = ["panel", "card", "button-container", "chip-container"] as const;
 export type FrameTemplate = (typeof FRAME_TEMPLATES)[number];
@@ -15,7 +27,7 @@ export const FRAME_JUSTIFIES = ["start", "end", "center", "space-between", "spac
 export type FrameJustify = (typeof FRAME_JUSTIFIES)[number];
 export const FRAME_ALIGNS = ["start", "end", "center", "stretch"] as const;
 export type FrameAlign = (typeof FRAME_ALIGNS)[number];
-export const FRAME_BORDERS = ["none", "card", "panel"] as const;
+export const FRAME_BORDERS = ["none", "control", "card", "panel"] as const;
 export type FrameBorder = (typeof FRAME_BORDERS)[number];
 export const FRAME_RADII = ["none", "default", "card", "panel"] as const;
 export type FrameRadius = (typeof FRAME_RADII)[number];

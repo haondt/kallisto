@@ -16,6 +16,7 @@ export * from "./components/hr/index.ts";
 export * from "./components/icon/index.ts";
 export * from "./components/icon-button/index.ts";
 export * from "./components/menu/index.ts";
+export * from "./components/menu-hr/index.ts";
 export * from "./components/menu-item/index.ts";
 export * from "./components/native-control/index.ts";
 export * from "./components/number-control/index.ts";

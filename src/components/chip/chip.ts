@@ -1,7 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KDeleteEvent } from "../../core/events.ts";
+import { KAfterDeleteEvent, KBeforeDeleteEvent } from "../../core/events.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
@@ -26,7 +26,8 @@ export type ChipColor = (typeof CHIP_COLORS)[number];
  * With a `name`, its `value` is submitted with the enclosing form.
  *
  * @slot - the text
- * @fires k:delete - before a delete-button click removes the chip; cancelable
+ * @fires k:before:delete - before a delete-button click removes the chip; cancelable
+ * @fires k:after:delete - after the chip was removed, on the element it was in
  */
 @customElement("k-chip")
 export class KChip extends KallistoElement implements Htmx4FormElement {
@@ -57,7 +58,10 @@ export class KChip extends KallistoElement implements Htmx4FormElement {
     }
 
     #onDelete() {
-        if (this.shouldProceed(new KDeleteEvent(this))) this.remove();
+        if (!this.shouldProceed(new KBeforeDeleteEvent(this))) return;
+        const parent = this.parentNode;
+        this.remove();
+        parent?.dispatchEvent(new KAfterDeleteEvent(this));
     }
 
     protected override render() {

@@ -7,30 +7,67 @@ export class KallistoEvent<Detail> extends CustomEvent<Detail> {
     }
 }
 
-// A collapsible thing is about to open or close. `collapsed` is the state it is about to have.
-export class KToggleEvent extends KallistoEvent<{ collapsed: boolean }> {
-    static readonly type = "k:toggle";
-    constructor(collapsed: boolean) {
-        super(KToggleEvent.type, { collapsed });
+// Base for the events that follow a change a component has made. They bubble out of shadow roots, and can't be cancelled.
+export class KallistoAfterEvent<Detail> extends CustomEvent<Detail> {
+    constructor(type: string, detail: Detail) {
+        super(type, { detail, bubbles: true, composed: true });
     }
 }
 
-// Something in a list (a sidebar item, a tab) was picked. `active` is the state it is about to have.
-export class KSelectEvent<Item extends HTMLElement = HTMLElement> extends KallistoEvent<{
+// A collapsible thing is about to open or close. `collapsed` is the state it is about to have.
+export class KBeforeToggleEvent extends KallistoEvent<{ collapsed: boolean }> {
+    static readonly type = "k:before:toggle";
+    constructor(collapsed: boolean) {
+        super(KBeforeToggleEvent.type, { collapsed });
+    }
+}
+
+// A collapsible thing opened or closed. `collapsed` is its new state.
+export class KAfterToggleEvent extends KallistoAfterEvent<{ collapsed: boolean }> {
+    static readonly type = "k:after:toggle";
+    constructor(collapsed: boolean) {
+        super(KAfterToggleEvent.type, { collapsed });
+    }
+}
+
+export type SelectState = "active" | "inactive";
+
+// Something in a list (a sidebar item, a tab, a menu item) was picked. `desiredState` is the state it is about to have.
+export class KBeforeSelectEvent<Item extends HTMLElement = HTMLElement> extends KallistoEvent<{
     item: Item;
-    active: boolean;
+    desiredState: SelectState;
 }> {
-    static readonly type = "k:select";
-    constructor(item: Item, active: boolean) {
-        super(KSelectEvent.type, { item, active });
+    static readonly type = "k:before:select";
+    constructor(item: Item, desiredState: SelectState) {
+        super(KBeforeSelectEvent.type, { item, desiredState });
+    }
+}
+
+// Something in a list was picked, and now has `state`.
+export class KAfterSelectEvent<Item extends HTMLElement = HTMLElement> extends KallistoAfterEvent<{
+    item: Item;
+    state: SelectState;
+}> {
+    static readonly type = "k:after:select";
+    constructor(item: Item, state: SelectState) {
+        super(KAfterSelectEvent.type, { item, state });
     }
 }
 
 // Something is about to remove itself (a chip). Cancel it to keep it.
-export class KDeleteEvent<Item extends HTMLElement = HTMLElement> extends KallistoEvent<{ item: Item }> {
-    static readonly type = "k:delete";
+export class KBeforeDeleteEvent<Item extends HTMLElement = HTMLElement> extends KallistoEvent<{ item: Item }> {
+    static readonly type = "k:before:delete";
     constructor(item: Item) {
-        super(KDeleteEvent.type, { item });
+        super(KBeforeDeleteEvent.type, { item });
+    }
+}
+
+// Something removed itself (a chip). It has left the document, so this fires on the element it was in, with the removed
+// element as `item`.
+export class KAfterDeleteEvent<Item extends HTMLElement = HTMLElement> extends KallistoAfterEvent<{ item: Item }> {
+    static readonly type = "k:after:delete";
+    constructor(item: Item) {
+        super(KAfterDeleteEvent.type, { item });
     }
 }
 
@@ -68,9 +105,12 @@ export class KStatusEvent extends KallistoEvent<{ status: string }> {
 
 declare global {
     interface HTMLElementEventMap {
-        [KSelectEvent.type]: KSelectEvent;
-        [KToggleEvent.type]: KToggleEvent;
-        [KDeleteEvent.type]: KDeleteEvent;
+        [KBeforeSelectEvent.type]: KBeforeSelectEvent;
+        [KAfterSelectEvent.type]: KAfterSelectEvent;
+        [KBeforeToggleEvent.type]: KBeforeToggleEvent;
+        [KAfterToggleEvent.type]: KAfterToggleEvent;
+        [KBeforeDeleteEvent.type]: KBeforeDeleteEvent;
+        [KAfterDeleteEvent.type]: KAfterDeleteEvent;
         [KSearchEvent.type]: KSearchEvent;
         [KValidateEvent.type]: KValidateEvent;
         [KStatusEvent.type]: KStatusEvent;
