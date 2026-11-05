@@ -1,0 +1,84 @@
+import { css } from "lit";
+import { formStyles } from "../../core/form/styles.ts";
+
+export const styles = [
+    formStyles,
+    css`
+        @layer k-component {
+            :host {
+                --select-list-max-height: var(--k-select-list-max-height);
+                --select-disabled-opacity: var(--k-disabled-opacity);
+            }
+            .anchor {
+                position: relative;
+            }
+            .trigger {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--k-line-spacing);
+                width: 100%;
+                height: var(--k-control-height);
+                padding: 0 var(--k-control-padding-x);
+                font: inherit;
+                text-align: start;
+                cursor: pointer;
+            }
+            :host([disabled]) .trigger {
+                cursor: default;
+            }
+            .value {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .value.empty {
+                color: var(--k-color-text-weak);
+            }
+            .trigger k-icon {
+                flex: none;
+            }
+            .panel {
+                overflow: hidden;
+            }
+            .list {
+                display: flex;
+                flex-direction: column;
+                max-height: var(--select-list-max-height);
+                overflow-y: auto;
+            }
+            .search {
+                margin: var(--k-line-spacing);
+            }
+            .option {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--k-line-spacing);
+                height: var(--k-menu-item-height);
+                padding: 0 var(--k-control-padding-x);
+                cursor: pointer;
+            }
+            .option.active {
+                background: var(--k-color-background-strong);
+            }
+            .option[aria-selected="true"] {
+                color: var(--k-color-accent);
+            }
+            .option[aria-disabled="true"] {
+                opacity: var(--select-disabled-opacity);
+                cursor: default;
+            }
+            .option k-icon {
+                visibility: hidden;
+            }
+            .option[aria-selected="true"] k-icon {
+                visibility: visible;
+            }
+            .none {
+                padding: var(--k-line-spacing) var(--k-control-padding-x);
+                color: var(--k-color-text-weak);
+            }
+        }
+    `,
+];
