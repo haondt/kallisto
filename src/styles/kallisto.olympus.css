@@ -1,0 +1,43 @@
+:root {
+    color-scheme: light;
+
+    /* The sky over the mountain, gold, and the purple of kings. */
+    --k-color-primary: #2d6aa3;
+    --k-color-accent: #8c680d;
+    --k-color-secret: #74448f;
+
+    /* Marble. */
+    --k-color-background-strong: #f1ede4;
+    --k-color-background: #fbf9f4;
+
+    --k-color-text-strong: #1c2430;
+    --k-color-text: #3b4656;
+    --k-color-text-weak: #647085;
+
+    --k-color-border-strong: #a39b8c;
+    --k-color-border: #d9d2c4;
+    --k-color-border-weak: #ebe6da;
+
+    --k-color-danger: #b04430;
+    --k-color-success: #3a7a47;
+    --k-color-warning: #a1630d;
+
+    --k-color-chip-background: #ece6d8;
+
+    /* syntax highlighting, in k-code */
+    --k-color-syntax-comment: #7f8896;
+    --k-color-syntax-keyword: #2d6aa3;
+    --k-color-syntax-name: #3b4656;
+    --k-color-syntax-definition: #8c680d;
+    --k-color-syntax-number: #b04430;
+    --k-color-syntax-string: #3a7a47;
+    --k-color-syntax-punctuation: #8b8574;
+    --k-color-syntax-operator: #74448f;
+
+    /* Hover darkens instead of lightening. */
+    --k-button-hover-delta: -5;
+
+    /* no blends */
+    --k-blend-box-shadow-color: transparent;
+    --k-fade-size: 0;
+}

@@ -1,0 +1,41 @@
+:root {
+    color-scheme: light;
+
+    --k-color-primary: #2f5da8;
+    --k-color-accent: #2a7a8c;
+    --k-color-secret: #5c5f9e;
+
+    --k-color-background-strong: #f0f0f2;
+    --k-color-background: #fafafa;
+
+    --k-color-text-strong: #18181b;
+    --k-color-text: #45454d;
+    --k-color-text-weak: #6f6f79;
+
+    --k-color-border-strong: #9a9aa3;
+    --k-color-border: #d6d6dc;
+    --k-color-border-weak: #e8e8ec;
+
+    --k-color-danger: #b83a3a;
+    --k-color-success: #2f7a52;
+    --k-color-warning: #96661a;
+
+    --k-color-chip-background: #e8e8ec;
+
+    /* syntax highlighting, in k-code */
+    --k-color-syntax-comment: #75757f;
+    --k-color-syntax-keyword: #6a5fa8;
+    --k-color-syntax-name: #45454d;
+    --k-color-syntax-definition: #2f5da8;
+    --k-color-syntax-number: #96661a;
+    --k-color-syntax-string: #2f7a52;
+    --k-color-syntax-punctuation: #75757f;
+    --k-color-syntax-operator: #2a7a8c;
+
+    /* Hover darkens instead of lightening. */
+    --k-button-hover-delta: -5;
+
+    /* no blends */
+    --k-blend-box-shadow-color: transparent;
+    --k-fade-size: 0;
+}

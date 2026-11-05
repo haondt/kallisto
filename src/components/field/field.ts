@@ -6,6 +6,7 @@ import { type ControlStatus, KStatusEvent, KValidateEvent } from "../../core/eve
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
+import type { MaxWidth } from "../../core/layout.ts";
 import { styles } from "./field.styles.ts";
 
 type Control = KallistoFormControl;
@@ -37,6 +38,7 @@ export class KField extends KallistoElement {
      * controls are still named and described.
      */
     @property({ type: Boolean, reflect: true }) accessor seamless = false;
+    @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
 
     // What the field says about itself to the controls inside it, which decide what to do with it.
     #provider = new ContextProvider(this, {

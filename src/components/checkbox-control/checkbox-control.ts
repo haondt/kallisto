@@ -16,6 +16,7 @@ import { styles } from "./checkbox-control.styles.ts";
 @customElement("k-checkbox-control")
 export class KCheckboxControl extends KallistoFormControl implements Htmx4Checkable {
     static override styles = styles;
+    static override readonly defaultAttributes = ["checked"];
 
     /** The `checked` attribute is the default state, so it isn't reflected from the property. */
     @property({ type: Boolean }) accessor checked = false;

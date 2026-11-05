@@ -31,7 +31,7 @@ function monthName(locale: string, month: number) {
 function runs(values: number[]) {
     const ranges: [number, number][] = [];
     const singles: number[] = [];
-    for (let i = 0; i < values.length;) {
+    for (let i = 0; i < values.length; ) {
         let j = i;
         while (values[j + 1] === values[j]! + 1) j++;
         if (j - i >= 2) ranges.push([values[i]!, values[j]!]);
@@ -51,8 +51,8 @@ function atTime(s: CronSchedule) {
         return hStep
             ? `${minute} toutes les ${hStep} heures`
             : consecutive(h)
-                ? `${minute}, entre ${two(h[0]!)}:00 et ${two(h.at(-1)!)}:59`
-                : `${minute}, pendant les heures ${list(h.map(String))}`;
+              ? `${minute}, entre ${two(h[0]!)}:00 et ${two(h.at(-1)!)}:59`
+              : `${minute}, pendant les heures ${list(h.map(String))}`;
     }
     if (mAll && hAll) return "chaque minute";
     if (hAll) {
@@ -109,10 +109,10 @@ function describe(s: CronSchedule, locale: string): string {
         const seconds = full(s.seconds, 0, 59)
             ? "chaque seconde"
             : by
-                ? `toutes les ${by} secondes`
-                : s.seconds.length > 1
-                    ? `aux secondes ${list(s.seconds.map(String))}`
-                    : `à la seconde ${s.seconds[0]}`;
+              ? `toutes les ${by} secondes`
+              : s.seconds.length > 1
+                ? `aux secondes ${list(s.seconds.map(String))}`
+                : `à la seconde ${s.seconds[0]}`;
         time =
             time === "chaque minute"
                 ? recurring(seconds)

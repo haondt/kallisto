@@ -295,7 +295,7 @@
 /* containers */
 
 .max-width-content {
-    max-width: var(--k-content-width) !important;
+    max-width: var(--k-content-max-width) !important;
 }
 .max-height-full {
     max-height: 100%;

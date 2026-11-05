@@ -68,7 +68,7 @@ const NAMES = {
 // Runs of three or more in a row read as "A through B".
 function names(values: number[], all: string[], offset: number) {
     const items: string[] = [];
-    for (let i = 0; i < values.length;) {
+    for (let i = 0; i < values.length; ) {
         let j = i;
         while (values[j + 1] === values[j]! + 1) j++;
         if (j - i >= 2) items.push(`${all[values[i]! - offset]} through ${all[values[j]! - offset]}`);
@@ -88,8 +88,8 @@ function atTime(s: CronSchedule) {
         return hStep
             ? `${minute} every ${hStep} hours`
             : consecutive(h)
-                ? `${minute}, between ${two(h[0]!)}:00 and ${two(h.at(-1)!)}:59`
-                : `${minute}, during hours ${list(h.map(String))}`;
+              ? `${minute}, between ${two(h[0]!)}:00 and ${two(h.at(-1)!)}:59`
+              : `${minute}, during hours ${list(h.map(String))}`;
     }
     if (mAll && hAll) return "every minute";
     if (hAll) {
@@ -139,8 +139,8 @@ function describe(s: CronSchedule): string {
         const seconds = full(s.seconds, 0, 59)
             ? "every second"
             : by
-                ? `every ${by} seconds`
-                : `at second${s.seconds.length > 1 ? "s" : ""} ${list(s.seconds.map(String))}`;
+              ? `every ${by} seconds`
+              : `at second${s.seconds.length > 1 ? "s" : ""} ${list(s.seconds.map(String))}`;
         time =
             time === "every minute"
                 ? seconds.startsWith("every")

@@ -26,7 +26,7 @@ sections:
       ## Trim unused tokens
 
       `src/styles/lib/variables.css` still has tokens only the removed layer used (`--k-blend-*`,
-      `--k-checkbox-size`, `--k-content-width-*`, ...). Keep what future components will want and drop the rest.
+      `--k-checkbox-size`, `--k-content-max-width-*`, ...). Keep what future components will want and drop the rest.
     - |-
       ## Flash of unstyled content before components upgrade
 

@@ -36,6 +36,7 @@ const warned = new Set<string>();
 @customElement("k-number-control")
 export class KNumberControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
+    static override readonly defaultAttributes = ["value"];
 
     /** The text shown. The `value` attribute is the starting text, and what reset restores. */
     @property() accessor value = "";

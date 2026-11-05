@@ -58,7 +58,9 @@ export class KPage extends KallistoElement {
 
     protected override render() {
         const requestUpdate = () => this.requestUpdate();
-        const renderSlot = (name: string) => html`<slot name=${name} @slotchange=${requestUpdate}></slot>`;
+        function renderSlot(name: string) {
+            return html`<slot name=${name} @slotchange=${requestUpdate}></slot>`;
+        }
         const useSidebarDrawer = this.#shouldUseSidebarDrawer;
         const showSidebarDrawer = useSidebarDrawer && this.sidebaropen;
         const hideSidebarDrawer = useSidebarDrawer && !this.sidebaropen;
@@ -66,15 +68,16 @@ export class KPage extends KallistoElement {
             <div part="banner" ?hidden=${!this.hasSlotted("banner")} ?inert=${showSidebarDrawer}>${renderSlot("banner")}</div>
             <header part="header" ?hidden=${!this.hasSlotted("header") && !useSidebarDrawer}>
                 <div class="header-content" ?inert=${showSidebarDrawer}>${renderSlot("header")}</div>
-                ${useSidebarDrawer
-                ? html`<k-frame padding="line"><k-icon-button
+                ${
+                    useSidebarDrawer
+                        ? html`<k-frame padding="line"><k-icon-button
                               class="menu"
                               icon=${this.sidebaropen ? "x" : "menu"}
                               label=${this.sidebaropen ? "Close menu" : "Open menu"}
                               @click=${() => (this.sidebaropen = !this.sidebaropen)}
                           ></k-icon-button></k-frame>`
-                : nothing
-            }
+                        : nothing
+                }
             </header>
             <div part="subheader" ?hidden=${!this.hasSlotted("subheader")} ?inert=${showSidebarDrawer}>${renderSlot("subheader")}</div>
             <k-frame class="middle" flex="row">

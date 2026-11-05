@@ -22,7 +22,7 @@ scripts/
   build.ts              produces dist/ (ESM split build, CSS, IIFE bundle, .d.ts via tsc)
   prism-languages.ts    wraps Prism languages as modules
   css/                  Bun build plugin: breakpoints, cloak, scoped virtual CSS
-docs/                   demo site, its own package importing ../dist: serve.ts (dev), build-docs.ts (static), site.ts (pages, sidebar), docs.ts (md render), components/*.html, about|css|htmx/*.md
+docs/                   demo site, its own package importing ../dist: serve.ts (dev), build-docs.ts (static), site.ts (pages, sidebar), docs.ts (page helpers), components/*.html, about|css|htmx|composition/*.html
 tests/                  mirrors src (components/, core/, css/, docs/, scripts/); setup.ts uses happy-dom
 internal-docs/development/   Claude's notes per topic (css, events, forms, overlays, ...)
 ```
@@ -41,7 +41,7 @@ Bun (runtime, bundler, test runner, server), TypeScript 7 (strict, `bun check`),
 - New components must be added to `src/index.ts` and get a test, a `docs/components/<name>.html` page, and (if needed) a `docs/site.ts` entry
 - Package exports `kallisto/<name>` map to `dist/components/<name>/index.js`; themes are `kallisto/kallisto.<theme>.css`
 - Styling is token-driven via `--k-*` custom properties; Kallisto styles only its own elements except in opt-in `kallisto.elements.css` (see `internal-docs/development/css.md`)
-- Button-style variants/colors are exported `as const` arrays plus derived types
+- Button-style variants are exported `as const` arrays plus derived types; the shared `color` values live in `core/colors.ts`, and `maxwidth` values in `core/layout.ts`
 - `CLAUDE.md`, `.claude`, and dotfiles are gitignored (local tooling); `docs/` is user-maintained, never generate into it from `internal-docs/`
 
 ## User instructions

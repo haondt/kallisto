@@ -34,6 +34,8 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     static override styles = formStyles;
     static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
     static readonly formAssociated = true;
+    /** The attributes that give the control's default state: a change to one applies until the user touches the control. */
+    static readonly defaultAttributes: readonly string[] = [];
 
     @property({ reflect: true }) accessor name = "";
     @property({ type: Boolean, reflect: true }) accessor required = false;
@@ -48,6 +50,8 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     }
 
     #internals = this.attachInternals();
+    // Whether the user has changed the control since it loaded or was reset.
+    #touched = false;
     // Live list of problems with the control
     #problems: LanguageLocalizedProblem[] = [];
     // What the control last emitted as its visible list of problems
@@ -70,6 +74,17 @@ export abstract class KallistoFormControl extends KallistoElement implements For
 
     get form() {
         return this.#internals.form;
+    }
+
+    /** Whether the user has changed the control since it loaded or was reset. */
+    protected get touched() {
+        return this.#touched;
+    }
+
+    override attributeChangedCallback(name: string, old: string | null, value: string | null) {
+        const { defaultAttributes } = this.constructor as typeof KallistoFormControl;
+        if (this.#touched && defaultAttributes.includes(name)) return;
+        super.attributeChangedCallback(name, old, value);
     }
     /** Everything wrong with the current value, most important first, with the messages in the page's language. */
     get problems() {
@@ -108,6 +123,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
             this.#report(this.#problems, true);
         });
         this.addEventListener("input", () => this.#onTrigger("input"));
+        for (const type of ["input", "change"]) this.addEventListener(type, () => (this.#touched = true));
         this.addEventListener("focusin", () => this.#onTrigger("focus"));
         this.addEventListener("focusout", () => this.#onTrigger("blur"));
     }
@@ -235,6 +251,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     }
 
     formResetCallback() {
+        this.#touched = false;
         this.resetValue();
         this.#internals.states?.delete(CONTROL_STATES.reporting);
     }

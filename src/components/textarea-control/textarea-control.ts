@@ -17,6 +17,7 @@ import { styles } from "./textarea-control.styles.ts";
 @customElement("k-textarea-control")
 export class KTextareaControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
+    static override readonly defaultAttributes = ["value"];
 
     @property() accessor value = "";
     @property() accessor placeholder = "";

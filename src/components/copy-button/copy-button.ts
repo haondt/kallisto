@@ -67,7 +67,7 @@ export class KCopyButton extends KallistoElement {
         return html`<k-icon-button
                 icon=${this.copied ? "check" : "copy"}
                 label=${this.label || t(msg("copyButtonLabel"))}
-                color=${this.copied ? "success" : "text-weak"}
+                color=${this.copied ? "success" : "text"}
                 @click=${this.#onClick}
             ></k-icon-button>
             <span class="status" role="status">${this.copied ? t(msg("copyButtonCopied")) : ""}</span>`;

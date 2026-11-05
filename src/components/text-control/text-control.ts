@@ -19,6 +19,7 @@ export type TextInputType = TextType;
 @customElement("k-text-control")
 export class KTextControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
+    static override readonly defaultAttributes = ["value"];
 
     @property() accessor value = "";
     @property() accessor placeholder = "";

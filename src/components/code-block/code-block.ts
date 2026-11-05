@@ -5,6 +5,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { highlight } from "../../core/prism/highlight.ts";
 import "../copy-button/copy-button.ts";
 import "../icon-button/icon-button.ts";
+import type { KIconButton } from "../icon-button/icon-button.ts";
 import { styles } from "./code-block.styles.ts";
 import { dedent, splitLines } from "./lines.ts";
 
@@ -14,8 +15,7 @@ export type CodeControl = (typeof CODE_CONTROLS)[number];
 /**
  * A highlighted block of code.
  *
- * Whether lines wrap at first follows `--k-code-white-space`. Markup in the element is parsed as HTML, so escape `<`
- * and `&`, put the code in `<script type="text/plain">`, or use `code`.
+ * Markup in the element is parsed as HTML, so escape `<` and `&`, put the code in `<script type="text/plain">`, or use `code`.
  *
  * @csspart box - the block
  * @csspart controls - the row of buttons
@@ -31,14 +31,14 @@ export class KCodeBlock extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor lineNumbers = false;
     @property() accessor controls = "";
 
-    @state() accessor wrapped = false;
+    /** Whether lines wrap. The wrap button toggles it. */
+    @property({ type: Boolean, reflect: true }) accessor wrapped = false;
     @state() accessor content = "";
 
     #observer = new MutationObserver(() => this.#readContent());
 
     override connectedCallback() {
         super.connectedCallback();
-        this.wrapped = /wrap|break-spaces/.test(getComputedStyle(this).getPropertyValue("--k-code-white-space"));
         this.#readContent();
         this.#observer.observe(this, { childList: true, characterData: true, subtree: true });
     }
@@ -56,8 +56,9 @@ export class KCodeBlock extends KallistoElement {
         return this.code === null ? this.content : this.code.replace(/\r\n?/g, "\n").replace(/\n$/, "");
     }
 
-    #toggleWrap() {
-        this.wrapped = !this.wrapped;
+    // The button toggles itself, so wrapping takes its state from it.
+    #syncWrapped(e: Event) {
+        this.wrapped = (e.currentTarget as KIconButton).toggled;
     }
 
     #controls() {
@@ -70,7 +71,10 @@ export class KCodeBlock extends KallistoElement {
                           class="wrap"
                           icon="wrap-text"
                           label="Wrap lines"
-                          @click=${this.#toggleWrap}
+                          color="accent"
+                          toggleable
+                          ?toggled=${this.wrapped}
+                          @click=${this.#syncWrapped}
                       ></k-icon-button>`
                     : nothing
             }

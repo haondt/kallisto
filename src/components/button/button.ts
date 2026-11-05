@@ -1,6 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import type { Color } from "../../core/colors.ts";
 import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import "../icon/icon.ts";
@@ -8,17 +9,6 @@ import { styles } from "./button.styles.ts";
 
 export const BUTTON_VARIANTS = ["fill", "ghost", "skeleton", "outline", "border", "borderless"] as const;
 export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
-export const BUTTON_COLORS = [
-    "text-strong",
-    "text",
-    "text-weak",
-    "primary",
-    "accent",
-    "danger",
-    "success",
-    "secret",
-] as const;
-export type ButtonColor = (typeof BUTTON_COLORS)[number];
 export const BUTTON_TYPES = ["button", "submit", "reset"] as const;
 export type ButtonType = (typeof BUTTON_TYPES)[number];
 
@@ -28,8 +18,11 @@ export class KButton extends KallistoElement {
     static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
 
     @property({ reflect: true }) accessor variant: ButtonVariant = "fill";
-    @property({ reflect: true }) accessor color: ButtonColor = "text";
+    @property({ reflect: true }) accessor color: Color = "text";
     @property({ reflect: true }) accessor type: ButtonType = "button";
+    /** Makes the button a switch: clicking it toggles `toggled`, and while it isn't toggled the button is faded. */
+    @property({ type: Boolean, reflect: true }) accessor toggleable = false;
+    @property({ type: Boolean, reflect: true }) accessor toggled = false;
     @property() accessor name = "";
     @property() accessor value = "";
     @property({ type: Boolean, attribute: "formnovalidate" }) accessor formNoValidate = false;
@@ -106,6 +99,7 @@ export class KButton extends KallistoElement {
     // The inner button is in the shadow root, so it can't submit or reset the page's form itself. Submitting through a
     // temporary real button makes `event.submitter`, `name=value` and `formnovalidate` work as for a native button.
     #onClick() {
+        if (this.toggleable) this.toggled = !this.toggled;
         const form = this.form;
         if (!form) return;
         if (this.type === "reset") return form.reset();
@@ -130,6 +124,7 @@ export class KButton extends KallistoElement {
             type="button"
             ?disabled=${this.disabled}
             aria-busy=${this.loading ? "true" : "false"}
+            aria-pressed=${this.toggleable ? String(this.toggled) : nothing}
             @click=${this.#onClick}
         >
             ${this.loading ? html`<k-icon name="loader-circle"></k-icon>` : nothing}<slot></slot>

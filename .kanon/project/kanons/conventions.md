@@ -14,6 +14,15 @@ kanon:
 - The attribute selections is reflected by a token (`maxwidth="m"` -> `max-width: --max-width-m;`).
 - Themes/user styling can override the tokens and the attributes remain functional.
 
+## Managing state
+- Within a form:
+  - Attributes represent "default" state, properties (accessors) represent "live" state
+  - The component should track whether or not the user has touched it yet
+  - When the attribute's value changes, the actual state of the component should change to match it, **if** the user has not touched it yet
+  - On form resets, the default state should be loaded into the component state, regardless of whether the user has touched it yet.
+- Outside of a form:
+  - Attributes *are* the state, and should bidirectionally reflect the state of the component
+
 # Pulling from other projects
 
 - When told to match Hermes, Odyssey or Bulma, match the idea and the feature coverage, not the implementation

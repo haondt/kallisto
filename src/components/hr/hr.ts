@@ -1,17 +1,35 @@
+import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import type { Color } from "../../core/colors.ts";
+import type { MaxWidth } from "../../core/layout.ts";
 import { styles } from "./hr.styles.ts";
 
 export const HR_SPACINGS = ["none", "line", "card", "panel", "s", "m", "l", "xl"] as const;
 export type HrSpacing = (typeof HR_SPACINGS)[number];
 
-/** A horizontal divider line. */
+/**
+ * A horizontal divider line. With content, a label sits in the line.
+ *
+ * @slot - the label
+ */
 @customElement("k-hr")
 export class KHr extends KallistoElement {
     static override styles = styles;
 
     /** Space above and below the line. In a flex container with a gap, it adds to the gap. */
     @property({ reflect: true }) accessor spacing: HrSpacing | null = null;
+    /** The colour of the line and its label. Without it, the border colour. */
+    @property({ reflect: true }) accessor color: Color | null = null;
+    /** The most the line stretches. */
+    @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
+
+    protected override render() {
+        const hasLabel = [...this.childNodes].some((n) => n.nodeType === Node.ELEMENT_NODE || !!n.textContent?.trim());
+        return html`<span class="line"></span
+            ><span class="label" ?hidden=${!hasLabel}><slot @slotchange=${() => this.requestUpdate()}></slot></span
+            ><span class="line" ?hidden=${!hasLabel}></span>`;
+    }
 
     override connectedCallback() {
         super.connectedCallback();

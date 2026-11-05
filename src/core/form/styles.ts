@@ -9,9 +9,10 @@ export const formStyles = [
         @layer k-component {
             :host {
                 display: block;
+                --control-disabled-opacity: var(--k-disabled-opacity);
             }
             :host([disabled]) {
-                opacity: 0.5;
+                opacity: var(--control-disabled-opacity);
             }
             .control {
                 color: var(--k-color-text);

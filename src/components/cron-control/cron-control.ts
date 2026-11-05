@@ -26,6 +26,7 @@ import { styles } from "./cron-control.styles.ts";
 @customElement("k-cron-control")
 export class KCronControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
+    static override readonly defaultAttributes = ["value"];
 
     /** The expression. The `value` attribute is the starting text, and what reset restores. */
     @property() accessor value = "";

@@ -91,6 +91,16 @@ export const styles = [
                 --button-bg: var(--k-color-background-strong);
             }
 
+            :host([toggleable]:not([toggled], [variant="fill"])) button {
+                --button-fg: var(--k-color-border);
+            }
+            :host([toggleable][variant="fill"]:not([toggled])) button {
+                --button-bg: var(--k-color-border);
+            }
+            :host([toggleable][variant="fill"]:not([toggled])) button:hover {
+                --button-bg: hsl(from var(--k-color-border) h s calc(l + var(--k-button-hover-delta)));
+            }
+
             :host([loading]) button {
                 color: transparent;
             }

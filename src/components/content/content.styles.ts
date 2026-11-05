@@ -25,19 +25,25 @@ export const styles = [
             }
 
             :host([maxwidth="s"]) {
-                --content-max-width: var(--k-content-width-s);
+                --content-max-width: var(--k-content-max-width-s);
             }
             :host([maxwidth="m"]) {
-                --content-max-width: var(--k-content-width-m);
+                --content-max-width: var(--k-content-max-width-m);
             }
             :host([maxwidth="l"]) {
-                --content-max-width: var(--k-content-width-l);
+                --content-max-width: var(--k-content-max-width-l);
             }
             :host([maxwidth="xl"]) {
-                --content-max-width: var(--k-content-width-xl);
+                --content-max-width: var(--k-content-max-width-xl);
             }
             :host([maxwidth="full"]) {
                 --content-max-width: none;
+            }
+            :host([maxwidth="shrink"]) {
+                --content-max-width: 100%;
+            }
+            :host([maxwidth="shrink"]) [part="container"] {
+                width: fit-content;
             }
 
             /* Auto margins, not justify-content: content taller than the host would be cut off at the top. */

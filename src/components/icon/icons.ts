@@ -43,12 +43,6 @@ function warnOnce(message: string) {
     console.warn(`k-icon: ${message}`);
 }
 
-function iconBase() {
-    const base = configuredBase ?? document.querySelector<HTMLMetaElement>('meta[name="k-icon-base"]')?.content;
-    if (!base) return null;
-    return new URL(base.endsWith("/") ? base : `${base}/`, document.baseURI).href;
-}
-
 async function load(url: string) {
     let svg: string | null = null;
     try {
@@ -69,11 +63,12 @@ export function lookupIcon(name: string): string | Promise<string | null> | null
     const builtIn = registry.get(name);
     if (builtIn) return builtIn;
 
-    const base = iconBase();
-    if (!base) {
+    const configured = configuredBase ?? document.querySelector<HTMLMetaElement>('meta[name="k-icon-base"]')?.content;
+    if (!configured) {
         warnOnce(`"${name}" is not built in and no icon base is set (<meta name="k-icon-base" content="…">)`);
         return null;
     }
+    const base = new URL(configured.endsWith("/") ? configured : `${configured}/`, document.baseURI).href;
     const url = `${base}${name}.svg`;
     let pending = fetched.get(url);
     if (!pending) {

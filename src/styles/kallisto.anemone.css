@@ -22,7 +22,7 @@
 
     --k-color-chip-background: #3e2d34;
 
-    /* syntax highlighting, in k-code, as in Neovim */
+    /* syntax highlighting */
     --k-color-syntax-comment: #f3c6b1;
     --k-color-syntax-keyword: #b89f8b;
     --k-color-syntax-name: #eacfda;

@@ -7,6 +7,26 @@ export const styles = [
         @layer k-component {
             :host {
                 display: block;
+                max-width: var(--field-max-width);
+            }
+            :host([maxwidth="shrink"]) {
+                width: fit-content;
+                max-width: 100%;
+            }
+            :host([maxwidth="s"]) {
+                --field-max-width: var(--k-field-max-width-s);
+            }
+            :host([maxwidth="m"]) {
+                --field-max-width: var(--k-field-max-width-m);
+            }
+            :host([maxwidth="l"]) {
+                --field-max-width: var(--k-field-max-width-l);
+            }
+            :host([maxwidth="xl"]) {
+                --field-max-width: var(--k-field-max-width-xl);
+            }
+            :host([maxwidth="full"]) {
+                --field-max-width: none;
             }
             :host([seamless]),
             :host([seamless]) .field {
