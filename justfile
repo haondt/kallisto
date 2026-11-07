@@ -1,33 +1,35 @@
 setup:
     bun install
-    cd docs && bun install
+    bun install --cwd docs
     bun scripts/prism-languages.ts
 
-# the docs import the built library, so dist/ is rebuilt as src/ changes; ctrl-c stops both
-demo:
+# the docs import the built library, so dist/ is rebuilt as src/ changes, and docs/dist is rebuilt as either changes;
+# docs/dist is served as a static host would. ctrl-c stops all three
+[arg("port", short="p")]
+demo port="3000":
     #!/usr/bin/env bash
     bun scripts/build.ts --watch &
-    watcher=$!
-    trap 'kill $watcher' EXIT
-    bun --watch docs/serve.ts
-
-build-docs: build
-    bun docs/build-docs.ts
+    library=$!
+    bun --cwd docs scripts/build.ts --watch &
+    docs=$!
+    trap 'kill $library $docs' EXIT
+    PORT={{ port }} bun --cwd docs scripts/serve.ts
 
 build:
-    bun scripts/build.ts
+    bun run build
+
+build-docs: build
+    bun run docs:build
 
 test *args:
     bun test {{ args }}
-
-typecheck:
-    bun check
-    bun check -p docs
 
 clean:
     rm -rf dist node_modules docs/dist docs/node_modules
 
 lint:
+    bun check
+    bun check -p docs
     bunx @biomejs/biome check
 
 fix:

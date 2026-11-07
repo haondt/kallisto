@@ -5,7 +5,7 @@
             "tests/**",
             "docs/**",
             "scripts/**",
-            "!docs/vendor",
+            "!docs/public/vendor",
             "!docs/dist",
             "!**/*.md",
             "!**/*.html",
