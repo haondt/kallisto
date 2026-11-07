@@ -1,2 +1,4 @@
+export { configureIcons, defineIcons } from "./api.ts";
 export { ICON_SIZES, type IconSize, KIcon } from "./icon.ts";
-export { configureIcons, defineIcons } from "./icons.ts";
+export type { LucideIconNode } from "./lucide.ts";
+export { registerLucideIcons } from "./registry.ts";

@@ -3,7 +3,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./icon.styles.ts";
-import { lookupIcon } from "./icons.ts";
+import { tryGetIcon } from "./icons.ts";
 
 export const ICON_SIZES = ["s", "m", "l", "xl"] as const;
 export type IconSize = (typeof ICON_SIZES)[number];
@@ -27,14 +27,8 @@ export class KIcon extends KallistoElement {
     protected override willUpdate(changed: Map<PropertyKey, unknown>) {
         if (!changed.has("name")) return;
         const name = this.name;
-        const found = lookupIcon(name);
-        if (found === null || typeof found === "string") {
-            this.svg = found ?? "";
-            return;
-        }
-        this.svg = "";
-        found.then((svg) => {
-            if (this.name === name) this.svg = svg ?? "";
+        tryGetIcon(name).then((svg) => {
+            this.svg = svg === null || this.name !== name ? "" : svg;
         });
     }
 
