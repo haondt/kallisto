@@ -1,0 +1,6 @@
+:root {
+    --k-table-max-width-s: 24rem;
+    --k-table-max-width-m: 36rem;
+    --k-table-max-width-l: 48rem;
+    --k-table-max-width-xl: 64rem;
+}

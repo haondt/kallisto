@@ -1,0 +1,7 @@
+:root {
+    --k-hr-line-min-width: 1rem;
+    --k-hr-max-width-s: 7.5rem;
+    --k-hr-max-width-m: 22.5rem;
+    --k-hr-max-width-l: 45rem;
+    --k-hr-max-width-xl: 90rem;
+}

@@ -1,0 +1,17 @@
+:root {
+    --k-blend-height: 16px;
+    --k-blend-box-shadow-h-offset: 0;
+    --k-blend-box-shadow-v-offset: 0;
+    --k-blend-box-shadow-blur: calc(var(--k-blend-height) * 0.5625);
+    --k-blend-box-shadow-spread: calc(var(--k-blend-height) * 0.625);
+    --k-blend-box-shadow-color: var(--k-color-background);
+    --k-blend-box-shadow: var(--k-blend-box-shadow-h-offset) var(--k-blend-box-shadow-v-offset)
+        var(--k-blend-box-shadow-blur) var(--k-blend-box-shadow-spread) var(--k-blend-box-shadow-color);
+    --k-blend-clip-path-size: calc(-1 * var(--k-blend-height));
+    --k-blend-clip-path: inset(
+        0 var(--k-blend-clip-path-size) var(--k-blend-clip-path-size) var(--k-blend-clip-path-size)
+    );
+    --k-blend-clip-path-bottom: inset(
+        var(--k-blend-clip-path-size) var(--k-blend-clip-path-size) 0 var(--k-blend-clip-path-size)
+    );
+}

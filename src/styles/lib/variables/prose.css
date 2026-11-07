@@ -1,0 +1,5 @@
+:root {
+    --k-prose-block-spacing: var(--k-card-spacing);
+    --k-prose-section-spacing: var(--k-panel-spacing);
+    --k-prose-blockquote-border-width: 1px;
+}

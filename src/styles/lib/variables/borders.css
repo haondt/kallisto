@@ -1,0 +1,13 @@
+:root {
+    --k-border-radius-base: 6px;
+    --k-border-radius: var(--k-border-radius-base);
+    --k-card-border-radius-base: 10px;
+    --k-card-border-radius: var(--k-card-border-radius-base);
+    --k-panel-border-radius-base: 10px;
+    --k-panel-border-radius: var(--k-panel-border-radius-base);
+
+    --k-border-width-base: 1px;
+
+    --k-border-width: var(--k-border-width-base);
+    --k-border-focus-width: var(--k-border-width-base);
+}

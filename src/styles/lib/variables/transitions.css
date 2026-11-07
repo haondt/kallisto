@@ -1,0 +1,13 @@
+:root {
+    --k-hover-transition-duration-enter: 0.1s;
+    --k-hover-transition-duration-leave: 0.3s;
+    --k-hover-transition-timing: ease;
+
+    --k-loading-delay: 10ms;
+
+    --k-ephemeral-state-duration-s: 1.5s;
+    --k-ephemeral-state-duration-m: 2s;
+    --k-ephemeral-state-duration-l: 3s;
+
+    --k-disabled-opacity: 0.5;
+}

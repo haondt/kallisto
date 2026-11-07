@@ -1,0 +1,4 @@
+:root {
+    --k-menu-min-width: 12rem;
+    --k-menu-item-height: var(--k-control-height);
+}

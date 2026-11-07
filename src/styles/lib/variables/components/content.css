@@ -1,0 +1,7 @@
+:root {
+    --k-content-max-width-base: 1300px;
+    --k-content-max-width-s: calc(0.3 * var(--k-content-max-width-base));
+    --k-content-max-width-m: var(--k-content-max-width-base);
+    --k-content-max-width-l: calc(1.3 * var(--k-content-max-width-base));
+    --k-content-max-width-xl: calc(1.6 * var(--k-content-max-width-base));
+}

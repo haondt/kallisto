@@ -1,0 +1,6 @@
+:root {
+    /* How far a scrolling container fades out at an edge with more to scroll to. */
+    --k-fade-size: 24px;
+    /* Overlay scrollbars sit on the content and have no width to measure, so this much of the edge is kept unfaded. */
+    --k-fade-overlay-scrollbar-width: 12px;
+}

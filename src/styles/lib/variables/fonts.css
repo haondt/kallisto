@@ -1,0 +1,25 @@
+:root {
+    --k-monospace-fonts:
+        "Source Code Pro Variable", "Source Code Pro", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --k-font-family: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --k-text-font-size-base: 1rem;
+    --k-text-font-size: var(--k-text-font-size-base);
+    --k-text-font-weight: 300;
+
+    --k-title-font-size-base: 2.25rem;
+    --k-title-font-size: var(--k-title-font-size-base);
+    --k-title-font-weight: 300;
+
+    --k-subtitle-font-size: var(--k-text-font-size);
+    --k-subtitle-font-weight: 500;
+
+    --k-label-font-size: var(--k-text-font-size);
+    --k-label-font-weight: 500;
+
+    --k-brand-font-size: calc(2 * var(--k-text-font-size));
+    --k-brand-font-weight: 400;
+
+    --k-hint-font-size-base: 0.875rem;
+    --k-hint-font-size: var(--k-hint-font-size-base);
+}

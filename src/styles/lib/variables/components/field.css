@@ -1,0 +1,6 @@
+:root {
+    --k-field-max-width-s: 12rem;
+    --k-field-max-width-m: 20rem;
+    --k-field-max-width-l: 30rem;
+    --k-field-max-width-xl: 45rem;
+}

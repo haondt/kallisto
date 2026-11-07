@@ -1,0 +1,10 @@
+:root {
+    --k-color-syntax-comment: #c1bc8c;
+    --k-color-syntax-keyword: #656565;
+    --k-color-syntax-name: #a8adad;
+    --k-color-syntax-definition: #9f9436;
+    --k-color-syntax-number: #e3d2f5;
+    --k-color-syntax-string: #77617d;
+    --k-color-syntax-punctuation: #6c6856;
+    --k-color-syntax-operator: #666666;
+}

@@ -1,0 +1,6 @@
+:root {
+    --k-control-height-base: 2.5rem;
+    --k-control-height: var(--k-control-height-base);
+    --k-control-padding-base: 1rem;
+    --k-control-padding-x: calc(0.625 * var(--k-control-padding-base));
+}

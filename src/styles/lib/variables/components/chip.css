@@ -1,0 +1,8 @@
+:root {
+    --k-chip-font-size-base: 0.8rem;
+    --k-chip-font-size: var(--k-chip-font-size-base);
+    --k-chip-font-weight: 400;
+
+    --k-chip-padding-x: calc(var(--k-chip-font-size) * 0.6);
+    --k-chip-padding-y: calc(var(--k-chip-font-size) * 0.4);
+}

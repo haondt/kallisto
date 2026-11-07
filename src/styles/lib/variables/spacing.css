@@ -1,0 +1,18 @@
+:root {
+    --k-spacing-base: 1rem;
+    --k-spacing-multiplier-2xs: 0.25;
+    --k-spacing-multiplier-xs: 0.5;
+    --k-spacing-multiplier-s: 0.75;
+    --k-spacing-multiplier-m: 1;
+    --k-spacing-multiplier-l: 1.25;
+    --k-spacing-multiplier-xl: 1.5;
+    --k-spacing-multiplier-2xl: 3;
+
+    --k-line-spacing-base: 0.5em;
+    --k-line-spacing: var(--k-line-spacing-base);
+    --k-card-spacing-base: 16px;
+    --k-card-spacing: var(--k-card-spacing-base);
+    --k-panel-spacing-base: 32px;
+    --k-panel-spacing: var(--k-panel-spacing-base);
+    --k-article-end-spacing: 100px;
+}

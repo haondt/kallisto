@@ -1,0 +1,7 @@
+:root {
+    --k-code-font-size: 85%;
+    --k-code-font-weight: 400;
+    --k-code-padding-x: 0.4em;
+    --k-code-padding-y: 0.075em;
+    --k-code-border-radius: 0.45em;
+}

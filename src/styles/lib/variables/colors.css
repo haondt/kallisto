@@ -1,0 +1,26 @@
+:root {
+    --k-color-primary: #a48836;
+    --k-color-accent: #ceba7d;
+    --k-color-secret: #8f71d2;
+
+    --k-color-background-strong: #1c1b1d;
+    --k-color-background: #161418;
+
+    --k-color-text-strong: #f9f5ff;
+    --k-color-text: #bfbcc3;
+    --k-color-text-weak: #7e788e;
+
+    --k-color-title: var(--k-color-text-strong);
+    --k-color-subtitle: var(--k-color-text-strong);
+    --k-color-label: var(--k-color-text-strong);
+
+    --k-color-border-strong: #837e8b;
+    --k-color-border: #434149;
+    --k-color-border-weak: #242327;
+
+    --k-color-danger: #d04343;
+    --k-color-success: #48c78d;
+    --k-color-warning: #c7bc48;
+
+    --k-color-chip-background: #302e33;
+}
