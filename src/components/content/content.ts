@@ -20,8 +20,8 @@ export class KContent extends KallistoElement {
 
     @property({ reflect: true }) accessor layout: ContentLayout = "top";
     @property({ reflect: true }) accessor maxWidth: MaxWidth = "m";
-    /** Fades the content out at an edge that has more to scroll to. */
-    @property({ type: Boolean, reflect: true }) accessor fade = false;
+    /** Turns off the fade at an edge that has more to scroll to. */
+    @property({ type: Boolean, reflect: true }) accessor nofade = false;
 
     constructor() {
         super();
@@ -29,7 +29,7 @@ export class KContent extends KallistoElement {
             this,
             () => this,
             "y",
-            () => this.fade,
+            () => !this.nofade,
         );
     }
 

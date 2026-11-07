@@ -20,6 +20,10 @@ export const styles = [
             :host([active]) {
                 color: var(--k-color-accent);
             }
+            /* Important, because the page's own rule for links wins over anything in here otherwise. */
+            ::slotted(a) {
+                color: inherit !important;
+            }
             k-icon {
                 flex: none;
                 visibility: hidden;

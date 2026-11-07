@@ -6,7 +6,7 @@ export const styles = [
     css`
         @layer k-component {
             :host {
-                --select-list-max-height: var(--k-select-list-max-height);
+                --select-list-max-height: var(--k-select-control-list-max-height);
                 --select-disabled-opacity: var(--k-disabled-opacity);
             }
             .anchor {

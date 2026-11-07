@@ -6,7 +6,7 @@ export const styles = [
     css`
         @layer k-component {
             :host {
-                --icon-size: 16px;
+                --icon-size: var(--k-icon-size);
                 display: inline-flex;
                 flex: none;
                 width: var(--icon-size);

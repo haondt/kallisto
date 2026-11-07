@@ -17,7 +17,7 @@ src/
   core/                 shared helpers: base/ (KallistoElement, reset), events/ (base, common, page), placement,
                         responsive/, scroll/ (blend, edge-fade), prism/, humanize, layout, sidebar
   styles/               kallisto.css (required tokens), kallisto.<theme>.css, .utils/.elements/.complete
-    lib/                variables.css (default tokens), utils.css (utility classes)
+    lib/                variables.css (imports variables/*.css, one per token section, and variables/components/*.css), utils.css (utility classes)
 scripts/
   build.ts              produces dist/ (ESM split build, CSS, IIFE bundle, .d.ts via tsc)
   prism-languages.ts    wraps Prism languages as modules

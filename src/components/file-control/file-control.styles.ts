@@ -6,7 +6,7 @@ export const styles = [
     css`
         @layer k-component {
             :host {
-                --file-preview-inset: var(--k-file-preview-inset);
+                --file-preview-inset: var(--k-file-control-preview-inset);
             }
             .picker {
                 position: relative;
