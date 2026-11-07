@@ -215,15 +215,22 @@ export const styles = [
                 }
             }
 
+            /* minmax(0, 1fr), not 1fr: a column may be narrower than its content, which then scrolls or wraps. */
             :host([grid]) {
                 display: grid;
             }
-            :host(:is([grid="fill-two"], [grid="collapsible-fill-two"])) {
-                grid-template-columns: repeat(2, 1fr);
+            :host(:is([grid="fill-2"], [grid="fill-2-collapsible"])) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            :host(:is([grid="fill-3"], [grid="fill-3-collapsible"])) {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            :host(:is([grid="fill-4"], [grid="fill-4-collapsible"])) {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
             }
             @media screen and ${lteS} {
-                :host([grid="collapsible-fill-two"]) {
-                    grid-template-columns: 1fr;
+                :host(:is([grid="fill-2-collapsible"], [grid="fill-3-collapsible"], [grid="fill-4-collapsible"])) {
+                    grid-template-columns: minmax(0, 1fr);
                 }
             }
 

@@ -21,7 +21,14 @@ export const FRAME_TEMPLATES = ["panel", "card", "button-container", "chip-conta
 export type FrameTemplate = (typeof FRAME_TEMPLATES)[number];
 export const FRAME_FLEXES = ["column", "row", "column-wrap", "row-wrap", "responsive"] as const;
 export type FrameFlex = (typeof FRAME_FLEXES)[number];
-export const FRAME_GRIDS = ["fill-two", "collapsible-fill-two"] as const;
+export const FRAME_GRIDS = [
+    "fill-2",
+    "fill-2-collapsible",
+    "fill-3",
+    "fill-3-collapsible",
+    "fill-4",
+    "fill-4-collapsible",
+] as const;
 export type FrameGrid = (typeof FRAME_GRIDS)[number];
 export const FRAME_JUSTIFIES = ["start", "end", "center", "space-between", "space-around"] as const;
 export type FrameJustify = (typeof FRAME_JUSTIFIES)[number];
