@@ -7,6 +7,8 @@
     --k-text-font-size: var(--k-text-font-size-base);
     --k-text-font-weight: 300;
 
+    --k-strong-font-weight: 500;
+
     --k-title-font-size-base: 2.25rem;
     --k-title-font-size: var(--k-title-font-size-base);
     --k-title-font-weight: 300;
