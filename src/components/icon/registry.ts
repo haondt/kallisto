@@ -1,9 +1,9 @@
-import { type LucideIconNode, lucideSvg, toLucideName } from "./lucide.ts";
+import { toLucideName } from "./lucide.ts";
 import { cleanSvg } from "./svg.ts";
 import { isValidIconName, warnOnce } from "./utils.ts";
 
 const registeredIcons = new Map<string, string>();
-const lucideIcons = new Map<string, LucideIconNode>();
+const lucideIcons = new Map<string, string>();
 
 export function registerIcon(name: string, svg: string) {
     if (!isValidIconName(name)) {
@@ -19,9 +19,9 @@ export function registerIcon(name: string, svg: string) {
     return cleaned;
 }
 
-export function registerLucideIcons(icons: Record<string, LucideIconNode>) {
-    for (const [name, node] of Object.entries(icons)) {
-        lucideIcons.set(name, node);
+export function registerLucideIcons(icons: Record<string, string>) {
+    for (const [name, svg] of Object.entries(icons)) {
+        lucideIcons.set(name, svg);
     }
 }
 
@@ -30,12 +30,12 @@ export function tryGetRegisteredIcon(name: string) {
     if (registeredIcon) return registeredIcon;
 
     const lucideName = toLucideName(name);
-    const lucideNode = lucideIcons.get(lucideName);
-    if (!lucideNode) return null;
+    const lucideSvg = lucideIcons.get(lucideName);
+    if (!lucideSvg) return null;
 
-    const converted = lucideSvg(lucideNode);
+    const converted = cleanSvg(lucideSvg);
     if (!converted) {
-        warnOnce(`registerLucideIcons: ignored "${name}", whose shapes are not valid`);
+        warnOnce(`registerLucideIcons: ignored "${name}", which is not a valid <svg>`);
         return null;
     }
 

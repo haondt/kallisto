@@ -6,7 +6,3 @@ export function cleanSvg(svg: string) {
         .trim();
     return /^<svg[\s>]/.test(out) ? out : null;
 }
-
-export function escapeAttribute(value: string | number) {
-    return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}

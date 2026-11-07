@@ -11,7 +11,7 @@ import {
     Menu,
     WrapText,
     X,
-} from "lucide";
+} from "lucide-static";
 import { registerIcon, registerLucideIcons, tryGetRegisteredIcon } from "./registry.ts";
 import { tryGetRemoteIcon } from "./remote.ts";
 import { isValidIconName, warnOnce } from "./utils.ts";
