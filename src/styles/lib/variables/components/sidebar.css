@@ -6,5 +6,4 @@
     /* `auto` shows the sidebar's scrollbar, `thin` a slimmer one and `none` hides it. The sidebar still scrolls. */
     --k-sidebar-scrollbar-width: auto;
     --k-sidebar-border-width: var(--k-border-width);
-    --k-sidebar-group-spacing: var(--k-panel-spacing);
 }
