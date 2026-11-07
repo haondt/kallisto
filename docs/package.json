@@ -1,0 +1,10 @@
+{
+    "name": "kallisto-docs",
+    "private": true,
+    "type": "module",
+    "dependencies": {
+        "@fontsource-variable/inter": "latest",
+        "@fontsource-variable/source-code-pro": "latest",
+        "@kitajs/html": "^4.2.13"
+    }
+}

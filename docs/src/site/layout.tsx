@@ -1,0 +1,47 @@
+import type { PropsWithChildren } from "@kitajs/html";
+import { url } from "../config.ts";
+import { Page } from "./page.tsx";
+
+function Item({ href, current, children }: PropsWithChildren<{ href: string; current: string }>) {
+    return (
+        <k-sidebar-item active={href === current}>
+            <a href={href}>{children}</a>
+        </k-sidebar-item>
+    );
+}
+
+export function Layout({ title, path, children }: PropsWithChildren<{ title: string; path: string }>) {
+    return (
+        <Page title={title}>
+            <k-content layout="stretch" maxwidth="l">
+                <k-page>
+                    <k-site-header slot="header">
+                        <img slot="brand" src={url("logo.svg")} alt="Kallisto" height="32" />
+                    </k-site-header>
+                    <k-sidebar slot="sidebar" 
+                        hx-swap:inherited="outerMorph"
+                        hx-boost:inherited="true" 
+                        hx-select:inherited="#content"
+                        hx-target:inherited="#content"
+                    spaced>
+                        <k-sidebar-section label="About" spaced>
+                            <Item href="/about/overview" current={path}>Overview</Item>
+                        </k-sidebar-section>
+                        <k-sidebar-section label="Kallisto × htmx" spaced>
+                            <Item href="/htmx/navigation" current={path}>Navigation</Item>
+                        </k-sidebar-section>
+                        <k-sidebar-hr />
+                        <k-sidebar-section label="Elements" spaced>
+                            <Item href="/elements/a" current={path}>A</Item>
+                        </k-sidebar-section>
+                    </k-sidebar>
+                    <k-content maxwidth="full">
+                        <k-frame id="content" flex="column" spacing="article">
+                            {children}
+                        </k-frame>
+                    </k-content>
+                </k-page>
+            </k-content>
+        </Page>
+    );
+}

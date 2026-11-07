@@ -1,0 +1,16 @@
+{
+    // `kallisto` is the built package in ../dist, as a consumer sees it. Mirrors the root package.json exports.
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "jsx": "react-jsx",
+        "jsxImportSource": "@kitajs/html",
+        "paths": {
+            "kallisto": ["../dist/index.js"],
+            "kallisto/kallisto.css": ["../dist/styles/kallisto.css"],
+            "kallisto/kallisto.*.css": ["../dist/styles/kallisto.*.css"],
+            "kallisto/*": ["../dist/components/*/index.js"]
+        }
+    },
+    "include": ["src", "scripts"],
+    "exclude": ["dist", "node_modules"]
+}

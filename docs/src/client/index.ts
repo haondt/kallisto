@@ -1,0 +1,6 @@
+import "@fontsource-variable/inter";
+import "@fontsource-variable/source-code-pro";
+import "kallisto";
+import "kallisto/kallisto.css";
+import "kallisto/kallisto.ichor.css";
+import "kallisto/kallisto.extras.css";
