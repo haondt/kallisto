@@ -8,7 +8,7 @@ export function Page({ title, children }: PropsWithChildren<{ title: string }>) 
             <html lang="en">
                 <head>
                     <meta charset="utf-8" />
-                    <meta name="viewport" content="width=device-width, initial-scale=1" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
                     <title>{title}</title>
                     <meta name="k-icon-base" content={url("icons/")} />
                     <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
