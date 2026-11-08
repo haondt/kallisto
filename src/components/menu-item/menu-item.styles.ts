@@ -23,6 +23,7 @@ export const styles = [
             /* Important, because the page's own rule for links wins over anything in here otherwise. */
             ::slotted(a) {
                 color: inherit !important;
+                text-decoration: none !important;
             }
             k-icon {
                 flex: none;

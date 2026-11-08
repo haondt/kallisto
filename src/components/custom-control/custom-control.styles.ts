@@ -9,6 +9,8 @@ export const styles = [
             ::slotted(input),
             ::slotted(textarea) {
                 box-sizing: border-box;
+                appearance: none;
+                outline: 0;
                 width: 100%;
                 font: inherit;
                 color: var(--k-color-text);

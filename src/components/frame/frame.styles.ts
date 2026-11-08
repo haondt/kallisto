@@ -19,6 +19,10 @@ export const styles = [
             :host([hidden]) {
                 display: none;
             }
+            /* The frame spaces its children with gap, so the browser's default margins would add to it. */
+            ::slotted(*) {
+                margin: 0;
+            }
 
             :host([spacing="none"]) {
                 gap: 0;

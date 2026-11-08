@@ -15,4 +15,5 @@
     --k-panel-spacing-base: 32px;
     --k-panel-spacing: var(--k-panel-spacing-base);
     --k-article-end-spacing: 100px;
+    --k-list-indent: 1.25rem;
 }
