@@ -98,25 +98,23 @@ export async function VariablesSection({ component }: { component: string }) {
     }
     const derived = getDerived(shown);
     return (
-        <k-section label="Variables" indent>
-            <k-frame flex="column" gap="card">
-                {own.length > 0 && <TokenTable tokensTitle="Token" tokens={own} />}
-                {inner.map(({ name, tokens }) => (
-                    <TokenTable
-                        tokensTitle={
-                            <>
-                                Read by its internal <k-code safe>{`<k-${name}>`}</k-code>
-                            </>
-                        }
-                        tokens={tokens}
-                    />
-                ))}
-                {derived.length > 0 && (
-                    <>
-                        <TokenTable tokensTitle="Upstream tokens" tokens={derived} />
-                    </>
-                )}
-            </k-frame>
+        <k-section label="Variables" indent flex="column" gap="card">
+            {own.length > 0 && <TokenTable tokensTitle="Token" tokens={own} />}
+            {inner.map(({ name, tokens }) => (
+                <TokenTable
+                    tokensTitle={
+                        <>
+                            Read by its internal <k-code safe>{`<k-${name}>`}</k-code>
+                        </>
+                    }
+                    tokens={tokens}
+                />
+            ))}
+            {derived.length > 0 && (
+                <>
+                    <TokenTable tokensTitle="Upstream tokens" tokens={derived} />
+                </>
+            )}
         </k-section>
     );
 }

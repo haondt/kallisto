@@ -61,12 +61,13 @@ export class KButton extends KallistoElement {
 
     #listen() {
         this.#listeners.clear();
-        // A source selector means listening on the document, so those events must bubble.
+        // A source selector means listening on the document, in the capture phase so that events that don't bubble count.
         const target = this.loadingSource === null ? this : document;
+        const options = { capture: this.loadingSource !== null };
         for (const name of this.showLoading.split(/\s+/).filter(Boolean))
-            this.#listeners.add(target, name, this.#onShow);
+            this.#listeners.add(target, name, this.#onShow, options);
         for (const name of this.hideLoading.split(/\s+/).filter(Boolean))
-            this.#listeners.add(target, name, this.#onHide);
+            this.#listeners.add(target, name, this.#onHide, options);
     }
 
     #isFromSource(event: Event) {

@@ -64,13 +64,12 @@ export default function A() {
                 />
 
                 <k-section label="Usage" indent>
-                    <k-section label="Variants and colors">
-                        <k-frame gap="card" flex="column">
-                            <p>
-                                The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to
-                                produce a number of different styles.
-                            </p>
-                            <Demo>{`
+                    <k-section label="Variants and colors" gap="card" flex="column">
+                        <p>
+                            The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to
+                            produce a number of different styles.
+                        </p>
+                        <Demo>{`
                                 <k-table variant="grid:borderless" maxwidth="shrink">
                                     <k-thead>
                                         <k-tr>
@@ -177,7 +176,6 @@ export default function A() {
                                     </k-tbody>
                                 </k-table>
                             `}</Demo>
-                        </k-frame>
                     </k-section>
                 </k-section>
 

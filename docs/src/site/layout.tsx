@@ -42,6 +42,9 @@ export function Layout({ title, path, children }: PropsWithChildren<{ title: str
                             <Item href="/elements/a" current={path}>
                                 A
                             </Item>
+                            <Item href="/elements/button" current={path}>
+                                Button
+                            </Item>
                         </k-sidebar-section>
                     </k-sidebar>
                     <k-content maxwidth="full">

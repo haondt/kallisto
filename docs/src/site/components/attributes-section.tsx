@@ -2,8 +2,8 @@ import type { Children } from "@kitajs/html";
 
 type AttributeDescriptor = {
     name: string;
-    values: string[];
-    default: string;
+    values?: string[];
+    default?: string;
     description: Children;
 };
 
@@ -29,15 +29,15 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
                                 <k-code>{attribute.name}</k-code>
                             </k-td>
                             <k-td>
-                                <k-frame flex="row-wrap" gap="line">
-                                    {attribute.values.map((value) => (
-                                        <k-code>{value}</k-code>
-                                    ))}
-                                </k-frame>
+                                {attribute.values && (
+                                    <k-frame flex="row-wrap" gap="line">
+                                        {attribute.values.map((value) => (
+                                            <k-code>{value}</k-code>
+                                        ))}
+                                    </k-frame>
+                                )}
                             </k-td>
-                            <k-td>
-                                <k-code>{attribute.default}</k-code>
-                            </k-td>
+                            <k-td>{attribute.default && <k-code>{attribute.default}</k-code>}</k-td>
                             <k-td>{attribute.description}</k-td>
                         </k-tr>
                     ))}

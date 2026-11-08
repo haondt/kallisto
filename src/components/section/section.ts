@@ -2,6 +2,8 @@ import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent } from "../../core/events/common.ts";
+import { ForwardAttributes } from "../../core/form/forward.ts";
+import "../frame/frame.ts";
 import "../icon/icon.ts";
 import { styles } from "./section.styles.ts";
 
@@ -9,11 +11,13 @@ export const SECTION_COLORS = ["secret"] as const;
 export type SectionColor = (typeof SECTION_COLORS)[number];
 export const SECTION_VARIANTS = ["subtitle", "title", "label"] as const;
 export type SectionVariant = (typeof SECTION_VARIANTS)[number];
+/** The `k-frame` attributes that the section passes on to its content. */
+export const SECTION_FRAME_ATTRIBUTES = ["flex", "grid", "gap", "justify", "align"] as const;
 const HEADING_LEVELS: Partial<Record<SectionVariant, string>> = { title: "1", subtitle: "2" };
 
 /**
- * A titled block of content. With `collapsible`, the header opens and closes it. It doesn't space what's inside:
- * put a `k-frame` in it for that.
+ * A titled block of content. With `collapsible`, the header opens and closes it. Its content is a `k-frame`: the
+ * `flex`, `grid`, `gap`, `justify` and `align` attributes go to it.
  *
  * @slot - the content
  * @slot label - the header text, in place of the `label` attribute
@@ -35,6 +39,14 @@ export class KSection extends KallistoElement {
     @property({ reflect: true }) accessor color: SectionColor | null = null;
     /** The header's look and role: `title` and `subtitle` are headings (levels 1 and 2), `label` looks like a subtitle but isn't one. */
     @property({ reflect: true }) accessor variant: SectionVariant = "subtitle";
+
+    constructor() {
+        super();
+        new ForwardAttributes(this, {
+            target: () => this.renderRoot.querySelector("k-frame"),
+            names: SECTION_FRAME_ATTRIBUTES,
+        });
+    }
 
     #onClick() {
         if (!this.collapsible) return;
@@ -70,7 +82,7 @@ export class KSection extends KallistoElement {
     protected override render() {
         const hidden = this.collapsible && this.collapsed;
         return html`${this.#header()}
-            <div part="content" class="content" ?hidden=${hidden}><slot></slot></div>`;
+            <k-frame part="content" class="content" ?hidden=${hidden}><slot></slot></k-frame>`;
     }
 }
 

@@ -18,24 +18,22 @@ function getDependencies(name: string, found = new Set<string>()) {
 export function ImportSection({ component }: { component: string }) {
     const dependencies = getDependencies(component);
     return (
-        <k-section label="Import" indent>
-            <k-frame flex="column" gap="line">
-                <k-code-block language="javascript" controls="copy" code={`import "kallisto/${component}";`} />
-                {dependencies.length > 0 && (
-                    <p>
-                        Also imports{" "}
-                        {dependencies.map((dep, i) => (
-                            <>
-                                {i > 0 && (i === dependencies.length - 1 ? " and " : ", ")}
-                                <a href={url(`elements/${dep}`)}>
-                                    <k-code safe>{`<k-${dep}>`}</k-code>
-                                </a>
-                            </>
-                        ))}
-                        .
-                    </p>
-                )}
-            </k-frame>
+        <k-section label="Import" indent flex="column" gap="line">
+            <k-code-block language="javascript" controls="copy" code={`import "kallisto/${component}";`} />
+            {dependencies.length > 0 && (
+                <p>
+                    Also imports{" "}
+                    {dependencies.map((dep, i) => (
+                        <>
+                            {i > 0 && (i === dependencies.length - 1 ? " and " : ", ")}
+                            <a href={url(`elements/${dep}`)}>
+                                <k-code safe>{`<k-${dep}>`}</k-code>
+                            </a>
+                        </>
+                    ))}
+                    .
+                </p>
+            )}
         </k-section>
     );
 }

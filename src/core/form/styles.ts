@@ -45,6 +45,9 @@ export const formStyles = [
                 background: transparent;
                 field-sizing: content;
             }
+            :host(:state(${unsafeCSS(CONTROL_STATES.seamless)})) .control:not(:disabled) {
+                cursor: pointer;
+            }
         }
     `,
 ];

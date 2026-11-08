@@ -120,3 +120,7 @@ sections:
 
       The input can be pinned to a locale and/or a timezone, so the format shown and the instant submitted don't depend on the user's browser. Open: attribute names (`locale`, `timezone`), the default (the browser's, or the page's `lang`), and what is submitted (the zoned text, or UTC).
     - Review everything in src/styles/lib/utils.css
+    - |-
+      ## `k-radio-control`
+
+      A radio input, form-participating like `k-checkbox-control` (its value in `FormData`, `form.reset()`, `required`), with radios sharing a `name` behaving as one group: one checked at a time and arrow-key navigation. Open: whether a group is the shared `name` as in native forms, or a wrapping `k-radio-group` element.

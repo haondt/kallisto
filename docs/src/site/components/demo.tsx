@@ -13,21 +13,24 @@ function dedent(source: string) {
 export function Demo({ block, children }: PropsWithChildren<{ block?: boolean }>) {
     const markup = String(contentsToString([children]));
     return (
-        <k-frame border="card" radius="card" flex="column">
-            <k-frame
-                flex={block ? "column" : "row-wrap"}
-                align={block ? undefined : "center"}
-                gap="line"
-                padding="card"
-            >
-                {markup}
+        <k-content maxwidth="m">
+            <k-frame border="card" radius="card" flex="column">
+                <k-frame
+                    flex={block ? "column" : "row-wrap"}
+                    align={block ? undefined : "center"}
+                    gap="line"
+                    padding="card"
+                >
+                    {markup}
+                </k-frame>
+                <k-hr spacing="none" />
+                <k-frame padding="card">
+                    <k-section label="Code" collapsible collapsed>
+                        <k-code-block language="html" code={dedent(markup)} />
+                    </k-section>
+                </k-frame>
             </k-frame>
-            <k-hr spacing="none" />
-            <k-frame padding="card">
-                <k-section label="Code" collapsible collapsed>
-                    <k-code-block language="html" code={dedent(markup)} />
-                </k-section>
-            </k-frame>
-        </k-frame>
+        </k-content>
+
     );
 }

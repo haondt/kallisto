@@ -71,10 +71,6 @@ export const styles = [
             :host([collapsed]) k-icon {
                 transform: rotate(-90deg);
             }
-            .content {
-                display: flex;
-                flex-direction: column;
-            }
             :host([indent]) .content {
                 ${line}
             }
