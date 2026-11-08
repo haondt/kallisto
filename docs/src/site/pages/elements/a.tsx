@@ -18,7 +18,7 @@ export default function A() {
                 </ComponentTitle>
 
                 <Demo>{`
-                    <k-a variant="button:fill" color="primary">
+                    <k-a>
                         <a href="#">See pricing</a>
                     </k-a>
                 `}</Demo>
@@ -66,7 +66,10 @@ export default function A() {
                 <k-section label="Usage" indent>
                     <k-section label="Variants and colors">
                         <k-frame gap="card" flex="column">
-                            <p>The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to produce a number of different styles.</p>
+                            <p>
+                                The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to
+                                produce a number of different styles.
+                            </p>
                             <Demo>{`
                                 <k-table variant="grid:borderless" maxwidth="shrink">
                                     <k-thead>
