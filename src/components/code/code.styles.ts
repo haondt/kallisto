@@ -8,6 +8,7 @@ export const styles = [
         @layer k-component {
             :host {
                 display: inline;
+                font-size: inherit;
             }
             code {
                 font-family: var(--k-monospace-fonts);

@@ -18,21 +18,30 @@ export function Layout({ title, path, children }: PropsWithChildren<{ title: str
                     <k-site-header slot="header">
                         <img slot="brand" src={url("logo.svg")} alt="Kallisto" height="32" />
                     </k-site-header>
-                    <k-sidebar slot="sidebar" 
+                    <k-sidebar
+                        slot="sidebar"
+                        variant="seamless"
                         hx-swap:inherited="outerMorph"
-                        hx-boost:inherited="true" 
+                        hx-boost:inherited="true"
                         hx-select:inherited="#content"
                         hx-target:inherited="#content"
-                    spaced>
+                        spaced
+                    >
                         <k-sidebar-section label="About" spaced>
-                            <Item href="/about/overview" current={path}>Overview</Item>
+                            <Item href="/about/overview" current={path}>
+                                Overview
+                            </Item>
                         </k-sidebar-section>
                         <k-sidebar-section label="Kallisto × htmx" spaced>
-                            <Item href="/htmx/navigation" current={path}>Navigation</Item>
+                            <Item href="/htmx/navigation" current={path}>
+                                Navigation
+                            </Item>
                         </k-sidebar-section>
                         <k-sidebar-hr />
                         <k-sidebar-section label="Elements" spaced>
-                            <Item href="/elements/a" current={path}>A</Item>
+                            <Item href="/elements/a" current={path}>
+                                A
+                            </Item>
                         </k-sidebar-section>
                     </k-sidebar>
                     <k-content maxwidth="full">
