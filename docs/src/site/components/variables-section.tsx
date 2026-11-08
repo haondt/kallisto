@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
+import type { Children } from "@kitajs/html";
 import type { CSSResult, CSSResultGroup } from "lit";
 
 const SRC_DIR = `${import.meta.dir}/../../../../src`;
@@ -57,7 +58,7 @@ function getDerived(tokens: string[]) {
     return derived;
 }
 
-function TokenTable({ tokensTitle, tokens }: { tokensTitle: string, tokens: string[] }) {
+function TokenTable({ tokensTitle, tokens }: { tokensTitle: Children; tokens: string[] }) {
     return (
         <k-table>
             <k-thead>
@@ -99,16 +100,16 @@ export async function VariablesSection({ component }: { component: string }) {
     return (
         <k-section label="Variables" indent>
             <k-frame flex="column" gap="card">
-                {own.length > 0 && (
-                    <TokenTable tokensTitle="Token" tokens={own} />
-                )}
+                {own.length > 0 && <TokenTable tokensTitle="Token" tokens={own} />}
                 {inner.map(({ name, tokens }) => (
-                    <>
-                        <p>
-                            Read by its internal <k-code safe>{`<k-${name}>`}</k-code>:
-                        </p>
-                        <TokenTable tokensTitle="" tokens={tokens} />
-                    </>
+                    <TokenTable
+                        tokensTitle={
+                            <>
+                                Read by its internal <k-code safe>{`<k-${name}>`}</k-code>
+                            </>
+                        }
+                        tokens={tokens}
+                    />
                 ))}
                 {derived.length > 0 && (
                     <>
