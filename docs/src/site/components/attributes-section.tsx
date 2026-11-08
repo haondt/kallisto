@@ -1,0 +1,48 @@
+import type { Children } from "@kitajs/html";
+
+type AttributeDescriptor = {
+    name: string;
+    values: string[];
+    default: string;
+    description: Children;
+};
+
+/** The "Attributes" section of a component page: a table of each attribute, its values, its default and what it does. */
+export function AttributesSection({ attributes }: { attributes: AttributeDescriptor[] }) {
+    return (
+        <k-section label="Attributes" indent>
+            <k-table maxwidth="full">
+                <k-thead>
+                    <k-tr>
+                        <k-th></k-th>
+                        <k-th>Values</k-th>
+                        <k-th>Default</k-th>
+                        <k-th grow style="min-width: 16rem;">
+                            Description
+                        </k-th>
+                    </k-tr>
+                </k-thead>
+                <k-tbody>
+                    {attributes.map((attribute) => (
+                        <k-tr>
+                            <k-td>
+                                <k-code>{attribute.name}</k-code>
+                            </k-td>
+                            <k-td>
+                                <k-frame flex="row-wrap" gap="line">
+                                    {attribute.values.map((value) => (
+                                        <k-code>{value}</k-code>
+                                    ))}
+                                </k-frame>
+                            </k-td>
+                            <k-td>
+                                <k-code>{attribute.default}</k-code>
+                            </k-td>
+                            <k-td>{attribute.description}</k-td>
+                        </k-tr>
+                    ))}
+                </k-tbody>
+            </k-table>
+        </k-section>
+    );
+}
