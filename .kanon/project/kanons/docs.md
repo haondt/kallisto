@@ -1,0 +1,19 @@
+# Docs
+How to write pages in the docs site.
+
+# Component pages
+
+- A page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, a `Usage` section, `VariablesSection`
+- The text under the title is one or two sentences on what the element is for
+
+## Attributes
+- Every attribute the component declares gets a row. `values` is for enumerations only, and `default` is left empty when there is none.
+- A row's description is one sentence or less. Accepted formats (a duration, a selector) go there
+
+## Usage
+- A subsection is one use case: something a reader wants to do with the element (`Type and form`, `Disabled state`, `Loading states`)
+- It shows what the attributes table can't: an effect, a combination or a pattern
+- For enumerated styles, such as `variant`, use a table
+  - Use matrices where it makes sense, e.g. a single `variant` x `color` matrix table, rather than one demo for each.
+- A subsection's first sentence says what its demo is for
+- Subsections are `<k-section flex="column" gap="card">`

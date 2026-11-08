@@ -50,7 +50,8 @@ export default function Button() {
                         },
                         {
                             name: "form",
-                            description: "The id of the form to submit or reset. Defaults to the enclosing form",
+                            defaultText: "enclosing form",
+                            description: "The id of the form to submit or reset",
                         },
                         {
                             name: "name",
@@ -81,8 +82,7 @@ export default function Button() {
                             name: "toggleable",
                             description: (
                                 <>
-                                    Makes the button a switch: clicking it toggles <k-code>toggled</k-code>, and it sets{" "}
-                                    <k-code>aria-pressed</k-code>. While it isn't toggled the button is faded
+                                    Makes the button a switch that toggles <k-code>toggled</k-code> on click
                                 </>
                             ),
                         },
@@ -116,7 +116,7 @@ export default function Button() {
                         },
                         {
                             name: "loadingsource",
-                            default: "this button",
+                            defaultText: "this button",
                             description: "A selector for the elements the loading events must come from",
                         },
                         {
@@ -132,7 +132,7 @@ export default function Button() {
                     ]}
                 />
 
-                <k-section label="Usage" indent flex="column" gap="article">
+                <k-section label="Usage" indent flex="column" gap="card">
                     <k-section label="Variants and colors" gap="card" flex="column">
                         <p>
                             The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to
@@ -246,6 +246,7 @@ export default function Button() {
                             `}</Demo>
                     </k-section>
                     <k-section label="Disabled state" gap="card" flex="column">
+                        <p>A disabled button is faded and can't be clicked, in each variant.</p>
                         <Demo>{`
                                 <k-table variant="grid:borderless" maxwidth="shrink">
                                     <k-thead>
@@ -312,16 +313,16 @@ export default function Button() {
 
                         <p>
                             The <k-code>showloading</k-code> and <k-code>hideloading</k-code> attributes wire up event
-                            listeners to set or unset the <k-code>loading</k-code> attribute (space-seperated event
+                            listeners to set or unset the <k-code>loading</k-code> attribute (space-separated event
                             names). <k-code>loadingdelay</k-code>
                             can be used to stop <k-code>showloading</k-code> events from changing the button state until
                             the delay has passed without receiving a <k-code>hideloading</k-code> event. This can help
                             prevent flickering buttons.
                         </p>
                         <Demo>{`
-                                    <k-button showloading="click" hideloading="work:done" loadingdelay=500
+                                    <k-button showloading="click" hideloading="work:done" loadingdelay="500"
                                         onclick="setTimeout(() => this.dispatchEvent(new Event('work:done')), 300)">Do short work</k-button>
-                                    <k-button showloading="click" hideloading="work:done" loadingdelay=500
+                                    <k-button showloading="click" hideloading="work:done" loadingdelay="500"
                                         onclick="setTimeout(() => this.dispatchEvent(new Event('work:done')), 1500)">Do long work</k-button>
                             `}</Demo>
                         <p>

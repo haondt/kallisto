@@ -4,6 +4,8 @@ type AttributeDescriptor = {
     name: string;
     values?: string[];
     default?: string;
+    /** A default that is a description rather than a value, so it isn't set in code. */
+    defaultText?: string;
     description: Children;
 };
 
@@ -37,7 +39,10 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
                                     </k-frame>
                                 )}
                             </k-td>
-                            <k-td>{attribute.default && <k-code>{attribute.default}</k-code>}</k-td>
+                            <k-td>
+                                {attribute.default && <k-code>{attribute.default}</k-code>}
+                                {attribute.defaultText}
+                            </k-td>
                             <k-td>{attribute.description}</k-td>
                         </k-tr>
                     ))}

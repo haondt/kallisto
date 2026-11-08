@@ -49,9 +49,10 @@ kanons:
 - workflow/kanon-todo
 - workflow/kanon-why
 - project::conventions
+- project::docs
 - project::docs-vs-notes
-- project::style
 - project::pre-alpha
+- project::style
 stances:
 - haondt::autonomous
 - haondt::collaborative
