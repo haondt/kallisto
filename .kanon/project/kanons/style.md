@@ -10,7 +10,7 @@ kanon:
 - Use one verb for one kind of thing. `forward` copies a host attribute onto a target, `bind` sets up callbacks driven by context state. Don't stretch a verb to cover a different job
 - PascalCase is for types and classes
 - A module-level value that is never mutated is `CONSTANT_CASE`: primitives, regexes, `as const` lists, and object or array literals that are only read. Mutated collections, instances and call results are camelCase
-- A set of related string values is one `as const` object with lowercase keys that match the values: `CONTROL_STATES.seamless`
+- A set of related string values is one `as const` object whose keys are the values in camelCase: `CONTROL_STATES.seamless`, and `OVERFLOWS.flipVisible` for `"flip-visible"`. Only `-` and `:` start a new word. Write digits out in place: `twoxl` for `"2xl"`, `twoXl` for `"2-xl"`
 
 # Magic strings
 

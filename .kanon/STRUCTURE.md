@@ -22,7 +22,7 @@ scripts/
   build.ts              produces dist/ (ESM split build, CSS, IIFE bundle, .d.ts via tsc)
   prism-languages.ts    wraps Prism languages as modules
   css/                  Bun build plugin: breakpoints, cloak, scoped virtual CSS
-docs/                   demo site, its own package importing ../dist: serve.ts (dev), build-docs.ts (static), site.ts (pages, sidebar), docs.ts (page helpers), components/*.html, about|css|htmx|composition/*.html
+docs/                   demo site, its own package importing ../dist: scripts/serve.ts (dev), scripts/build.ts (static), src/site/ (layout.tsx has the sidebar, pages/<section>/<name>.tsx are the pages, components/ the page helpers), src/client/ (browser entry)
 tests/                  mirrors src (components/, core/, css/, docs/, scripts/); setup.ts uses happy-dom
 internal-docs/development/   Claude's notes per topic (css, events, forms, overlays, ...)
 ```
@@ -38,7 +38,7 @@ Bun (runtime, bundler, test runner, server), TypeScript 7 (strict, `bun check`),
 ## Conventions
 
 - Every element extends `KallistoElement` and registers with `@customElement("k-<name>")`
-- New components must be added to `src/index.ts` and get a test, a `docs/components/<name>.html` page, and (if needed) a `docs/site.ts` entry
+- New components must be added to `src/index.ts` and get a test, a `docs/src/site/pages/<section>/<name>.tsx` page, and a sidebar entry in `docs/src/site/layout.tsx`
 - Package exports `kallisto/<name>` map to `dist/components/<name>/index.js`; themes are `kallisto/kallisto.<theme>.css`
 - Styling is token-driven via `--k-*` custom properties; Kallisto styles only its own elements except in opt-in `kallisto.elements.css` (see `internal-docs/development/css.md`)
 - Button-style variants are exported `as const` arrays plus derived types; the shared `color` values live in `core/colors.ts`, and `maxwidth` values in `core/layout.ts`

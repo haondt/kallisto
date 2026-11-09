@@ -3,7 +3,8 @@ How to write pages in the docs site.
 
 # Component pages
 
-- A page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, a `Usage` section, `VariablesSection`
+- A page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, a `Usage` section, `EventsSection`, `VariablesSection`
+- Every page has every section, even when its table will be empty
 - The text under the title is one or two sentences on what the element is for
 
 ## Attributes
@@ -17,3 +18,8 @@ How to write pages in the docs site.
   - Use matrices where it makes sense, e.g. a single `variant` x `color` matrix table, rather than one demo for each.
 - A subsection's first sentence says what its demo is for
 - Subsections are `<k-section flex="column" gap="card">`
+
+## Events
+- Every event the element dispatches gets a row, including ones it dispatches on its parent
+- `detail` lists each field of the event's `detail` with a description. `cancelEffect` says what cancelling does, and is left empty when the event can't be cancelled
+- A description is up to two sentences and says when the event fires
