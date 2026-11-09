@@ -1,6 +1,7 @@
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
+import { EventsSection } from "../../components/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
@@ -178,6 +179,8 @@ export default function A() {
                             `}</Demo>
                     </k-section>
                 </k-section>
+
+                <EventsSection events={[]} />
 
                 <VariablesSection component="a" />
             </k-frame>

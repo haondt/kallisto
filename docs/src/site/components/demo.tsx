@@ -31,6 +31,5 @@ export function Demo({ block, children }: PropsWithChildren<{ block?: boolean }>
                 </k-frame>
             </k-frame>
         </k-content>
-
     );
 }

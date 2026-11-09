@@ -1,6 +1,7 @@
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
+import { EventsSection } from "../../components/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
@@ -304,8 +305,8 @@ export default function Button() {
                     </k-section>
                     <k-section label="Loading states" gap="card" flex="column">
                         <p>
-                            The <k-code>loading</k-code> attribute shows a spinner and prevents the button from being interacted
-                            with.
+                            The <k-code>loading</k-code> attribute shows a spinner and prevents the button from being
+                            interacted with.
                         </p>
                         <Demo>{`
                                 <k-button loading>Button</k-button>
@@ -326,8 +327,8 @@ export default function Button() {
                                         onclick="setTimeout(() => this.dispatchEvent(new Event('work:done')), 1500)">Do long work</k-button>
                             `}</Demo>
                         <p>
-                            <k-code>loadingsource</k-code> allows the events to come from another source. It's given as a css selector,
-                            and may match multiple elements.
+                            <k-code>loadingsource</k-code> allows the events to come from another source. It's given as
+                            a css selector, and may match multiple elements.
                         </p>
                         <Demo>{`
                                 <k-button id="button-demo-source">Start work</k-button>
@@ -343,6 +344,8 @@ export default function Button() {
                             `}</Demo>
                     </k-section>
                 </k-section>
+
+                <EventsSection events={[]} />
 
                 <VariablesSection component="button" />
             </k-frame>

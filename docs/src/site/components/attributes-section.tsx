@@ -9,8 +9,20 @@ type AttributeDescriptor = {
     description: Children;
 };
 
-/** The "Attributes" section of a component page: a table of each attribute, its values, its default and what it does. */
+/**
+ * The "Attributes" section of a component page: a table of each attribute, its values, its default and what it does.
+ * With no attributes, it says so in place of the table.
+ */
 export function AttributesSection({ attributes }: { attributes: AttributeDescriptor[] }) {
+    if (attributes.length === 0) {
+        return (
+            <k-section label="Attributes" indent>
+                <k-frame template="card" border="none" flex="row" justify="center" class="bg-background-strong">
+                    <p class="fg-text-weak">This element does not have any attributes</p>
+                </k-frame>
+            </k-section>
+        );
+    }
     return (
         <k-section label="Attributes" indent>
             <k-table maxwidth="full">
