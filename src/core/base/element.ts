@@ -19,9 +19,14 @@ export class KallistoElement extends LitElement {
         return this.getSlotted(name) !== null;
     }
 
+    /** `passive`, set on this element or inherited from an ancestor. */
+    protected get isPassive() {
+        return this.passive || this.closest("[passive\\:inherited]") !== null;
+    }
+
     /** Fires a cancelable event, and returns true if the component should perform the associated self-manipulation */
     protected shouldProceed(event: Event) {
         const proceed = this.dispatchEvent(event);
-        return proceed && !this.passive && !this.closest("[passive\\:inherited]");
+        return proceed && !this.isPassive;
     }
 }
