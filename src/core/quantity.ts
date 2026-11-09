@@ -1,16 +1,16 @@
 import { getLanguageData, type MessageKey } from "./i18n/index.ts";
 
-export const QUANTITY_TYPES = [
-    "number",
-    "percent",
-    "bytes",
-    "si-bytes",
-    "timespan",
-    "mass",
-    "volume",
-    "metric-volume",
-] as const;
-export type QuantityType = (typeof QUANTITY_TYPES)[number];
+export const QUANTITY_TYPES = {
+    number: "number",
+    percent: "percent",
+    bytes: "bytes",
+    siBytes: "si-bytes",
+    timespan: "timespan",
+    mass: "mass",
+    volume: "volume",
+    metricVolume: "metric-volume",
+} as const;
+export type QuantityType = (typeof QUANTITY_TYPES)[keyof typeof QUANTITY_TYPES];
 
 /** The types that allow a negative value. The rest are sizes. */
 const SIGNED_TYPES: readonly QuantityType[] = ["number", "percent"];

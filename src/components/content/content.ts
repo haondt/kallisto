@@ -5,8 +5,14 @@ import type { MaxWidth } from "../../core/layout.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { styles } from "./content.styles.ts";
 
-export const CONTENT_LAYOUTS = ["top", "center", "hero", "fill", "stretch"] as const;
-export type ContentLayout = (typeof CONTENT_LAYOUTS)[number];
+export const CONTENT_LAYOUTS = {
+    top: "top",
+    center: "center",
+    hero: "hero",
+    fill: "fill",
+    stretch: "stretch",
+} as const;
+export type ContentLayout = (typeof CONTENT_LAYOUTS)[keyof typeof CONTENT_LAYOUTS];
 
 /**
  * Positions its content: fills its parent (a flex column) and controls the behavior of its content.

@@ -60,8 +60,8 @@ export class KAfterDeleteEvent<Item extends HTMLElement = HTMLElement> extends K
     }
 }
 
-export const SORT_DIRECTIONS = ["ascending", "descending"] as const;
-export type SortDirection = (typeof SORT_DIRECTIONS)[number];
+export const SORT_DIRECTIONS = { ascending: "ascending", descending: "descending" } as const;
+export type SortDirection = (typeof SORT_DIRECTIONS)[keyof typeof SORT_DIRECTIONS];
 
 // A sortable header is about to change its sort. `direction` is the state it is about to have, `null` for unsorted.
 export class KBeforeSortEvent<Item extends HTMLElement = HTMLElement> extends KallistoEvent<{

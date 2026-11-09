@@ -5,8 +5,17 @@ import type { Color } from "../../core/colors.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { styles } from "./hr.styles.ts";
 
-export const HR_SPACINGS = ["none", "line", "card", "panel", "s", "m", "l", "xl"] as const;
-export type HrSpacing = (typeof HR_SPACINGS)[number];
+export const HR_SPACINGS = {
+    none: "none",
+    line: "line",
+    card: "card",
+    panel: "panel",
+    s: "s",
+    m: "m",
+    l: "l",
+    xl: "xl",
+} as const;
+export type HrSpacing = (typeof HR_SPACINGS)[keyof typeof HR_SPACINGS];
 
 /**
  * A horizontal divider line. With content, a label sits in the line.

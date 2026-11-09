@@ -7,10 +7,10 @@ import "../frame/frame.ts";
 import "../icon/icon.ts";
 import { styles } from "./section.styles.ts";
 
-export const SECTION_COLORS = ["secret"] as const;
-export type SectionColor = (typeof SECTION_COLORS)[number];
-export const SECTION_VARIANTS = ["subtitle", "title", "label"] as const;
-export type SectionVariant = (typeof SECTION_VARIANTS)[number];
+export const SECTION_COLORS = { secret: "secret" } as const;
+export type SectionColor = (typeof SECTION_COLORS)[keyof typeof SECTION_COLORS];
+export const SECTION_VARIANTS = { subtitle: "subtitle", title: "title", label: "label" } as const;
+export type SectionVariant = (typeof SECTION_VARIANTS)[keyof typeof SECTION_VARIANTS];
 /** The `k-frame` attributes that the section passes on to its content. */
 export const SECTION_FRAME_ATTRIBUTES = ["flex", "grid", "gap", "justify", "align"] as const;
 const HEADING_LEVELS: Partial<Record<SectionVariant, string>> = { title: "1", subtitle: "2" };

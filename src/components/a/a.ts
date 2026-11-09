@@ -4,17 +4,17 @@ import { KallistoElement } from "../../core/base/element.ts";
 import type { Color } from "../../core/colors.ts";
 import { styles } from "./a.styles.ts";
 
-export const ANCHOR_VARIANTS = [
-    "button:fill",
-    "button:ghost",
-    "button:outline",
-    "button:border",
-    "button:borderless",
-    "ghost",
-    "underline",
-    "skeleton",
-] as const;
-export type AnchorVariant = (typeof ANCHOR_VARIANTS)[number];
+export const ANCHOR_VARIANTS = {
+    buttonFill: "button:fill",
+    buttonGhost: "button:ghost",
+    buttonOutline: "button:outline",
+    buttonBorder: "button:border",
+    buttonBorderless: "button:borderless",
+    ghost: "ghost",
+    underline: "underline",
+    skeleton: "skeleton",
+} as const;
+export type AnchorVariant = (typeof ANCHOR_VARIANTS)[keyof typeof ANCHOR_VARIANTS];
 
 /**
  * Styles the `<a>` inside it, as a link or as a button. The page supplies the `<a>`, which stays in the page where

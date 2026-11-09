@@ -317,28 +317,29 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
                     ?disabled=${this.disabled}
                     @click=${this.#toggleList}
                     @keyup=${(e: KeyboardEvent) => {
-                if (e.key === " " && this.#swallowSpace) e.preventDefault();
-                this.#swallowSpace = false;
-            }}
+                        if (e.key === " " && this.#swallowSpace) e.preventDefault();
+                        this.#swallowSpace = false;
+                    }}
                 >
                     <span class="value ${shown ? "" : "empty"}">${shown ?? (this.placeholder || t(msg("selectPlaceholder")))}</span>
                     <k-icon name="chevron-down"></k-icon>
                 </button>
                 <k-popover ?open=${this.open}>
                     <k-frame class="panel" flex="column" border="control">
-                        ${this.searchable
-                ? html`<k-text-control
+                        ${
+                            this.searchable
+                                ? html`<k-text-control
                                       class="search"
                                       placeholder=${t(msg("selectSearch"))}
                                       .value=${this.query}
                                       @input=${(e: Event) => {
-                        e.stopPropagation();
-                        this.#applyQuery((e.target as KTextControl).value);
-                    }}
+                                          e.stopPropagation();
+                                          this.#applyQuery((e.target as KTextControl).value);
+                                      }}
                                       @change=${(e: Event) => e.stopPropagation()}
                                   ></k-text-control>`
-                : nothing
-            }
+                                : nothing
+                        }
                         <div
                             id=${LIST_ID}
                             role="listbox"
@@ -346,9 +347,9 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
                             class="list"
                             aria-multiselectable=${this.multiple}
                             @mousedown=${(e: Event) => {
-                // Pressing an option must not move focus off the trigger or the search box.
-                e.preventDefault();
-            }}
+                                // Pressing an option must not move focus off the trigger or the search box.
+                                e.preventDefault();
+                            }}
                         >
                             ${this.#renderOptions()}
                         </div>

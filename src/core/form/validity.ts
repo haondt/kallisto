@@ -50,8 +50,15 @@ export function matcher(pattern: string, ignoreCase = false) {
     return patterns.get(key);
 }
 
-export const TEXT_TYPES = ["text", "email", "url", "tel", "password", "search"] as const;
-export type TextType = (typeof TEXT_TYPES)[number];
+export const TEXT_TYPES = {
+    text: "text",
+    email: "email",
+    url: "url",
+    tel: "tel",
+    password: "password",
+    search: "search",
+} as const;
+export type TextType = (typeof TEXT_TYPES)[keyof typeof TEXT_TYPES];
 
 export interface TextRules {
     required: boolean;

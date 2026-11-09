@@ -99,7 +99,6 @@ export const styles = [
 
             :host([border="none"]) {
                 border: 0;
-                --frame-radius: 0;
             }
             :host(:is([border="control"], [border="card"], [border="panel"])) {
                 border: var(--k-border-width) solid var(--frame-border-color, var(--k-color-border));

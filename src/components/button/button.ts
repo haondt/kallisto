@@ -7,10 +7,17 @@ import { EventListeners } from "../../core/listeners.ts";
 import "../icon/icon.ts";
 import { styles } from "./button.styles.ts";
 
-export const BUTTON_VARIANTS = ["fill", "ghost", "skeleton", "outline", "border", "borderless"] as const;
-export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
-export const BUTTON_TYPES = ["button", "submit", "reset"] as const;
-export type ButtonType = (typeof BUTTON_TYPES)[number];
+export const BUTTON_VARIANTS = {
+    fill: "fill",
+    ghost: "ghost",
+    skeleton: "skeleton",
+    outline: "outline",
+    border: "border",
+    borderless: "borderless",
+} as const;
+export type ButtonVariant = (typeof BUTTON_VARIANTS)[keyof typeof BUTTON_VARIANTS];
+export const BUTTON_TYPES = { button: "button", submit: "submit", reset: "reset" } as const;
+export type ButtonType = (typeof BUTTON_TYPES)[keyof typeof BUTTON_TYPES];
 
 @customElement("k-button")
 export class KButton extends KallistoElement {

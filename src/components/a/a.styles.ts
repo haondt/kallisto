@@ -3,7 +3,9 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { COLORS } from "../../core/colors.ts";
 
 const COLOR_RULES = unsafeCSS(
-    COLORS.map((color) => `:host([color="${color}"]) { --a-color: var(--k-color-${color}); }`).join("\n"),
+    Object.values(COLORS)
+        .map((color) => `:host([color="${color}"]) { --a-color: var(--k-color-${color}); }`)
+        .join("\n"),
 );
 
 export const styles = [

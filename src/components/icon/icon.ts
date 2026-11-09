@@ -5,8 +5,8 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./icon.styles.ts";
 import { tryGetIcon } from "./icons.ts";
 
-export const ICON_SIZES = ["s", "m", "l", "xl"] as const;
-export type IconSize = (typeof ICON_SIZES)[number];
+export const ICON_SIZES = { s: "s", m: "m", l: "l", xl: "xl" } as const;
+export type IconSize = (typeof ICON_SIZES)[keyof typeof ICON_SIZES];
 
 /**
  * A Lucide-style SVG icon, by name. A few icons are built in; the rest are fetched from the icon base

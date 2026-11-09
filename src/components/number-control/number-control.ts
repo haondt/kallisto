@@ -56,7 +56,7 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
     @property() accessor unit = "";
 
     get #type(): QuantityType {
-        return QUANTITY_TYPES.includes(this.type) ? this.type : "number";
+        return Object.values(QUANTITY_TYPES).includes(this.type) ? this.type : "number";
     }
 
     get #options() {

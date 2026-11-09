@@ -1,3 +1,12 @@
 // The colours a component's `color` attribute accepts, each a theme colour token.
-export const COLORS = ["text-strong", "text", "text-weak", "primary", "accent", "danger", "success", "secret"] as const;
-export type Color = (typeof COLORS)[number];
+export const COLORS = {
+    textStrong: "text-strong",
+    text: "text",
+    textWeak: "text-weak",
+    primary: "primary",
+    accent: "accent",
+    danger: "danger",
+    success: "success",
+    secret: "secret",
+} as const;
+export type Color = (typeof COLORS)[keyof typeof COLORS];

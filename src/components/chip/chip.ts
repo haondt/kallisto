@@ -8,18 +8,25 @@ import { msg, t } from "../../core/i18n/index.ts";
 import "../icon/icon.ts";
 import { styles } from "./chip.styles.ts";
 
-export const CHIP_VARIANTS = ["default", "fill", "border", "outline", "ghost", "borderless"] as const;
-export type ChipVariant = (typeof CHIP_VARIANTS)[number];
-export const CHIP_COLORS = [
-    "text-strong",
-    "text",
-    "text-weak",
-    "primary",
-    "border",
-    "background-strong",
-    "chip-background",
-] as const;
-export type ChipColor = (typeof CHIP_COLORS)[number];
+export const CHIP_VARIANTS = {
+    default: "default",
+    fill: "fill",
+    border: "border",
+    outline: "outline",
+    ghost: "ghost",
+    borderless: "borderless",
+} as const;
+export type ChipVariant = (typeof CHIP_VARIANTS)[keyof typeof CHIP_VARIANTS];
+export const CHIP_COLORS = {
+    textStrong: "text-strong",
+    text: "text",
+    textWeak: "text-weak",
+    primary: "primary",
+    border: "border",
+    backgroundStrong: "background-strong",
+    chipBackground: "chip-background",
+} as const;
+export type ChipColor = (typeof CHIP_COLORS)[keyof typeof CHIP_COLORS];
 
 /**
  * A small tag: optional label segment, the text, and an optional delete button.
