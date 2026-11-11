@@ -12,7 +12,7 @@ export const ANCHOR_VARIANTS = {
     buttonBorderless: "button:borderless",
     ghost: "ghost",
     underline: "underline",
-    skeleton: "skeleton",
+    plain: "plain",
 } as const;
 export type AnchorVariant = (typeof ANCHOR_VARIANTS)[keyof typeof ANCHOR_VARIANTS];
 
@@ -21,7 +21,7 @@ export type AnchorVariant = (typeof ANCHOR_VARIANTS)[keyof typeof ANCHOR_VARIANT
  * routing and htmx can see it, as with `k-form`.
  *
  * The `button:` variants are drawn as buttons. `ghost` is coloured text, `underline` is the same with an underline,
- * and `skeleton` takes the colour of the text around it.
+ * and `plain` takes the colour of the text around it.
  *
  * @slot - the `<a>`
  */

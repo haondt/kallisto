@@ -68,7 +68,7 @@ export const styles = [
             :host([variant="ghost"]) button {
                 --button-fg: var(--button-color);
             }
-            :host([variant="skeleton"]) button {
+            :host([variant="plain"]) button {
                 --button-fg: var(--button-color);
                 --k-control-padding-x: 0;
                 --k-control-height: initial;

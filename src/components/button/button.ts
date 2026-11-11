@@ -11,7 +11,7 @@ import { styles } from "./button.styles.ts";
 export const BUTTON_VARIANTS = {
     fill: "fill",
     ghost: "ghost",
-    skeleton: "skeleton",
+    plain: "plain",
     outline: "outline",
     border: "border",
     borderless: "borderless",

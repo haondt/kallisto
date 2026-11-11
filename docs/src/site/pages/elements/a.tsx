@@ -32,7 +32,7 @@ export default function A() {
                             values: [
                                 "ghost",
                                 "underline",
-                                "skeleton",
+                                "plain",
                                 "button:fill",
                                 "button:ghost",
                                 "button:outline",
@@ -109,15 +109,15 @@ export default function A() {
                                             <k-td><k-a variant="underline" color="secret"><a href="#">anchor</a></k-a></k-td>
                                         </k-tr>
                                         <k-tr>
-                                            <k-td><k-code>skeleton</k-code></k-td>
-                                            <k-td><k-a variant="skeleton" color="text-strong"><a href="#">anchor</a></k-a></k-td>
-                                            <k-td><k-a variant="skeleton" color="text"><a href="#">anchor</a></k-a></k-td>
-                                            <k-td><k-a variant="skeleton" color="text-weak"><a href="#">anchor</a></k-a></k-td>
-                                            <k-td><k-a variant="skeleton" color="primary"><a href="#">anchor</a></k-a></k-td>
-                                            <k-td><k-a variant="skeleton" color="accent"><a href="#">anchor</a></k-a></k-td>
-                                            <k-td><k-a variant="skeleton" color="danger"><a href="#">anchor</a></k-a></k-td>
-                                            <k-td><k-a variant="skeleton" color="success"><a href="#">anchor</a></k-a></k-td>
-                                            <k-td><k-a variant="skeleton" color="secret"><a href="#">anchor</a></k-a></k-td>
+                                            <k-td><k-code>plain</k-code></k-td>
+                                            <k-td><k-a variant="plain" color="text-strong"><a href="#">anchor</a></k-a></k-td>
+                                            <k-td><k-a variant="plain" color="text"><a href="#">anchor</a></k-a></k-td>
+                                            <k-td><k-a variant="plain" color="text-weak"><a href="#">anchor</a></k-a></k-td>
+                                            <k-td><k-a variant="plain" color="primary"><a href="#">anchor</a></k-a></k-td>
+                                            <k-td><k-a variant="plain" color="accent"><a href="#">anchor</a></k-a></k-td>
+                                            <k-td><k-a variant="plain" color="danger"><a href="#">anchor</a></k-a></k-td>
+                                            <k-td><k-a variant="plain" color="success"><a href="#">anchor</a></k-a></k-td>
+                                            <k-td><k-a variant="plain" color="secret"><a href="#">anchor</a></k-a></k-td>
                                         </k-tr>
                                         <k-tr>
                                             <k-td><k-code>button:fill</k-code></k-td>

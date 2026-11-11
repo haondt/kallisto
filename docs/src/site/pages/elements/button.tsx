@@ -24,7 +24,7 @@ export default function Button() {
                     attributes={[
                         {
                             name: "variant",
-                            values: ["fill", "ghost", "skeleton", "outline", "border", "borderless"],
+                            values: ["fill", "ghost", "plain", "outline", "border", "borderless"],
                             default: "fill",
                             description: "The look",
                         },
@@ -137,7 +137,7 @@ export default function Button() {
                     <k-section label="Variants and colors" gap="card" flex="column">
                         <p>
                             The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to
-                            produce a number of different styles. <k-code>skeleton</k-code> provides no styling beyond
+                            produce a number of different styles. <k-code>plain</k-code> provides no styling beyond
                             color, so the button may be styled by its container.
                         </p>
                         <Demo>{`
@@ -179,15 +179,15 @@ export default function Button() {
                                             <k-td><k-button variant="ghost" color="secret">Button</k-button></k-td>
                                         </k-tr>
                                         <k-tr>
-                                            <k-td><k-code>skeleton</k-code></k-td>
-                                            <k-td><k-button variant="skeleton" color="text-strong">Button</k-button></k-td>
-                                            <k-td><k-button variant="skeleton" color="text">Button</k-button></k-td>
-                                            <k-td><k-button variant="skeleton" color="text-weak">Button</k-button></k-td>
-                                            <k-td><k-button variant="skeleton" color="primary">Button</k-button></k-td>
-                                            <k-td><k-button variant="skeleton" color="accent">Button</k-button></k-td>
-                                            <k-td><k-button variant="skeleton" color="danger">Button</k-button></k-td>
-                                            <k-td><k-button variant="skeleton" color="success">Button</k-button></k-td>
-                                            <k-td><k-button variant="skeleton" color="secret">Button</k-button></k-td>
+                                            <k-td><k-code>plain</k-code></k-td>
+                                            <k-td><k-button variant="plain" color="text-strong">Button</k-button></k-td>
+                                            <k-td><k-button variant="plain" color="text">Button</k-button></k-td>
+                                            <k-td><k-button variant="plain" color="text-weak">Button</k-button></k-td>
+                                            <k-td><k-button variant="plain" color="primary">Button</k-button></k-td>
+                                            <k-td><k-button variant="plain" color="accent">Button</k-button></k-td>
+                                            <k-td><k-button variant="plain" color="danger">Button</k-button></k-td>
+                                            <k-td><k-button variant="plain" color="success">Button</k-button></k-td>
+                                            <k-td><k-button variant="plain" color="secret">Button</k-button></k-td>
                                         </k-tr>
                                         <k-tr>
                                             <k-td><k-code>outline</k-code></k-td>
@@ -254,7 +254,7 @@ export default function Button() {
                                         <k-tr>
                                             <k-th><k-code>fill</k-code></k-th>
                                             <k-th><k-code>ghost</k-code></k-th>
-                                            <k-th><k-code>skeleton</k-code></k-th>
+                                            <k-th><k-code>plain</k-code></k-th>
                                             <k-th><k-code>outline</k-code></k-th>
                                             <k-th><k-code>border</k-code></k-th>
                                             <k-th><k-code>borderless</k-code></k-th>
@@ -264,7 +264,7 @@ export default function Button() {
                                         <k-tr>
                                             <k-td><k-button color="primary" variant="fill" disabled>Button</k-button></k-td>
                                             <k-td><k-button color="primary" variant="ghost" disabled>Button</k-button></k-td>
-                                            <k-td><k-button color="primary" variant="skeleton" disabled>Button</k-button></k-td>
+                                            <k-td><k-button color="primary" variant="plain" disabled>Button</k-button></k-td>
                                             <k-td><k-button color="primary" variant="outline" disabled>Button</k-button></k-td>
                                             <k-td><k-button color="primary" variant="border" disabled>Button</k-button></k-td>
                                             <k-td><k-button color="primary" variant="borderless" disabled>Button</k-button></k-td>
@@ -284,7 +284,7 @@ export default function Button() {
                                         <k-tr>
                                             <k-th><k-code>fill</k-code></k-th>
                                             <k-th><k-code>ghost</k-code></k-th>
-                                            <k-th><k-code>skeleton</k-code></k-th>
+                                            <k-th><k-code>plain</k-code></k-th>
                                             <k-th><k-code>outline</k-code></k-th>
                                             <k-th><k-code>border</k-code></k-th>
                                             <k-th><k-code>borderless</k-code></k-th>
@@ -294,7 +294,7 @@ export default function Button() {
                                         <k-tr>
                                             <k-td><k-button color="primary" variant="fill" toggleable>Button</k-button></k-td>
                                             <k-td><k-button color="primary" variant="ghost" toggleable>Button</k-button></k-td>
-                                            <k-td><k-button color="primary" variant="skeleton" toggleable>Button</k-button></k-td>
+                                            <k-td><k-button color="primary" variant="plain" toggleable>Button</k-button></k-td>
                                             <k-td><k-button color="primary" variant="outline" toggleable>Button</k-button></k-td>
                                             <k-td><k-button color="primary" variant="border" toggleable>Button</k-button></k-td>
                                             <k-td><k-button color="primary" variant="borderless" toggleable>Button</k-button></k-td>
