@@ -65,7 +65,7 @@ export default function Overview() {
                     </k-frame>
                 </k-frame>
 
-                <k-section label="Quick start" indent flex="column" gap="card">
+                <k-section label="Quick start" indent:desktop flex="column" gap="card">
                     <k-section label="Install via cdn">
                         <k-code-block language="html" code={quickStart} controls="copy" />
                     </k-section>

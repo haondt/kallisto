@@ -27,23 +27,37 @@ export function Layout({ title, path, children }: PropsWithChildren<{ title: str
                         hx-target:inherited="#content"
                         spaced
                     >
-                        <k-sidebar-section label="About" spaced>
+                        <k-sidebar-section label="About">
                             <Item href="/about/overview" current={path}>
                                 Overview
                             </Item>
                         </k-sidebar-section>
-                        <k-sidebar-section label="Kallisto × htmx" spaced>
+                        <k-sidebar-section label="Kallisto × htmx">
                             <Item href="/htmx/navigation" current={path}>
                                 Navigation
                             </Item>
                         </k-sidebar-section>
                         <k-sidebar-hr />
-                        <k-sidebar-section label="Elements" spaced>
+                        <k-sidebar-section label="Elements">
                             <Item href="/elements/a" current={path}>
                                 A
                             </Item>
                             <Item href="/elements/button" current={path}>
                                 Button
+                            </Item>
+                        </k-sidebar-section>
+                        <k-sidebar-section label="Overlays">
+                            <Item href="/overlays/menu" current={path}>
+                                Menu
+                            </Item>
+                            <Item href="/overlays/menu-hr" current={path}>
+                                Menu hr
+                            </Item>
+                            <Item href="/overlays/menu-item" current={path}>
+                                Menu item
+                            </Item>
+                            <Item href="/overlays/popover" current={path}>
+                                Popover
                             </Item>
                         </k-sidebar-section>
                     </k-sidebar>

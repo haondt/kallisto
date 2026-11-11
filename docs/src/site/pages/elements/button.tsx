@@ -133,7 +133,7 @@ export default function Button() {
                     ]}
                 />
 
-                <k-section label="Usage" indent flex="column" gap="card">
+                <k-section label="Usage" indent:desktop flex="column" gap="card">
                     <k-section label="Variants and colors" gap="card" flex="column">
                         <p>
                             The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to

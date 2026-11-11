@@ -1,6 +1,7 @@
 import type { CronSchedule } from "../../../cron.ts";
-import { consecutive, full, step } from "../../../cron-sets.ts";
+import { getStepOf, isConsecutive } from "../../../math.ts";
 import type { QuantityType } from "../../../quantity.ts";
+import { matchesEveryValue } from "../../cron-fields.ts";
 
 // The English messages, and the shape every translation has. An entry is a string, or a function of its parameters and the
 // locale, for what depends on a number (see `plural`) or on word order, or data that is not text (see `data`).
@@ -80,14 +81,14 @@ function names(values: number[], all: string[], offset: number) {
 
 function atTime(s: CronSchedule) {
     const { minutes: m, hours: h } = s;
-    const mAll = full(m, 0, 59);
-    const hAll = full(h, 0, 23);
-    const mStep = step(m, 0, 59);
-    const hStep = step(h, 0, 23);
+    const mAll = matchesEveryValue(m, 0, 59);
+    const hAll = matchesEveryValue(h, 0, 23);
+    const mStep = getStepOf(m, 0, 59);
+    const hStep = getStepOf(h, 0, 23);
     function when(minute: string) {
         return hStep
             ? `${minute} every ${hStep} hours`
-            : consecutive(h)
+            : isConsecutive(h)
               ? `${minute}, between ${two(h[0]!)}:00 and ${two(h.at(-1)!)}:59`
               : `${minute}, during hours ${list(h.map(String))}`;
     }
@@ -99,7 +100,7 @@ function atTime(s: CronSchedule) {
     }
     if (m.length === 1 && hStep)
         return m[0] === 0 ? `every ${hStep} hours` : `at minute ${m[0]} past every ${hStep} hours`;
-    if (m.length === 1 && consecutive(h))
+    if (m.length === 1 && isConsecutive(h))
         return `every hour from ${two(h[0]!)}:${two(m[0]!)} through ${two(h.at(-1)!)}:${two(m[0]!)}`;
     if (!mAll && !mStep && h.length * m.length <= 6)
         return `at ${list(h.flatMap((hour) => m.map((minute) => `${two(hour)}:${two(minute)}`)))}`;
@@ -109,11 +110,11 @@ function atTime(s: CronSchedule) {
 }
 
 function inTheDay(s: CronSchedule) {
-    const dayFull = full(s.days, 1, 31);
-    const weekdayFull = full(s.weekdays, 0, 6);
+    const dayFull = matchesEveryValue(s.days, 1, 31);
+    const weekdayFull = matchesEveryValue(s.weekdays, 0, 6);
     function days() {
-        const by = step(s.days, 1, 31, false);
-        if (consecutive(s.days)) return `on days ${s.days[0]} through ${s.days.at(-1)} of the month`;
+        const by = getStepOf(s.days, 1, 31, false);
+        if (isConsecutive(s.days)) return `on days ${s.days[0]} through ${s.days.at(-1)} of the month`;
         if (by) return `every ${by} days`;
         return `on day${s.days.length > 1 ? "s" : ""} ${list(s.days.map(String))} of the month`;
     }
@@ -135,8 +136,8 @@ function sentence(text: string) {
 function describe(s: CronSchedule): string {
     let time = atTime(s);
     if (s.seconds.length !== 1 || s.seconds[0] !== 0) {
-        const by = step(s.seconds, 0, 59);
-        const seconds = full(s.seconds, 0, 59)
+        const by = getStepOf(s.seconds, 0, 59);
+        const seconds = matchesEveryValue(s.seconds, 0, 59)
             ? "every second"
             : by
               ? `every ${by} seconds`
@@ -151,7 +152,7 @@ function describe(s: CronSchedule): string {
     const day = inTheDay(s);
     const parts = [time];
     if (day !== "every day" || !time.includes("every")) parts.push(day);
-    if (!full(s.months, 1, 12)) parts.push(`in ${names(s.months, NAMES.months, 1)}`);
+    if (!matchesEveryValue(s.months, 1, 12)) parts.push(`in ${names(s.months, NAMES.months, 1)}`);
     return sentence(parts.join(", "));
 }
 

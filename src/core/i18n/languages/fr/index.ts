@@ -1,5 +1,6 @@
 import type { CronSchedule } from "../../../cron.ts";
-import { consecutive, full, step } from "../../../cron-sets.ts";
+import { getStepOf, isConsecutive } from "../../../math.ts";
+import { matchesEveryValue } from "../../cron-fields.ts";
 import { type CompleteTranslation, plural, registerTranslation } from "../../index.ts";
 
 function two(n: number) {
@@ -43,14 +44,14 @@ function runs(values: number[]) {
 
 function atTime(s: CronSchedule) {
     const { minutes: m, hours: h } = s;
-    const mAll = full(m, 0, 59);
-    const hAll = full(h, 0, 23);
-    const mStep = step(m, 0, 59);
-    const hStep = step(h, 0, 23);
+    const mAll = matchesEveryValue(m, 0, 59);
+    const hAll = matchesEveryValue(h, 0, 23);
+    const mStep = getStepOf(m, 0, 59);
+    const hStep = getStepOf(h, 0, 23);
     function when(minute: string) {
         return hStep
             ? `${minute} toutes les ${hStep} heures`
-            : consecutive(h)
+            : isConsecutive(h)
               ? `${minute}, entre ${two(h[0]!)}:00 et ${two(h.at(-1)!)}:59`
               : `${minute}, pendant les heures ${list(h.map(String))}`;
     }
@@ -62,7 +63,7 @@ function atTime(s: CronSchedule) {
     }
     if (m.length === 1 && hStep)
         return m[0] === 0 ? `toutes les ${hStep} heures` : `à la minute ${m[0]} toutes les ${hStep} heures`;
-    if (m.length === 1 && consecutive(h))
+    if (m.length === 1 && isConsecutive(h))
         return `chaque heure de ${two(h[0]!)}:${two(m[0]!)} à ${two(h.at(-1)!)}:${two(m[0]!)}`;
     if (!mAll && !mStep && h.length * m.length <= 6)
         return `à ${list(h.flatMap((hour) => m.map((minute) => `${two(hour)}:${two(minute)}`)))}`;
@@ -72,11 +73,11 @@ function atTime(s: CronSchedule) {
 }
 
 function inTheDay(s: CronSchedule, locale: string) {
-    const dayFull = full(s.days, 1, 31);
-    const weekdayFull = full(s.weekdays, 0, 6);
+    const dayFull = matchesEveryValue(s.days, 1, 31);
+    const weekdayFull = matchesEveryValue(s.weekdays, 0, 6);
     function days() {
-        const by = step(s.days, 1, 31, false);
-        if (consecutive(s.days)) return `les jours ${s.days[0]} à ${s.days.at(-1)} du mois`;
+        const by = getStepOf(s.days, 1, 31, false);
+        if (isConsecutive(s.days)) return `les jours ${s.days[0]} à ${s.days.at(-1)} du mois`;
         if (by) return `tous les ${by} jours`;
         return `${s.days.length > 1 ? "les jours" : "le jour"} ${list(s.days.map(String))} du mois`;
     }
@@ -105,8 +106,8 @@ function inMonths(s: CronSchedule, locale: string) {
 function describe(s: CronSchedule, locale: string): string {
     let time = atTime(s);
     if (s.seconds.length !== 1 || s.seconds[0] !== 0) {
-        const by = step(s.seconds, 0, 59);
-        const seconds = full(s.seconds, 0, 59)
+        const by = getStepOf(s.seconds, 0, 59);
+        const seconds = matchesEveryValue(s.seconds, 0, 59)
             ? "chaque seconde"
             : by
               ? `toutes les ${by} secondes`
@@ -123,7 +124,7 @@ function describe(s: CronSchedule, locale: string): string {
     const day = inTheDay(s, locale);
     const parts = [time];
     if (day !== "chaque jour" || !recurring(time)) parts.push(day);
-    if (!full(s.months, 1, 12)) parts.push(inMonths(s, locale));
+    if (!matchesEveryValue(s.months, 1, 12)) parts.push(inMonths(s, locale));
     return sentence(parts.join(", "));
 }
 

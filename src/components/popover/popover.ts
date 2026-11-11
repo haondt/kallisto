@@ -1,15 +1,16 @@
-import { html } from "lit";
+import { html, type PropertyValues } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { KAfterDismissEvent } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
+import { boxesOverlap } from "../../core/math.ts";
 import { type Align, OVERFLOWS, type Overflow, type Placement, place } from "../../core/placement.ts";
+import { findScrollingAncestors, getVisibleBoxOf } from "../../core/scroll/dom.ts";
 import { styles } from "./popover.styles.ts";
-
-const SCROLLING_OVERFLOW = /auto|scroll/;
 
 /**
  * A floating surface next to an anchor, drawn above everything else so no ancestor clips it. It only shows while
- * `open`; what opens it is up to the owner. It is hidden while the anchor is scrolled out of the anchor's scroll container. `k-tooltip` and `k-menu` are built on it.
+ * `open`; what opens it is up to the owner.
  *
  * @slot - the content
  * @csspart surface - the floating surface
@@ -23,84 +24,108 @@ export class KPopover extends KallistoElement {
     @property({ reflect: true }) accessor placement: Placement = "bottom";
     /** The anchor's edge it lines up with. */
     @property({ reflect: true }) accessor align: Align = "start";
-    /**
-     * What happens when the anchor's scroll container would cover part of it. `clamp` keeps it inside the container,
-     * `clip` lets the container cut it off, `flip` is `clip` after moving it to the opposite `placement` if it fits
-     * there, `visible` lets it go over the container, and `flip-visible` flips like `flip` if it fits and is `visible` otherwise.
-     */
+    /** What happens when the anchor's scroll container would cover part of it. */
     @property({ reflect: true }) accessor overflow: Overflow = OVERFLOWS.clamp;
+    /** Closes it when the window or one of the anchor's scroll containers scrolls, and fires `k:after:dismiss`. */
+    @property({ type: Boolean, reflect: true }) accessor closeonscroll = false;
     /** Turns off the soft fade around the surface. */
     @property({ type: Boolean, reflect: true }) accessor nofade = false;
-    /** The element it sits next to. Set it in script, or it uses the element it is inside. */
+    /** The element it sits next to. Defaults to its parent element. */
     @property({ attribute: false }) accessor anchor: Element | null = null;
 
-    #shown = false;
-    #whileOpen = new EventListeners(this);
+    #isShowingSurface = false;
+    #anchorMovementListeners = new EventListeners(this);
+
+    get #anchorElement() {
+        return this.anchor ?? this.parentElement;
+    }
 
     get #surface() {
         return this.renderRoot.querySelector<HTMLElement>(".surface")!;
     }
 
     override disconnectedCallback() {
-        this.#hide();
+        this.#hideSurface();
         super.disconnectedCallback();
     }
 
-    protected override updated() {
-        if (this.open) this.#show();
-        else this.#hide();
+    protected override updated(changed: PropertyValues<this>) {
+        if (this.open) this.#showSurface(changed.has("anchor"));
+        else this.#hideSurface();
     }
 
-    #show() {
-        if (!this.#shown) {
+    #showSurface(anchorChanged: boolean) {
+        if (!this.#isShowingSurface) {
             this.#surface.showPopover();
-            this.#shown = true;
-            this.#whileOpen.add(window, "resize", this.#positionSurface);
-            this.#whileOpen.add(window, "scroll", this.#positionSurface, { capture: true, passive: true });
+            this.#isShowingSurface = true;
+            this.#bindRepositioningToAnchorMovement();
+            // Open at page load, the ancestors aren't styled yet, so their scrolling can't be seen until the first frame.
+            requestAnimationFrame(() => {
+                if (!this.#isShowingSurface) return;
+                this.#bindRepositioningToAnchorMovement();
+                this.#positionSurface();
+            });
+        } else if (anchorChanged) {
+            this.#bindRepositioningToAnchorMovement();
         }
         this.#positionSurface();
     }
 
-    #hide() {
-        if (!this.#shown) return;
-        this.#surface.hidePopover();
-        this.#shown = false;
-        this.#whileOpen.clear();
+    // The anchor moves when the window resizes or scrolls, or when any of its scrolling ancestors does. A scroll event
+    // doesn't cross a shadow root, so each ancestor is listened to itself.
+    #bindRepositioningToAnchorMovement() {
+        this.#anchorMovementListeners.clear();
+        this.#anchorMovementListeners.add(window, "resize", this.#positionSurface);
+        this.#anchorMovementListeners.add(window, "scroll", this.#closeOnScrollHandler, { passive: true });
+        const anchor = this.#anchorElement;
+        if (!anchor) return;
+        for (const ancestor of findScrollingAncestors(anchor)) {
+            this.#anchorMovementListeners.add(ancestor, "scroll", this.#closeOnScrollHandler, { passive: true });
+        }
     }
 
-    // The window, narrowed to the anchor's nearest scrolling ancestor, which may be across a shadow root.
-    #boundsOf(anchor: Element) {
+    #closeOnScrollHandler = () => {
+        if (!this.closeonscroll) return this.#positionSurface();
+        this.open = false;
+        this.dispatchEvent(new KAfterDismissEvent());
+    };
+
+    #hideSurface() {
+        if (!this.#isShowingSurface) return;
+        this.#surface.hidePopover();
+        this.#isShowingSurface = false;
+        this.#anchorMovementListeners.clear();
+    }
+
+    // The window, narrowed to what the anchor's nearest scrolling ancestor shows.
+    #getBoundsOf(anchor: Element) {
         const bounds = {
             left: 0,
             top: 0,
             right: document.documentElement.clientWidth,
             bottom: document.documentElement.clientHeight,
         };
-        for (let node: Element | null = anchor.parentElement ?? null; node; ) {
-            const { overflowX, overflowY } = getComputedStyle(node);
-            if (SCROLLING_OVERFLOW.test(overflowX + overflowY)) {
-                const box = node.getBoundingClientRect();
-                return {
-                    left: Math.max(bounds.left, box.left),
-                    top: Math.max(bounds.top, box.top),
-                    right: Math.min(bounds.right, box.right),
-                    bottom: Math.min(bounds.bottom, box.bottom),
-                };
-            }
-            node = node.parentElement ?? (node.getRootNode() as ShadowRoot).host ?? null;
-        }
-        return bounds;
+        const scroller = findScrollingAncestors(anchor).next().value;
+        if (!scroller) return bounds;
+        const shown = getVisibleBoxOf(scroller);
+        return {
+            left: Math.max(bounds.left, shown.left),
+            top: Math.max(bounds.top, shown.top),
+            right: Math.min(bounds.right, shown.right),
+            bottom: Math.min(bounds.bottom, shown.bottom),
+        };
     }
 
     #positionSurface = () => {
-        const anchor = this.anchor ?? this.parentElement;
+        const anchor = this.#anchorElement;
         if (!anchor) return;
         const surface = this.#surface;
         const style = getComputedStyle(surface);
+        const anchorBox = anchor.getBoundingClientRect();
         const spot = place(
-            anchor.getBoundingClientRect(),
+            anchorBox,
             { width: surface.offsetWidth, height: surface.offsetHeight },
-            this.#boundsOf(anchor),
+            this.#getBoundsOf(anchor),
             {
                 placement: this.placement,
                 align: this.align,
@@ -114,7 +139,11 @@ export class KPopover extends KallistoElement {
         surface.style.top = `${spot.top}px`;
         const { top, right, bottom, left } = spot.reach;
         surface.style.clipPath = `inset(${-top}px ${-right}px ${-bottom}px ${-left}px)`;
-        surface.style.visibility = spot.visible ? "" : "hidden";
+        // Only the nearest scroller bounds the placement, but any of them can scroll the anchor out of view.
+        const isAnchorClipped = [...findScrollingAncestors(anchor)].some(
+            (scroller) => !boxesOverlap(anchorBox, getVisibleBoxOf(scroller)),
+        );
+        surface.style.visibility = spot.visible && !isAnchorClipped ? "" : "hidden";
     };
 
     protected override render() {

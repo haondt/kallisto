@@ -383,21 +383,6 @@
     color: var(--k-color-text);
 }
 
-ol.list {
-    padding-left: var(--k-list-indent);
-    list-style: decimal;
-    li + li {
-        margin-top: var(--k-line-spacing);
-    }
-}
-ul.list {
-    padding-left: var(--k-list-indent);
-    list-style: disc;
-    li + li {
-        margin-top: var(--k-line-spacing);
-    }
-}
-
 /* Styles the bare HTML inside it (from Markdown or a CMS), where you can't add classes to the elements. */
 .prose {
     > * + * {
@@ -510,5 +495,20 @@ ul.list {
         padding: var(--k-code-padding-y) var(--k-code-padding-x);
         border-radius: var(--k-code-border-radius);
         background-color: var(--k-color-background-strong);
+    }
+}
+
+ol.list {
+    padding-left: var(--k-list-indent);
+    list-style: decimal;
+    li + li {
+        margin-top: var(--k-line-spacing);
+    }
+}
+ul.list {
+    padding-left: var(--k-list-indent);
+    list-style: disc;
+    li + li {
+        margin-top: var(--k-line-spacing);
     }
 }

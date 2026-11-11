@@ -1,13 +1,20 @@
+import { type Box, boxesOverlap, clampSpan } from "./math.ts";
+
 export const PLACEMENTS = { top: "top", bottom: "bottom", start: "start", end: "end" } as const;
 export type Placement = (typeof PLACEMENTS)[keyof typeof PLACEMENTS];
 export const ALIGNS = { start: "start", center: "center", end: "end" } as const;
 export type Align = (typeof ALIGNS)[keyof typeof ALIGNS];
-/** What a surface does when `bounds` would cover part of it: stay inside them, be cut off by them, flip to the other side first, or ignore them. */
+/** What a surface does when `bounds` would cover part of it. */
 export const OVERFLOWS = {
+    /** Stays inside the bounds, which can cover the anchor. */
     clamp: "clamp",
+    /** Is cut off by the bounds. */
     clip: "clip",
+    /** Is cut off like `clip`, unless the opposite placement fits, where it moves to. */
     flip: "flip",
+    /** Goes over the bounds. */
     visible: "visible",
+    /** Moves to the opposite placement if it fits, and goes over the bounds if not. */
     flipVisible: "flip-visible",
 } as const;
 export type Overflow = (typeof OVERFLOWS)[keyof typeof OVERFLOWS];
@@ -15,8 +22,6 @@ const OPPOSITE_PLACEMENTS = { top: "bottom", bottom: "top", start: "end", end: "
 /** The physical edge of the surface that faces the anchor. */
 export const SIDES = { top: "top", right: "right", bottom: "bottom", left: "left" } as const;
 export type Side = (typeof SIDES)[keyof typeof SIDES];
-
-type Box = { left: number; top: number; right: number; bottom: number };
 
 /**
  * Where a surface goes next to an anchor, in viewport coordinates, kept `offset` inside `bounds`.
@@ -109,21 +114,17 @@ export function place(
         if (!isCoveredOnFarEdge(flipped)) spot = flipped;
     }
     const { side } = spot;
-    function clamp(value: number, size: number, min: number, max: number) {
-        return Math.max(min, Math.min(value, max - size));
-    }
     const placed =
         overflow === OVERFLOWS.clamp
             ? {
-                  left: clamp(spot.left, surface.width, bounds.left + offset, bounds.right - offset),
-                  top: clamp(spot.top, surface.height, bounds.top + offset, bounds.bottom - offset),
+                  left: clampSpan(spot.left, surface.width, bounds.left + offset, bounds.right - offset),
+                  top: clampSpan(spot.top, surface.height, bounds.top + offset, bounds.bottom - offset),
               }
             : { left: spot.left, top: spot.top };
-    const covers =
-        placed.left < anchor.right &&
-        placed.left + surface.width > anchor.left &&
-        placed.top < anchor.bottom &&
-        placed.top + surface.height > anchor.top;
+    const covers = boxesOverlap(
+        { ...placed, right: placed.left + surface.width, bottom: placed.top + surface.height },
+        anchor,
+    );
     const gap = {
         top: placed.top - anchor.bottom,
         bottom: anchor.top - (placed.top + surface.height),
@@ -146,10 +147,6 @@ export function place(
     return {
         ...placed,
         reach: { top: reachOf("top"), right: reachOf("right"), bottom: reachOf("bottom"), left: reachOf("left") },
-        visible:
-            anchor.right > bounds.left &&
-            anchor.left < bounds.right &&
-            anchor.bottom > bounds.top &&
-            anchor.top < bounds.bottom,
+        visible: boxesOverlap(anchor, bounds),
     };
 }

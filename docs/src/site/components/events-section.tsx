@@ -15,7 +15,7 @@ type EventDescriptor = {
 export function EventsSection({ events }: { events: EventDescriptor[] }) {
     if (events.length === 0) {
         return (
-            <k-section label="Events" indent>
+            <k-section label="Events" indent:desktop>
                 <k-frame template="card" border="none" flex="row" justify="center" class="bg-background-strong">
                     <p class="fg-text-weak">This element does not emit any events</p>
                 </k-frame>
@@ -23,7 +23,7 @@ export function EventsSection({ events }: { events: EventDescriptor[] }) {
         );
     }
     return (
-        <k-section label="Events" indent>
+        <k-section label="Events" indent:desktop>
             <k-table maxwidth="full">
                 <k-thead>
                     <k-tr>

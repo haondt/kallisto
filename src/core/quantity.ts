@@ -1,4 +1,5 @@
 import { getLanguageData, type MessageKey } from "./i18n/index.ts";
+import { clamp, roundToDecimals } from "./math.ts";
 
 export const QUANTITY_TYPES = {
     number: "number",
@@ -228,18 +229,6 @@ export function parseQuantity(text: string, type: QuantityType, options: Quantit
     return type === "timespan" ? { number: q.base, unit: null, base: q.base } : q;
 }
 
-/** `n` to `decimals` places, without the float surprises of `toFixed`. */
-export function roundTo(n: number, decimals: number): number {
-    const [mantissa, exponent = "0"] = `${n}`.split("e");
-    const shifted = Math.round(Number(`${mantissa}e${Number(exponent) + decimals}`));
-    const rounded = Number(`${shifted}e${-decimals}`);
-    return Number.isNaN(rounded) ? n : rounded;
-}
-
-function clamp(n: number, low: number, high: number) {
-    return Math.min(high, Math.max(low, Math.trunc(n)));
-}
-
 /** The quantity with its number rounded, as shown, and its base value following, in whole bytes for bytes. A timespan breakdown ignores `significant`. */
 export function roundQuantity(
     q: Quantity,
@@ -248,9 +237,9 @@ export function roundQuantity(
 ): Quantity {
     let n = q.number;
     if (significant !== undefined && (q.unit !== null || type !== "timespan")) {
-        n = Number(n.toPrecision(clamp(significant, 1, 21)));
+        n = Number(n.toPrecision(clamp(Math.trunc(significant), 1, 21)));
     }
-    if (decimals !== undefined) n = roundTo(n, clamp(decimals, 0, 20));
+    if (decimals !== undefined) n = roundToDecimals(n, clamp(Math.trunc(decimals), 0, 20));
     const base = convertToBaseUnit(n, q.unit);
     return { ...q, number: n, base: type === "bytes" || type === "si-bytes" ? Math.round(base) : base };
 }
@@ -296,7 +285,7 @@ function breakDownTimespan(seconds: number): string {
         parts.push(`${count}${getWrittenSymbol("timespan", symbol)}`);
         rest -= count * size;
     }
-    rest = roundTo(rest, 9);
+    rest = roundToDecimals(rest, 9);
     if (rest || !parts.length) {
         parts.push(
             `${formatWithoutExponent(rest).replace(".", getLanguageData("numberFormat").decimal)}${getWrittenSymbol("timespan", "s")}`,

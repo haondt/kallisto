@@ -28,11 +28,13 @@ if (process.argv.includes("--watch")) {
             await rebuild();
         }
     }
-    const onChange = (ignored: string[]) => (_: unknown, file: string | null) => {
-        if (file && ignored.some((p) => file.startsWith(p))) return;
-        clearTimeout(pending);
-        pending = setTimeout(rebuild, 200);
-    };
+    function onChange(ignored: string[]) {
+        return (_: unknown, file: string | null) => {
+            if (file && ignored.some((p) => file.startsWith(p))) return;
+            clearTimeout(pending);
+            pending = setTimeout(rebuild, 200);
+        };
+    }
     // docs/dist is the output and docs/node_modules is installed, so neither triggers a build.
     watch(dir, { recursive: true }, onChange(["dist", "node_modules"]));
     // The library, once its own watcher has built it.
