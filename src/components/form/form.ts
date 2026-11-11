@@ -21,13 +21,13 @@ export class KForm extends KallistoElement {
 
     constructor() {
         super();
-        this.addEventListener(KValidateEvent.type, this.#onValidate);
+        this.addEventListener(KValidateEvent.type, this.#focusFirstInvalidControlHandler);
         // Capturing, so the encoding is set before anything that reads it, such as htmx, handles the submit.
-        this.addEventListener("submit", this.#onSubmit, { capture: true });
+        this.addEventListener("submit", this.#useMultipartForFiles, { capture: true });
     }
 
     // A file only travels as multipart/form-data, which the browser otherwise sends as the file's name.
-    #onSubmit = (e: SubmitEvent) => {
+    #useMultipartForFiles = (e: SubmitEvent) => {
         const form = e.target;
         if (!(form instanceof HTMLFormElement) || form.closest(this.localName) !== this) return;
         if (form.hasAttribute("enctype") || e.submitter?.hasAttribute("formenctype")) return;
@@ -36,7 +36,7 @@ export class KForm extends KallistoElement {
     };
 
     // The browser checks every invalid control in tree order, so the first one is the one to focus.
-    #onValidate = (e: KValidateEvent) => {
+    #focusFirstInvalidControlHandler = (e: KValidateEvent) => {
         if (!e.detail.requestsFocus) return;
         const control = e.target as KallistoFormControl;
         const first = [...(control.form?.elements ?? [])].find(

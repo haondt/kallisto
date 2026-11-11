@@ -89,17 +89,17 @@ export class KCronControl extends KallistoFormControl implements Htmx4FormElemen
         if (!this.hasUpdated) this.#normalizeValue();
     }
 
-    #onInput = (e: Event) => {
+    #takeValueFromTextControl = (e: Event) => {
         this.value = (e.target as KTextControl).value;
     };
 
     #editCommitListener = new EditCommitListener(this, {
         value: () => this.value,
-        onCommit: () => this.#normalizeValue(),
-        onChanged: () => this.emitChange(),
+        normalizeText: () => this.#normalizeValue(),
+        reportChange: () => this.emitChange(),
     });
 
-    #onChange = (e: Event) => {
+    #commitEdit = (e: Event) => {
         e.stopPropagation();
         this.#editCommitListener.commit();
     };
@@ -136,8 +136,8 @@ export class KCronControl extends KallistoFormControl implements Htmx4FormElemen
             .value=${this.value}
             placeholder=${this.placeholder}
             ?disabled=${this.disabled}
-            @input=${this.#onInput}
-            @change=${this.#onChange}
+            @input=${this.#takeValueFromTextControl}
+            @change=${this.#commitEdit}
         ></k-text-control>`;
     }
 }

@@ -36,7 +36,7 @@ async function getTokens(component: string) {
     return [...new Set([...varNames(css), ...looked])];
 }
 
-/** The components a component renders, from the `<k-…>` tags in its source: one level, not theirs. */
+/** The components a component renders, from the `<k-*>` tags in its source: one level, not theirs. */
 function getRendered(component: string) {
     const source = withoutComments(readFileSync(`${SRC_DIR}/components/${component}/${component}.ts`, "utf8"));
     return [...new Set([...source.matchAll(/<k-([a-z][a-z-]*)/g)].map((m) => m[1]!))].filter(

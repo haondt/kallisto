@@ -122,10 +122,10 @@ export abstract class KallistoFormControl extends KallistoElement implements For
             e.preventDefault();
             this.#report(this.#problems, true);
         });
-        this.addEventListener("input", () => this.#onTrigger("input"));
+        this.addEventListener("input", () => this.#validationTriggerHandler("input"));
         for (const type of ["input", "change"]) this.addEventListener(type, () => (this.#touched = true));
-        this.addEventListener("focusin", () => this.#onTrigger("focus"));
-        this.addEventListener("focusout", () => this.#onTrigger("blur"));
+        this.addEventListener("focusin", () => this.#validationTriggerHandler("focus"));
+        this.addEventListener("focusout", () => this.#validationTriggerHandler("blur"));
     }
 
     /** Custom states for `:state()`, where the browser has them. */
@@ -146,7 +146,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         this.dispatchEvent(new KValidateEvent(this.#problems.length === 0, problems, requestsFocus));
     }
 
-    async #onTrigger(trigger: Trigger) {
+    async #validationTriggerHandler(trigger: Trigger) {
         // A control inside another control's shadow root is part of it, and the outer control answers for the events.
         const root = this.getRootNode();
         if (root instanceof ShadowRoot && root.host instanceof KallistoFormControl) return;

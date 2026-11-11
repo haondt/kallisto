@@ -2,15 +2,15 @@ export interface EditCommitListenerOptions {
     /** The text the user is editing. */
     value: () => string;
     /** Called each time an edit finishes, before the text is compared. A control can rewrite its text here. */
-    onCommit: () => void;
+    normalizeText: () => void;
     /** Called when the finished text differs from what it was when the edit began. */
-    onChanged: () => void;
+    reportChange: () => void;
 }
 
 /**
- * Listens for an edit to finish, on Enter, on leaving the host, and on `commit()`, and reports it through `onCommit`
- * and then, if the text is different now, `onChanged`. A browser's own `change` isn't enough: Firefox fires it only when
- * the text differs from its record of the last committed text, and a script writing the text back, as `onCommit` may,
+ * Listens for an edit to finish, on Enter, on leaving the host, and on `commit()`, and reports it through `normalizeText`
+ * and then, if the text is different now, `reportChange`. A browser's own `change` isn't enough: Firefox fires it only when
+ * the text differs from its record of the last committed text, and a script writing the text back, as `normalizeText` may,
  * leaves that record stale. Editing back to the stale text then goes unnoticed.
  */
 export class EditCommitListener {
@@ -29,10 +29,10 @@ export class EditCommitListener {
     }
 
     commit() {
-        this.#options.onCommit();
+        this.#options.normalizeText();
         const value = this.#options.value();
         if (value === this.#committed) return;
         this.#committed = value;
-        this.#options.onChanged();
+        this.#options.reportChange();
     }
 }

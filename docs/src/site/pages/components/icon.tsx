@@ -4,6 +4,7 @@ import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
+import { PassiveSection } from "../../components/passive-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -24,10 +25,12 @@ export default function Icon() {
                     attributes={[
                         {
                             name: "name",
+                            required: true,
                             description: (
                                 <>
-                                    The icon to show. See <a href={url("about/providing-icons")}>Providing icons</a> for
-                                    where icons come from
+                                    The icon to show. See{" "}
+                                    <a href={url("configuration/providing-icons")}>Providing icons</a> for where icons
+                                    come from
                                 </>
                             ),
                         },
@@ -61,6 +64,8 @@ export default function Icon() {
                 </k-section>
 
                 <EventsSection events={[]} />
+
+                <PassiveSection behaviors={[]} />
 
                 <VariablesSection component="icon" />
             </k-frame>

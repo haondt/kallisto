@@ -10,15 +10,16 @@ export const OVERFLOWS = {
     clamp: "clamp",
     /** Is cut off by the bounds. */
     clip: "clip",
-    /** Is cut off like `clip`, unless the opposite placement fits, where it moves to. */
+    /** Is cut off like `clip`, unless the opposite placement or alignment fits, where it moves to. */
     flip: "flip",
     /** Goes over the bounds. */
     visible: "visible",
-    /** Moves to the opposite placement if it fits, and goes over the bounds if not. */
+    /** Moves to the opposite placement or alignment if it fits, and goes over the bounds if not. */
     flipVisible: "flip-visible",
 } as const;
 export type Overflow = (typeof OVERFLOWS)[keyof typeof OVERFLOWS];
 const OPPOSITE_PLACEMENTS = { top: "bottom", bottom: "top", start: "end", end: "start" } as const;
+const OPPOSITE_ALIGNS = { start: "end", end: "start" } as const;
 /** The physical edge of the surface that faces the anchor. */
 export const SIDES = { top: "top", right: "right", bottom: "bottom", left: "left" } as const;
 export type Side = (typeof SIDES)[keyof typeof SIDES];
@@ -58,6 +59,10 @@ export type Side = (typeof SIDES)[keyof typeof SIDES];
  * expresses. "flip" is "clip", except that a surface the `bounds` cover on its far edge moves to the opposite
  * `placement` if it fits there. "visible" ignores `bounds` except for `visible`: the surface and its shadow go over them.
  * "flip-visible" is "visible", except that it flips like "flip" when the opposite `placement` fits.
+ *
+ * Both flips also work along the anchor's edge: a surface that `bounds` cover on a side of it, past the ends of the
+ * anchor's edge, moves to the opposite `align` ("start" and "end" swap) if that fits. Placed below an anchor at the right
+ * edge of `bounds`, a surface aligned "start" runs past it, so it lines up with the anchor's right edge instead.
  */
 export function place(
     anchor: Box,
@@ -78,17 +83,20 @@ export function place(
     const [startX, endX] = rtl
         ? [anchor.right - surface.width, anchor.left]
         : [anchor.left, anchor.right - surface.width];
-    const alongX = align === "start" ? startX : align === "end" ? endX : anchor.left + (width - surface.width) / 2;
-    const alongY =
-        align === "start"
+    function alongX(candidate: Align) {
+        return candidate === "start" ? startX : candidate === "end" ? endX : anchor.left + (width - surface.width) / 2;
+    }
+    function alongY(candidate: Align) {
+        return candidate === "start"
             ? anchor.top
-            : align === "end"
+            : candidate === "end"
               ? anchor.bottom - surface.height
               : anchor.top + (height - surface.height) / 2;
+    }
 
-    function findSpotOn(candidate: Placement) {
-        let left = alongX;
-        let top = alongY;
+    function findSpotOn(candidate: Placement, candidateAlign: Align = align) {
+        let left = alongX(candidateAlign);
+        let top = alongY(candidateAlign);
         let side: Side;
         if (candidate === "top" || candidate === "bottom") {
             top = candidate === "top" ? anchor.top - surface.height - offset : anchor.bottom + offset;
@@ -98,7 +106,7 @@ export function place(
             left = right ? anchor.right + offset : anchor.left - surface.width - offset;
             side = right ? "left" : "right";
         }
-        return { left, top, side };
+        return { left, top, side, placement: candidate, align: candidateAlign };
     }
     function isCoveredOnFarEdge({ left, top, side }: ReturnType<typeof findSpotOn>) {
         return {
@@ -112,6 +120,19 @@ export function place(
     if ((overflow === OVERFLOWS.flip || overflow === OVERFLOWS.flipVisible) && isCoveredOnFarEdge(spot)) {
         const flipped = findSpotOn(OPPOSITE_PLACEMENTS[placement]);
         if (!isCoveredOnFarEdge(flipped)) spot = flipped;
+    }
+    function isCoveredAlongEdge({ left, top, placement: candidate }: ReturnType<typeof findSpotOn>) {
+        return candidate === "top" || candidate === "bottom"
+            ? left < bounds.left || left + surface.width > bounds.right
+            : top < bounds.top || top + surface.height > bounds.bottom;
+    }
+    if (
+        (overflow === OVERFLOWS.flip || overflow === OVERFLOWS.flipVisible) &&
+        spot.align !== "center" &&
+        isCoveredAlongEdge(spot)
+    ) {
+        const flipped = findSpotOn(spot.placement, OPPOSITE_ALIGNS[spot.align]);
+        if (!isCoveredAlongEdge(flipped)) spot = flipped;
     }
     const { side } = spot;
     const placed =

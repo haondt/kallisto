@@ -8,6 +8,12 @@ export const styles = [
             :host {
                 display: contents;
             }
+            .pointer {
+                position: fixed;
+                width: 0;
+                height: 0;
+                pointer-events: none;
+            }
             [role="menu"] {
                 min-width: var(--k-menu-min-width);
                 overflow: hidden;

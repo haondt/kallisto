@@ -4,6 +4,7 @@ import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
+import { PassiveSection } from "../../components/passive-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -62,8 +63,8 @@ export default function Popover() {
                                 <>
                                     A selector for the one element it sits next to, in place of the element in the{" "}
                                     <k-code>anchor</k-code> slot. See{" "}
-                                    <a href={url("about/selecting-elements")}>Selecting elements</a> for the keywords it
-                                    can start with
+                                    <a href={url("concepts/selecting-elements")}>Selecting elements</a> for the keywords
+                                    it can start with
                                 </>
                             ),
                         },
@@ -183,7 +184,7 @@ export default function Popover() {
                             A popover sits next to the element in its <k-code>anchor</k-code> slot, as in the demos
                             above. Set <k-code>[anchor]</k-code> to a selector that matches exactly one element to
                             anchor it to an element elsewhere, in script to the element itself, or to an extended
-                            selector that searches from the element. A selector that finds none or several elements logs
+                            selector that searches from the popover. A selector that finds none or several elements logs
                             a warning and is ignored.
                         </p>
                         <Demo>{`
@@ -207,12 +208,60 @@ export default function Popover() {
                 <EventsSection
                     events={[
                         {
-                            name: "k:popover:closedonscroll",
+                            name: "k:before:off",
+                            detail: [
+                                {
+                                    name: "reason",
+                                    description: (
+                                        <>
+                                            What asked for it, such as <k-code>"scroll"</k-code> when a scroll closed
+                                            it, or <k-code>null</k-code> when no reason was given
+                                        </>
+                                    ),
+                                },
+                            ],
+                            cancelEffect: "Keeps the popover showing.",
                             description: (
                                 <>
-                                    Fires after a <k-code>[closeonscroll]</k-code> popover closes itself because the
-                                    window or a scroll container of its anchor scrolled. Whatever owns the popover
-                                    should close along with it.
+                                    Fires when the window or a scroll container of the anchor scrolls, before a{" "}
+                                    <k-code>[closeonscroll]</k-code> popover hides.
+                                </>
+                            ),
+                        },
+                        {
+                            name: "k:after:off",
+                            detail: [
+                                {
+                                    name: "reason",
+                                    description: (
+                                        <>
+                                            What asked for it, such as <k-code>"scroll"</k-code> when a scroll closed
+                                            it, or <k-code>null</k-code> when no reason was given
+                                        </>
+                                    ),
+                                },
+                            ],
+                            description: (
+                                <>
+                                    Fires after a <k-code>[closeonscroll]</k-code> popover has hidden itself.
+                                </>
+                            ),
+                        },
+                    ]}
+                />
+
+                <PassiveSection
+                    behaviors={[
+                        {
+                            active: (
+                                <>
+                                    With <k-code>[closeonscroll]</k-code>, a scroll fires <k-code>k:before:off</k-code>,
+                                    removes <k-code>[open]</k-code> and fires <k-code>k:after:off</k-code>
+                                </>
+                            ),
+                            passive: (
+                                <>
+                                    Fires <k-code>k:before:off</k-code> only
                                 </>
                             ),
                         },

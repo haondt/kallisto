@@ -1,18 +1,37 @@
 # Docs
 How to write pages in the docs site.
 
+# Terms
+
+- "element": anything in the DOM
+- "native element": non-`k-*` elements
+- "component": `k-*` elements
+- "proxy": component that provides equivalent, alternative or enhanced version of a native element's behavior.
+  - doesn't have to keep the native elements contract, just more or less fill the same role practically (e.g. `<k-select-control>` for `<select>`, `<k-code-block>` for `<pre>`)
+
+# Sidebar
+
+- The line in the sidebar seperates pages about components (below) from pages about everything else (above)
+- A component's page goes in its category's section (`Overlays`, `Navigation`, `Layout`, etc). The user decides the categories and which components belong to one: ask, don't infer
+- A component with no category goes in `Proxies` if it is a proxy, otherwise in `Components`
+
+# Other pages
+
+- A page about one topic puts its content directly under the title. Add labelled sections only when the page covers more than one topic
+
 # Component pages
 
-- A page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, a `Usage` section, `EventsSection`, `VariablesSection`
+- A component page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, a `Usage` section, `EventsSection`, `PassiveSection`, `VariablesSection`
 - Every page has every section, even when its table will be empty, except `Usage`, which is left out when there is no use case to show
-- The text under the title is one or two sentences on what the element is for
+- The text under the title is one or two sentences on what the component is for
 
 ## Attributes
 - Every attribute the component declares gets a row. `values` is for enumerations only, and `default` is left empty when there is none.
+- `required` marks an attribute the component doesn't work without, and is left out otherwise
 - A row's description is one sentence or less. Accepted formats (a duration, a selector) go there
 
 ## Usage
-- A subsection is one use case: something a reader wants to do with the element (`Type and form`, `Disabled state`, `Loading states`)
+- A subsection is one use case: something a reader wants to do with the component (`Type and form`, `Disabled state`, `Loading states`)
 - It shows what the attributes table can't: an effect, a combination or a pattern
 - For enumerated styles, such as `variant`, use a table
   - Use matrices where it makes sense, e.g. a single `variant` x `color` matrix table, rather than one demo for each.
@@ -20,6 +39,10 @@ How to write pages in the docs site.
 - Subsections are `<k-section flex="column" gap="card">`
 
 ## Events
-- Every event the element dispatches gets a row, including ones it dispatches on its parent
+- Every event the component dispatches gets a row, including ones it dispatches on its parent
 - `detail` lists each field of the event's `detail` with a description. `cancelEffect` says what cancelling does, and is left empty when the event can't be cancelled
 - A description is up to two sentences and says when the event fires
+
+## Passive behavior
+- Every piece of wiring that passive turns off gets a row: `active` says what the component does on its own, `passive` what it does in place of that
+- With none, `behaviors` is empty and the section says `[passive]` has no effect

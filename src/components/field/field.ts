@@ -54,8 +54,8 @@ export class KField extends KallistoElement {
 
     constructor() {
         super();
-        this.addEventListener(KValidateEvent.type, this.#onValidate);
-        this.addEventListener(KStatusEvent.type, this.#onStatus);
+        this.addEventListener(KValidateEvent.type, this.#recordProblemsFromOwnControl);
+        this.addEventListener(KStatusEvent.type, this.#recordStatusFromOwnControl);
     }
 
     // The control an event came from, if this is the nearest field around it.
@@ -63,12 +63,12 @@ export class KField extends KallistoElement {
         return target instanceof KallistoFormControl && target.closest(this.localName) === this ? target : undefined;
     }
 
-    #onValidate = (e: KValidateEvent) => {
+    #recordProblemsFromOwnControl = (e: KValidateEvent) => {
         const control = this.#controlOf(e.target);
         if (control) this.#recordReportedProblems(control, e.detail.reportedProblems);
     };
 
-    #onStatus = (e: KStatusEvent) => {
+    #recordStatusFromOwnControl = (e: KStatusEvent) => {
         const control = this.#controlOf(e.target);
         if (!control) return;
         this.#status = this.#statusOf(control, e.detail.status);

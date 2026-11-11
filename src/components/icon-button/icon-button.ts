@@ -2,8 +2,9 @@ import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import type { Color } from "../../core/colors.ts";
+import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import "../button/button.ts";
-import type { ButtonVariant, KButton } from "../button/button.ts";
+import type { ButtonVariant } from "../button/button.ts";
 import "../icon/icon.ts";
 import { styles } from "./icon-button.styles.ts";
 
@@ -25,13 +26,18 @@ export class KIconButton extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor toggleable = false;
     @property({ type: Boolean, reflect: true }) accessor toggled = false;
 
-    // The button toggles itself, so this element takes its state from it.
-    #syncToggled(e: Event) {
-        this.toggled = (e.currentTarget as KButton).toggled;
-    }
+    // The button is passive, so it only asks to toggle, and this element answers. Stopped here so listeners see this
+    // element's own event and not the button's.
+    #relayBeforeToggle = (e: KBeforeToggleEvent) => {
+        if (e.target !== e.currentTarget) return;
+        e.stopPropagation();
+        if (!this.shouldProceed(new KBeforeToggleEvent(e.detail.state))) return;
+        this.toggled = e.detail.state === TOGGLE_STATES.on;
+        this.dispatchEvent(new KAfterToggleEvent(e.detail.state));
+    };
 
     protected override render() {
-        return html`<k-button variant="${this.variant}" color=${this.color} aria-label=${this.label || this.icon} ?disabled=${this.disabled} ?toggleable=${this.toggleable} ?toggled=${this.toggled} @click=${this.#syncToggled}>
+        return html`<k-button variant="${this.variant}" color=${this.color} aria-label=${this.label || this.icon} ?disabled=${this.disabled} ?toggleable=${this.toggleable} ?toggled=${this.toggled} passive @k:before:toggle=${this.#relayBeforeToggle}>
             <k-icon name=${this.icon}></k-icon>
         </k-button>`;
     }

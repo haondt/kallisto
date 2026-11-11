@@ -1,15 +1,18 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { KAfterSelectEvent, KBeforeSelectEvent, type SelectState } from "../../core/events/common.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
 import { styles } from "./menu-item.styles.ts";
 
 /**
- * One entry in a `k-menu`. Choosing it fires the menu's `k:before:select` and `k:after:select`, or listen for `click` on it.
- * A `toggleable` item can be `active`, which a check shows, and choosing it toggles that.
+ * One entry in a `k-menu`. Choosing it fires `k:before:select` and `k:after:select`, or listen for `click` on it, and
+ * the menu closes. A `toggleable` item can be `active`, which a check shows, and choosing it toggles that.
  *
  * @slot - the label
+ * @fires k:before:select - before choosing the item toggles it and closes the menu; cancelable
+ * @fires k:after:select - after choosing the item toggled it
  */
 @customElement("k-menu-item")
 export class KMenuItem extends KallistoElement {
@@ -21,7 +24,8 @@ export class KMenuItem extends KallistoElement {
 
     constructor() {
         super();
-        this.addEventListener("keydown", this.#onKey);
+        this.addEventListener("keydown", this.#clickOnEnterOrSpace);
+        this.addEventListener("click", this.#selectItem);
     }
 
     override connectedCallback() {
@@ -29,7 +33,14 @@ export class KMenuItem extends KallistoElement {
         if (!this.hasAttribute("tabindex")) this.tabIndex = -1;
     }
 
-    #onKey = (e: KeyboardEvent) => {
+    #selectItem = () => {
+        const desiredState: SelectState = this.toggleable && !this.active ? "active" : "inactive";
+        if (!this.shouldProceed(new KBeforeSelectEvent(this, desiredState))) return;
+        if (this.toggleable) this.active = desiredState === "active";
+        this.dispatchEvent(new KAfterSelectEvent(this, desiredState));
+    };
+
+    #clickOnEnterOrSpace = (e: KeyboardEvent) => {
         if (e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         this.click();

@@ -18,12 +18,12 @@ export class MediaQuery implements ReactiveController {
     }
 
     hostConnected() {
-        this.#list.addEventListener("change", this.#onChange);
+        this.#list.addEventListener("change", this.#requestHostUpdate);
     }
 
     hostDisconnected() {
-        this.#list.removeEventListener("change", this.#onChange);
+        this.#list.removeEventListener("change", this.#requestHostUpdate);
     }
 
-    #onChange = () => this.host.requestUpdate();
+    #requestHostUpdate = () => this.host.requestUpdate();
 }

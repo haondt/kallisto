@@ -2,7 +2,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function ProvidingIcons() {
     return (
-        <Layout title="Providing icons" path="/about/providing-icons">
+        <Layout title="Providing icons" path="/configuration/providing-icons">
             <k-frame flex="column" gap="panel" padding="card">
                 <k-section variant="title" label="Providing icons">
                     <p>

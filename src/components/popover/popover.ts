@@ -2,7 +2,7 @@ import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { findAnchor } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KPopoverClosedOnScrollEvent } from "../../core/events/common.ts";
+import { KAfterOffEvent, KBeforeOffEvent } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import { boxesOverlap } from "../../core/math.ts";
 import { LayoutObservers } from "../../core/observe.ts";
@@ -17,6 +17,8 @@ import { styles } from "./popover.styles.ts";
  * @slot anchor - the element it sits next to
  * @slot - the content
  * @csspart surface - the floating surface
+ * @fires k:before:off - before a scroll closes it, with `closeonscroll`; cancelable
+ * @fires k:after:off - after a scroll closed it
  */
 @customElement("k-popover")
 export class KPopover extends KallistoElement {
@@ -29,7 +31,7 @@ export class KPopover extends KallistoElement {
     @property({ reflect: true }) accessor align: Align = "start";
     /** What happens when the anchor's scroll container would cover part of it. */
     @property({ reflect: true }) accessor overflow: Overflow = OVERFLOWS.clamp;
-    /** Closes it when the window or one of the anchor's scroll containers scrolls, and fires `k:popover:closedonscroll`. */
+    /** Closes it when the window or one of the anchor's scroll containers scrolls. */
     @property({ type: Boolean, reflect: true }) accessor closeonscroll = false;
     /** Turns off the soft fade around the surface. */
     @property({ type: Boolean, reflect: true }) accessor nofade = false;
@@ -97,8 +99,9 @@ export class KPopover extends KallistoElement {
 
     #closeOnScrollHandler = () => {
         if (!this.closeonscroll) return this.#positionSurface();
+        if (!this.shouldProceed(new KBeforeOffEvent("scroll"))) return;
         this.open = false;
-        this.dispatchEvent(new KPopoverClosedOnScrollEvent());
+        this.dispatchEvent(new KAfterOffEvent("scroll"));
     };
 
     #hideSurface() {

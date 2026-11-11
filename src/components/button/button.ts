@@ -2,6 +2,7 @@ import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import type { Color } from "../../core/colors.ts";
+import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
@@ -79,9 +80,9 @@ export class KButton extends KallistoElement {
         const target = this.loadingSource === null ? this : document;
         const options = { capture: this.loadingSource !== null };
         for (const name of this.showLoading.split(/\s+/).filter(Boolean))
-            this.#listeners.add(target, name, this.#onShow, options);
+            this.#listeners.add(target, name, this.#showLoadingHandler, options);
         for (const name of this.hideLoading.split(/\s+/).filter(Boolean))
-            this.#listeners.add(target, name, this.#onHide, options);
+            this.#listeners.add(target, name, this.#hideLoadingHandler, options);
     }
 
     #isFromSource(event: Event) {
@@ -89,8 +90,8 @@ export class KButton extends KallistoElement {
         return event.target instanceof Element && event.target.matches(this.loadingSource);
     }
 
-    #onShow = (event: Event) => {
-        if (!this.#isFromSource(event)) return;
+    #showLoadingHandler = (event: Event) => {
+        if (!this.#isFromSource(event) || this.isPassive) return;
         this.#loadingState = "waiting";
         setTimeout(() => {
             if (this.#loadingState === "waiting") this.loading = true;
@@ -105,16 +106,23 @@ export class KButton extends KallistoElement {
         );
     }
 
-    #onHide = (event: Event) => {
-        if (!this.#isFromSource(event)) return;
+    #hideLoadingHandler = (event: Event) => {
+        if (!this.#isFromSource(event) || this.isPassive) return;
         this.#loadingState = "idle";
         this.loading = false;
     };
 
+    #toggle() {
+        const state = this.toggled ? TOGGLE_STATES.off : TOGGLE_STATES.on;
+        if (!this.shouldProceed(new KBeforeToggleEvent(state))) return;
+        this.toggled = state === TOGGLE_STATES.on;
+        this.dispatchEvent(new KAfterToggleEvent(state));
+    }
+
     // The inner button is in the shadow root, so it can't submit or reset the page's form itself. Submitting through a
     // temporary real button makes `event.submitter`, `name=value` and `formnovalidate` work as for a native button.
-    #onClick() {
-        if (this.toggleable) this.toggled = !this.toggled;
+    #toggleAndFormActionHandler() {
+        if (this.toggleable) this.#toggle();
         const form = this.form;
         if (!form) return;
         if (this.type === "reset") return form.reset();
@@ -140,7 +148,7 @@ export class KButton extends KallistoElement {
             ?disabled=${this.disabled}
             aria-busy=${this.loading ? "true" : "false"}
             aria-pressed=${this.toggleable ? String(this.toggled) : nothing}
-            @click=${this.#onClick}
+            @click=${this.#toggleAndFormActionHandler}
         >
             ${this.loading ? html`<k-icon name="loader-circle"></k-icon>` : nothing}<slot></slot>
         </button>`;

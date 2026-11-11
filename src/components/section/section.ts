@@ -1,7 +1,7 @@
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KAfterToggleEvent, KBeforeToggleEvent } from "../../core/events/common.ts";
+import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
@@ -48,12 +48,12 @@ export class KSection extends KallistoElement {
         });
     }
 
-    #onClick() {
+    #toggleCollapsed() {
         if (!this.collapsible) return;
-        const collapsed = !this.collapsed;
-        if (!this.shouldProceed(new KBeforeToggleEvent(collapsed))) return;
-        this.collapsed = collapsed;
-        this.dispatchEvent(new KAfterToggleEvent(collapsed));
+        const state = this.collapsed ? TOGGLE_STATES.on : TOGGLE_STATES.off;
+        if (!this.shouldProceed(new KBeforeToggleEvent(state))) return;
+        this.collapsed = state === TOGGLE_STATES.off;
+        this.dispatchEvent(new KAfterToggleEvent(state));
     }
 
     #header() {
@@ -76,7 +76,7 @@ export class KSection extends KallistoElement {
                   <k-icon name="chevron-down"></k-icon>
               </button>`
             : nothing;
-        return html`<div part="header" class="header" ?hidden=${!this.collapsible && !hasLabel} @click=${this.#onClick}>${toggle}${label}</div>`;
+        return html`<div part="header" class="header" ?hidden=${!this.collapsible && !hasLabel} @click=${this.#toggleCollapsed}>${toggle}${label}</div>`;
     }
 
     protected override render() {

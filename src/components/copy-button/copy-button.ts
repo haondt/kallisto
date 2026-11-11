@@ -1,6 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { KCopyAfterCopyEvent, KCopyBeforeCopyEvent } from "../../core/events/copy.ts";
 import { parseDuration } from "../../core/humanize.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
@@ -30,6 +31,9 @@ async function copyText(text: string) {
 
 /**
  * An icon button that copies `text` to the clipboard, then shows a check for a moment.
+ *
+ * @fires k:copy:beforecopy - before a click copies the text; cancelable
+ * @fires k:copy:aftercopy - after the text was copied
  */
 @customElement("k-copy-button")
 export class KCopyButton extends KallistoElement {
@@ -53,9 +57,12 @@ export class KCopyButton extends KallistoElement {
         clearTimeout(this.#timer);
     }
 
-    async #onClick() {
-        if (!(await copyText(this.text))) return;
+    async #copyAndShowCopied() {
+        const text = this.text;
+        if (!this.shouldProceed(new KCopyBeforeCopyEvent(text))) return;
+        if (!(await copyText(text))) return;
         this.copied = true;
+        this.dispatchEvent(new KCopyAfterCopyEvent(text));
         clearTimeout(this.#timer);
         const duration = parseDuration(getComputedStyle(this).getPropertyValue("--copy-button-copied-duration"));
         this.#timer = setTimeout(() => {
@@ -68,7 +75,7 @@ export class KCopyButton extends KallistoElement {
                 icon=${this.copied ? "check" : "copy"}
                 label=${this.label || t(msg("copyButtonLabel"))}
                 color=${this.copied ? "success" : "text"}
-                @click=${this.#onClick}
+                @click=${this.#copyAndShowCopied}
             ></k-icon-button>
             <span class="status" role="status">${this.copied ? t(msg("copyButtonCopied")) : ""}</span>`;
     }

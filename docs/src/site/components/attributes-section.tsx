@@ -2,6 +2,8 @@ import type { Children } from "@kitajs/html";
 
 type AttributeDescriptor = {
     name: string;
+    /** The component doesn't work without it. */
+    required?: boolean;
     values?: string[];
     default?: string;
     /** A default that is a description rather than a value, so it isn't set in code. */
@@ -10,7 +12,7 @@ type AttributeDescriptor = {
 };
 
 /**
- * The "Attributes" section of a component page: a table of each attribute, its values, its default and what it does.
+ * The "Attributes" section of a component page: a table of each attribute, whether it is required, its values, its default and what it does.
  * With no attributes, it says so in place of the table.
  */
 export function AttributesSection({ attributes }: { attributes: AttributeDescriptor[] }) {
@@ -18,7 +20,7 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
         return (
             <k-section label="Attributes" indent:desktop>
                 <k-frame template="card" border="none" flex="row" justify="center" class="bg-background-strong">
-                    <p class="fg-text-weak">This element does not have any attributes</p>
+                    <p class="fg-text-weak">This component does not have any attributes</p>
                 </k-frame>
             </k-section>
         );
@@ -29,6 +31,7 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
                 <k-thead>
                     <k-tr>
                         <k-th></k-th>
+                        <k-th>Required</k-th>
                         <k-th>Values</k-th>
                         <k-th>Default</k-th>
                         <k-th grow style="min-width: 16rem;">
@@ -42,6 +45,7 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
                             <k-td>
                                 <k-code>[{attribute.name}]</k-code>
                             </k-td>
+                            <k-td>{attribute.required && "Yes"}</k-td>
                             <k-td>
                                 {attribute.values && (
                                     <k-frame flex="row-wrap" gap="line">

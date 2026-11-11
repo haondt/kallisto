@@ -2,7 +2,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function SelectingElements() {
     return (
-        <Layout title="Selecting elements" path="/about/selecting-elements">
+        <Layout title="Selecting elements" path="/concepts/selecting-elements">
             <k-frame flex="column" gap="panel" padding="card">
                 <k-section variant="title" label="Selecting elements">
                     <p>How an attribute that points at another element finds it.</p>

@@ -3,19 +3,55 @@ import type { FormValue } from "../form/control.ts";
 import type { LanguageLocalizedProblem } from "../form/validity.ts";
 import { KallistoAfterEvent, KallistoEvent } from "./base.ts";
 
-// A collapsible thing is about to open or close. `collapsed` is the state it is about to have.
-export class KBeforeToggleEvent extends KallistoEvent<{ collapsed: boolean }> {
+export const TOGGLE_STATES = { on: "on", off: "off" } as const;
+export type ToggleState = (typeof TOGGLE_STATES)[keyof typeof TOGGLE_STATES];
+
+// One control is about to flip something between two states (a section's header, a toggle button). `state` is the state
+// it is about to have: `on` is expanded, toggled or railed.
+export class KBeforeToggleEvent extends KallistoEvent<{ state: ToggleState }> {
     static readonly type = "k:before:toggle";
-    constructor(collapsed: boolean) {
-        super(KBeforeToggleEvent.type, { collapsed });
+    constructor(state: ToggleState) {
+        super(KBeforeToggleEvent.type, { state });
     }
 }
 
-// A collapsible thing opened or closed. `collapsed` is its new state.
-export class KAfterToggleEvent extends KallistoAfterEvent<{ collapsed: boolean }> {
+// Something was flipped between two states. `state` is its new state.
+export class KAfterToggleEvent extends KallistoAfterEvent<{ state: ToggleState }> {
     static readonly type = "k:after:toggle";
-    constructor(collapsed: boolean) {
-        super(KAfterToggleEvent.type, { collapsed });
+    constructor(state: ToggleState) {
+        super(KAfterToggleEvent.type, { state });
+    }
+}
+
+// Something that turns on and off through separate triggers (a menu, a tooltip) is about to turn on.
+export class KBeforeOnEvent extends KallistoEvent<null> {
+    static readonly type = "k:before:on";
+    constructor() {
+        super(KBeforeOnEvent.type, null);
+    }
+}
+
+// Something turned on.
+export class KAfterOnEvent extends KallistoAfterEvent<null> {
+    static readonly type = "k:after:on";
+    constructor() {
+        super(KAfterOnEvent.type, null);
+    }
+}
+
+// Something is about to turn off. `reason` is a free-form string for what asked for it, or `null`.
+export class KBeforeOffEvent extends KallistoEvent<{ reason: string | null }> {
+    static readonly type = "k:before:off";
+    constructor(reason: string | null = null) {
+        super(KBeforeOffEvent.type, { reason });
+    }
+}
+
+// Something turned off. `reason` is a free-form string for what asked for it, or `null`.
+export class KAfterOffEvent extends KallistoAfterEvent<{ reason: string | null }> {
+    static readonly type = "k:after:off";
+    constructor(reason: string | null = null) {
+        super(KAfterOffEvent.type, { reason });
     }
 }
 
@@ -132,14 +168,6 @@ export class KValueEvent extends KallistoAfterEvent<FormValue> {
     }
 }
 
-// A popover closed itself because something scrolled (`closeonscroll`). Its owner follows by closing too.
-export class KPopoverClosedOnScrollEvent extends KallistoAfterEvent<null> {
-    static readonly type = "k:popover:closedonscroll";
-    constructor() {
-        super(KPopoverClosedOnScrollEvent.type, null);
-    }
-}
-
 declare global {
     interface HTMLElementEventMap {
         [KBeforeSelectEvent.type]: KBeforeSelectEvent;
@@ -154,6 +182,9 @@ declare global {
         [KValidateEvent.type]: KValidateEvent;
         [KStatusEvent.type]: KStatusEvent;
         [KValueEvent.type]: KValueEvent;
-        [KPopoverClosedOnScrollEvent.type]: KPopoverClosedOnScrollEvent;
+        [KBeforeOnEvent.type]: KBeforeOnEvent;
+        [KAfterOnEvent.type]: KAfterOnEvent;
+        [KBeforeOffEvent.type]: KBeforeOffEvent;
+        [KAfterOffEvent.type]: KAfterOffEvent;
     }
 }

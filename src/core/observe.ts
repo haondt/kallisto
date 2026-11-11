@@ -3,7 +3,7 @@ import type { ReactiveController, ReactiveControllerHost } from "lit";
 // An element can move without any scroll or resize event: content above it grows, a sibling collapses, a font loads.
 // It is watched with an IntersectionObserver whose root is shrunk to the element's box, so the ratio drops below its
 // starting value as soon as the element is no longer exactly there. Each move watches again from the new box.
-function observeElementMovement(element: Element, onMove: () => void) {
+function observeElementMovement(element: Element, reportMove: () => void) {
     let intersectionObserver: IntersectionObserver | null = null;
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
     const documentElement = element.ownerDocument.documentElement;
@@ -17,7 +17,7 @@ function observeElementMovement(element: Element, onMove: () => void) {
     function observeCurrentBox(shouldReportMove: boolean, threshold = 1) {
         disconnect();
         const box = element.getBoundingClientRect();
-        if (shouldReportMove) onMove();
+        if (shouldReportMove) reportMove();
         if (!box.width || !box.height) return;
         const rootMargin = [
             -Math.floor(box.top),
@@ -68,18 +68,18 @@ export class LayoutObservers implements ReactiveController {
         host.addController(this);
     }
 
-    /** Calls `onChange` once now and again each time `element` changes size. */
-    observeSize(element: Element, onChange: () => void) {
+    /** Calls `reportSizeChange` once now and again each time `element` changes size. */
+    observeSize(element: Element, reportSizeChange: () => void) {
         if (typeof ResizeObserver === "undefined") return;
-        const observer = new ResizeObserver(onChange);
+        const observer = new ResizeObserver(reportSizeChange);
         observer.observe(element);
         this.#disconnectors.push(() => observer.disconnect());
     }
 
-    /** Calls `onChange` each time `element` moves on screen without a scroll or window resize. */
-    observeMovement(element: Element, onChange: () => void) {
+    /** Calls `reportMove` each time `element` moves on screen without a scroll or window resize. */
+    observeMovement(element: Element, reportMove: () => void) {
         if (typeof IntersectionObserver === "undefined") return;
-        this.#disconnectors.push(observeElementMovement(element, onChange));
+        this.#disconnectors.push(observeElementMovement(element, reportMove));
     }
 
     clear() {

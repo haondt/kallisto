@@ -89,7 +89,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
             () => this.#closeList(false),
         );
         bindAriaToContext(this, () => this.anchorElement);
-        this.addEventListener("keydown", this.#onKeyDown);
+        this.addEventListener("keydown", this.#keyboardNavigationHandler);
     }
 
     protected override willUpdate(changed: Map<PropertyKey, unknown>) {
@@ -219,7 +219,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
         return -1;
     }
 
-    #onKeyDown = (e: KeyboardEvent) => {
+    #keyboardNavigationHandler = (e: KeyboardEvent) => {
         if (this.disabled) return;
         if (!this.open) {
             if (e.key === "ArrowDown" || e.key === "ArrowUp") {

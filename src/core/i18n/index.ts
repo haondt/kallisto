@@ -73,7 +73,7 @@ let listeners = 0;
  * Calls back when the text a page shows may have changed: the `lang` of the `<html>` element changed, or a translation
  * was registered for a language it uses. Returns a function that stops it.
  */
-export function onLanguageChange(listener: () => void) {
+export function listenForLanguageChange(listener: () => void) {
     changes.addEventListener("change", listener);
     if (listeners++ === 0) {
         observer = new MutationObserver(() => changes.dispatchEvent(new Event("change")));

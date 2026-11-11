@@ -5,12 +5,23 @@ kanon:
 
 # Names
 
-- A function's name says what it does and to what: a verb phrase, not a bare noun or a short verb. Prefer `bindAriaToContext` to `forwardAria`, because a reader of the call site should not need the definition
+- A function's name says what it does and to what: a verb phrase, not a bare noun or a short verb. Prefer `bindAriaToContext` to `forwardAria`, because a reader of the call site should not need the definition. Handlers, below, are the exception
 - A name that takes its meaning from the file it lives in will be imported into others: make it carry the meaning on its own
 - Use one verb for one kind of thing. `forward` copies a host attribute onto a target, `bind` sets up callbacks driven by context state. Don't stretch a verb to cover a different job
 - PascalCase is for types and classes
 - A module-level value that is never mutated is `CONSTANT_CASE`: primitives, regexes, `as const` lists, and object or array literals that are only read. Mutated collections, instances and call results are camelCase
 - A set of related string values is one `as const` object whose keys are the values in camelCase: `CONTROL_STATES.seamless`, and `OVERFLOWS.flipVisible` for `"flip-visible"`. Only `-` and `:` start a new word. Write digits out in place: `twoxl` for `"2xl"`, `twoXl` for `"2-xl"`
+
+# Handlers
+
+- A function whose behavior a short verb phrase can state is named with that phrase: `toggleOpen`, `close`, `chooseItem`
+- A function whose behavior is too involved for a short verb phrase is a handler. Its name is the feature it implements, followed by `Handler`: `closeOnScrollHandler`, `keyboardNavigationHandler`
+- A handler's name describes the feature as a whole, not each step. `closeOnScrollHandler` owns the `closeonscroll` behavior, including the case where the attribute is unset and nothing closes
+- Never name a function `on<Event>` or `<event>Handler` (`onClick`, `clickHandler`), whether or not it is an event listener. A reader of the call site should learn what happens, not which event fired
+
+# Name patterns
+
+- Write a family of names with `*` for the part that varies: `k:before:*`, `--k-*`, `<k-*>`. Don't use an ellipsis for it
 
 # Magic strings
 

@@ -17,7 +17,7 @@ export function EventsSection({ events }: { events: EventDescriptor[] }) {
         return (
             <k-section label="Events" indent:desktop>
                 <k-frame template="card" border="none" flex="row" justify="center" class="bg-background-strong">
-                    <p class="fg-text-weak">This element does not emit any events</p>
+                    <p class="fg-text-weak">This component does not emit any events</p>
                 </k-frame>
             </k-section>
         );

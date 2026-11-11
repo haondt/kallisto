@@ -64,7 +64,7 @@ export class KChip extends KallistoElement implements Htmx4FormElement {
         if (changed.has("value")) this.#internals.setFormValue(this.value);
     }
 
-    #onDelete() {
+    #deleteChip() {
         if (!this.shouldProceed(new KBeforeDeleteEvent(this))) return;
         const parent = this.parentNode;
         this.remove();
@@ -83,7 +83,7 @@ export class KChip extends KallistoElement implements Htmx4FormElement {
                           class="segment delete"
                           type="button"
                           aria-label=${t(msg("chipRemove"))}
-                          @click=${this.#onDelete}
+                          @click=${this.#deleteChip}
                       >
                           <k-icon name="x"></k-icon>
                       </button>`

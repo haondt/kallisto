@@ -169,17 +169,17 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
             );
     }
 
-    #onInput = (e: Event) => {
+    #takeValueFromTextControl = (e: Event) => {
         this.value = (e.target as KTextControl).value;
     };
 
     #editCommitListener = new EditCommitListener(this, {
         value: () => this.value,
-        onCommit: () => this.#normalize(),
-        onChanged: () => this.emitChange(),
+        normalizeText: () => this.#normalize(),
+        reportChange: () => this.emitChange(),
     });
 
-    #onChange = (e: Event) => {
+    #commitEdit = (e: Event) => {
         e.stopPropagation();
         this.#editCommitListener.commit();
     };
@@ -194,8 +194,8 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
                 placeholder=${this.placeholder}
                 inputmode=${this.#inputmode}
                 ?disabled=${this.disabled}
-                @input=${this.#onInput}
-                @change=${this.#onChange}
+                @input=${this.#takeValueFromTextControl}
+                @change=${this.#commitEdit}
             ></k-text-control>
             ${label ? html`<span class="suffix" part="suffix">${label}</span>` : nothing}
         </div>`;

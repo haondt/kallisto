@@ -32,7 +32,7 @@ export class DismissOnOutsidePress implements ReactiveController {
         const open = this.#isOpen();
         if (open === this.#listening) return;
         this.#listening = open;
-        if (open) this.#listeners.add(document, "pointerdown", this.#onPointerDown);
+        if (open) this.#listeners.add(document, "pointerdown", this.#dismissOnOutsidePress);
         else this.#listeners.clear();
     }
 
@@ -40,7 +40,7 @@ export class DismissOnOutsidePress implements ReactiveController {
         this.#listening = false;
     }
 
-    #onPointerDown = (e: Event) => {
+    #dismissOnOutsidePress = (e: Event) => {
         const path = e.composedPath();
         const inside = this.#getInside();
         if (!path.includes(this.#host) && !(inside && path.includes(inside))) this.#dismiss();
