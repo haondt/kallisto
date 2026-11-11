@@ -9,7 +9,7 @@ import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
-import { DismissOnOutsidePress } from "../../core/outside-press.ts";
+import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
 import "../popover/popover.ts";

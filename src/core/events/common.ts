@@ -133,10 +133,10 @@ export class KValueEvent extends KallistoAfterEvent<FormValue> {
 }
 
 // A popover closed itself because something scrolled (`closeonscroll`). Its owner follows by closing too.
-export class KAfterDismissEvent extends KallistoAfterEvent<null> {
-    static readonly type = "k:after:dismiss";
+export class KPopoverClosedOnScrollEvent extends KallistoAfterEvent<null> {
+    static readonly type = "k:popover:closedonscroll";
     constructor() {
-        super(KAfterDismissEvent.type, null);
+        super(KPopoverClosedOnScrollEvent.type, null);
     }
 }
 
@@ -154,6 +154,6 @@ declare global {
         [KValidateEvent.type]: KValidateEvent;
         [KStatusEvent.type]: KStatusEvent;
         [KValueEvent.type]: KValueEvent;
-        [KAfterDismissEvent.type]: KAfterDismissEvent;
+        [KPopoverClosedOnScrollEvent.type]: KPopoverClosedOnScrollEvent;
     }
 }

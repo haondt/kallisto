@@ -7,13 +7,13 @@ import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
 const TOGGLE_POPOVER = "this.nextElementSibling.open = !this.nextElementSibling.open";
-const SHOW_POPOVER = "this.nextElementSibling.open = true";
-const HIDE_POPOVER = "this.nextElementSibling.open = false";
-
 const OVERFLOWS = [
     ["clamp", "Stays inside the scroll container, even if it covers the anchor."],
     ["clip", "Is cut off by the scroll container."],
-    ["flip", "Moves to the opposite side when the initial side runs out of room, or is clipped if neither side has room."],
+    [
+        "flip",
+        "Moves to the opposite side when the initial side runs out of room, or is clipped if neither side has room.",
+    ],
     ["visible", "Is shown over the scroll container."],
     ["flip-visible", "Like flip, but shows over the scroll container if neither side has room."],
 ] as const;
@@ -31,7 +31,7 @@ export default function Popover() {
 
                 <Demo>{`
                     <span style="display: inline-block">
-                        <p onpointerleave="${HIDE_POPOVER}" onpointerenter="${SHOW_POPOVER}" style="cursor:pointer;">Hover me!</p>
+                        <p onpointerleave="this.nextElementSibling.open = false" onpointerenter="this.nextElementSibling.open = true" style="cursor:pointer;">Hover me!</p>
                         <k-popover overflow="visible" placement="top" class="fg-primary">Popover</k-popover>
                     </span>
                 `}</Demo>
@@ -181,11 +181,12 @@ export default function Popover() {
                 <EventsSection
                     events={[
                         {
-                            name: "k:after:dismiss",
+                            name: "k:popover:closedonscroll",
                             description: (
                                 <>
-                                    Fires after a <k-code>closeonscroll</k-code> popover closes itself because something
-                                    scrolled. Whatever owns the popover should close along with it.
+                                    Fires after a <k-code>closeonscroll</k-code> popover closes itself because the
+                                    window or a scroll container of its anchor scrolled. Whatever owns the popover
+                                    should close along with it.
                                 </>
                             ),
                         },

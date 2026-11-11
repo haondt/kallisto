@@ -31,6 +31,9 @@ export function Layout({ title, path, children }: PropsWithChildren<{ title: str
                             <Item href="/about/overview" current={path}>
                                 Overview
                             </Item>
+                            <Item href="/about/providing-icons" current={path}>
+                                Providing icons
+                            </Item>
                         </k-sidebar-section>
                         <k-sidebar-section label="Kallisto × htmx">
                             <Item href="/htmx/navigation" current={path}>
@@ -58,6 +61,14 @@ export function Layout({ title, path, children }: PropsWithChildren<{ title: str
                             </Item>
                             <Item href="/overlays/popover" current={path}>
                                 Popover
+                            </Item>
+                            <Item href="/overlays/tooltip" current={path}>
+                                Tooltip
+                            </Item>
+                        </k-sidebar-section>
+                        <k-sidebar-section label="Components">
+                            <Item href="/components/icon" current={path}>
+                                Icon
                             </Item>
                         </k-sidebar-section>
                     </k-sidebar>

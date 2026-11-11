@@ -1,7 +1,7 @@
 import { html, type PropertyValues } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KAfterDismissEvent } from "../../core/events/common.ts";
+import { KPopoverClosedOnScrollEvent } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import { boxesOverlap } from "../../core/math.ts";
 import { type Align, OVERFLOWS, type Overflow, type Placement, place } from "../../core/placement.ts";
@@ -26,7 +26,7 @@ export class KPopover extends KallistoElement {
     @property({ reflect: true }) accessor align: Align = "start";
     /** What happens when the anchor's scroll container would cover part of it. */
     @property({ reflect: true }) accessor overflow: Overflow = OVERFLOWS.clamp;
-    /** Closes it when the window or one of the anchor's scroll containers scrolls, and fires `k:after:dismiss`. */
+    /** Closes it when the window or one of the anchor's scroll containers scrolls, and fires `k:popover:closedonscroll`. */
     @property({ type: Boolean, reflect: true }) accessor closeonscroll = false;
     /** Turns off the soft fade around the surface. */
     @property({ type: Boolean, reflect: true }) accessor nofade = false;
@@ -87,7 +87,7 @@ export class KPopover extends KallistoElement {
     #closeOnScrollHandler = () => {
         if (!this.closeonscroll) return this.#positionSurface();
         this.open = false;
-        this.dispatchEvent(new KAfterDismissEvent());
+        this.dispatchEvent(new KPopoverClosedOnScrollEvent());
     };
 
     #hideSurface() {

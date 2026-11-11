@@ -2,6 +2,7 @@ import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import type { Color } from "../../core/colors.ts";
+import { ForwardAttributes } from "../../core/form/forward.ts";
 import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import "../icon/icon.ts";
@@ -49,6 +50,12 @@ export class KButton extends KallistoElement {
     // "waiting" is between a show event and the spinner appearing; a hide event in that window cancels it.
     #loadingState: "idle" | "waiting" = "idle";
     #listeners = new EventListeners(this);
+
+    constructor() {
+        super();
+        // The inner button is in the shadow root, so an `aria-label` on the host doesn't name it.
+        new ForwardAttributes(this, { target: () => this.renderRoot.querySelector("button"), names: ["aria-label"] });
+    }
 
     get form(): HTMLFormElement | null {
         if (this.formId === null) return this.closest("form");

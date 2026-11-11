@@ -2,7 +2,7 @@ import { warnOnce } from "./utils.ts";
 
 let configuredBase: string | null = null;
 
-/** Where to fetch icons that aren't built in, as `<base>/<name>.svg`. Overrides `<meta name="k-icon-base">`. */
+/** Where to fetch icons that aren't built in, as `<name>.svg`. Overrides `<meta name="k-icon-base">`. */
 export function configureIconBase(base: string) {
     configuredBase = base;
 }

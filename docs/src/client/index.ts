@@ -4,3 +4,7 @@ import "kallisto";
 import "kallisto/kallisto.css";
 import "kallisto/kallisto.ichor.css";
 import "kallisto/kallisto.extras.css";
+import { registerLucideIcons } from "kallisto/icon";
+import { Info, Sparkle, Star } from "lucide-static";
+
+registerLucideIcons({ Sparkle, Info, Star });

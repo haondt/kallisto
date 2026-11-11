@@ -31,8 +31,8 @@ export class KIconButton extends KallistoElement {
     }
 
     protected override render() {
-        return html`<k-button variant="${this.variant}" color=${this.color} ?disabled=${this.disabled} ?toggleable=${this.toggleable} ?toggled=${this.toggled} @click=${this.#syncToggled}>
-            <k-icon name=${this.icon} label=${this.label || this.icon}></k-icon>
+        return html`<k-button variant="${this.variant}" color=${this.color} aria-label=${this.label || this.icon} ?disabled=${this.disabled} ?toggleable=${this.toggleable} ?toggled=${this.toggled} @click=${this.#syncToggled}>
+            <k-icon name=${this.icon}></k-icon>
         </k-button>`;
     }
 }
