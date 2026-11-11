@@ -7,6 +7,7 @@ import { forwardTextHints } from "../../core/form/forward.ts";
 import { provideValidation } from "../../core/form/validation-context.ts";
 import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
 import { msg } from "../../core/i18n/index.ts";
+import { getLogger } from "../../core/log.ts";
 import {
     formatQuantity,
     HINT_MESSAGE_KEYS,
@@ -21,7 +22,7 @@ import "../text-control/text-control.ts";
 import type { KTextControl } from "../text-control/text-control.ts";
 import { styles } from "./number-control.styles.ts";
 
-const warned = new Set<string>();
+const logger = getLogger("k-number-control");
 
 /**
  * A number, or a quantity in units, typed as text: `12G`, `1d2h3m4s`, `2 lb`. It takes part in its form (see
@@ -73,11 +74,7 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
         const unit = this.unit.trim();
         if (!unit) return null;
         const resolved = parseUnit(this.#type, unit);
-        const note = `${this.#type}:${unit}`;
-        if (!resolved && !warned.has(note)) {
-            warned.add(note);
-            console.warn(`k-number-control: "${unit}" is not a unit of ${this.#type}`);
-        }
+        if (!resolved) logger.warnOnce(`"${unit}" is not a unit of ${this.#type}`);
         return resolved;
     }
 

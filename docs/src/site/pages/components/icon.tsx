@@ -47,12 +47,12 @@ export default function Icon() {
                             <k-table variant="grid:borderless" maxwidth="shrink">
                                 <k-thead>
                                     <k-tr>
-                                        ${["s", "m", "l", "xl"].map((size) => `<k-th><k-code>${size}</k-code></k-th>`).join("")}
+                                        ${["s", "m", "l", "xl"].map((size) => `<k-th><k-code>${size}</k-code></k-th>`).join(`\n${" ".repeat(40)}`)}
                                     </k-tr>
                                 </k-thead>
                                 <k-tbody>
                                     <k-tr>
-                                        ${["s", "m", "l", "xl"].map((size) => `<k-td><k-icon name="sparkle" size="${size}"></k-icon></k-td>`).join("")}
+                                        ${["s", "m", "l", "xl"].map((size) => `<k-td><k-icon name="sparkle" size="${size}"></k-icon></k-td>`).join(`\n${" ".repeat(40)}`)}
                                     </k-tr>
                                 </k-tbody>
                             </k-table>

@@ -67,7 +67,7 @@ export default function A() {
                 <k-section label="Usage" indent:desktop flex="column" gap="card">
                     <k-section label="Variants and colors" gap="card" flex="column">
                         <p>
-                            The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to
+                            The <k-code>[variant]</k-code> and <k-code>[color]</k-code> attributes can be combined to
                             produce a number of different styles.
                         </p>
                         <Demo>{`

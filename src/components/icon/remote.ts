@@ -1,4 +1,6 @@
-import { warnOnce } from "./utils.ts";
+import { getLogger } from "../../core/log.ts";
+
+const logger = getLogger("k-icon");
 
 let configuredBase: string | null = null;
 
@@ -15,14 +17,14 @@ async function tryFetchText(url: string) {
         const response = await fetch(url);
         if (response.ok) text = await response.text();
     } catch {}
-    if (!text) warnOnce(`could not load ${url}`);
+    if (!text) logger.warnOnce(`could not load ${url}`);
     return text;
 }
 
 export async function tryGetRemoteIcon(name: string): Promise<string | null> {
     const configured = configuredBase ?? document.querySelector<HTMLMetaElement>('meta[name="k-icon-base"]')?.content;
     if (!configured) {
-        warnOnce(`"${name}" is not built in and no icon base is set (<meta name="k-icon-base" content="…">)`);
+        logger.warnOnce(`"${name}" is not built in and no icon base is set (<meta name="k-icon-base" content="…">)`);
         return null;
     }
     const base = new URL(configured.endsWith("/") ? configured : `${configured}/`, document.baseURI).href;

@@ -1,9 +1,11 @@
-import { html, type PropertyValues } from "lit";
+import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { findAnchor } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { KPopoverClosedOnScrollEvent } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import { boxesOverlap } from "../../core/math.ts";
+import { LayoutObservers } from "../../core/observe.ts";
 import { type Align, OVERFLOWS, type Overflow, type Placement, place } from "../../core/placement.ts";
 import { findScrollingAncestors, getVisibleBoxOf } from "../../core/scroll/dom.ts";
 import { styles } from "./popover.styles.ts";
@@ -12,6 +14,7 @@ import { styles } from "./popover.styles.ts";
  * A floating surface next to an anchor, drawn above everything else so no ancestor clips it. It only shows while
  * `open`; what opens it is up to the owner.
  *
+ * @slot anchor - the element it sits next to
  * @slot - the content
  * @csspart surface - the floating surface
  */
@@ -30,14 +33,16 @@ export class KPopover extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor closeonscroll = false;
     /** Turns off the soft fade around the surface. */
     @property({ type: Boolean, reflect: true }) accessor nofade = false;
-    /** The element it sits next to. Defaults to its parent element. */
-    @property({ attribute: false }) accessor anchor: Element | null = null;
+    /** The element it sits next to, or a selector for exactly one element. Without one, it sits next to the element in its `anchor` slot. */
+    @property() accessor anchor: Element | string | null = null;
 
     #isShowingSurface = false;
+    #boundAnchor: Element | null = null;
     #anchorMovementListeners = new EventListeners(this);
+    #layoutObservers = new LayoutObservers(this);
 
     get #anchorElement() {
-        return this.anchor ?? this.parentElement;
+        return findAnchor(this);
     }
 
     get #surface() {
@@ -49,12 +54,12 @@ export class KPopover extends KallistoElement {
         super.disconnectedCallback();
     }
 
-    protected override updated(changed: PropertyValues<this>) {
-        if (this.open) this.#showSurface(changed.has("anchor"));
+    protected override updated() {
+        if (this.open) this.#showSurface();
         else this.#hideSurface();
     }
 
-    #showSurface(anchorChanged: boolean) {
+    #showSurface() {
         if (!this.#isShowingSurface) {
             this.#surface.showPopover();
             this.#isShowingSurface = true;
@@ -65,20 +70,26 @@ export class KPopover extends KallistoElement {
                 this.#bindRepositioningToAnchorMovement();
                 this.#positionSurface();
             });
-        } else if (anchorChanged) {
+        } else if (this.#anchorElement !== this.#boundAnchor) {
             this.#bindRepositioningToAnchorMovement();
         }
         this.#positionSurface();
     }
 
     // The anchor moves when the window resizes or scrolls, or when any of its scrolling ancestors does. A scroll event
-    // doesn't cross a shadow root, so each ancestor is listened to itself.
+    // doesn't cross a shadow root, so each ancestor is listened to itself. The layout can also shift it, or resize it or
+    // the surface, with no event at all.
     #bindRepositioningToAnchorMovement() {
         this.#anchorMovementListeners.clear();
+        this.#layoutObservers.clear();
         this.#anchorMovementListeners.add(window, "resize", this.#positionSurface);
         this.#anchorMovementListeners.add(window, "scroll", this.#closeOnScrollHandler, { passive: true });
         const anchor = this.#anchorElement;
+        this.#boundAnchor = anchor;
+        this.#layoutObservers.observeSize(this.#surface, this.#positionSurface);
         if (!anchor) return;
+        this.#layoutObservers.observeSize(anchor, this.#positionSurface);
+        this.#layoutObservers.observeMovement(anchor, this.#positionSurface);
         for (const ancestor of findScrollingAncestors(anchor)) {
             this.#anchorMovementListeners.add(ancestor, "scroll", this.#closeOnScrollHandler, { passive: true });
         }
@@ -95,6 +106,7 @@ export class KPopover extends KallistoElement {
         this.#surface.hidePopover();
         this.#isShowingSurface = false;
         this.#anchorMovementListeners.clear();
+        this.#layoutObservers.clear();
     }
 
     // The window, narrowed to what the anchor's nearest scrolling ancestor shows.
@@ -118,8 +130,11 @@ export class KPopover extends KallistoElement {
 
     #positionSurface = () => {
         const anchor = this.#anchorElement;
-        if (!anchor) return;
         const surface = this.#surface;
+        if (!anchor) {
+            surface.style.visibility = "hidden";
+            return;
+        }
         const style = getComputedStyle(surface);
         const anchorBox = anchor.getBoundingClientRect();
         const spot = place(
@@ -147,7 +162,8 @@ export class KPopover extends KallistoElement {
     };
 
     protected override render() {
-        return html`<div class="surface" part="surface" popover="manual"><slot></slot></div>`;
+        return html`<slot name="anchor" @slotchange=${() => this.requestUpdate()}></slot
+            ><div class="surface" part="surface" popover="manual"><slot></slot></div>`;
     }
 }
 

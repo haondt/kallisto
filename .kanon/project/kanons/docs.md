@@ -4,7 +4,7 @@ How to write pages in the docs site.
 # Component pages
 
 - A page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, a `Usage` section, `EventsSection`, `VariablesSection`
-- Every page has every section, even when its table will be empty
+- Every page has every section, even when its table will be empty, except `Usage`, which is left out when there is no use case to show
 - The text under the title is one or two sentences on what the element is for
 
 ## Attributes

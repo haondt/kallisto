@@ -40,7 +40,7 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
                     {attributes.map((attribute) => (
                         <k-tr>
                             <k-td>
-                                <k-code>{attribute.name}</k-code>
+                                <k-code>[{attribute.name}]</k-code>
                             </k-td>
                             <k-td>
                                 {attribute.values && (

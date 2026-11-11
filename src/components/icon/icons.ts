@@ -12,9 +12,12 @@ import {
     WrapText,
     X,
 } from "lucide-static";
+import { getLogger } from "../../core/log.ts";
 import { registerIcon, registerLucideIcons, tryGetRegisteredIcon } from "./registry.ts";
 import { tryGetRemoteIcon } from "./remote.ts";
-import { isValidIconName, warnOnce } from "./utils.ts";
+import { isValidIconName } from "./utils.ts";
+
+const logger = getLogger("k-icon");
 
 registerLucideIcons({
     ArrowDownNarrowWide,
@@ -33,7 +36,7 @@ registerLucideIcons({
 
 export async function tryGetIcon(name: string): Promise<string | null> {
     if (!isValidIconName(name)) {
-        warnOnce(`invalid icon name "${name}"`);
+        logger.warnOnce(`invalid icon name "${name}"`);
         return null;
     }
     const registered = tryGetRegisteredIcon(name);

@@ -1,18 +1,21 @@
+import { getLogger } from "../../core/log.ts";
 import { toLucideName } from "./lucide.ts";
 import { cleanSvg } from "./svg.ts";
-import { isValidIconName, warnOnce } from "./utils.ts";
+import { isValidIconName } from "./utils.ts";
+
+const logger = getLogger("k-icon");
 
 const registeredIcons = new Map<string, string>();
 const lucideIcons = new Map<string, string>();
 
 export function registerIcon(name: string, svg: string) {
     if (!isValidIconName(name)) {
-        warnOnce(`ignored icon "${name}", which is not a valid name`);
+        logger.warnOnce(`ignored icon "${name}", which is not a valid name`);
         return null;
     }
     const cleaned = cleanSvg(svg);
     if (!cleaned) {
-        warnOnce(`ignored icon "${name}", which is not a valid <svg>`);
+        logger.warnOnce(`ignored icon "${name}", which is not a valid <svg>`);
         return null;
     }
     registeredIcons.set(name, cleaned);
@@ -35,7 +38,7 @@ export function tryGetRegisteredIcon(name: string) {
 
     const converted = cleanSvg(lucideSvg);
     if (!converted) {
-        warnOnce(`registerLucideIcons: ignored "${name}", which is not a valid <svg>`);
+        logger.warnOnce(`registerLucideIcons: ignored "${name}", which is not a valid <svg>`);
         return null;
     }
 

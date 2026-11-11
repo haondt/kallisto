@@ -36,7 +36,7 @@ export default function Overview() {
                         <k-code-block
                             language="html"
                             code={`<link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
-<!-- Optional, applies a global reset and brings in Kallistos utility classes -->
+<!-- Optional, applies a global reset and brings in Kallisto's utility classes -->
 <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.utils.min.css">
 <!-- Optional theme -->
 <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">

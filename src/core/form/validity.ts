@@ -1,4 +1,7 @@
 import { type Message, msg } from "../i18n/index.ts";
+import { getLogger } from "../log.ts";
+
+const logger = getLogger("Kallisto");
 
 /** One thing wrong with a control's value: the validity flag it sets, and the message for it. */
 export interface Problem {
@@ -43,7 +46,7 @@ export function matcher(pattern: string, ignoreCase = false) {
         try {
             patterns.set(key, new RegExp(`^(?:${pattern})$`, ignoreCase ? "iu" : "u"));
         } catch {
-            console.warn(`Kallisto: "${pattern}" is not a valid pattern`);
+            logger.warnOnce(`"${pattern}" is not a valid pattern`);
             patterns.set(key, null);
         }
     }

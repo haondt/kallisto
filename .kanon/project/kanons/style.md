@@ -24,3 +24,9 @@ kanon:
 # Modules
 
 - Import from the file that defines a thing. Outside `src/index.ts` and the `index.ts` of each component folder, which are the package's entry points, don't write an `index.ts` that re-exports a folder
+
+# HTML
+
+- HTML / jsx used in the docs site is read and edited by people, so it should be easily parseable. This includes generated snippets, such as that used for tables in demos.
+- Join generated siblings with a newline and the indent they sit at
+- Opening tags may share a line (`<k-td><k-menu>`), and so may closing tags (`</k-menu></k-td>`), but closing tags shouldn't precede opening tags on the same line. No `</k-td><k-td>` or `</k-tr><k-tr>`

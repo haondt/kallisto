@@ -3,19 +3,27 @@ import { EventListeners } from "./listeners.ts";
 
 /**
  * Calls `dismiss` when a pointer presses outside the host, while `isOpen` returns true. It checks `isOpen` after each
- * host update, so the host needs no code of its own to start or stop listening.
+ * host update, so the host needs no code of its own to start or stop listening. A press on `getInside()`, an element
+ * outside the host that belongs to it, doesn't count as outside.
  */
 export class DismissOnOutsidePress implements ReactiveController {
     #host: ReactiveControllerHost & EventTarget;
     #isOpen: () => boolean;
     #dismiss: () => void;
+    #getInside: () => Element | null;
     #listeners: EventListeners;
     #listening = false;
 
-    constructor(host: ReactiveControllerHost & EventTarget, isOpen: () => boolean, dismiss: () => void) {
+    constructor(
+        host: ReactiveControllerHost & EventTarget,
+        isOpen: () => boolean,
+        dismiss: () => void,
+        getInside: () => Element | null = () => null,
+    ) {
         this.#host = host;
         this.#isOpen = isOpen;
         this.#dismiss = dismiss;
+        this.#getInside = getInside;
         this.#listeners = new EventListeners(host);
         host.addController(this);
     }
@@ -33,6 +41,8 @@ export class DismissOnOutsidePress implements ReactiveController {
     }
 
     #onPointerDown = (e: Event) => {
-        if (!e.composedPath().includes(this.#host)) this.#dismiss();
+        const path = e.composedPath();
+        const inside = this.#getInside();
+        if (!path.includes(this.#host) && !(inside && path.includes(inside))) this.#dismiss();
     };
 }

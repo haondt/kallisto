@@ -58,7 +58,7 @@ export default function Button() {
                             name: "name",
                             description: (
                                 <>
-                                    The name the button submits its <k-code>value</k-code> under when it submits the
+                                    The name the button submits its <k-code>[value]</k-code> under when it submits the
                                     form
                                 </>
                             ),
@@ -67,7 +67,7 @@ export default function Button() {
                             name: "value",
                             description: (
                                 <>
-                                    What the button submits under its <k-code>name</k-code>
+                                    What the button submits under its <k-code>[name]</k-code>
                                 </>
                             ),
                         },
@@ -83,7 +83,7 @@ export default function Button() {
                             name: "toggleable",
                             description: (
                                 <>
-                                    Makes the button a switch that toggles <k-code>toggled</k-code> on click
+                                    Makes the button a switch that toggles <k-code>[toggled]</k-code> on click
                                 </>
                             ),
                         },
@@ -91,7 +91,7 @@ export default function Button() {
                             name: "toggled",
                             description: (
                                 <>
-                                    Whether a <k-code>toggleable</k-code> button is on
+                                    Whether a <k-code>[toggleable]</k-code> button is on
                                 </>
                             ),
                         },
@@ -103,7 +103,7 @@ export default function Button() {
                             name: "showloading",
                             description: (
                                 <>
-                                    Space-separated events that turn <k-code>loading</k-code> on
+                                    Space-separated events that turn <k-code>[loading]</k-code> on
                                 </>
                             ),
                         },
@@ -111,7 +111,7 @@ export default function Button() {
                             name: "hideloading",
                             description: (
                                 <>
-                                    Space-separated events that turn <k-code>loading</k-code> off
+                                    Space-separated events that turn <k-code>[loading]</k-code> off
                                 </>
                             ),
                         },
@@ -136,7 +136,7 @@ export default function Button() {
                 <k-section label="Usage" indent:desktop flex="column" gap="card">
                     <k-section label="Variants and colors" gap="card" flex="column">
                         <p>
-                            The <k-code>variant</k-code> and <k-code>color</k-code> attributes can be combined to
+                            The <k-code>[variant]</k-code> and <k-code>[color]</k-code> attributes can be combined to
                             produce a number of different styles. <k-code>plain</k-code> provides no styling beyond
                             color, so the button may be styled by its container.
                         </p>
@@ -229,7 +229,7 @@ export default function Button() {
                     <k-section label="Type and form" gap="card" flex="column">
                         <p>
                             <k-code>submit</k-code> and <k-code>reset</k-code> act on the enclosing form, or on the form
-                            named by <k-code>form</k-code>.
+                            named by <k-code>[form]</k-code>.
                         </p>
                         <Demo>{`
                                 <k-frame gap="card" flex="column">
@@ -276,7 +276,7 @@ export default function Button() {
                     <k-section label="Toggleable state" gap="card" flex="column">
                         <p>
                             Allows the button to act as a clickable toggle, which is reflected in its{" "}
-                            <k-code>toggled</k-code> attribute.
+                            <k-code>[toggled]</k-code> attribute.
                         </p>
                         <Demo>{`
                                 <k-table variant="grid:borderless" maxwidth="shrink">
@@ -305,7 +305,7 @@ export default function Button() {
                     </k-section>
                     <k-section label="Loading states" gap="card" flex="column">
                         <p>
-                            The <k-code>loading</k-code> attribute shows a spinner and prevents the button from being
+                            The <k-code>[loading]</k-code> attribute shows a spinner and prevents the button from being
                             interacted with.
                         </p>
                         <Demo>{`
@@ -313,12 +313,12 @@ export default function Button() {
                             `}</Demo>
 
                         <p>
-                            The <k-code>showloading</k-code> and <k-code>hideloading</k-code> attributes wire up event
-                            listeners to set or unset the <k-code>loading</k-code> attribute (space-separated event
-                            names). <k-code>loadingdelay</k-code>
-                            can be used to stop <k-code>showloading</k-code> events from changing the button state until
-                            the delay has passed without receiving a <k-code>hideloading</k-code> event. This can help
-                            prevent flickering buttons.
+                            The <k-code>[showloading]</k-code> and <k-code>[hideloading]</k-code> attributes wire up
+                            event listeners to set or unset the <k-code>[loading]</k-code> attribute (space-separated
+                            event names). <k-code>[loadingdelay]</k-code>
+                            can be used to stop <k-code>[showloading]</k-code> events from changing the button state
+                            until the delay has passed without receiving a <k-code>[hideloading]</k-code> event. This
+                            can help prevent flickering buttons.
                         </p>
                         <Demo>{`
                                     <k-button showloading="click" hideloading="work:done" loadingdelay="500"
@@ -327,8 +327,8 @@ export default function Button() {
                                         onclick="setTimeout(() => this.dispatchEvent(new Event('work:done')), 1500)">Do long work</k-button>
                             `}</Demo>
                         <p>
-                            <k-code>loadingsource</k-code> allows the events to come from another source. It's given as
-                            a css selector, and may match multiple elements.
+                            <k-code>[loadingsource]</k-code> allows the events to come from another source. It's given
+                            as a css selector, and may match multiple elements.
                         </p>
                         <Demo>{`
                                 <k-button id="button-demo-source">Start work</k-button>

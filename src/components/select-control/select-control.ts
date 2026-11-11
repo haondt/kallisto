@@ -324,7 +324,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
                     <span class="value ${shown ? "" : "empty"}">${shown ?? (this.placeholder || t(msg("selectPlaceholder")))}</span>
                     <k-icon name="chevron-down"></k-icon>
                 </button>
-                <k-popover ?open=${this.open}>
+                <k-popover anchor=".anchor" ?open=${this.open}>
                     <k-frame class="panel" flex="column" border="control">
                         ${
                             this.searchable

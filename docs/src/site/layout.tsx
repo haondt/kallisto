@@ -34,6 +34,9 @@ export function Layout({ title, path, children }: PropsWithChildren<{ title: str
                             <Item href="/about/providing-icons" current={path}>
                                 Providing icons
                             </Item>
+                            <Item href="/about/selecting-elements" current={path}>
+                                Selecting elements
+                            </Item>
                         </k-sidebar-section>
                         <k-sidebar-section label="Kallisto × htmx">
                             <Item href="/htmx/navigation" current={path}>
