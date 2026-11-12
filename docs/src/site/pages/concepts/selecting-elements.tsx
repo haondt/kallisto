@@ -5,41 +5,61 @@ export default function SelectingElements() {
         <Layout title="Selecting elements" path="/concepts/selecting-elements">
             <k-frame flex="column" gap="panel" padding="card">
                 <k-section variant="title" label="Selecting elements">
-                    <p>How an attribute that points at another element finds it.</p>
+                    <p>Tools for searching the DOM.</p>
+                </k-section>
+
+                <k-section label="Plain selectors" indent:desktop flex="column" gap="article">
+                    <p>
+                        A CSS selector with no keyword is matched against the root of the component's tree. This means
+                        selectors cannot cross between shadow roots, or across the light DOM / shadow DOM boundary. For
+                        the most part you shouldn't have to worry about this, beyond the fact that in most cases a
+                        selector won't reach a component's internal (shadow-DOM) elements.
+                    </p>
+                    <k-code-block
+                        language="html"
+                        code={`<k-button id="save-button">Save</k-button>
+<k-tooltip anchor="#save-button" text="Save"></k-tooltip>`}
+                    />
+                    <p>
+                        A bare selector will return all the elements that it matches. Whether that is valid or not
+                        depends on the component.
+                    </p>
                 </k-section>
 
                 <k-section label="Extended selectors" indent:desktop flex="column" gap="article">
                     <p>
-                        An extended selector is a CSS selector, or one that starts with a keyword and searches from the
-                        element that has the attribute. For example, <k-code>[anchor]</k-code> on{" "}
-                        <k-code safe>{"<k-tooltip>"}</k-code> takes one.
+                        Some components will use "extended selectors" in their attributes. This is simply a css selector
+                        that has been enhanced with some extra keywords. It is not interchangeable with{" "}
+                        <a href="https://four.htmx.org/docs#targeting-with-extended-selectors">
+                            htmx extended selectors
+                        </a>
+                        , but it is similar in spirit.
                     </p>
                     <k-code-block
                         language="html"
-                        controls="copy"
                         code={`<k-button>Save</k-button>
 <k-tooltip anchor="previous k-button" text="Save"></k-tooltip>`}
                     />
 
-                    <k-section label="Plain selectors" flex="column" gap="card">
-                        <p>
-                            A selector with no keyword is matched against the tree the element is in: the page, or the
-                            shadow root of the component that contains it. Elements inside another component's shadow
-                            root can't be selected.
-                        </p>
-                    </k-section>
-
                     <k-section label="Keywords" flex="column" gap="card">
                         <p>
-                            A keyword, then a selector, searches from the element itself. A keyword with no selector
-                            matches any element.
+                            A keyword can be placed before the CSS selector to modify the search or prune its results.
+                            Keywords can also be given with no selector, in which case they consider the selector to be
+                            "match anything".
                         </p>
+                        <k-code-block
+                            language="html"
+                            code={`<k-button id="save-button">
+  Save
+  <k-tooltip anchor="parent" text="Save"></k-tooltip>
+</k-button>`}
+                        />
                         <k-table>
                             <k-thead>
                                 <k-tr>
                                     <k-th>Keyword</k-th>
-                                    <k-th grow>Finds</k-th>
-                                    <k-th>Without a selector</k-th>
+                                    <k-th grow>Search modification</k-th>
+                                    <k-th grow>Result modification</k-th>
                                 </k-tr>
                             </k-thead>
                             <k-tbody>
@@ -47,69 +67,110 @@ export default function SelectingElements() {
                                     <k-td>
                                         <k-code>parent</k-code>
                                     </k-td>
-                                    <k-td>The parent, when it matches</k-td>
-                                    <k-td>The parent</k-td>
+                                    <k-td>Direct parent only</k-td>
+                                    <k-td></k-td>
                                 </k-tr>
                                 <k-tr>
                                     <k-td>
                                         <k-code>ancestor</k-code>
                                     </k-td>
-                                    <k-td>The nearest ancestor that matches</k-td>
-                                    <k-td>The parent</k-td>
+                                    <k-td>Ancestors only, nearest first</k-td>
+                                    <k-td>First match only</k-td>
                                 </k-tr>
                                 <k-tr>
                                     <k-td>
                                         <k-code>ancestors</k-code>
                                     </k-td>
-                                    <k-td>Every ancestor that matches, nearest first</k-td>
-                                    <k-td>Every ancestor</k-td>
+                                    <k-td>Ancestors only</k-td>
+                                    <k-td>Nearest first</k-td>
                                 </k-tr>
                                 <k-tr>
                                     <k-td>
                                         <k-code>child</k-code>
                                     </k-td>
-                                    <k-td>The first direct child that matches</k-td>
-                                    <k-td>The first child</k-td>
+                                    <k-td>Direct children only</k-td>
+                                    <k-td>First match only</k-td>
                                 </k-tr>
                                 <k-tr>
                                     <k-td>
                                         <k-code>children</k-code>
                                     </k-td>
-                                    <k-td>Every direct child that matches</k-td>
-                                    <k-td>Every child</k-td>
+                                    <k-td>Direct children only</k-td>
+                                    <k-td></k-td>
                                 </k-tr>
                                 <k-tr>
                                     <k-td>
                                         <k-code>descendant</k-code>
                                     </k-td>
-                                    <k-td>The first match anywhere inside, in document order</k-td>
-                                    <k-td>The first child</k-td>
+                                    <k-td>Descendants only</k-td>
+                                    <k-td>The first match only, in document order</k-td>
                                 </k-tr>
                                 <k-tr>
                                     <k-td>
                                         <k-code>descendants</k-code>
                                     </k-td>
-                                    <k-td>Every match anywhere inside, in document order</k-td>
-                                    <k-td>Every descendant</k-td>
+                                    <k-td>Descendants only</k-td>
+                                    <k-td></k-td>
+                                </k-tr>
+                                <k-tr>
+                                    <k-td>
+                                        <k-code>sibling</k-code>
+                                    </k-td>
+                                    <k-td>Siblings only</k-td>
+                                    <k-td>First match only</k-td>
+                                </k-tr>
+                                <k-tr>
+                                    <k-td>
+                                        <k-code>siblings</k-code>
+                                    </k-td>
+                                    <k-td>Siblings only</k-td>
+                                    <k-td></k-td>
+                                </k-tr>
+                                <k-tr>
+                                    <k-td>
+                                        <k-code>senior</k-code>
+                                    </k-td>
+                                    <k-td>Siblings before the element only, nearest first</k-td>
+                                    <k-td>First match only</k-td>
+                                </k-tr>
+                                <k-tr>
+                                    <k-td>
+                                        <k-code>seniors</k-code>
+                                    </k-td>
+                                    <k-td>Siblings before the element only</k-td>
+                                    <k-td>Nearest first</k-td>
+                                </k-tr>
+                                <k-tr>
+                                    <k-td>
+                                        <k-code>junior</k-code>
+                                    </k-td>
+                                    <k-td>Siblings after the element only</k-td>
+                                    <k-td>First match only</k-td>
+                                </k-tr>
+                                <k-tr>
+                                    <k-td>
+                                        <k-code>juniors</k-code>
+                                    </k-td>
+                                    <k-td>Siblings after the element only</k-td>
+                                    <k-td></k-td>
                                 </k-tr>
                                 <k-tr>
                                     <k-td>
                                         <k-code>next</k-code>
                                     </k-td>
                                     <k-td>
-                                        The first match after the element and everything inside it, in document order
+                                        Start the search after the element, in document order, skipping its descendants
                                     </k-td>
-                                    <k-td>The next sibling</k-td>
+                                    <k-td>First match only</k-td>
                                 </k-tr>
                                 <k-tr>
                                     <k-td>
                                         <k-code>previous</k-code>
                                     </k-td>
                                     <k-td>
-                                        The nearest match before the element, in document order, other than its
-                                        ancestors
+                                        Start the search before the element, working backwards, skipping its ancestors
                                     </k-td>
-                                    <k-td>The previous sibling</k-td>
+                                    <k-td>First match only</k-td>
                                 </k-tr>
                             </k-tbody>
                         </k-table>
