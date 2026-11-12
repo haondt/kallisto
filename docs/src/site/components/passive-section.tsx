@@ -16,11 +16,11 @@ export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) 
     if (behaviors.length === 0) {
         return (
             <k-section label="Passive behavior" indent:desktop>
-                <k-frame template="card" border="none" flex="row" justify="center" class="bg-background-strong">
-                    <p class="fg-text-weak">
+                <k-skeleton-card>
+                    <p>
                         <k-code>[passive]</k-code> has no effect on this component
                     </p>
-                </k-frame>
+                </k-skeleton-card>
             </k-section>
         );
     }

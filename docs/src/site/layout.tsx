@@ -75,10 +75,16 @@ const NAVIGATION: NavigationGroup[] = [
         ],
     },
     {
+        label: "Layout",
+        entries: [],
+    },
+    {
         label: "Components",
         entries: [
+            { href: "/components/card", text: "Card" },
             { href: "/components/icon", text: "Icon" },
             { href: "/components/menu-button", text: "Menu button" },
+            { href: "/components/skeleton-card", text: "Skeleton card" },
         ],
     },
 ];

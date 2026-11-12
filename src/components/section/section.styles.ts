@@ -37,6 +37,30 @@ export const styles = [
             :host([hidden]) {
                 display: none;
             }
+            :host([color="text-strong"]) {
+                --section-title: var(--k-color-text-strong);
+            }
+            :host([color="text"]) {
+                --section-title: var(--k-color-text);
+            }
+            :host([color="text-weak"]) {
+                --section-title: var(--k-color-text-weak);
+            }
+            :host([color="primary"]) {
+                --section-title: var(--k-color-primary);
+            }
+            :host([color="accent"]) {
+                --section-title: var(--k-color-accent);
+            }
+            :host([color="danger"]) {
+                --section-title: var(--k-color-danger);
+            }
+            :host([color="success"]) {
+                --section-title: var(--k-color-success);
+            }
+            :host([color="warning"]) {
+                --section-title: var(--k-color-warning);
+            }
             :host([color="secret"]) {
                 --section-title: var(--k-color-secret);
             }

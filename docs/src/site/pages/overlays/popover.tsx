@@ -4,7 +4,9 @@ import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
+import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
+import { SlotsSection } from "../../components/slots-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -85,6 +87,15 @@ export default function Popover() {
                         },
                     ]}
                 />
+
+                <SlotsSection
+                    slots={[
+                        { name: "anchor", description: "The element it sits next to" },
+                        { description: "The content" },
+                    ]}
+                />
+
+                <PartsSection parts={[{ name: "surface", description: "The floating surface" }]} />
 
                 <k-section label="Usage" indent:desktop flex="column" gap="card">
                     <k-section label="Opening and closing" gap="card" flex="column">

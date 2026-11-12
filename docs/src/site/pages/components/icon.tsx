@@ -4,7 +4,9 @@ import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
+import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
+import { SlotsSection } from "../../components/slots-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -42,6 +44,10 @@ export default function Icon() {
                         },
                     ]}
                 />
+
+                <SlotsSection slots={[]} />
+
+                <PartsSection parts={[{ name: "icon", description: "The icon's wrapper around the SVG" }]} />
 
                 <k-section label="Usage" indent:desktop flex="column" gap="card">
                     <k-section label="Sizes" gap="card" flex="column">

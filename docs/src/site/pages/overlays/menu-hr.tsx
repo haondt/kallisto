@@ -3,7 +3,9 @@ import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
+import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
+import { SlotsSection } from "../../components/slots-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -27,6 +29,10 @@ export default function MenuHr() {
 
                 <ImportSection component="menu-hr" />
                 <AttributesSection attributes={[]} />
+                <SlotsSection slots={[]} />
+
+                <PartsSection parts={[{ name: "hr", description: "The line" }]} />
+
                 <EventsSection events={[]} />
 
                 <PassiveSection behaviors={[]} />

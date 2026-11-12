@@ -3,7 +3,9 @@ import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
+import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
+import { SlotsSection } from "../../components/slots-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -87,6 +89,22 @@ export default function MenuButton() {
                         },
                     ]}
                 />
+
+                <SlotsSection
+                    slots={[
+                        {
+                            name: "label",
+                            description: (
+                                <>
+                                    The button's label, in place of <k-code>[label]</k-code>
+                                </>
+                            ),
+                        },
+                        { description: "The menu items, and menu hrs between them" },
+                    ]}
+                />
+
+                <PartsSection parts={[]} />
 
                 <k-section label="Usage" indent:desktop flex="column" gap="card">
                     <k-section label="Label in a slot" gap="card" flex="column">

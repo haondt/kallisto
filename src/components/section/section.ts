@@ -2,13 +2,14 @@ import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import { COLORS } from "../../core/colors.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
 import { styles } from "./section.styles.ts";
 
-export const SECTION_COLORS = { secret: "secret" } as const;
+export const SECTION_COLORS = { ...COLORS, warning: "warning" } as const;
 export type SectionColor = (typeof SECTION_COLORS)[keyof typeof SECTION_COLORS];
 export const SECTION_VARIANTS = { subtitle: "subtitle", title: "title", label: "label" } as const;
 export type SectionVariant = (typeof SECTION_VARIANTS)[keyof typeof SECTION_VARIANTS];

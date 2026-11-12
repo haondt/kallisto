@@ -203,6 +203,13 @@ export const en = {
     chipRemove: "Remove",
     copyButtonLabel: "Copy",
     copyButtonCopied: "Copied",
+    cardInfo: "Info",
+    cardAttention: "Attention",
+    cardSuccess: "Success",
+    cardImportant: "Important",
+    cardWarning: "Warning",
+    cardDanger: "Danger",
+    cardSecret: "Secret",
     tocLabel: "Table of contents",
     // Units and numbers, for `k-number-control`
     numberFormat,

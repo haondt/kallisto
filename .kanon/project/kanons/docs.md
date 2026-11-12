@@ -21,7 +21,7 @@ How to write pages in the docs site.
 
 # Component pages
 
-- A component page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, a `Usage` section, `EventsSection`, `PassiveSection`, `VariablesSection`
+- A component page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, `SlotsSection`, `PartsSection`, a `Usage` section, `EventsSection`, `PassiveSection`, `VariablesSection`
 - Every page has every section, even when its table will be empty, except `Usage`, which is left out when there is no use case to show
 - The text under the title is one or two sentences on what the component is for
 
@@ -37,6 +37,10 @@ How to write pages in the docs site.
   - Use matrices where it makes sense, e.g. a single `variant` x `color` matrix table, rather than one demo for each.
 - A subsection's first sentence says what its demo is for
 - Subsections are `<k-section flex="column" gap="card">`
+
+## Slots and parts
+- Every slot the component renders gets a row in `SlotsSection`, the default slot included. Every `part` it exposes gets a row in `PartsSection`
+- A description is one sentence or less
 
 ## Events
 - Every event the component dispatches gets a row, including ones it dispatches on its parent

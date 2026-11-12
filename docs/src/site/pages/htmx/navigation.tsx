@@ -12,8 +12,8 @@ export default function Navigation() {
                 <k-section label="Sidebar" indent:desktop flex="column" gap="article">
                     <k-section label="Navigation links" flex="column" gap="card">
                         <p>
-                            Put <k-code safe>{"<a>"}</k-code>s inside <k-code safe>{"<k-sidebar-item>"}</k-code>s,
-                            and set the <k-code>hx-boost:inherited</k-code> on the <k-code safe>{"<k-sidebar>"}</k-code>.
+                            Put <k-code safe>{"<a>"}</k-code>s inside <k-code safe>{"<k-sidebar-item>"}</k-code>s, and
+                            set the <k-code>hx-boost:inherited</k-code> on the <k-code safe>{"<k-sidebar>"}</k-code>.
                         </p>
                         <k-code-block
                             language="html"
@@ -26,10 +26,11 @@ export default function Navigation() {
 
                     <k-section label="Letting Kallisto handle the active item" flex="column" gap="card">
                         <p>
-                            Since Kallisto will, by default, handle setting which item is <k-code>[active]</k-code> on click,
-                            you don't need to manage the sidebar itself. You can instead swap only the main content, either by
-                            using partial components or <k-code>hx-select:inherited</k-code> to omit the sidebar from the response,
-                            and <k-code>hx-target:inherited</k-code> to target the main content.
+                            Since Kallisto will, by default, handle setting which item is <k-code>[active]</k-code> on
+                            click, you don't need to manage the sidebar itself. You can instead swap only the main
+                            content, either by using partial components or <k-code>hx-select:inherited</k-code> to omit
+                            the sidebar from the response, and <k-code>hx-target:inherited</k-code> to target the main
+                            content.
                         </p>
                         <k-code-block
                             language="html"
@@ -49,9 +50,9 @@ export default function Navigation() {
 
                     <k-section label="Swapping the sidebar from the server" flex="column" gap="card">
                         <p>
-                            If you prefer to have htmx handle the sidebar state, with <k-code>[passive:inherited]</k-code> a click fires{" "}
-                            <k-code>k:before:select</k-code> and leaves <k-code>[active]</k-code> alone, so the swap
-                            alone decides which item is active. See{" "}
+                            If you prefer to have htmx handle the sidebar state, with{" "}
+                            <k-code>[passive:inherited]</k-code> a click fires <k-code>k:before:select</k-code> and
+                            leaves <k-code>[active]</k-code> alone, so the swap alone decides which item is active. See{" "}
                             <a href={url("concepts/passive-components")}>Passive components</a>.
                         </p>
                         <k-code-block

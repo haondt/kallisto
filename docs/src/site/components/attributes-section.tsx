@@ -19,9 +19,9 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
     if (attributes.length === 0) {
         return (
             <k-section label="Attributes" indent:desktop>
-                <k-frame template="card" border="none" flex="row" justify="center" class="bg-background-strong">
-                    <p class="fg-text-weak">This component does not have any attributes</p>
-                </k-frame>
+                <k-skeleton-card>
+                    <p>This component does not have any attributes</p>
+                </k-skeleton-card>
             </k-section>
         );
     }

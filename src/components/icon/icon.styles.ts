@@ -12,6 +12,7 @@ export const styles = [
                 width: var(--icon-size);
                 height: var(--icon-size);
                 vertical-align: -0.125em;
+                color: inherit;
             }
             :host([size="s"]) {
                 --icon-size: 12px;

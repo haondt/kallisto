@@ -176,6 +176,13 @@ const fr = {
     chipRemove: "Retirer",
     copyButtonLabel: "Copier",
     copyButtonCopied: "Copié",
+    cardInfo: "Info",
+    cardAttention: "Attention",
+    cardSuccess: "Succès",
+    cardImportant: "Important",
+    cardWarning: "Avertissement",
+    cardDanger: "Danger",
+    cardSecret: "Secret",
     tocLabel: "Table des matières",
     numberFormat: { decimal: "," },
     units: {
