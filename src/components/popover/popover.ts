@@ -1,7 +1,8 @@
 import { html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { findAnchor } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import { KAfterOffEvent, KBeforeOffEvent } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import { boxesOverlap } from "../../core/math.ts";

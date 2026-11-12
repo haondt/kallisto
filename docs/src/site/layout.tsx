@@ -46,7 +46,13 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/concepts/selecting-elements", text: "Selecting elements" },
         ],
     },
-    { label: "Kallisto × htmx", entries: [{ href: "/htmx/navigation", text: "Navigation" }] },
+    {
+        label: "Kallisto × htmx",
+        entries: [
+            { href: "/htmx/navigation", text: "Navigation" },
+            { href: "/htmx/morph-swaps", text: "Morph swaps" },
+        ],
+    },
     {
         label: "Proxies",
         dividerBefore: true,

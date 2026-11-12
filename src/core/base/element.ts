@@ -1,5 +1,6 @@
 import { type CSSResultGroup, LitElement } from "lit";
-import { property } from "lit/decorators.js";
+import { listenForHtmxSwaps } from "../htmx.ts";
+import { getDeclaredDefault, property } from "./property.ts";
 import { baseStyles } from "./styles.ts";
 
 export class KallistoElement extends LitElement {
@@ -10,25 +11,37 @@ export class KallistoElement extends LitElement {
     /** `passive` for this element and its descendants. */
     @property({ type: Boolean, reflect: true, attribute: "passive:inherited" }) accessor passiveInherited = false;
 
-    // Taken just before the first attribute change, while every property still holds the default its field was given.
-    #defaultPropertyValues: Map<PropertyKey, unknown> | null = null;
-
     // Lit sets a property to null when its attribute is removed. Removing a reflected default, as an htmx morph does when
     // it reuses an element, would leave the property null instead of back at its default.
     override attributeChangedCallback(name: string, old: string | null, value: string | null) {
-        const { elementProperties } = this.constructor as typeof KallistoElement;
-        this.#defaultPropertyValues ??= new Map(
-            [...elementProperties.keys()].map((key) => [key, this[key as keyof this]]),
-        );
         super.attributeChangedCallback(name, old, value);
         if (value !== null) return;
+        const { elementProperties } = this.constructor as typeof KallistoElement;
         for (const [key, options] of elementProperties) {
             const attributeName = typeof options.attribute === "string" ? options.attribute : String(key).toLowerCase();
-            const defaultValue = this.#defaultPropertyValues.get(key);
+            const defaultValue = getDeclaredDefault(options);
             if (attributeName === name && options.type !== Boolean && defaultValue != null)
                 this[key as keyof this] = defaultValue as this[keyof this];
         }
     }
+
+    override connectedCallback() {
+        super.connectedCallback();
+        this.reconnectedCallback();
+    }
+
+    /**
+     * Puts right what this element keeps on itself, such as attributes it sets for accessibility. It runs on connect, and
+     * again after an htmx swap that reused this element, which would have stripped what the markup doesn't have. It
+     * must be safe to run any number of times, and only touch this element.
+     */
+    reconnectedCallback() {}
+
+    /**
+     * Re-resolves what this element found elsewhere in the document, such as its anchor. It runs after an htmx swap
+     * that changed the element or part of its page, once everything in the swap is in place.
+     */
+    swapCompletedCallback() {}
 
     /** The direct child that fills the named slot, or null. A nested element's slotted child doesn't count. */
     protected getSlotted<T extends Element = Element>(name: string): T | null {
@@ -50,3 +63,13 @@ export class KallistoElement extends LitElement {
         return proceed && !this.isPassive;
     }
 }
+
+function callOnKallistoElementsIn(root: Element, hook: "reconnectedCallback" | "swapCompletedCallback") {
+    for (const element of [root, ...root.querySelectorAll("*")])
+        if (element instanceof KallistoElement) element[hook]();
+}
+
+listenForHtmxSwaps({
+    settled: (root) => callOnKallistoElementsIn(root, "reconnectedCallback"),
+    completed: (root) => callOnKallistoElementsIn(root, "swapCompletedCallback"),
+});

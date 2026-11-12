@@ -1,5 +1,6 @@
 import { html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
+import { property } from "../../core/base/property.ts";
 import { KValueEvent } from "../../core/events/common.ts";
 import { bindAriaToContext } from "../../core/form/bind.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
@@ -124,6 +125,11 @@ export class KCustomControl extends KallistoFormControl implements Htmx4FormElem
         const anchor = this.anchorElement;
         if (anchor && "form" in anchor) anchor.setAttribute("form", "");
         this.requestUpdate();
+    }
+
+    override reconnectedCallback() {
+        super.reconnectedCallback();
+        if (this.hasUpdated) this.#adopt();
     }
 
     protected override firstUpdated(changed: Map<PropertyKey, unknown>) {

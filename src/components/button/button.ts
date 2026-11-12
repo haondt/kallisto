@@ -1,6 +1,7 @@
 import { html, nothing } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";

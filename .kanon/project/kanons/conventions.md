@@ -22,7 +22,7 @@ kanon:
   - On form resets, the default state should be loaded into the component state, regardless of whether the user has touched it yet.
 - Outside of a form:
   - Attributes *are* the state, and should bidirectionally reflect the state of the component
-- Removing an attribute returns its property to the default declared on its field. `KallistoElement` handles this, so a new element only declares the default on the field
+- Removing an attribute returns its property to the default declared on its field. `KallistoElement` handles this for properties declared with `property` from `core/base/property.ts`, never Lit's, so a new element only declares the default on the field
 
 ## Passive
 

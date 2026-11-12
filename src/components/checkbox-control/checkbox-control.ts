@@ -1,5 +1,6 @@
 import { html, nothing } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
+import { property } from "../../core/base/property.ts";
 import { bindAriaToContext } from "../../core/form/bind.ts";
 import type { Htmx4Checkable } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";

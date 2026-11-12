@@ -1,6 +1,7 @@
 import { html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { styles } from "./content.styles.ts";

@@ -17,7 +17,7 @@ How to write pages in the docs site.
 
 # Other pages
 
-- A page about one topic puts its content directly under the title. Add labelled sections only when the page covers more than one topic
+- Use labelled sections where they break a page up naturally. They are rare, and a section holds subsections at most one level deep
 
 # Component pages
 

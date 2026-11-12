@@ -1,7 +1,8 @@
 import { ContextProvider } from "@lit/context";
 import { html, nothing } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { customElement, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
+import { property } from "../../core/base/property.ts";
 import { KSearchEvent } from "../../core/events/common.ts";
 import { bindAriaToContext } from "../../core/form/bind.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";

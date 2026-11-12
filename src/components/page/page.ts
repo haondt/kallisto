@@ -1,6 +1,7 @@
 import { html, nothing } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import { KPageCloseSidebarEvent } from "../../core/events/page.ts";
 import { MediaQuery } from "../../core/responsive/media-query.ts";
 import "../frame/frame.ts";

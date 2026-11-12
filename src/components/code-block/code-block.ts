@@ -1,7 +1,8 @@
 import { html, nothing } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { customElement, state } from "lit/decorators.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import { highlight } from "../../core/prism/highlight.ts";
 import "../copy-button/copy-button.ts";
 import "../icon-button/icon-button.ts";

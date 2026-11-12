@@ -1,5 +1,6 @@
 import { html, nothing } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
+import { property } from "../../core/base/property.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { EditCommitListener } from "../../core/form/edit-commit-listener.ts";

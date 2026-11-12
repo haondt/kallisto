@@ -1,7 +1,8 @@
 import { html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import "../chip/chip.ts";
 import type { ChipColor, ChipVariant } from "../chip/chip.ts";
 import { styles } from "./skeleton-chip.styles.ts";

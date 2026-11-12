@@ -1,5 +1,6 @@
 import { html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
+import { property } from "../../core/base/property.ts";
 import { type CronSchedule, nextRuns, normalizeCron, parseCron } from "../../core/cron.ts";
 import type { ControlStatus } from "../../core/events/common.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";

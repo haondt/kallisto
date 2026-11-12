@@ -1,6 +1,7 @@
 import { html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { styles } from "./hr.styles.ts";
@@ -40,8 +41,8 @@ export class KHr extends KallistoElement {
             ><span class="line" ?hidden=${!hasLabel}></span>`;
     }
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override reconnectedCallback() {
+        super.reconnectedCallback();
         if (!this.hasAttribute("role")) this.setAttribute("role", "separator");
     }
 }

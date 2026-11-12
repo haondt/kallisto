@@ -1,7 +1,8 @@
 import { html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { findAnchor } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import {
     KAfterOffEvent,
     KAfterOnEvent,
@@ -83,6 +84,12 @@ export class KMenu extends KallistoElement {
         return (slot?.assignedElements({ flatten: true }) ?? []).flatMap((element) =>
             element instanceof KMenuItem ? [element] : [...element.querySelectorAll<KMenuItem>("k-menu-item")],
         );
+    }
+
+    // The anchor can be replaced by a swap that doesn't touch this element.
+    override swapCompletedCallback() {
+        super.swapCompletedCallback();
+        this.requestUpdate();
     }
 
     protected override updated(changed: Map<PropertyKey, unknown>) {
