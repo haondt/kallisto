@@ -52,7 +52,8 @@ export type Side = (typeof SIDES)[keyof typeof SIDES];
  *
  * The surface casts a shadow that reaches `reach` past each edge. It is cut at the edges of `bounds`, and on the edge
  * facing the anchor it reaches only `offset` so it doesn't cover the anchor. As the gap closes it grows to `reach`, and
- * it is `reach` once the surface covers the anchor. `reach` in the result is how far the shadow may extend past each side.
+ * it is `reach` once the surface covers the anchor. An anchor with no area has nothing to cover, so the shadow reaches
+ * `reach` on that edge too. `reach` in the result is how far the shadow may extend past each side.
  * `visible` is false when the anchor is entirely outside `bounds`.
  *
  * With `overflow` "clip" the surface is not pushed back: whatever `bounds` cover is cut off, which a negative `reach`
@@ -159,8 +160,9 @@ export function place(
         bottom: bounds.bottom - (placed.top + surface.height),
         left: placed.left - bounds.left,
     };
+    const isPoint = width === 0 && height === 0;
     function reachOf(edge: Side) {
-        const wanted = edge === side ? offset + (reach - offset) * closing : reach;
+        const wanted = edge === side && !isPoint ? offset + (reach - offset) * closing : reach;
         if (overflow === OVERFLOWS.visible || overflow === OVERFLOWS.flipVisible) return wanted;
         const reached = Math.min(wanted, room[edge]);
         return overflow === OVERFLOWS.clamp ? Math.max(0, reached) : reached;

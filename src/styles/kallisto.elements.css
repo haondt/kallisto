@@ -114,6 +114,7 @@
         color: var(--k-color-accent);
     }
 
+    b,
     strong {
         font-weight: var(--k-strong-font-weight);
     }

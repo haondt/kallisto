@@ -415,6 +415,7 @@
     em {
         font-style: italic;
     }
+    b,
     strong {
         font-weight: var(--k-strong-font-weight);
     }
