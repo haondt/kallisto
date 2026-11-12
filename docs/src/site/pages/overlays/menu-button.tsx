@@ -95,7 +95,7 @@ export default function MenuButton() {
                         </p>
                         <Demo>{`
                             <k-menu-button variant="border">
-                                <span slot="label">Sort by <b>Name</b></span>
+                                <span slot="label">Sort by <strong class="fg-accent">Name</strong></span>
                                 <k-menu-item>Name</k-menu-item>
                                 <k-menu-item>Date</k-menu-item>
                             </k-menu-button>

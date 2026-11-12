@@ -1,6 +1,7 @@
 import { html, nothing } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
+import { property } from "../../core/base/property.ts";
 import { KAfterSelectEvent, KBeforeSelectEvent, type SelectState } from "../../core/events/common.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
@@ -28,8 +29,19 @@ export class KMenuItem extends KallistoElement {
         this.addEventListener("click", this.#selectItem);
     }
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override reconnectedCallback() {
+        super.reconnectedCallback();
+        this.#makeFocusable();
+        this.#applyRole();
+    }
+
+    // A morph that reuses this element strips a `tabindex` that the markup doesn't have, and it doesn't reconnect.
+    override focus(options?: FocusOptions) {
+        this.#makeFocusable();
+        super.focus(options);
+    }
+
+    #makeFocusable() {
         if (!this.hasAttribute("tabindex")) this.tabIndex = -1;
     }
 
@@ -47,6 +59,10 @@ export class KMenuItem extends KallistoElement {
     };
 
     protected override updated() {
+        this.#applyRole();
+    }
+
+    #applyRole() {
         this.setAttribute("role", this.toggleable ? "menuitemcheckbox" : "menuitem");
         if (this.toggleable) this.setAttribute("aria-checked", String(this.active));
         else this.removeAttribute("aria-checked");
