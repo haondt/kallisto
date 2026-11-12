@@ -70,12 +70,17 @@ const NAVIGATION: NavigationGroup[] = [
                 { href: "/overlays/menu-hr", text: "Menu hr" },
                 { href: "/overlays/menu-item", text: "Menu item" },
             ],
-            { href: "/overlays/menu-button", text: "Menu button" },
             { href: "/overlays/popover", text: "Popover" },
             { href: "/overlays/tooltip", text: "Tooltip" },
         ],
     },
-    { label: "Components", entries: [{ href: "/components/icon", text: "Icon" }] },
+    {
+        label: "Components",
+        entries: [
+            { href: "/components/icon", text: "Icon" },
+            { href: "/components/menu-button", text: "Menu button" },
+        ],
+    },
 ];
 
 export function Layout({ title, path, children }: PropsWithChildren<{ title: string; path: string }>) {

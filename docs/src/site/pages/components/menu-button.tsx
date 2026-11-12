@@ -9,7 +9,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function MenuButton() {
     return (
-        <Layout title="k-menu-button" path="/overlays/menu-button">
+        <Layout title="k-menu-button" path="/components/menu-button">
             <k-frame flex="column" gap="panel">
                 <ComponentTitle component="menu-button">
                     <p>A button that opens a menu beside it when clicked.</p>
