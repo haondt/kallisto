@@ -11,15 +11,15 @@ import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
 const TOGGLE_POPOVER = "this.parentElement.open = !this.parentElement.open";
+const FITS = [
+    ["none", "Stays in place."],
+    ["shift", "Slides along the placement axis."],
+    ["flip", "Moves to the opposite side."],
+] as const;
 const OVERFLOWS = [
-    ["clamp", "Stays inside the scroll container, even if it covers the anchor."],
     ["clip", "Is cut off by the scroll container."],
-    [
-        "flip",
-        "Moves to the opposite side when the initial side runs out of room, or is clipped if neither side has room.",
-    ],
-    ["visible", "Is shown over the scroll container."],
-    ["flip-visible", "Like flip, but shows over the scroll container if neither side has room."],
+    ["spill", "Is shown over the scroll container."],
+    ["cover", "Stays inside the scroll container, even if it covers the anchor."],
 ] as const;
 
 export default function Popover() {
@@ -34,9 +34,9 @@ export default function Popover() {
                 </ComponentTitle>
 
                 <Demo>{`
-                    <k-popover overflow="visible" placement="top">
+                    <k-popover placement="top">
                         <span slot="anchor" onpointerenter="this.parentElement.open = true" onpointerleave="this.parentElement.open = false" style="cursor: pointer;">Hover me!</span>
-                        <p class="fg-primary">Popover</p>
+                        Popover
                     </k-popover>
                 `}</Demo>
 
@@ -63,18 +63,59 @@ export default function Popover() {
                             name: "anchor",
                             description: (
                                 <>
-                                    A selector for the one element it sits next to, in place of the element in the{" "}
-                                    <k-code>anchor</k-code> slot. See{" "}
-                                    <a href={url("concepts/selecting-elements")}>Selecting elements</a> for the keywords
-                                    it can start with
+                                    Extended CSS selector for the element it sits next to. See{" "}
+                                    <a href={url("concepts/selecting-elements")}>Selecting elements</a>
                                 </>
                             ),
                         },
                         {
+                            name: "fit",
+                            values: FITS.map(([value]) => value),
+                            default: "none",
+                            description:
+                                "How it moves to stay inside the window and the anchor's scroll container, when there is room; the most specific [fit] attribute wins",
+                        },
+                        {
+                            name: "fit:x",
+                            values: FITS.map(([value]) => value),
+                            description: "[fit] along the x axis",
+                        },
+                        {
+                            name: "fit:y",
+                            values: FITS.map(([value]) => value),
+                            description: "[fit] along the y axis",
+                        },
+                        {
+                            name: "fit:window",
+                            values: FITS.map(([value]) => value),
+                            description: "[fit] for the window only",
+                        },
+                        {
+                            name: "fit:window:x",
+                            values: FITS.map(([value]) => value),
+                            description: "[fit] for the window only, along the x axis",
+                        },
+                        {
+                            name: "fit:window:y",
+                            values: FITS.map(([value]) => value),
+                            description: "[fit] for the window only, along the y axis",
+                        },
+                        {
                             name: "overflow",
                             values: OVERFLOWS.map(([value]) => value),
-                            default: "clamp",
-                            description: "What happens when the anchor's scroll container would cover part of it",
+                            default: "spill",
+                            description:
+                                "What happens to it when [fit] couldn't keep it inside the window and the anchor's scroll container",
+                        },
+                        {
+                            name: "overflow:x",
+                            values: OVERFLOWS.map(([value]) => value),
+                            description: "[overflow] along the x axis",
+                        },
+                        {
+                            name: "overflow:y",
+                            values: OVERFLOWS.map(([value]) => value),
+                            description: "[overflow] along the y axis",
                         },
                         {
                             name: "closeonscroll",
@@ -106,7 +147,9 @@ export default function Popover() {
                         <Demo>{`
                             <k-popover class="fg-primary">
                                 <k-button slot="anchor" variant="border" onclick="${TOGGLE_POPOVER}">Toggle</k-button>
-                                Open
+                                <k-frame class="fg-primary border radius p-line">
+                                    Open
+                                </k-frame>
                             </k-popover>
                         `}</Demo>
                     </k-section>
@@ -119,7 +162,10 @@ export default function Popover() {
                             <k-table variant="grid:borderless" maxwidth="shrink">
                                 <k-thead>
                                     <k-tr>
-                                        <k-th></k-th>
+                                        <k-th>
+                                            <p><k-icon name="arrow-right"></k-icon><k-code>[align]</k-code></p>
+                                            <p><k-icon name="arrow-down"></k-icon><k-code>[placement]</k-code></p>
+                                        </k-th>
                                         <k-th><k-code>start</k-code></k-th>
                                         <k-th><k-code>center</k-code></k-th>
                                         <k-th><k-code>end</k-code></k-th>
@@ -133,9 +179,11 @@ export default function Popover() {
                                         ${["start", "center", "end"]
                                             .map(
                                                 (align) => `<k-td>
-                                            <k-popover class="fg-primary" overflow="visible" placement="${placement}" align="${align}">
-                                                <k-button slot="anchor" variant="border" onclick="${TOGGLE_POPOVER}">Open</k-button>
-                                                Popover
+                                            <k-popover placement="${placement}" align="${align}">
+                                                <k-button slot="anchor" variant="border" onclick="${TOGGLE_POPOVER}">Toggle</k-button>
+                                                <k-card class="fg-primary">
+                                                    Popover
+                                                </k-card>
                                             </k-popover>
                                         </k-td>`,
                                             )
@@ -147,45 +195,112 @@ export default function Popover() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Overflow" gap="card" flex="column">
+                    <k-section label="Fit" gap="card" flex="column">
                         <p>
-                            <k-code>[overflow]</k-code> sets what happens when the anchor's scroll container would cover
-                            the popover. Each box here is a scroll container, with a <k-code>top</k-code> popover.
+                            <k-code>[fit]</k-code> sets how the popover rearranges to stay inside the bounds when there
+                            is room.
                         </p>
                         <Demo>{`
-                            <k-table variant="table:borderless" maxwidth="shrink">
+                            <k-table>
                                 <k-thead>
                                     <k-tr>
-                                        <k-th></k-th>
-                                        <k-th>Room above</k-th>
-                                        <k-th>Room below</k-th>
-                                        <k-th>No room</k-th>
-                                        <k-th grow style="min-width: 16rem;">Effect</k-th>
+                                        <k-th>Value</k-th>
+                                        <k-th grow>Effect</k-th>
+                                        <k-th>Example (wide popover)</k-th>
+                                        <k-th>Example (wide anchor)</k-th>
+                                    </k-tr>
+                                </k-thead>
+                                <k-tbody>
+                                    ${FITS.map(
+                                        ([fit, effect]) => `<k-tr>
+                                        <k-td><k-code>${fit}</k-code></k-td>
+                                        <k-td>${effect}</k-td>
+                                        <k-td class="py-2xl">
+                                            <div class="border radius overflow-auto" style="box-sizing: border-box; height: 8rem; width: 9rem; display: flex; align-items: flex-start; justify-content: flex-end; padding-top: 1rem">
+                                                <k-popover class="fg-primary" open placement="top" fit="${fit}" overflow="spill">
+                                                    <k-button slot="anchor" variant="border">Anchor</k-button>
+                                                    <k-frame class="fg-primary border radius px-xl py-line">
+                                                        Popover
+                                                    </k-frame>
+                                                </k-popover>
+                                            </div>
+                                        </k-td>
+                                        <k-td class="py-2xl">
+                                            <div class="border radius overflow-auto" style="box-sizing: border-box; height: 8rem; width: 9rem; display: flex; align-items: flex-start; justify-content: flex-end; padding-top: 1rem">
+                                                <k-popover class="fg-primary" open placement="top" fit="${fit}" overflow="spill">
+                                                    <k-button slot="anchor" variant="border"><p class="px-card">Anchor</p></k-button>
+                                                    <k-frame class="fg-primary border radius p-line">
+                                                        Popover
+                                                    </k-frame>
+                                                </k-popover>
+                                            </div>
+                                        </k-td>
+                                    </k-tr>`,
+                                    ).join(`\n${" ".repeat(36)}`)}
+                                </k-tbody>
+                            </k-table>
+                        `}</Demo>
+                    </k-section>
+                    <k-section label="Overflow" gap="card" flex="column">
+                        <p>
+                            <k-code>[overflow]</k-code> sets what the popover does when <k-code>[fit]</k-code> couldn't
+                            keep it inside the bounds.
+                        </p>
+                        <Demo>{`
+                            <k-table>
+                                <k-thead>
+                                    <k-tr>
+                                        <k-th>Value</k-th>
+                                        <k-th grow>Effect</k-th>
+                                        <k-th>Example</k-th>
                                     </k-tr>
                                 </k-thead>
                                 <k-tbody>
                                     ${OVERFLOWS.map(
                                         ([overflow, effect]) => `<k-tr>
                                         <k-td><k-code>${overflow}</k-code></k-td>
-                                        ${[
-                                            [8, "3rem"],
-                                            [8, "1rem"],
-                                            [3, "0"],
-                                        ]
-                                            .map(
-                                                ([height, padding]) => `<k-td class="py-card">
-                                            <div class="border radius overflow-auto" style="box-sizing: border-box; height: ${height}rem; padding-top: ${padding}; width: 9rem">
-                                                <k-popover class="fg-primary" open placement="top" overflow="${overflow}">
+                                        <k-td>${effect}</k-td>
+                                        <k-td class="py-2xl">
+                                            <div class="border radius overflow-auto" style="box-sizing: border-box; height: 8rem; padding-top: 1rem; width: 9rem">
+                                                <k-popover class="fg-primary" open placement="top" fit="none" overflow="${overflow}">
                                                     <k-button slot="anchor" variant="border">Anchor</k-button>
-                                                    Popover
+                                                    <k-frame class="fg-primary border radius px-xl py-line">
+                                                        Popover
+                                                    </k-frame>
                                                 </k-popover>
                                             </div>
-                                        </k-td>`,
-                                            )
-                                            .join(`\n${" ".repeat(40)}`)}
-                                        <k-td>${effect}</k-td>
+                                        </k-td>
                                     </k-tr>`,
                                     ).join(`\n${" ".repeat(36)}`)}
+                                </k-tbody>
+                            </k-table>
+                        `}</Demo>
+                    </k-section>
+                    <k-section label="Staying on screen" gap="card" flex="column">
+                        <p>
+                            <k-code>[fit:window]</k-code> applies a fit to window only, so it can cover its scroll container and still stay on screen.
+                            Scroll these to the top of the window and watch for the flip.
+                        </p>
+                        <Demo>{`
+                            <k-table variant="table:borderless" maxwidth="shrink">
+                                <k-tbody>
+                                    ${["fit", "fit:window"]
+                                        .map(
+                                            (attribute) => `<k-tr>
+                                        <k-td><k-code>${attribute}="flip"</k-code></k-td>
+                                        <k-td class="py-card">
+                                            <div class="border radius overflow-auto" style="box-sizing: border-box; height: 8rem; padding-top: 1rem; width: 9rem">
+                                                <k-popover open placement="top" ${attribute}="flip">
+                                                    <div class="radius border p-line" slot="anchor" style="height:5rem;width:fit-content;">Anchor</div>
+                                                    <k-frame class="fg-primary border radius p-line">
+                                                        Popover
+                                                    </k-frame>
+                                                </k-popover>
+                                            </div>
+                                        </k-td>
+                                    </k-tr>`,
+                                        )
+                                        .join(`\n${" ".repeat(36)}`)}
                                 </k-tbody>
                             </k-table>
                         `}</Demo>

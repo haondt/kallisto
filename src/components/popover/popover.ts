@@ -7,7 +7,16 @@ import { KAfterOffEvent, KBeforeOffEvent } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import { boxesOverlap } from "../../core/math.ts";
 import { LayoutObservers } from "../../core/observe.ts";
-import { type Align, OVERFLOWS, type Overflow, type Placement, place } from "../../core/placement.ts";
+import {
+    type Align,
+    FITS,
+    type Fit,
+    OVERFLOWS,
+    type Overflow,
+    type Placement,
+    place,
+    resolveFit,
+} from "../../core/placement.ts";
 import { findScrollingAncestors, getVisibleBoxOf } from "../../core/scroll/dom.ts";
 import { styles } from "./popover.styles.ts";
 
@@ -30,8 +39,24 @@ export class KPopover extends KallistoElement {
     @property({ reflect: true }) accessor placement: Placement = "bottom";
     /** The anchor's edge it lines up with. */
     @property({ reflect: true }) accessor align: Align = "start";
-    /** What happens when the anchor's scroll container would cover part of it. */
-    @property({ reflect: true }) accessor overflow: Overflow = OVERFLOWS.clamp;
+    /** How it moves to stay inside the window and the anchor's scroll container, when there is room to. */
+    @property({ reflect: true }) accessor fit: Fit = FITS.none;
+    /** `fit` along the x axis. */
+    @property({ reflect: true, attribute: "fit:x" }) accessor fitX: Fit | null = null;
+    /** `fit` along the y axis. */
+    @property({ reflect: true, attribute: "fit:y" }) accessor fitY: Fit | null = null;
+    /** `fit` for the window only. */
+    @property({ reflect: true, attribute: "fit:window" }) accessor fitWindow: Fit | null = null;
+    /** `fit` for the window only, along the x axis. */
+    @property({ reflect: true, attribute: "fit:window:x" }) accessor fitWindowX: Fit | null = null;
+    /** `fit` for the window only, along the y axis. */
+    @property({ reflect: true, attribute: "fit:window:y" }) accessor fitWindowY: Fit | null = null;
+    /** What happens to it when `fit` couldn't keep it inside the window and the anchor's scroll container. */
+    @property({ reflect: true }) accessor overflow: Overflow = OVERFLOWS.spill;
+    /** `overflow` along the x axis. */
+    @property({ reflect: true, attribute: "overflow:x" }) accessor overflowX: Overflow | null = null;
+    /** `overflow` along the y axis. */
+    @property({ reflect: true, attribute: "overflow:y" }) accessor overflowY: Overflow | null = null;
     /** Closes it when the window or one of the anchor's scroll containers scrolls. */
     @property({ type: Boolean, reflect: true }) accessor closeonscroll = false;
     /** Turns off the soft fade around the surface. */
@@ -113,22 +138,17 @@ export class KPopover extends KallistoElement {
         this.#layoutObservers.clear();
     }
 
-    // The window, narrowed to what the anchor's nearest scrolling ancestor shows.
+    // The window, and what the anchor's nearest scrolling ancestor shows, if it has one.
     #getBoundsOf(anchor: Element) {
-        const bounds = {
-            left: 0,
-            top: 0,
-            right: document.documentElement.clientWidth,
-            bottom: document.documentElement.clientHeight,
-        };
         const scroller = findScrollingAncestors(anchor).next().value;
-        if (!scroller) return bounds;
-        const shown = getVisibleBoxOf(scroller);
         return {
-            left: Math.max(bounds.left, shown.left),
-            top: Math.max(bounds.top, shown.top),
-            right: Math.min(bounds.right, shown.right),
-            bottom: Math.min(bounds.bottom, shown.bottom),
+            window: {
+                left: 0,
+                top: 0,
+                right: document.documentElement.clientWidth,
+                bottom: document.documentElement.clientHeight,
+            },
+            scroller: scroller ? getVisibleBoxOf(scroller) : null,
         };
     }
 
@@ -151,7 +171,15 @@ export class KPopover extends KallistoElement {
                 rtl: getComputedStyle(anchor).direction === "rtl",
                 offset: Number.parseFloat(style.scrollMarginTop) || 0,
                 reach: this.nofade ? 0 : Number.parseFloat(style.scrollMarginBottom) || 0,
-                overflow: this.overflow,
+                fit: resolveFit({
+                    all: this.fit,
+                    x: this.fitX,
+                    y: this.fitY,
+                    window: this.fitWindow,
+                    windowX: this.fitWindowX,
+                    windowY: this.fitWindowY,
+                }),
+                overflow: { x: this.overflowX ?? this.overflow, y: this.overflowY ?? this.overflow },
             },
         );
         surface.style.left = `${spot.left}px`;
