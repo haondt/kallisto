@@ -124,3 +124,56 @@ sections:
       ## `k-radio-control`
 
       A radio input, form-participating like `k-checkbox-control` (its value in `FormData`, `form.reset()`, `required`), with radios sharing a `name` behaving as one group: one checked at a time and arrow-key navigation. Open: whether a group is the shared `name` as in native forms, or a wrapping `k-radio-group` element.
+    - |-
+      ## `k-carousel`
+
+      A carousel that shows one slide or a row of slides at a time, with previous/next controls and position indicators.
+    - |-
+      ## `k-combobox-control`
+
+      An autocomplete control: a text input with a list of suggestions that filters as the user types. Form-participating like `k-select-control`. Open: free text allowed or only listed options, and static options or a loader.
+    - |-
+      ## `k-search-control`
+
+      A text control for searching: a search icon, a clear button, and a `k:search` event (see `KSearchEvent`).
+    - |-
+      ## `k-search` (command palette)
+
+      A search box in a modal with categorized results attached to it, like shadcn's command, GitLab's search or a wiki's. Opened by a trigger or a shortcut; arrow keys and enter pick a result.
+
+      - Compose `k-popover`/a modal, `k-search-control` and a grouped list.
+      - Open: a static list of results, or results supplied through an event as the query changes.
+    - |-
+      ## `k-bottom-sheet`
+
+      A panel that slides up from the bottom of the screen, mainly for mobile, in place of a popover or menu. Open: draggable and snap points, or a plain open/close.
+    - |-
+      ## `k-pagination`
+
+      Page navigation: previous/next and page numbers, with an ellipsis for long ranges. Open: whether it only fires events or also builds links.
+    - |-
+      ## `k-progress`
+
+      A progress indicator with a `line` and a `circle` variant, determinate and indeterminate, coloured through the `--k-*` tokens.
+    - |-
+      ## `k-vr`
+
+      A vertical rule, the counterpart of `k-hr`, for separating items in a row.
+    - |-
+      ## `k-spinner`
+
+      A loading spinner. Check whether it can share its animation with `k-status state="loading"` and the loading button.
+    - |-
+      ## `k-slider-control`
+
+      A slider for picking a number or a range, form-participating like `k-number-control` (min, max, step, `FormData`, `form.reset()`). Open: single value only, or also a two-handle range.
+    - |-
+      ## `k-color-control`
+
+      A color picker, form-participating like `k-text-control`. Open: native `<input type="color">` or a custom picker, and which formats it submits.
+    - |-
+      ## Formatters and displayers
+
+      Components that take a value and show it formatted: `k-markdown`, `k-time`, `k-color-swatch`, a cron description, raw HTML, and so on, with options such as a time format.
+
+      - Decide the shape first. Leaning toward separate components with no shared family, since a family would also have to include things like `k-code-block`.

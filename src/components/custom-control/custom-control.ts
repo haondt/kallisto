@@ -30,14 +30,14 @@ const VALIDITY_FLAGS = [
  * Content of your own, made into a Kallisto control: it takes part in its form and shows its messages in a `k-field`.
  *
  * The control submits a value that it keeps. A native `input` or `change` event from the content sets it from the anchor's
- * `value`, and a `k:value` event from anywhere inside sets it from the event's `detail`: a string, `File`, `FormData`, or
+ * `value`, and a `k:value` event from anywhere inside sets it from the event's `detail.value`: a string, `File`, `FormData`, or
  * `null` to submit nothing. The last one to write wins. The anchor is the element the control focuses, puts the ARIA
  * attributes, `required` and `disabled` on, and takes the constraints of: the `anchor` selector, or else the first
  * `input`, `textarea`, `select` or custom element with a `value`. A native anchor is taken out of the form so that it isn't
  * submitted twice.
  *
  * @slot - the content
- * @fires k:value - handled here: the content's new value, in `detail`
+ * @fires k:value - handled here: the content's new value, in `detail.value`
  */
 @customElement("k-custom-control")
 export class KCustomControl extends KallistoFormControl implements Htmx4FormElement {
@@ -60,7 +60,7 @@ export class KCustomControl extends KallistoFormControl implements Htmx4FormElem
         this.addEventListener("change", this.#readAnchorValue, { capture: true });
         this.addEventListener(KValueEvent.type, (e) => {
             e.stopPropagation();
-            this.#value = e.detail;
+            this.#value = e.detail.value;
             this.requestUpdate();
         });
     }

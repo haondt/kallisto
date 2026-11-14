@@ -1,13 +1,21 @@
-import { html, nothing } from "lit";
+import { ContextConsumer, ContextProvider } from "@lit/context";
+import { html, nothing, type PropertyValues } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { COLORS } from "../../core/colors.ts";
+import "../../core/context.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
+import { LanguageController } from "../../core/i18n/controller.ts";
+import { msg, t } from "../../core/i18n/index.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
 import { styles } from "./section.styles.ts";
+import { SECTION_CONTEXT } from "./section-context.ts";
+import { ObserveMutations } from "../../core/observe.ts";
+import { slugify } from "../../core/string.ts";
+import { findHashTarget } from "../../core/location.ts";
 
 export const SECTION_COLORS = { ...COLORS, warning: "warning" } as const;
 export type SectionColor = (typeof SECTION_COLORS)[keyof typeof SECTION_COLORS];
@@ -15,16 +23,18 @@ export const SECTION_VARIANTS = { subtitle: "subtitle", title: "title", label: "
 export type SectionVariant = (typeof SECTION_VARIANTS)[keyof typeof SECTION_VARIANTS];
 /** The `k-frame` attributes that the section passes on to its content. */
 export const SECTION_FRAME_ATTRIBUTES = ["flex", "grid", "gap", "justify", "align"] as const;
+/** Between the segments of a path. Slugs never contain it, so two different paths never make the same id. */
+const PATH_SEPARATOR = "_";
 const HEADING_LEVELS: Partial<Record<SectionVariant, string>> = { title: "1", subtitle: "2" };
 
 /**
- * A titled block of content. With `collapsible`, the header opens and closes it. Its content is a `k-frame`: the
+ * A titled block of content. With `collapsible`, the header opens and closes it. With `link`, the header has a link to the section, whose `id` is the one set on it, or one made from its label. With `link:path`, the made id also has the labels of the sections it is inside. Its content is a `k-frame`: the
  * `flex`, `grid`, `gap`, `justify` and `align` attributes go to it.
  *
  * @slot - the content
  * @slot label - the header text, in place of the `label` attribute
- * @fires k:before:toggle - before the header click collapses or expands the section; cancelable
- * @fires k:after:toggle - after the header click collapsed or expanded the section
+ * @fires k:before:toggle - before the header click collapses or expands the section, or before a hash that points into a collapsed section expands it; cancelable
+ * @fires k:after:toggle - after the header click collapsed or expanded the section, or after a hash expanded it
  */
 @customElement("k-section")
 export class KSection extends KallistoElement {
@@ -41,22 +51,95 @@ export class KSection extends KallistoElement {
     @property({ reflect: true }) accessor color: SectionColor | null = null;
     /** The header's look and role: `title` and `subtitle` are headings (levels 1 and 2), `label` looks like a subtitle but isn't one. */
     @property({ reflect: true }) accessor variant: SectionVariant = "subtitle";
+    /** Shows a link to the section in the header. Without an `id` on the section, it gets one made from the label. */
+    @property({ type: Boolean, reflect: true }) accessor link = false;
+    /** `link`, with the id made from the sections it is inside as well as its own label. */
+    @property({ type: Boolean, reflect: true, attribute: "link:path" }) accessor linkPath = false;
+
+    /** The id this section made from its label, so that it can tell it from one set on the section. */
+    #generatedId = "";
+    #sectionContextProvider = new ContextProvider(this, { context: SECTION_CONTEXT, initialValue: { path: [] } });
+    #sectionContextConsumer = new ContextConsumer(this, {
+        context: SECTION_CONTEXT,
+        subscribe: true,
+        callback: () => this.requestUpdate(),
+    });
 
     constructor() {
         super();
+        new LanguageController(this);
+        new ObserveMutations(this, { attributes: true, attributeFilter: ["id"] });
         new ForwardAttributes(this, {
             target: () => this.renderRoot.querySelector("k-frame"),
             names: SECTION_FRAME_ATTRIBUTES,
         });
     }
 
-    #toggleCollapsed() {
-        if (!this.collapsible) return;
-        const state = this.collapsed ? TOGGLE_STATES.on : TOGGLE_STATES.off;
-        if (!this.shouldProceed(new KBeforeToggleEvent(state))) return;
-        this.collapsed = state === TOGGLE_STATES.off;
-        this.dispatchEvent(new KAfterToggleEvent(state));
+    override connectedCallback() {
+        super.connectedCallback();
+        window.addEventListener("hashchange", this.#expandForHash);
     }
+
+    override disconnectedCallback() {
+        super.disconnectedCallback();
+        window.removeEventListener("hashchange", this.#expandForHash);
+    }
+
+    protected override firstUpdated(changed: PropertyValues) {
+        super.firstUpdated(changed);
+        // The sections inside make their ids in their own first update, which runs after this one.
+        setTimeout(this.#expandForHash);
+    }
+
+    override swapCompletedCallback() {
+        super.swapCompletedCallback();
+        this.#expandForHash();
+    }
+
+    protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+        super.willUpdate(changed);
+        const parentPath = this.#sectionContextConsumer.value?.path ?? [];
+        const slug = slugify(this.label || this.getSlotted("label")?.textContent || "");
+        if (this.link || this.linkPath) this.#generateId(parentPath, slug);
+        const segment = this.id && this.id !== this.#generatedId ? this.id : slug;
+        this.#publishPath(segment ? [...parentPath, segment] : parentPath);
+    }
+
+    #generateId(parentPath: string[], slug: string) {
+        if (this.id && this.id !== this.#generatedId) return;
+        this.#generatedId = slug ? [...(this.linkPath ? parentPath : []), slug].join(PATH_SEPARATOR) : "";
+        if (this.id === this.#generatedId) return;
+        if (this.#generatedId) this.id = this.#generatedId;
+        else this.removeAttribute("id");
+    }
+
+    /** Tells the sections inside, but only when the path changed, so that they don't update for nothing. */
+    #publishPath(path: string[]) {
+        const currentContext = this.#sectionContextProvider.value;
+        const currentPath = currentContext.path;
+        if (currentPath.length === path.length && currentPath.every((segment, index) => segment === path[index])) return;
+        currentContext.path = path;
+        this.#sectionContextProvider.setValue(currentContext);
+    }
+
+    #toggleCollapsed() {
+        if (!this.collapsible) return false;
+        const state = this.collapsed ? TOGGLE_STATES.on : TOGGLE_STATES.off;
+        if (!this.shouldProceed(new KBeforeToggleEvent(this, state))) return false;
+        this.collapsed = state === TOGGLE_STATES.off;
+        this.dispatchEvent(new KAfterToggleEvent(this, state));
+        return true;
+    }
+
+    /** Opens a collapsed section that the URL's hash points at or into, and scrolls to what the hash points at. */
+    #expandForHash = async () => {
+        if (!this.collapsed) return;
+        const target = findHashTarget();
+        if (!target || !(target === this || this.contains(target))) return;
+        if (!this.#toggleCollapsed()) return;
+        await this.updateComplete;
+        target.scrollIntoView();
+    };
 
     #header() {
         const hasLabel = !!this.label || !!this.getSlotted("label");
@@ -78,7 +161,18 @@ export class KSection extends KallistoElement {
                   <k-icon name="chevron-down"></k-icon>
               </button>`
             : nothing;
-        return html`<div part="header" class="header" ?hidden=${!this.collapsible && !hasLabel} @click=${this.#toggleCollapsed}>${toggle}${label}</div>`;
+        const link =
+            this.link || this.linkPath
+                ? html`<a
+                  class="link"
+                  part="anchor"
+                  href=${`#${this.id}`}
+                  aria-label=${t(msg("sectionLink"))}
+                  @click=${(e: Event) => e.stopPropagation()}
+                  ><k-icon name="hash"></k-icon
+              ></a>`
+                : nothing;
+        return html`<div part="header" class="header" ?hidden=${!this.collapsible && !hasLabel} @click=${this.#toggleCollapsed}>${toggle}${label}${link}</div>`;
     }
 
     protected override render() {
