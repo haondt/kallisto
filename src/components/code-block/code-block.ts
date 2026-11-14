@@ -3,6 +3,7 @@ import { customElement, state } from "lit/decorators.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import { ObserveMutations } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
 import "../copy-button/copy-button.ts";
 import "../icon-button/icon-button.ts";
@@ -36,17 +37,14 @@ export class KCodeBlock extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor wrapped = false;
     @state() accessor content = "";
 
-    #observer = new MutationObserver(() => this.#readContent());
+    constructor() {
+        super();
+        new ObserveMutations(this, { childList: true, characterData: true, subtree: true }, () => this.#readContent());
+    }
 
     override connectedCallback() {
         super.connectedCallback();
         this.#readContent();
-        this.#observer.observe(this, { childList: true, characterData: true, subtree: true });
-    }
-
-    override disconnectedCallback() {
-        super.disconnectedCallback();
-        this.#observer.disconnect();
     }
 
     #readContent() {

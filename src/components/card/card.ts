@@ -6,6 +6,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { COLORS } from "../../core/colors.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
+import { ObserveMutations } from "../../core/observe.ts";
 import { STATUS_TEMPLATES } from "../../core/status.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
@@ -43,21 +44,10 @@ export class KCard extends KallistoElement {
     @property({ reflect: true }) accessor template: CardTemplate | null = null;
     @property() accessor label = "";
 
-    #observer = new MutationObserver(() => this.requestUpdate());
-
     constructor() {
         super();
         new LanguageController(this);
-    }
-
-    override connectedCallback() {
-        super.connectedCallback();
-        this.#observer.observe(this, { childList: true });
-    }
-
-    override disconnectedCallback() {
-        super.disconnectedCallback();
-        this.#observer.disconnect();
+        new ObserveMutations(this, { childList: true });
     }
 
     #renderLabelContent(template: (typeof STATUS_TEMPLATES)[CardTemplate] | undefined) {

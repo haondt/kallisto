@@ -93,3 +93,34 @@ export class LayoutObservers implements ReactiveController {
         this.clear();
     }
 }
+
+/** Watches the host for DOM changes while it is connected. Without a callback, the host updates. */
+export class ObserveMutations implements ReactiveController {
+    #host: ReactiveControllerHost & Element;
+    #options: MutationObserverInit;
+    #observer: MutationObserver;
+
+    constructor(
+        host: ReactiveControllerHost & Element,
+        options: MutationObserverInit,
+        onMutation: () => void = () => host.requestUpdate(),
+    ) {
+        this.#host = host;
+        this.#options = options;
+        this.#observer = new MutationObserver(onMutation);
+        host.addController(this);
+    }
+
+    hostConnected() {
+        this.#observer.observe(this.#host, this.#options);
+    }
+
+    hostDisconnected() {
+        this.#observer.disconnect();
+    }
+
+    /** Drops the changes not yet reported, for a callback that is itself the cause of some. */
+    takeRecords() {
+        return this.#observer.takeRecords();
+    }
+}

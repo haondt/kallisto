@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
+import { ObserveMutations } from "../observe.ts";
 
 export const TEXT_HINT_ATTRIBUTES = ["autocapitalize", "autocorrect", "spellcheck"] as const;
 
@@ -17,20 +18,12 @@ export class ForwardAttributes implements ReactiveController {
     #host: ReactiveControllerHost & HTMLElement;
     #options: ForwardOptions;
     #applied = new Set<string>();
-    #observer = new MutationObserver(() => this.update());
 
     constructor(host: ReactiveControllerHost & HTMLElement, options: ForwardOptions) {
         this.#host = host;
         this.#options = options;
+        new ObserveMutations(host, { attributes: true, attributeFilter: [...options.names] }, () => this.update());
         host.addController(this);
-    }
-
-    hostConnected() {
-        this.#observer.observe(this.#host, { attributes: true, attributeFilter: [...this.#options.names] });
-    }
-
-    hostDisconnected() {
-        this.#observer.disconnect();
     }
 
     hostUpdated() {

@@ -10,6 +10,7 @@ import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
+import { ObserveMutations } from "../../core/observe.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
@@ -59,8 +60,6 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
     @state() accessor query = "";
     @state() accessor activeIndex = -1;
 
-    #optionsObserver?: MutationObserver;
-
     // Set when `k:search` was cancelled: the page supplies the options, so they are not filtered here.
     #consumerWillModifyOptionsAccordingToSearch = false;
     // Space picks on keydown, and the button would then click on keyup and toggle the list again, so that keyup is cancelled.
@@ -84,6 +83,17 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
 
     constructor() {
         super();
+        new ObserveMutations(
+            this,
+            {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ["value", "disabled", "selected"],
+            },
+            () => this.#readOptions(),
+        );
         new DismissOnOutsidePress(
             this,
             () => this.open,
@@ -118,19 +128,6 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
     override connectedCallback() {
         super.connectedCallback();
         this.#readOptions();
-        this.#optionsObserver ??= new MutationObserver(() => this.#readOptions());
-        this.#optionsObserver.observe(this, {
-            childList: true,
-            subtree: true,
-            characterData: true,
-            attributes: true,
-            attributeFilter: ["value", "disabled", "selected"],
-        });
-    }
-
-    override disconnectedCallback() {
-        this.#optionsObserver?.disconnect();
-        super.disconnectedCallback();
     }
 
     get #optionElements() {

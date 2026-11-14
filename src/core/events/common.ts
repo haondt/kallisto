@@ -1,7 +1,8 @@
 import type { TemplateResult } from "lit";
 import type { FormValue } from "../form/control.ts";
 import type { LanguageLocalizedProblem } from "../form/validity.ts";
-import { KallistoAfterEvent, KallistoEvent } from "./base.ts";
+import type { StatusColor, StatusState } from "../status.ts";
+import { KallistoAfterEvent, KallistoEvent, type NoDetail } from "./base.ts";
 
 export const TOGGLE_STATES = { on: "on", off: "off" } as const;
 export type ToggleState = (typeof TOGGLE_STATES)[keyof typeof TOGGLE_STATES];
@@ -10,48 +11,48 @@ export type ToggleState = (typeof TOGGLE_STATES)[keyof typeof TOGGLE_STATES];
 // it is about to have: `on` is expanded, toggled or railed.
 export class KBeforeToggleEvent extends KallistoEvent<{ state: ToggleState }> {
     static readonly type = "k:before:toggle";
-    constructor(state: ToggleState) {
-        super(KBeforeToggleEvent.type, { state });
+    constructor(source: Element | null, state: ToggleState) {
+        super(KBeforeToggleEvent.type, source, { state });
     }
 }
 
 // Something was flipped between two states. `state` is its new state.
 export class KAfterToggleEvent extends KallistoAfterEvent<{ state: ToggleState }> {
     static readonly type = "k:after:toggle";
-    constructor(state: ToggleState) {
-        super(KAfterToggleEvent.type, { state });
+    constructor(source: Element | null, state: ToggleState) {
+        super(KAfterToggleEvent.type, source, { state });
     }
 }
 
 // Something that turns on and off through separate triggers (a menu, a tooltip) is about to turn on.
-export class KBeforeOnEvent extends KallistoEvent<null> {
+export class KBeforeOnEvent extends KallistoEvent<NoDetail> {
     static readonly type = "k:before:on";
-    constructor() {
-        super(KBeforeOnEvent.type, null);
+    constructor(source: Element | null) {
+        super(KBeforeOnEvent.type, source, {});
     }
 }
 
 // Something turned on.
-export class KAfterOnEvent extends KallistoAfterEvent<null> {
+export class KAfterOnEvent extends KallistoAfterEvent<NoDetail> {
     static readonly type = "k:after:on";
-    constructor() {
-        super(KAfterOnEvent.type, null);
+    constructor(source: Element | null) {
+        super(KAfterOnEvent.type, source, {});
     }
 }
 
 // Something is about to turn off. `reason` is a free-form string for what asked for it, or `null`.
 export class KBeforeOffEvent extends KallistoEvent<{ reason: string | null }> {
     static readonly type = "k:before:off";
-    constructor(reason: string | null = null) {
-        super(KBeforeOffEvent.type, { reason });
+    constructor(source: Element | null, reason: string | null = null) {
+        super(KBeforeOffEvent.type, source, { reason });
     }
 }
 
 // Something turned off. `reason` is a free-form string for what asked for it, or `null`.
 export class KAfterOffEvent extends KallistoAfterEvent<{ reason: string | null }> {
     static readonly type = "k:after:off";
-    constructor(reason: string | null = null) {
-        super(KAfterOffEvent.type, { reason });
+    constructor(source: Element | null, reason: string | null = null) {
+        super(KAfterOffEvent.type, source, { reason });
     }
 }
 
@@ -63,8 +64,8 @@ export class KBeforeSelectEvent<Item extends HTMLElement = HTMLElement> extends 
     desiredState: SelectState;
 }> {
     static readonly type = "k:before:select";
-    constructor(item: Item, desiredState: SelectState) {
-        super(KBeforeSelectEvent.type, { item, desiredState });
+    constructor(source: Element | null, item: Item, desiredState: SelectState) {
+        super(KBeforeSelectEvent.type, source, { item, desiredState });
     }
 }
 
@@ -74,16 +75,16 @@ export class KAfterSelectEvent<Item extends HTMLElement = HTMLElement> extends K
     state: SelectState;
 }> {
     static readonly type = "k:after:select";
-    constructor(item: Item, state: SelectState) {
-        super(KAfterSelectEvent.type, { item, state });
+    constructor(source: Element | null, item: Item, state: SelectState) {
+        super(KAfterSelectEvent.type, source, { item, state });
     }
 }
 
 // Something is about to remove itself (a chip). Cancel it to keep it.
 export class KBeforeDeleteEvent<Item extends HTMLElement = HTMLElement> extends KallistoEvent<{ item: Item }> {
     static readonly type = "k:before:delete";
-    constructor(item: Item) {
-        super(KBeforeDeleteEvent.type, { item });
+    constructor(source: Element | null, item: Item) {
+        super(KBeforeDeleteEvent.type, source, { item });
     }
 }
 
@@ -91,8 +92,8 @@ export class KBeforeDeleteEvent<Item extends HTMLElement = HTMLElement> extends 
 // element as `item`.
 export class KAfterDeleteEvent<Item extends HTMLElement = HTMLElement> extends KallistoAfterEvent<{ item: Item }> {
     static readonly type = "k:after:delete";
-    constructor(item: Item) {
-        super(KAfterDeleteEvent.type, { item });
+    constructor(source: Element | null, item: Item) {
+        super(KAfterDeleteEvent.type, source, { item });
     }
 }
 
@@ -105,8 +106,8 @@ export class KBeforeSortEvent<Item extends HTMLElement = HTMLElement> extends Ka
     direction: SortDirection | null;
 }> {
     static readonly type = "k:before:sort";
-    constructor(item: Item, direction: SortDirection | null) {
-        super(KBeforeSortEvent.type, { item, direction });
+    constructor(source: Element | null, item: Item, direction: SortDirection | null) {
+        super(KBeforeSortEvent.type, source, { item, direction });
     }
 }
 
@@ -116,16 +117,16 @@ export class KAfterSortEvent<Item extends HTMLElement = HTMLElement> extends Kal
     direction: SortDirection | null;
 }> {
     static readonly type = "k:after:sort";
-    constructor(item: Item, direction: SortDirection | null) {
-        super(KAfterSortEvent.type, { item, direction });
+    constructor(source: Element | null, item: Item, direction: SortDirection | null) {
+        super(KAfterSortEvent.type, source, { item, direction });
     }
 }
 
 // The user typed in a searchable thing, or opened it. `query` is what is typed, so the page can supply matching options.
 export class KSearchEvent extends KallistoEvent<{ query: string }> {
     static readonly type = "k:search";
-    constructor(query: string) {
-        super(KSearchEvent.type, { query });
+    constructor(source: Element | null, query: string) {
+        super(KSearchEvent.type, source, { query });
     }
 }
 
@@ -139,32 +140,47 @@ export class KValidateEvent extends KallistoEvent<{
     requestsFocus: boolean;
 }> {
     static readonly type = "k:validate";
-    constructor(valid: boolean, reportedProblems: LanguageLocalizedProblem[], requestsFocus = false) {
-        super(KValidateEvent.type, { valid, reportedProblems, requestsFocus });
+    constructor(
+        source: Element | null,
+        valid: boolean,
+        reportedProblems: LanguageLocalizedProblem[],
+        requestsFocus = false,
+    ) {
+        super(KValidateEvent.type, source, { valid, reportedProblems, requestsFocus });
     }
 }
 
 /**
- * What a control says about its current value: text, or markup. Markup comes with a `key` that changes whenever the
+ * What a control says about its current value, its note: text, or markup. Markup comes with a `key` that changes whenever the
  * markup would, since two templates can't be compared. Text is its own key.
  */
-export type ControlStatus = string | { key: string; template: TemplateResult };
+export type ControlNote = string | { key: string; template: TemplateResult };
 
-// A control's status changed: what it says about its current value, such as what a cron expression means. `status` is
-// `null` when it has nothing to say, which clears what the field was showing.
-export class KStatusEvent extends KallistoEvent<{ status: ControlStatus | null }> {
+// A control's status changed: either it reports what it says about its current value, such as what a cron expression
+// means, or something asks a `k-status` or a control to show a state. Everything but `source` is optional. A field that
+// is left out or `null` stays as it was, and `""` clears it. A control with nothing to say reports an empty `message`. A
+// control ignores the events it dispatched itself. It can't be cancelled.
+export class KStatusEvent extends KallistoAfterEvent<{
+    state?: StatusState | null;
+    color?: StatusColor | "" | null;
+    message?: ControlNote | null;
+}> {
     static readonly type = "k:status";
-    constructor(status: ControlStatus | null) {
-        super(KStatusEvent.type, { status });
+    constructor(
+        source: Element | null,
+        detail: { state?: StatusState | null; color?: StatusColor | "" | null; message?: ControlNote | null },
+        bubbles = true,
+    ) {
+        super(KStatusEvent.type, source, detail, bubbles);
     }
 }
 
-// Content inside a `k-custom-control` has a new value for the control to submit. `detail` is the value, and `null` submits
-// nothing. The control handles it and stops it there.
-export class KValueEvent extends KallistoAfterEvent<FormValue> {
+// Content inside a `k-custom-control` has a new value for the control to submit. `detail.value` is the value, and `null`
+// submits nothing. The control handles it and stops it there. It can't be cancelled.
+export class KValueEvent extends KallistoAfterEvent<{ value: FormValue }> {
     static readonly type = "k:value";
-    constructor(value: FormValue) {
-        super(KValueEvent.type, value);
+    constructor(source: Element | null, value: FormValue, bubbles = true) {
+        super(KValueEvent.type, source, { value }, bubbles);
     }
 }
 

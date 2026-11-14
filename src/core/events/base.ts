@@ -5,14 +5,14 @@ export type NoDetail = Record<never, never>;
 export type EventDetail<Detail> = Detail & { source: Element | null };
 
 export class KallistoEvent<Detail extends object> extends CustomEvent<EventDetail<Detail>> {
-    constructor(type: string, source: Element | null, detail: Detail, bubbles = true) {
-        super(type, { detail: { ...detail, source }, bubbles, composed: true, cancelable: true });
+    constructor(type: string, source: Element | null, detail: Detail, bubbles = true, cancelable = true) {
+        super(type, { detail: { ...detail, source }, bubbles, composed: true, cancelable });
     }
 }
 
 // Base for the events that follow a change a component has made. They bubble out of shadow roots, and can't be cancelled.
-export class KallistoAfterEvent<Detail extends object> extends CustomEvent<EventDetail<Detail>> {
+export class KallistoAfterEvent<Detail extends object> extends KallistoEvent<Detail> {
     constructor(type: string, source: Element | null, detail: Detail, bubbles = true) {
-        super(type, { detail: { ...detail, source }, bubbles, composed: true });
+        super(type, source, detail, bubbles, false);
     }
 }
