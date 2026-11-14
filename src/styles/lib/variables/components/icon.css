@@ -1,4 +1,6 @@
 :root {
     /* Default (m) size of `k-icon`. */
     --k-icon-size: 16px;
+    /* Vertical alignment of `k-icon` and `k-spinner` in a line of text. */
+    --k-icon-vertical-align: -0.125em;
 }

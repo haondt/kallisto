@@ -104,18 +104,13 @@ export const styles = [
             :host([loading]) button {
                 color: transparent;
             }
-            :host([loading]) k-icon {
-                --_icon-size: calc(var(--k-text-font-size) * 1.25);
+            :host([loading]) k-spinner {
                 position: absolute;
                 inset: 0;
-                margin: auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 color: var(--_button-fg);
-                animation: k-button-spin 0.8s linear infinite;
-            }
-            @keyframes k-button-spin {
-                to {
-                    transform: rotate(360deg);
-                }
             }
         }
     `,

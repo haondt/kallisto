@@ -7,11 +7,12 @@ export const styles = [
         @layer k-component {
             :host {
                 --_icon-size: var(--k-icon-size);
+                --_icon-vertical-align: var(--k-icon-vertical-align);
                 display: inline-flex;
                 flex: none;
                 width: var(--_icon-size);
                 height: var(--_icon-size);
-                vertical-align: -0.125em;
+                vertical-align: var(--_icon-vertical-align);
                 color: inherit;
             }
             :host([size="s"]) {

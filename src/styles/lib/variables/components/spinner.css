@@ -1,0 +1,4 @@
+:root {
+    /* How long `k-spinner` takes to turn once. */
+    --k-spinner-duration: 0.8s;
+}

@@ -115,11 +115,10 @@ export class KSection extends KallistoElement {
 
     /** Tells the sections inside, but only when the path changed, so that they don't update for nothing. */
     #publishPath(path: string[]) {
-        const currentContext = this.#sectionContextProvider.value;
-        const currentPath = currentContext.path;
-        if (currentPath.length === path.length && currentPath.every((segment, index) => segment === path[index])) return;
-        currentContext.path = path;
-        this.#sectionContextProvider.setValue(currentContext);
+        const currentPath = this.#sectionContextProvider.value.path;
+        if (currentPath.length === path.length && currentPath.every((segment, index) => segment === path[index]))
+            return;
+        this.#sectionContextProvider.setValue({ path });
     }
 
     #toggleCollapsed() {

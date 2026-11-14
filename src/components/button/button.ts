@@ -7,7 +7,7 @@ import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
-import "../icon/icon.ts";
+import "../spinner/spinner.ts";
 import { styles } from "./button.styles.ts";
 
 export const BUTTON_VARIANTS = {
@@ -151,7 +151,7 @@ export class KButton extends KallistoElement {
             aria-pressed=${this.toggleable ? String(this.toggled) : nothing}
             @click=${this.#toggleAndFormActionHandler}
         >
-            ${this.loading ? html`<k-icon name="loader-circle"></k-icon>` : nothing}<slot></slot>
+            ${this.loading ? html`<k-spinner aria-hidden="true" size="l"></k-spinner>` : nothing}<slot></slot>
         </button>`;
     }
 }

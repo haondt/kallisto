@@ -109,6 +109,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/components/icon", text: "Icon" },
             { href: "/components/menu-button", text: "Menu button" },
             { href: "/components/skeleton-card", text: "Skeleton card" },
+            { href: "/components/spinner", text: "Spinner" },
             { href: "/components/status", text: "Status" },
         ],
     },
