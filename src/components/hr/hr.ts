@@ -35,7 +35,7 @@ export class KHr extends KallistoElement {
     @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
 
     protected override render() {
-        const hasLabel = [...this.childNodes].some((n) => n.nodeType === Node.ELEMENT_NODE || !!n.textContent?.trim());
+        const hasLabel = this.hasDefaultSlotContent();
         return html`<span class="line"></span
             ><span class="label" ?hidden=${!hasLabel}><slot @slotchange=${() => this.requestUpdate()}></slot></span
             ><span class="line" ?hidden=${!hasLabel}></span>`;

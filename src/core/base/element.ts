@@ -56,13 +56,13 @@ export class KallistoElement extends LitElement {
      * again after an htmx swap that reused this element, which would have stripped what the markup doesn't have. It
      * must be safe to run any number of times, and only touch this element.
      */
-    reconnectedCallback() {}
+    reconnectedCallback() { }
 
     /**
      * Re-resolves what this element found elsewhere in the document, such as its anchor. It runs after an htmx swap
      * that changed the element or part of its page, once everything in the swap is in place.
      */
-    swapCompletedCallback() {}
+    swapCompletedCallback() { }
 
     /** The direct child that fills the named slot, or null. A nested element's slotted child doesn't count. */
     protected getSlotted<T extends Element = Element>(name: string): T | null {
@@ -71,6 +71,13 @@ export class KallistoElement extends LitElement {
 
     protected hasSlotted(name: string) {
         return this.getSlotted(name) !== null;
+    }
+
+    /** Whether the default slot has an element (or non-whitespace text) */
+    protected hasDefaultSlotContent() {
+        return [...this.childNodes].some((node) =>
+            node instanceof Element ? !node.hasAttribute("slot") : !!node.textContent?.trim(),
+        );
     }
 
     /** `passive`, set on this element or inherited from an ancestor. */
