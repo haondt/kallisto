@@ -138,9 +138,9 @@ export class KPopover extends KallistoElement {
         this.#layoutObservers.clear();
     }
 
-    // The window, and what the anchor's nearest scrolling ancestor shows, if it has one.
-    #getBoundsOf(anchor: Element) {
-        const scroller = findScrollingAncestors(anchor).next().value;
+    // The window, and what the nearest of the anchor's scrolling ancestors shows, if it has one.
+    #getBoundsOf(scrollers: Element[]) {
+        const scroller = scrollers[0];
         return {
             window: {
                 left: 0,
@@ -161,10 +161,11 @@ export class KPopover extends KallistoElement {
         }
         const style = getComputedStyle(surface);
         const anchorBox = anchor.getBoundingClientRect();
+        const scrollers = [...findScrollingAncestors(anchor)];
         const spot = place(
             anchorBox,
             { width: surface.offsetWidth, height: surface.offsetHeight },
-            this.#getBoundsOf(anchor),
+            this.#getBoundsOf(scrollers),
             {
                 placement: this.placement,
                 align: this.align,
@@ -187,9 +188,7 @@ export class KPopover extends KallistoElement {
         const { top, right, bottom, left } = spot.reach;
         surface.style.clipPath = `inset(${-top}px ${-right}px ${-bottom}px ${-left}px)`;
         // Only the nearest scroller bounds the placement, but any of them can scroll the anchor out of view.
-        const isAnchorClipped = [...findScrollingAncestors(anchor)].some(
-            (scroller) => !boxesOverlap(anchorBox, getVisibleBoxOf(scroller)),
-        );
+        const isAnchorClipped = scrollers.some((scroller) => !boxesOverlap(anchorBox, getVisibleBoxOf(scroller)));
         surface.style.visibility = spot.visible && !isAnchorClipped ? "" : "hidden";
     };
 
