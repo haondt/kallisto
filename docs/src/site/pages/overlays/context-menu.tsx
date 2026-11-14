@@ -62,6 +62,15 @@ export default function ContextMenu() {
                         at the pointer, and the browser's own menu doesn't show.
                     </p>
                 </k-section>
+                <k-section label="Anchoring" link:path gap="card" flex="column">
+                    <p>
+                        The <k-code>[anchor]</k-code> attribute points to the element the menu is bound to. See{" "}
+                        <a href={url("overlays/popover#usage_anchoring")}>
+                            <k-code safe>{"<k-popover>"}</k-code> Anchoring
+                        </a>
+                        .
+                    </p>
+                </k-section>
             </UsageSection>
 
             <EventsSection
@@ -69,7 +78,12 @@ export default function ContextMenu() {
                     {
                         name: "k:before:on",
                         cancelEffect: "Keeps the menu hidden.",
-                        description: "Fires when the anchor is right-clicked, before the menu shows.",
+                        description: (
+                            <>
+                                Fires when the anchor is right-clicked, or a <k-code>k:trigger:on</k-code> or{" "}
+                                <k-code>k:trigger:toggle</k-code> event reaches the menu, before the menu shows.
+                            </>
+                        ),
                     },
                     {
                         name: "k:after:on",
@@ -89,8 +103,13 @@ export default function ContextMenu() {
                             },
                         ],
                         cancelEffect: "Keeps the menu showing.",
-                        description:
-                            "Fires when Escape or Tab is pressed, an item is chosen, something outside is pressed or a scroll happens, before the menu hides.",
+                        description: (
+                            <>
+                                Fires when Escape or Tab is pressed, an item is chosen, something outside is pressed, a
+                                scroll happens, or a <k-code>k:trigger:off</k-code> or <k-code>k:trigger:toggle</k-code>{" "}
+                                event reaches the menu, before the menu hides.
+                            </>
+                        ),
                     },
                     {
                         name: "k:after:off",
@@ -107,11 +126,42 @@ export default function ContextMenu() {
                         ],
                         description: "Fires after the menu has hidden itself.",
                     },
+                    {
+                        name: "k:trigger:on",
+                        description: (
+                            <>
+                                Sent to the menu, opens it, through <k-code>k:before:on</k-code> and{" "}
+                                <k-code>k:after:on</k-code>.
+                            </>
+                        ),
+                    },
+                    {
+                        name: "k:trigger:off",
+                        description: (
+                            <>
+                                Sent to the menu, closes it, through <k-code>k:before:off</k-code> and{" "}
+                                <k-code>k:after:off</k-code>.
+                            </>
+                        ),
+                    },
+                    {
+                        name: "k:trigger:toggle",
+                        description: "Sent to the menu, opens it if it is hidden and closes it if it is showing.",
+                    },
                 ]}
             />
 
             <PassiveSection
                 behaviors={[
+                    {
+                        active: (
+                            <>
+                                A <k-code>k:trigger:on</k-code>, <k-code>k:trigger:off</k-code> or{" "}
+                                <k-code>k:trigger:toggle</k-code> event sent to the menu opens or closes it
+                            </>
+                        ),
+                        passive: "Ignores the event",
+                    },
                     {
                         active: (
                             <>

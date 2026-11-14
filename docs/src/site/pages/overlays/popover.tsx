@@ -338,21 +338,29 @@ export default function Popover() {
                 <k-section label="Anchoring" link:path gap="card" flex="column">
                     <p>
                         A popover sits next to the element in its <k-code>anchor</k-code> slot, as in the demos above.
-                        Set <k-code>[anchor]</k-code> to a selector that matches exactly one element to anchor it to an
-                        element elsewhere, in script to the element itself, or to an extended selector that searches
-                        from the popover. A selector that finds none or several elements logs a warning and is ignored.
+                        Set <k-code>[anchor]</k-code> to an <a href={url("concepts/selecting-elements#extended-selectors")}>extended selector</a>, or the <k-code>anchor</k-code> property to an element, to target an element from elsewhere.
                     </p>
                     <Demo>{`
-                        <k-button id="popover-demo-selector" variant="border" onclick="document.getElementById('popover-demo-selected').open = true">Selector</k-button>
-                        <k-popover class="fg-primary" id="popover-demo-selected" anchor="#popover-demo-selector">Anchored by selector</k-popover>
+                        <k-button variant="ghost"
+                            onpointerenter="document.getElementById('popover-demo-selected').open = true"
+                            onpointerleave="document.getElementById('popover-demo-selected').open = false"
+                        >
+                            Anchored by selector
+                        </k-button>
+                        <k-popover class="fg-primary" id="popover-demo-selected" anchor="previous k-button">
+                            <k-frame template="card">Popover</k-frame>
+                        </k-popover>
                     `}</Demo>
                     <Demo>{`
-                        <k-button variant="border" onclick="this.nextElementSibling.open = true">Keyword</k-button>
-                        <k-popover class="fg-primary" anchor="previous k-button">Anchored by keyword</k-popover>
-                    `}</Demo>
-                    <Demo>{`
-                        <k-button id="popover-demo-script" variant="border" onclick="document.getElementById('popover-demo-scripted').open = true">Script</k-button>
-                        <k-popover class="fg-primary" id="popover-demo-scripted">Anchored by script</k-popover>
+                        <k-button variant="ghost" id="popover-demo-script"
+                            onpointerenter="document.getElementById('popover-demo-scripted').open = true"
+                            onpointerleave="document.getElementById('popover-demo-scripted').open = false"
+                        >
+                            Anchored by script
+                        </k-button>
+                        <k-popover class="fg-primary" id="popover-demo-scripted">
+                            <k-frame template="card">Popover</k-frame>
+                        </k-popover>
                         <script>
                             document.getElementById("popover-demo-scripted").anchor = document.getElementById("popover-demo-script");
                         </script>
@@ -362,6 +370,20 @@ export default function Popover() {
 
             <EventsSection
                 events={[
+                    {
+                        name: "k:before:on",
+                        cancelEffect: "Keeps the popover hidden.",
+                        description: (
+                            <>
+                                Fires when a <k-code>k:trigger:on</k-code> or <k-code>k:trigger:toggle</k-code> event
+                                reaches the popover, before it shows.
+                            </>
+                        ),
+                    },
+                    {
+                        name: "k:after:on",
+                        description: "Fires after the popover has shown itself.",
+                    },
                     {
                         name: "k:before:off",
                         detail: [
@@ -379,7 +401,8 @@ export default function Popover() {
                         description: (
                             <>
                                 Fires when the window or a scroll container of the anchor scrolls, before a{" "}
-                                <k-code>[closeonscroll]</k-code> popover hides.
+                                <k-code>[closeonscroll]</k-code> popover hides, and when a{" "}
+                                <k-code>k:trigger:off</k-code> or <k-code>k:trigger:toggle</k-code> event reaches it.
                             </>
                         ),
                     },
@@ -396,17 +419,44 @@ export default function Popover() {
                                 ),
                             },
                         ],
+                        description: "Fires after the popover has hidden itself.",
+                    },
+                    {
+                        name: "k:trigger:on",
                         description: (
                             <>
-                                Fires after a <k-code>[closeonscroll]</k-code> popover has hidden itself.
+                                Sent to the popover, shows it, through <k-code>k:before:on</k-code> and{" "}
+                                <k-code>k:after:on</k-code>.
                             </>
                         ),
+                    },
+                    {
+                        name: "k:trigger:off",
+                        description: (
+                            <>
+                                Sent to the popover, hides it, through <k-code>k:before:off</k-code> and{" "}
+                                <k-code>k:after:off</k-code>.
+                            </>
+                        ),
+                    },
+                    {
+                        name: "k:trigger:toggle",
+                        description: "Sent to the popover, shows it if it is hidden and hides it if it is showing.",
                     },
                 ]}
             />
 
             <PassiveSection
                 behaviors={[
+                    {
+                        active: (
+                            <>
+                                A <k-code>k:trigger:on</k-code>, <k-code>k:trigger:off</k-code> or{" "}
+                                <k-code>k:trigger:toggle</k-code> event sent to the popover shows or hides it
+                            </>
+                        ),
+                        passive: "Ignores the event",
+                    },
                     {
                         active: (
                             <>

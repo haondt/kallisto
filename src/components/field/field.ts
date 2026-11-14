@@ -3,7 +3,7 @@ import { html, nothing, type TemplateResult } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import { type ControlNote, KStatusEvent, KValidateEvent } from "../../core/events/common.ts";
+import { type ControlNote, KAfterStatusEvent, KAfterValidateEvent } from "../../core/events/common.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
@@ -47,7 +47,7 @@ export class KField extends KallistoElement {
         initialValue: { label: "", description: "", seamless: false },
     });
 
-    // What each control last told the field to show. A new `k:validate` from the control replaces it.
+    // What each control last told the field to show. A new `k:after:validate` from the control replaces it.
     #reportedProblems = new Map<Control, LanguageLocalizedProblem[]>();
 
     // What the controls last said about their values: the latest one, and the control that said it.
@@ -55,8 +55,8 @@ export class KField extends KallistoElement {
 
     constructor() {
         super();
-        this.addEventListener(KValidateEvent.type, this.#recordProblemsFromOwnControl);
-        this.addEventListener(KStatusEvent.type, this.#recordNoteFromOwnControl);
+        this.addEventListener(KAfterValidateEvent.type, this.#recordProblemsFromOwnControl);
+        this.addEventListener(KAfterStatusEvent.type, this.#recordNoteFromOwnControl);
     }
 
     // The control an event came from, if this is the nearest field around it.
@@ -64,15 +64,14 @@ export class KField extends KallistoElement {
         return target instanceof KallistoFormControl && target.closest(this.localName) === this ? target : undefined;
     }
 
-    #recordProblemsFromOwnControl = (e: KValidateEvent) => {
+    #recordProblemsFromOwnControl = (e: KAfterValidateEvent) => {
         const control = this.#controlOf(e.target);
         if (control) this.#recordReportedProblems(control, e.detail.reportedProblems);
     };
 
-    #recordNoteFromOwnControl = (e: KStatusEvent) => {
+    #recordNoteFromOwnControl = (e: KAfterStatusEvent) => {
         const control = this.#controlOf(e.target);
-        // Only a control's own report counts, not a request for it to show a state.
-        if (!control || e.detail.source !== control) return;
+        if (!control) return;
         this.#note = this.#noteOf(control, e.detail.message || null);
         this.requestUpdate();
     };

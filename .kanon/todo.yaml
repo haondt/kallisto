@@ -135,7 +135,7 @@ sections:
     - |-
       ## `k-search-control`
 
-      A text control for searching: a search icon, a clear button, and a `k:search` event (see `KSearchEvent`).
+      A text control for searching: a search icon, a clear button, and a `k:before:search` event (see `KBeforeSearchEvent`).
     - |-
       ## `k-search` (command palette)
 
@@ -215,7 +215,7 @@ sections:
 
       `k-toasts` is the stack, a sibling of `k-dialogs` (not inside it, not a dialog): a fixed region on the native popover API (`popover="manual"`, `showPopover()` on its own element, a few lines, not `k-popover`, which is anchored) with the stack layout, the live region (`aria-live`), placement, max count, an entry and exit hook, and pausing every toast's timer on hover and focus. `k-toast` is a `k-card` with a `duration` and a close button, not a popover or dialog; its `state` reuses `STATUS_STATES` and `STATUS_TEMPLATES`, so it matches `k-status` and `k-confirm`.
 
-      - Two ways to make a toast, with the same result: swap a `<k-toast>` into `k-toasts` (out-of-band), or send `k:toast:emit` (an event class in `core/events`, next to `KStatusEvent`) and `k-toasts` builds the `k-toast`. The event counts only when sent to `k-toasts` itself, as with `k:status`.
+      - Two ways to make a toast, with the same result: swap a `<k-toast>` into `k-toasts` (out-of-band), or send `k:toast:emit` (an event class in `core/events`, next to `KTriggerStatusEvent`) and `k-toasts` builds the `k-toast`. The event counts only when sent to `k-toasts` itself, as with `k:trigger:status`.
       - htmx 4's `HX-Trigger` response header takes a per-event `target` selector, so a backend (an exception handler, say) can send `{"k:toast:emit":{"target":"#toasts","state":"danger","message":"..."}}`; the header is ignored on 3xx. Keep `detail` flat and small since it is a wire format; richer toasts use the swap. Recheck the `target` syntax against the vendored 4.0.0 build, since the htmx 4 docs were still marked under construction.
       - `k-toasts` needs an `id` for the header to target. `passive` stops it building toasts from the event; it still fires the cancelable request event first (request, build, change). A missing `k-toasts` just drops the event. Each toast owns its timer; the host pauses and resumes it. Open: a default duration as a token on `k-toasts`.
       - Prior art: Hermes's `#toast-container`. The htmx docs (`docs/htmx`) get the header example. Add the pages, sidebar entries and tests.

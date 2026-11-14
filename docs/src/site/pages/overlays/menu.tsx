@@ -163,35 +163,13 @@ export default function Menu() {
                 </k-section>
                 <k-section label="Anchoring" link:path gap="card" flex="column">
                     <p>
-                        A menu opens beside the element in its <k-code>anchor</k-code> slot, as in the demos above. Set{" "}
-                        <k-code>[anchor]</k-code> to a selector that matches exactly one element to anchor it to an
-                        element elsewhere, in script to the element itself, or to an extended selector that searches
-                        from the menu. A selector that finds none or several elements logs a warning and is ignored.
+                        The <k-code>anchor</k-code> slot and <k-code>[anchor]</k-code> attribute point to the element
+                        the menu is bound to. See{" "}
+                        <a href={url("overlays/popover#usage_anchoring")}>
+                            <k-code safe>{"<k-popover>"}</k-code> Anchoring
+                        </a>
+                        .
                     </p>
-                    <Demo>{`
-                        <k-button id="menu-demo-selector" variant="border">Selector</k-button>
-                        <k-menu toggle="click" anchor="#menu-demo-selector">
-                            <k-menu-item>One</k-menu-item>
-                            <k-menu-item>Two</k-menu-item>
-                        </k-menu>
-                    `}</Demo>
-                    <Demo>{`
-                        <k-button variant="border">Keyword</k-button>
-                        <k-menu toggle="click" anchor="previous k-button">
-                            <k-menu-item>One</k-menu-item>
-                            <k-menu-item>Two</k-menu-item>
-                        </k-menu>
-                    `}</Demo>
-                    <Demo>{`
-                        <k-button id="menu-demo-script" variant="border">Script</k-button>
-                        <k-menu toggle="click" id="menu-demo-scripted">
-                            <k-menu-item>One</k-menu-item>
-                            <k-menu-item>Two</k-menu-item>
-                        </k-menu>
-                        <script>
-                            document.getElementById("menu-demo-scripted").anchor = document.getElementById("menu-demo-script");
-                        </script>
-                    `}</Demo>
                 </k-section>
                 <k-section label="Choosing an item" link:path gap="card" flex="column">
                     <p>
@@ -220,8 +198,14 @@ export default function Menu() {
                     {
                         name: "k:before:on",
                         cancelEffect: "Keeps the menu hidden.",
-                        description:
-                            "Fires when an event named in show or toggle reaches the anchor while the menu is hidden, before it shows.",
+                        description: (
+                            <>
+                                Fires when an event named in <k-code>[show]</k-code> or <k-code>[toggle]</k-code>{" "}
+                                reaches the anchor, or a <k-code>k:trigger:on</k-code> or{" "}
+                                <k-code>k:trigger:toggle</k-code> event reaches the menu, while it is hidden, before it
+                                shows.
+                            </>
+                        ),
                     },
                     {
                         name: "k:after:on",
@@ -241,8 +225,14 @@ export default function Menu() {
                             },
                         ],
                         cancelEffect: "Keeps the menu showing.",
-                        description:
-                            "Fires when an event named in hide or toggle reaches the anchor, Escape or Tab is pressed, an item is chosen, something outside is pressed or a scroll happens, before the menu hides.",
+                        description: (
+                            <>
+                                Fires when an event named in <k-code>[hide]</k-code> or <k-code>[toggle]</k-code>{" "}
+                                reaches the anchor, Escape or Tab is pressed, an item is chosen, something outside is
+                                pressed, a scroll happens, or a <k-code>k:trigger:off</k-code> or{" "}
+                                <k-code>k:trigger:toggle</k-code> event reaches the menu, before the menu hides.
+                            </>
+                        ),
                     },
                     {
                         name: "k:after:off",
@@ -259,11 +249,42 @@ export default function Menu() {
                         ],
                         description: "Fires after the menu has hidden itself.",
                     },
+                    {
+                        name: "k:trigger:on",
+                        description: (
+                            <>
+                                Sent to the menu, opens it beside the anchor, through <k-code>k:before:on</k-code> and{" "}
+                                <k-code>k:after:on</k-code>.
+                            </>
+                        ),
+                    },
+                    {
+                        name: "k:trigger:off",
+                        description: (
+                            <>
+                                Sent to the menu, closes it, through <k-code>k:before:off</k-code> and{" "}
+                                <k-code>k:after:off</k-code>.
+                            </>
+                        ),
+                    },
+                    {
+                        name: "k:trigger:toggle",
+                        description: "Sent to the menu, opens it if it is hidden and closes it if it is showing.",
+                    },
                 ]}
             />
 
             <PassiveSection
                 behaviors={[
+                    {
+                        active: (
+                            <>
+                                A <k-code>k:trigger:on</k-code>, <k-code>k:trigger:off</k-code> or{" "}
+                                <k-code>k:trigger:toggle</k-code> event sent to the menu opens or closes it
+                            </>
+                        ),
+                        passive: "Ignores the event",
+                    },
                     {
                         active: (
                             <>

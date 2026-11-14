@@ -1,7 +1,7 @@
 import { ContextConsumer } from "@lit/context";
 import type { ReactiveControllerHost } from "lit";
 import "../context.ts";
-import { KValidateEvent } from "../events/common.ts";
+import { KAfterValidateEvent } from "../events/common.ts";
 import type { KallistoFormControl } from "./control.ts";
 import { CONTROL_CONTEXT } from "./control-context.ts";
 import { CONTROL_STATES } from "./control-states.ts";
@@ -9,7 +9,7 @@ import { VALIDATION_CONTEXT } from "./validation-context.ts";
 
 /**
  * Bind aria attributes on a control: populate `aria-label`, `aria-description`, and `aria-invalid` from the
- * relevant contexts. Reapply these on `k:validate` events.
+ * relevant contexts. Reapply these on `k:after:validate` events.
  *
  * @param includeLabel whether or not to manage the `aria-label` attribute.
  */
@@ -47,7 +47,7 @@ export function bindAriaToContext(
         }
     }
     control.addController({ hostUpdated: apply });
-    control.addEventListener(KValidateEvent.type, apply);
+    control.addEventListener(KAfterValidateEvent.type, apply);
 }
 
 /**

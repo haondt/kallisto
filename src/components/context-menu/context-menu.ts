@@ -3,6 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { findAnchor } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import { KTriggerOffEvent, KTriggerOnEvent, KTriggerToggleEvent } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import "../menu/menu.ts";
 import { styles } from "./context-menu.styles.ts";
@@ -12,9 +13,9 @@ import { styles } from "./context-menu.styles.ts";
  * browser's own context menu.
  *
  * @slot - the `k-menu-item`s, and `k-menu-hr`s between them
- * @fires k:before:on - before a right-click on the anchor opens the menu; cancelable
- * @fires k:after:on - after a right-click on the anchor opened the menu
- * @fires k:before:off - before the anchor, `Escape`, `Tab`, a click outside, a chosen item or a scroll closes the menu; cancelable
+ * @fires k:before:on - before a right-click on the anchor, or a `k:trigger:on` or `k:trigger:toggle`, opens the menu; cancelable
+ * @fires k:after:on - after the menu opened
+ * @fires k:before:off - before the anchor, `Escape`, `Tab`, a click outside, a chosen item, a scroll, or a `k:trigger:off` or `k:trigger:toggle` closes the menu; cancelable
  * @fires k:after:off - after the menu closed itself
  */
 @customElement("k-context-menu")
@@ -27,6 +28,16 @@ export class KContextMenu extends KallistoElement {
 
     #anchorListeners = new EventListeners(this);
     #boundAnchor: Element | null = null;
+
+    constructor() {
+        super();
+        for (const Trigger of [KTriggerOnEvent, KTriggerOffEvent, KTriggerToggleEvent])
+            this.addTriggerListener(Trigger.type, () => this.#menu?.dispatchEvent(new Trigger(this)));
+    }
+
+    get #menu() {
+        return this.renderRoot.querySelector("k-menu");
+    }
 
     // The anchor can be replaced by a swap that doesn't touch this element.
     override swapCompletedCallback() {

@@ -3,7 +3,15 @@ import { customElement } from "lit/decorators.js";
 import { findAnchor } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import { KAfterOffEvent, KBeforeOffEvent } from "../../core/events/common.ts";
+import {
+    KAfterOffEvent,
+    KAfterOnEvent,
+    KBeforeOffEvent,
+    KBeforeOnEvent,
+    KTriggerOffEvent,
+    KTriggerOnEvent,
+    KTriggerToggleEvent,
+} from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import { boxesOverlap } from "../../core/math.ts";
 import { LayoutObservers } from "../../core/observe.ts";
@@ -27,8 +35,10 @@ import { styles } from "./popover.styles.ts";
  * @slot anchor - the element it sits next to
  * @slot - the content
  * @csspart surface - the floating surface
- * @fires k:before:off - before a scroll closes it, with `closeonscroll`; cancelable
- * @fires k:after:off - after a scroll closed it
+ * @fires k:before:on - before a `k:trigger:on` or `k:trigger:toggle` opens it; cancelable
+ * @fires k:after:on - after a trigger opened it
+ * @fires k:before:off - before a scroll, with `closeonscroll`, or a `k:trigger:off` or `k:trigger:toggle` closes it; cancelable
+ * @fires k:after:off - after a scroll or a trigger closed it
  */
 @customElement("k-popover")
 export class KPopover extends KallistoElement {
@@ -68,6 +78,13 @@ export class KPopover extends KallistoElement {
     #boundAnchor: Element | null = null;
     #anchorMovementListeners = new EventListeners(this);
     #layoutObservers = new LayoutObservers(this);
+
+    constructor() {
+        super();
+        this.addTriggerListener(KTriggerOnEvent.type, () => this.#turnOn());
+        this.addTriggerListener(KTriggerOffEvent.type, () => this.#turnOff());
+        this.addTriggerListener(KTriggerToggleEvent.type, () => (this.open ? this.#turnOff() : this.#turnOn()));
+    }
 
     get #anchorElement() {
         return findAnchor(this);
@@ -125,10 +142,20 @@ export class KPopover extends KallistoElement {
 
     #closeOnScrollHandler = () => {
         if (!this.closeonscroll) return this.#positionSurface();
-        if (!this.shouldProceed(new KBeforeOffEvent(this, "scroll"))) return;
-        this.open = false;
-        this.dispatchEvent(new KAfterOffEvent(this, "scroll"));
+        this.#turnOff("scroll");
     };
+
+    #turnOn() {
+        if (this.open || !this.shouldProceed(new KBeforeOnEvent(this))) return;
+        this.open = true;
+        this.dispatchEvent(new KAfterOnEvent(this));
+    }
+
+    #turnOff(reason: string | null = null) {
+        if (!this.open || !this.shouldProceed(new KBeforeOffEvent(this, reason))) return;
+        this.open = false;
+        this.dispatchEvent(new KAfterOffEvent(this, reason));
+    }
 
     #hideSurface() {
         if (!this.#isShowingSurface) return;

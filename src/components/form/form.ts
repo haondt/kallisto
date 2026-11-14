@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import { KValidateEvent } from "../../core/events/common.ts";
+import { KAfterValidateEvent } from "../../core/events/common.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { styles } from "./form.styles.ts";
 
@@ -10,7 +10,7 @@ const MULTIPART_FORM_DATA = "multipart/form-data";
 /**
  * The way to use Kallisto controls in a form: it contains the `<form>`, which the page supplies. It
  * - focuses the first invalid control when the form is submitted. Kallisto controls halt `invalid` events to prevent
- *   the native bubble from showing, so it listens for `k:validate` to do that itself
+ *   the native bubble from showing, so it listens for `k:after:validate` to do that itself
  * - sends the form as `multipart/form-data` when it holds a file, unless the form or its submitter has an `enctype`
  *
  * @slot - the form
@@ -21,7 +21,7 @@ export class KForm extends KallistoElement {
 
     constructor() {
         super();
-        this.addEventListener(KValidateEvent.type, this.#focusFirstInvalidControlHandler);
+        this.addEventListener(KAfterValidateEvent.type, this.#focusFirstInvalidControlHandler);
         // Capturing, so the encoding is set before anything that reads it, such as htmx, handles the submit.
         this.addEventListener("submit", this.#useMultipartForFiles, { capture: true });
     }
@@ -36,7 +36,7 @@ export class KForm extends KallistoElement {
     };
 
     // The browser checks every invalid control in tree order, so the first one is the one to focus.
-    #focusFirstInvalidControlHandler = (e: KValidateEvent) => {
+    #focusFirstInvalidControlHandler = (e: KAfterValidateEvent) => {
         if (!e.detail.requestsFocus) return;
         const control = e.target as KallistoFormControl;
         const first = [...(control.form?.elements ?? [])].find(

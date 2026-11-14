@@ -1,8 +1,9 @@
-import { html } from "lit";
+import { html, type PropertyValues } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { MaxWidth } from "../../core/layout.ts";
+import { findHashTarget } from "../../core/location.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { styles } from "./content.styles.ts";
 
@@ -38,6 +39,16 @@ export class KContent extends KallistoElement {
             "y",
             () => !this.nofade,
         );
+    }
+
+    protected override firstUpdated(changed: PropertyValues) {
+        super.firstUpdated(changed);
+        // A reload scrolls to the hash in the window only, and ids that components generate don't exist until their own
+        // first update.
+        setTimeout(() => {
+            const target = findHashTarget();
+            if (target && this.contains(target)) target.scrollIntoView();
+        });
     }
 
     protected override render() {

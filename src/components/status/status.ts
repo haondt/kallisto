@@ -2,7 +2,7 @@ import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import { KStatusEvent } from "../../core/events/common.ts";
+import { KTriggerStatusEvent } from "../../core/events/common.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import type { Align, Placement } from "../../core/placement.ts";
@@ -22,7 +22,7 @@ const LOADING_COLOR = "text-weak";
 
 /**
  * A symbol that says what state something is in, with a message in a tooltip. It shows nothing while its state is
- * empty. A `k:status` event sent to it sets its state, color and message.
+ * empty. A `k:trigger:status` event sent to it sets its state, color and message.
  *
  * @slot state - the symbol, in place of the `state` attribute's
  * @slot message - the tooltip's content, in place of `message`
@@ -42,12 +42,10 @@ export class KStatus extends KallistoElement {
         super();
         new LanguageController(this);
         new ObserveMutations(this, { childList: true });
-        this.addEventListener(KStatusEvent.type, this.#applyRequestedStatus);
+        this.addTriggerListener(KTriggerStatusEvent.type, this.#applyRequestedStatus);
     }
 
-    // Only an event sent to this element counts, not one that bubbled up from inside it.
-    #applyRequestedStatus = (e: KStatusEvent) => {
-        if (e.target !== this || this.isPassive) return;
+    #applyRequestedStatus = (e: KTriggerStatusEvent) => {
         const { state, color, message } = e.detail;
         if (state != null) this.state = state;
         if (color != null) this.color = color || null;

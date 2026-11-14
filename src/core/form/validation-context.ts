@@ -1,5 +1,5 @@
 import { ContextProvider, createContext } from "@lit/context";
-import { KValidateEvent } from "../events/common.ts";
+import { KAfterValidateEvent } from "../events/common.ts";
 import type { KallistoFormControl } from "./control.ts";
 
 /** Whether the control that surrounds a native element, which does the validating, has something to report. */
@@ -17,5 +17,5 @@ export function provideValidation(control: KallistoFormControl) {
         const invalid = control.reportedProblems.length > 0;
         if (invalid !== provider.value.invalid) provider.setValue({ invalid });
     }
-    control.addEventListener(KValidateEvent.type, update);
+    control.addEventListener(KAfterValidateEvent.type, update);
 }

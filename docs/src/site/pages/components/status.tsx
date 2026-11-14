@@ -120,14 +120,14 @@ export default function Status() {
                     <Demo>{`
                         <k-status state="success">
                             <k-icon slot="state" name="sparkle"></k-icon>
-                            <span slot="message">A <b>custom</b> message</span>
+                            <span slot="message">A <b class="fg-primary">custom</b> message</span>
                         </k-status>
                     `}</Demo>
                 </k-section>
 
                 <k-section label="Changing it with an event" link:path gap="card" flex="column">
                     <p>
-                        A <k-code>k:status</k-code> event sent to the element sets the fields in its{" "}
+                        A <k-code>k:trigger:status</k-code> event sent to the element sets the fields in its{" "}
                         <k-code>detail</k-code>: <k-code>state</k-code>, <k-code>color</k-code> and{" "}
                         <k-code>message</k-code>.
                     </p>
@@ -139,7 +139,7 @@ export default function Status() {
                         <script>
                             document.getElementById("status-demo-finish").addEventListener("click", () => {
                                 document.getElementById("status-demo-saving").dispatchEvent(
-                                    new CustomEvent("k:status", { detail: { state: "success", message: "Saved" } }),
+                                    new CustomEvent("k:trigger:status", { detail: { state: "success", message: "Saved" } }),
                                 );
                             });
                         </script>
@@ -150,7 +150,7 @@ export default function Status() {
             <EventsSection
                 events={[
                     {
-                        name: "k:status",
+                        name: "k:trigger:status",
                         detail: [
                             {
                                 name: "state",
@@ -189,7 +189,8 @@ export default function Status() {
                     {
                         active: (
                             <>
-                                A <k-code>k:status</k-code> event sent to the element sets its state, color and message
+                                A <k-code>k:trigger:status</k-code> event sent to the element sets its state, color and
+                                message
                             </>
                         ),
                         passive: "Ignores the event",

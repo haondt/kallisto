@@ -9,6 +9,9 @@ import {
     KAfterSelectEvent,
     KBeforeOffEvent,
     KBeforeOnEvent,
+    KTriggerOffEvent,
+    KTriggerOnEvent,
+    KTriggerToggleEvent,
 } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement.ts";
@@ -28,9 +31,9 @@ import { styles } from "./menu.styles.ts";
  *
  * @slot anchor - the element that opens the menu
  * @slot - the `k-menu-item`s, and `k-menu-hr`s between them
- * @fires k:before:on - before an event on the anchor opens the menu; cancelable
- * @fires k:after:on - after an event on the anchor opened the menu
- * @fires k:before:off - before an event on the anchor, `Escape`, `Tab`, a click outside, a chosen item or a scroll closes the menu; cancelable
+ * @fires k:before:on - before an event on the anchor, or a `k:trigger:on` or `k:trigger:toggle`, opens the menu; cancelable
+ * @fires k:after:on - after the menu opened
+ * @fires k:before:off - before an event on the anchor, `Escape`, `Tab`, a click outside, a chosen item, a scroll, or a `k:trigger:off` or `k:trigger:toggle` closes the menu; cancelable
  * @fires k:after:off - after the menu closed itself
  */
 @customElement("k-menu")
@@ -72,6 +75,11 @@ export class KMenu extends KallistoElement {
         this.addEventListener("keydown", this.#keyboardNavigationOutsideAnchorHandler);
         this.addEventListener(KAfterSelectEvent.type, this.#closeOnItemSelectHandler);
         this.addEventListener("pointerover", this.#focusHoveredItem);
+        this.addTriggerListener(KTriggerOnEvent.type, this.#turnOnBesideAnchor);
+        this.addTriggerListener(KTriggerOffEvent.type, this.#turnOffForEvent);
+        this.addTriggerListener(KTriggerToggleEvent.type, () =>
+            this.open ? this.#turnOffForEvent() : this.#turnOnBesideAnchor(),
+        );
     }
 
     get #anchor() {
@@ -135,6 +143,12 @@ export class KMenu extends KallistoElement {
             this.#pointerAnchor.style.left = `${(e as MouseEvent).clientX}px`;
             this.#pointerAnchor.style.top = `${(e as MouseEvent).clientY}px`;
         }
+        this.requestUpdate();
+        this.#turnOn();
+    };
+
+    #turnOnBesideAnchor = () => {
+        this.#isAtPointer = false;
         this.requestUpdate();
         this.#turnOn();
     };

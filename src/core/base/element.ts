@@ -85,6 +85,16 @@ export class KallistoElement extends LitElement {
         return this.passive || this.closest("[passive\\:inherited]") !== null;
     }
 
+    /** Listens for a `k:trigger:*` event sent to this element itself, not one that bubbled up from inside it. Does nothing while passive. */
+    protected addTriggerListener<Type extends keyof HTMLElementEventMap>(
+        type: Type,
+        handler: (e: HTMLElementEventMap[Type]) => void,
+    ) {
+        this.addEventListener(type, (e) => {
+            if (e.target === this && !this.isPassive) handler(e);
+        });
+    }
+
     /** Fires a cancelable event, and returns true if the component should perform the associated self-manipulation */
     protected shouldProceed(event: Event) {
         const proceed = this.dispatchEvent(event);

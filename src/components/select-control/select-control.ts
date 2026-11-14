@@ -3,7 +3,7 @@ import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { property } from "../../core/base/property.ts";
-import { KSearchEvent } from "../../core/events/common.ts";
+import { KBeforeSearchEvent } from "../../core/events/common.ts";
 import { bindAriaToContext } from "../../core/form/bind.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
@@ -38,7 +38,7 @@ function getOptionId(index: number) {
  * @slot - the `<option>`s
  * @fires input - when the choice changes, before `change`
  * @fires change - when the choice changes
- * @fires k:search - when the search box opens or changes, with the `query`. Cancel it to supply the options yourself;
+ * @fires k:before:search - when the search box opens or changes, with the `query`. Cancel it to supply the options yourself;
  *   otherwise they are filtered by what is typed.
  * @csspart trigger - the button that opens the list
  * @csspart list - the list of options
@@ -49,7 +49,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
 
     /** Any number of options can be chosen. The trigger shows how many, and each is submitted as an entry under `name`. */
     @property({ type: Boolean, reflect: true }) accessor multiple = false;
-    /** The list has a search box that filters it, and `k:search` fires so the page can supply the options. */
+    /** The list has a search box that filters it, and `k:before:search` fires so the page can supply the options. */
     @property({ type: Boolean, reflect: true }) accessor searchable = false;
     /** Shown while nothing is chosen. */
     @property() accessor placeholder = "";
@@ -60,7 +60,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
     @state() accessor query = "";
     @state() accessor activeIndex = -1;
 
-    // Set when `k:search` was cancelled: the page supplies the options, so they are not filtered here.
+    // Set when `k:before:search` was cancelled: the page supplies the options, so they are not filtered here.
     #consumerWillModifyOptionsAccordingToSearch = false;
     // Space picks on keydown, and the button would then click on keyup and toggle the list again, so that keyup is cancelled.
     #swallowSpace = false;
@@ -162,7 +162,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
     #applyQuery(query: string) {
         this.query = query;
         this.activeIndex = 0;
-        this.#consumerWillModifyOptionsAccordingToSearch = !this.shouldProceed(new KSearchEvent(this, query));
+        this.#consumerWillModifyOptionsAccordingToSearch = !this.shouldProceed(new KBeforeSearchEvent(this, query));
     }
 
     #openList() {

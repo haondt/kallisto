@@ -2,7 +2,7 @@ import { html, nothing, type TemplateResult } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { KallistoElement } from "../base/element.ts";
 import { property } from "../base/property.ts";
-import { type ControlNote, KStatusEvent, KValidateEvent } from "../events/common.ts";
+import { type ControlNote, KAfterStatusEvent, KAfterValidateEvent, KTriggerStatusEvent } from "../events/common.ts";
 import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
 import { LayoutObservers } from "../observe.ts";
@@ -125,11 +125,11 @@ export abstract class KallistoFormControl extends KallistoElement implements For
             this.requestUpdate();
             this.#syncValidity();
         });
-        this.addEventListener(KStatusEvent.type, this.#passRequestedStatusToStatusTarget);
+        this.addTriggerListener(KTriggerStatusEvent.type, this.#passRequestedStatusToStatusTarget);
         // sent by the control (#elementInternals) when one of the following occurs:
         // form is submitted
         // form.reportValidity() / this.reportValidity() / #elementInternals.reportValidity()
-        // We catch it, and publish all the problems with the control as a k:validate event.
+        // We catch it, and publish all the problems with the control as a k:after:validate event.
         this.addEventListener("invalid", (e) => {
             e.preventDefault();
             this.#report(this.#problems, true);
@@ -149,13 +149,13 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         return this.closest(`[${attribute}]`)?.getAttribute(attribute) ?? fallback;
     }
 
-    // Report the given problems via k:validate event
+    // Report the given problems via k:after:validate event
     #report(problems: LanguageLocalizedProblem[], requestsFocus = false) {
         this.#reportedProblems = problems;
         // `:user-invalid` doesn't apply to custom elements, and the error styling follows what the control shows.
         if (problems.length) this.#internals.states?.add(CONTROL_STATES.reporting);
         else this.#internals.states?.delete(CONTROL_STATES.reporting);
-        this.dispatchEvent(new KValidateEvent(this, this.#problems.length === 0, problems, requestsFocus));
+        this.dispatchEvent(new KAfterValidateEvent(this, this.#problems.length === 0, problems, requestsFocus));
     }
 
     async #validationTriggerHandler(trigger: Trigger) {
@@ -230,7 +230,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         const key = typeof note === "string" ? note : (note?.key ?? EMPTY_NOTE_KEY);
         if (key === this.#reportedNote) return;
         this.#reportedNote = key;
-        this.dispatchEvent(new KStatusEvent(this, { message: note ?? "" }));
+        this.dispatchEvent(new KAfterStatusEvent(this, note ?? ""));
     }
 
     // Called whenever something changes the error property.
@@ -285,13 +285,9 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         return this.renderRoot.querySelector("k-status");
     }
 
-    // A request sent to the control itself, not one that bubbled up or that the control sent.
-    #passRequestedStatusToStatusTarget = (e: KStatusEvent) => {
-        if (e.target !== this || e.detail.source === this || this.isPassive) return;
+    #passRequestedStatusToStatusTarget = (e: KTriggerStatusEvent) => {
         const { state, color, message } = e.detail;
-        this.statusTarget?.dispatchEvent(
-            new KStatusEvent(this, { state, color, message: typeof message === "object" ? undefined : message }, false),
-        );
+        this.statusTarget?.dispatchEvent(new KTriggerStatusEvent(this, { state, color, message }));
     };
 
     // Leaves the end of the text clear of the status when it is overlaid on the control.

@@ -16,3 +16,11 @@ export class KallistoAfterEvent<Detail extends object> extends KallistoEvent<Det
         super(type, source, detail, bubbles, false);
     }
 }
+
+// Base for the events that ask a component to do something, and that it answers only when they are sent to it. They
+// reach only the element they are dispatched on, unless the sender asks them to bubble, as htmx does.
+export class KallistoTriggerEvent<Detail extends object> extends KallistoEvent<Detail> {
+    constructor(type: string, source: Element | null, detail: Detail, bubbles = false) {
+        super(type, source, detail, bubbles, false);
+    }
+}
