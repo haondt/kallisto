@@ -1,7 +1,10 @@
 import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
 import { INHERIT_TYPOGRAPHY } from "../../core/base/styles.ts";
-import { BREAKPOINTS } from "../../core/responsive/breakpoints.ts";
+import { DEVICES } from "../../core/responsive/devices.ts";
+
+const desktop = unsafeCSS(`:state(${DEVICES.desktop})`);
+const mobile = unsafeCSS(`:state(${DEVICES.mobile})`);
 
 const line = css`
     padding-left: var(--k-card-spacing);
@@ -98,14 +101,12 @@ export const styles = [
                 outline: var(--k-border-focus-width) solid var(--k-color-primary);
                 outline-offset: 2px;
             }
-            @media screen and ${unsafeCSS(BREAKPOINTS.desktop)} {
-                .link {
-                    opacity: 0;
-                }
-                .header:hover .link,
-                .link:focus-visible {
-                    opacity: 1;
-                }
+            :host(${desktop}) .link {
+                opacity: 0;
+            }
+            :host(${desktop}) .header:hover .link,
+            :host(${desktop}) .link:focus-visible {
+                opacity: 1;
             }
             k-icon {
                 --_icon-size: var(--_section-icon-size);
@@ -118,15 +119,11 @@ export const styles = [
             :host([indent]) .content {
                 ${line}
             }
-            @media screen and ${unsafeCSS(BREAKPOINTS.desktop)} {
-                :host([indent\\:desktop]) .content {
-                    ${line}
-                }
+            :host([indent\\:desktop]${desktop}) .content {
+                ${line}
             }
-            @media screen and ${unsafeCSS(BREAKPOINTS.mobile)} {
-                :host([indent\\:mobile]) .content {
-                    ${line}
-                }
+            :host([indent\\:mobile]${mobile}) .content {
+                ${line}
             }
             /* Centres the line under the chevron. */
             :host([collapsible]) {

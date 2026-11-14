@@ -2,6 +2,7 @@ import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import { DeviceController } from "../../core/responsive/device.ts";
 import "../frame/frame.ts";
 import { styles } from "./site-header.styles.ts";
 
@@ -19,6 +20,11 @@ export class KSiteHeader extends KallistoElement {
 
     /** The brand name, shown in the brand style. */
     @property() accessor brand = "";
+
+    constructor() {
+        super();
+        new DeviceController(this);
+    }
 
     protected override render() {
         return html`

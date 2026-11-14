@@ -9,13 +9,14 @@ import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
+import { DeviceController } from "../../core/responsive/device.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
-import { styles } from "./section.styles.ts";
-import { SECTION_CONTEXT } from "./section-context.ts";
+import { findHashTarget } from "../../core/location.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { slugify } from "../../core/string.ts";
-import { findHashTarget } from "../../core/location.ts";
+import { styles } from "./section.styles.ts";
+import { SECTION_CONTEXT } from "./section-context.ts";
 
 export const SECTION_COLORS = { ...COLORS, warning: "warning" } as const;
 export type SectionColor = (typeof SECTION_COLORS)[keyof typeof SECTION_COLORS];
@@ -33,8 +34,8 @@ const HEADING_LEVELS: Partial<Record<SectionVariant, string>> = { title: "1", su
  *
  * @slot - the content
  * @slot label - the header text, in place of the `label` attribute
- * @fires k:before:toggle - before the header click collapses or expands the section, or before a hash that points into a collapsed section expands it; cancelable
- * @fires k:after:toggle - after the header click collapsed or expanded the section, or after a hash expanded it
+ * @fires k:before:toggle - before the section collapses or expands; cancelable
+ * @fires k:after:toggle - after the section collapses or expands
  */
 @customElement("k-section")
 export class KSection extends KallistoElement {
@@ -68,6 +69,7 @@ export class KSection extends KallistoElement {
     constructor() {
         super();
         new LanguageController(this);
+        new DeviceController(this);
         new ObserveMutations(this, { attributes: true, attributeFilter: ["id"] });
         new ForwardAttributes(this, {
             target: () => this.renderRoot.querySelector("k-frame"),

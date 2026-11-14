@@ -26,7 +26,7 @@ export function Demo({ block, children }: PropsWithChildren<{ block?: boolean }>
                 <k-hr spacing="none" />
                 <k-frame padding="card">
                     <k-section label="Code" collapsible collapsed>
-                        <k-code-block language="html" code={dedent(markup)} />
+                        <k-code-block language="html" code={dedent(markup)} controls="copy wrap" />
                     </k-section>
                 </k-frame>
             </k-frame>

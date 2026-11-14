@@ -8,8 +8,8 @@ export default function Home() {
                 <k-site-header slot="header">
                     <img slot="brand" src={url("favicon.svg")} alt="Kallisto" height="32" />
                 </k-site-header>
-                <k-content layout="hero" maxwidth="m">
-                    <k-frame id="content" align="stretch" flex="column" spacing="article">
+                <k-content id="content" layout="hero" maxwidth="m">
+                    <k-frame align="stretch" flex="column" spacing="article">
                         <img src={url("logo.svg")} alt="Kallisto" height="96" />
                         <p class="font-xl text-align-center">Web components for server-rendered apps.</p>
                         <k-buttons justify="center">

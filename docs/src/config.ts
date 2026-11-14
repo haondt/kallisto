@@ -6,3 +6,7 @@ if (!/^\/(.*\/)?$/.test(base)) throw new Error(`DOCS_BASE must start and end wit
 export function url(path: string) {
     return base + path.replace(/^\//, "");
 }
+
+export function getAssetUrl(file: string) {
+    return url(`assets/${file}`);
+}

@@ -62,6 +62,13 @@ const NAVIGATION: NavigationGroup[] = [
         ],
     },
     {
+        label: "Styling",
+        entries: [
+            { href: "/styling/breakpoints", text: "Breakpoints" },
+            { href: "/styling/stylesheets", text: "Stylesheets" },
+        ],
+    },
+    {
         label: "Kallisto × htmx",
         entries: [
             { href: "/htmx/navigation", text: "Navigation" },
@@ -100,7 +107,10 @@ const NAVIGATION: NavigationGroup[] = [
     },
     {
         label: "Layout",
-        entries: [{ href: "/layout/section", text: "Section" }],
+        entries: [
+            { href: "/layout/device", text: "Device" },
+            { href: "/layout/section", text: "Section" },
+        ],
     },
     {
         label: "Components",
@@ -115,7 +125,12 @@ const NAVIGATION: NavigationGroup[] = [
     },
 ];
 
-export function Layout({ title, path, children }: PropsWithChildren<{ title: string; path: string }>) {
+export function Layout({
+    title,
+    path,
+    children,
+    layout,
+}: PropsWithChildren<{ title: string; path: string; layout?: "fill" }>) {
     return (
         <Page title={title}>
             <k-content layout="stretch" maxwidth="l">
@@ -169,8 +184,12 @@ export function Layout({ title, path, children }: PropsWithChildren<{ title: str
                             </>
                         ))}
                     </k-sidebar>
-                    <k-content maxwidth="full">
-                        <k-frame id="content" flex="column" spacing="article">
+                    <k-content id="content" maxwidth="full" layout={layout}>
+                        <k-frame
+                            class={layout === "fill" ? "height-full" : undefined}
+                            flex="column"
+                            spacing={layout === "fill" ? "card" : "article"}
+                        >
                             {children}
                         </k-frame>
                     </k-content>

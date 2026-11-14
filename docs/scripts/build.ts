@@ -7,6 +7,7 @@
 // `--watch` rebuilds on every change to the docs or the library, for `just demo`.
 import { watch } from "node:fs";
 import { Glob } from "bun";
+import { getPlaygroundThemeFileName, PLAYGROUND_LIBRARY_FILES, PLAYGROUND_THEMES } from "../src/playground.ts";
 
 const dir = `${import.meta.dir}/..`;
 const out = `${dir}/dist`;
@@ -66,6 +67,12 @@ async function build() {
     if (!client.success) {
         for (const log of client.logs) console.error(log);
         process.exit(1);
+    }
+
+    // The playground's preview loads the library as a CDN consumer would, with a stylesheet per theme.
+    const previewFiles = [...PLAYGROUND_LIBRARY_FILES, ...PLAYGROUND_THEMES.map(getPlaygroundThemeFileName)];
+    for (const file of previewFiles) {
+        await Bun.write(`${out}/assets/${file}`, Bun.file(`${dir}/../dist/${file}`));
     }
 
     for (const file of new Glob("**/*.tsx").scanSync({ cwd: `${dir}/src/site/pages` })) {

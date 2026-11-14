@@ -1,6 +1,6 @@
 import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
-import { BREAKPOINTS } from "../../core/responsive/breakpoints.ts";
+import { DEVICES } from "../../core/responsive/devices.ts";
 
 export const styles = [
     KallistoElement.styles,
@@ -30,11 +30,9 @@ export const styles = [
             .end {
                 flex-shrink: 0;
             }
-            @media screen and ${unsafeCSS(BREAKPOINTS.mobile)} {
-                :host {
-                    padding: var(--k-line-spacing);
-                    --_site-header-brand-size: var(--k-text-font-size);
-                }
+            :host(:state(${unsafeCSS(DEVICES.mobile)})) {
+                padding: var(--k-line-spacing);
+                --_site-header-brand-size: var(--k-text-font-size);
             }
         }
     `,

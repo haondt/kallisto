@@ -66,6 +66,7 @@ export const styles = [
                 align-items: center;
                 justify-content: space-between;
                 gap: var(--k-line-spacing);
+                flex: none;
                 height: var(--k-menu-item-height);
                 padding: 0 var(--k-control-padding-x);
                 cursor: pointer;

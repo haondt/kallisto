@@ -28,6 +28,8 @@ export class KTextareaControl extends KallistoFormControl implements Htmx4FormEl
     @property({ type: Number }) accessor maxlength: number | undefined;
     /** Selects the text once, when it first renders. */
     @property({ type: Boolean }) accessor autoselect = false;
+    /** Grows to fit the text, in place of the resize handle. */
+    @property({ type: Boolean, reflect: true }) accessor autogrow = false;
 
     constructor() {
         super();

@@ -12,33 +12,31 @@ import { Layout } from "../../layout.tsx";
 export default function MenuHr() {
     return (
         <Layout title="k-menu-hr" path="/overlays/menu-hr">
-            <k-frame flex="column" gap="panel">
-                <ComponentTitle component="menu-hr">
-                    <p>A divider between groups of items in a menu.</p>
-                </ComponentTitle>
+            <ComponentTitle component="menu-hr">
+                <p>A divider between groups of items in a menu.</p>
+            </ComponentTitle>
 
-                <Demo>{`
-                    <k-menu toggle="click">
-                        <k-button slot="anchor" variant="border">File</k-button>
-                        <k-menu-item>New</k-menu-item>
-                        <k-menu-item>Open</k-menu-item>
-                        <k-menu-hr></k-menu-hr>
-                        <k-menu-item>Exit</k-menu-item>
-                    </k-menu>
-                `}</Demo>
+            <Demo>{`
+                <k-menu toggle="click">
+                    <k-button slot="anchor" variant="border">File</k-button>
+                    <k-menu-item>New</k-menu-item>
+                    <k-menu-item>Open</k-menu-item>
+                    <k-menu-hr></k-menu-hr>
+                    <k-menu-item>Exit</k-menu-item>
+                </k-menu>
+            `}</Demo>
 
-                <ImportSection component="menu-hr" />
-                <AttributesSection attributes={[]} />
-                <SlotsSection slots={[]} />
+            <ImportSection component="menu-hr" />
+            <AttributesSection attributes={[]} />
+            <SlotsSection slots={[]} />
 
-                <PartsSection parts={[{ name: "hr", description: "The line" }]} />
+            <PartsSection parts={[{ name: "hr", description: "The line" }]} />
 
-                <EventsSection events={[]} />
+            <EventsSection events={[]} />
 
-                <PassiveSection behaviors={[]} />
+            <PassiveSection behaviors={[]} />
 
-                <VariablesSection component="menu-hr" />
-            </k-frame>
+            <VariablesSection component="menu-hr" />
         </Layout>
     );
 }

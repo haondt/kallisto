@@ -1,0 +1,59 @@
+import { Layout } from "../../layout.tsx";
+
+export default function Stylesheets() {
+    return (
+        <Layout title="Stylesheets" path="/styling/stylesheets">
+            <h1 class="title">Stylesheets</h1>
+
+            <k-section flex="column" gap="card">
+                <p>
+                    <k-code>kallisto.css</k-code> is required.
+                </p>
+                <k-table variant="table" maxwidth="shrink">
+                    <k-thead>
+                        <k-tr>
+                            <k-th>File</k-th>
+                            <k-th>Contents</k-th>
+                        </k-tr>
+                    </k-thead>
+                    <k-tbody>
+                        <k-tr>
+                            <k-td>
+                                <k-code>kallisto.css</k-code>
+                            </k-td>
+                            <k-td>Component tokens</k-td>
+                        </k-tr>
+                        <k-tr>
+                            <k-td>
+                                <k-code>kallisto.utils.css</k-code>
+                            </k-td>
+                            <k-td>Global reset + utility classes</k-td>
+                        </k-tr>
+                        <k-tr>
+                            <k-td>
+                                <k-code>kallisto.elements.css</k-code>
+                            </k-td>
+                            <k-td>Styles for plain HTML elements that will leverage Kallisto tokens</k-td>
+                        </k-tr>
+                        <k-tr>
+                            <k-td>
+                                <k-code>kallisto.extras.css</k-code>
+                            </k-td>
+                            <k-td>
+                                All stylesheets besides <k-code>kallisto.css</k-code>
+                            </k-td>
+                        </k-tr>
+                        <k-tr>
+                            <k-td>
+                                <k-code safe>kallisto.{"<theme>"}.css</k-code>
+                            </k-td>
+                            <k-td>
+                                A theme. See <a href="/css/themes">Themes</a>.
+                            </k-td>
+                        </k-tr>
+                    </k-tbody>
+                </k-table>
+            </k-section>
+        </Layout>
+    );
+}

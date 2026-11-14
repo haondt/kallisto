@@ -16,193 +16,188 @@ const STATES = ["info", "attention", "important", "success", "warning", "danger"
 export default function Status() {
     return (
         <Layout title="k-status" path="/components/status">
-            <k-frame flex="column" gap="panel">
-                <ComponentTitle component="status">
-                    <p>A general-purpose status indicator, with optional pop-up message.</p>
-                </ComponentTitle>
+            <ComponentTitle component="status">
+                <p>A general-purpose status indicator, with optional pop-up message.</p>
+            </ComponentTitle>
 
-                <Demo>{`
-                    <k-status state="warning" message="Some status message"></k-status>
-                `}</Demo>
+            <Demo>{`
+                <k-status state="warning" message="Some status message"></k-status>
+            `}</Demo>
 
-                <ImportSection component="status" />
-                <AttributesSection
-                    attributes={[
-                        {
-                            name: "state",
-                            values: [...STATES],
-                            description: "Which symbol to show",
-                        },
-                        {
-                            name: "color",
-                            values: COLORS,
-                            description: (
-                                <>
-                                    The symbol's color, which will override the default color associated with the given{" "}
-                                    <k-code>[state]</k-code>
-                                </>
-                            ),
-                        },
-                        {
-                            name: "message",
-                            description: "The tooltip text",
-                        },
-                        {
-                            name: "message:placement",
-                            values: ["top", "bottom", "start", "end"],
-                            default: "top",
-                            description: "Which side of the symbol the tooltip sits on",
-                        },
-                        {
-                            name: "message:align",
-                            values: ["start", "center", "end"],
-                            default: "center",
-                            description: "Which edge of the symbol the tooltip lines up with",
-                        },
-                    ]}
-                />
+            <ImportSection component="status" />
+            <AttributesSection
+                attributes={[
+                    {
+                        name: "state",
+                        values: [...STATES],
+                        description: "Which symbol to show",
+                    },
+                    {
+                        name: "color",
+                        values: COLORS,
+                        description: (
+                            <>
+                                The symbol's color, which will override the default color associated with the given{" "}
+                                <k-code>[state]</k-code>
+                            </>
+                        ),
+                    },
+                    {
+                        name: "message",
+                        description: "The tooltip text",
+                    },
+                    {
+                        name: "message:placement",
+                        values: ["top", "bottom", "start", "end"],
+                        default: "top",
+                        description: "Which side of the symbol the tooltip sits on",
+                    },
+                    {
+                        name: "message:align",
+                        values: ["start", "center", "end"],
+                        default: "center",
+                        description: "Which edge of the symbol the tooltip lines up with",
+                    },
+                ]}
+            />
 
-                <SlotsSection
-                    slots={[
-                        {
-                            name: "state",
-                            description: (
-                                <>
-                                    The symbol, in place of the one <k-code>[state]</k-code> picks
-                                </>
-                            ),
-                        },
-                        {
-                            name: "message",
-                            description: (
-                                <>
-                                    The content of the tooltip, in place of <k-code>[message]</k-code>
-                                </>
-                            ),
-                        },
-                    ]}
-                />
+            <SlotsSection
+                slots={[
+                    {
+                        name: "state",
+                        description: (
+                            <>
+                                The symbol, in place of the one <k-code>[state]</k-code> picks
+                            </>
+                        ),
+                    },
+                    {
+                        name: "message",
+                        description: (
+                            <>
+                                The content of the tooltip, in place of <k-code>[message]</k-code>
+                            </>
+                        ),
+                    },
+                ]}
+            />
 
-                <PartsSection parts={[]} />
+            <PartsSection parts={[]} />
 
-                <UsageSection>
-                    <k-section label="States" link:path gap="card" flex="column">
-                        <p>
-                            Each state has its own symbol and color.
-                        </p>
-                        <Demo>{`
-                            <k-table variant="grid:borderless" maxwidth="shrink">
-                                <k-thead>
-                                    <k-tr>
-                                        <k-th><k-code>[state]</k-code></k-th>
-                                        ${STATES.map((state) => `<k-th><k-code>${state}</k-code></k-th>`).join(`\n${" ".repeat(40)}`)}
-                                    </k-tr>
-                                </k-thead>
-                                <k-tbody>
-                                    <k-tr>
-                                        <k-td>Example</k-td>
-                                        ${STATES.map((state) => `<k-td><k-status state="${state}"></k-status></k-td>`).join(`\n${" ".repeat(40)}`)}
-                                    </k-tr>
-                                </k-tbody>
-                            </k-table>
-                        `}</Demo>
-                    </k-section>
+            <UsageSection>
+                <k-section label="States" link:path gap="card" flex="column">
+                    <p>Each state has its own symbol and color.</p>
+                    <Demo>{`
+                        <k-table variant="grid:borderless" maxwidth="shrink">
+                            <k-thead>
+                                <k-tr>
+                                    <k-th><k-code>[state]</k-code></k-th>
+                                    ${STATES.map((state) => `<k-th><k-code>${state}</k-code></k-th>`).join(`\n${" ".repeat(36)}`)}
+                                </k-tr>
+                            </k-thead>
+                            <k-tbody>
+                                <k-tr>
+                                    <k-td>Example</k-td>
+                                    ${STATES.map((state) => `<k-td><k-status state="${state}"></k-status></k-td>`).join(`\n${" ".repeat(36)}`)}
+                                </k-tr>
+                            </k-tbody>
+                        </k-table>
+                    `}</Demo>
+                </k-section>
 
-                    <k-section label="Color and message" link:path gap="card" flex="column">
-                        <p>
-                            Set <k-code>[color]</k-code> to override the symbol color, and{" "}
-                            <k-code>[message]</k-code> for the tooltip text.
-                        </p>
-                        <Demo>{`
-                            <k-status state="info" color="primary" message="Drawn in the primary color"></k-status>
-                        `}</Demo>
-                    </k-section>
+                <k-section label="Color and message" link:path gap="card" flex="column">
+                    <p>
+                        Set <k-code>[color]</k-code> to override the symbol color, and <k-code>[message]</k-code> for
+                        the tooltip text.
+                    </p>
+                    <Demo>{`
+                        <k-status state="info" color="primary" message="Drawn in the primary color"></k-status>
+                    `}</Demo>
+                </k-section>
 
-                    <k-section label="Custom symbol and rich message" link:path gap="card" flex="column">
-                        <p>They symbol and message can also be provided via slots.</p>
-                        <Demo>{`
-                            <k-status state="success">
-                                <k-icon slot="state" name="sparkle"></k-icon>
-                                <span slot="message">A <b>custom</b> message</span>
-                            </k-status>
-                        `}</Demo>
-                    </k-section>
+                <k-section label="Custom symbol and rich message" link:path gap="card" flex="column">
+                    <p>They symbol and message can also be provided via slots.</p>
+                    <Demo>{`
+                        <k-status state="success">
+                            <k-icon slot="state" name="sparkle"></k-icon>
+                            <span slot="message">A <b>custom</b> message</span>
+                        </k-status>
+                    `}</Demo>
+                </k-section>
 
-                    <k-section label="Changing it with an event" link:path gap="card" flex="column">
-                        <p>
-                            A <k-code>k:status</k-code> event sent to the element sets the fields in its{" "}
-                            <k-code>detail</k-code>: <k-code>state</k-code>, <k-code>color</k-code> and{" "}
-                            <k-code>message</k-code>.
-                        </p>
-                        <Demo>{`
-                            <k-frame flex="column" gap="card">
-                                <p>Saving... <k-status id="status-demo-saving" state="loading" message="Saving"></k-status></p>
-                                <k-button id="status-demo-finish">Finish</k-button>
-                            </k-frame>
-                            <script>
-                                document.getElementById("status-demo-finish").addEventListener("click", () => {
-                                    document.getElementById("status-demo-saving").dispatchEvent(
-                                        new CustomEvent("k:status", { detail: { state: "success", message: "Saved" } }),
-                                    );
-                                });
-                            </script>
-                        `}</Demo>
-                    </k-section>
-                </UsageSection>
+                <k-section label="Changing it with an event" link:path gap="card" flex="column">
+                    <p>
+                        A <k-code>k:status</k-code> event sent to the element sets the fields in its{" "}
+                        <k-code>detail</k-code>: <k-code>state</k-code>, <k-code>color</k-code> and{" "}
+                        <k-code>message</k-code>.
+                    </p>
+                    <Demo>{`
+                        <k-frame flex="column" gap="card">
+                            <p>Saving... <k-status id="status-demo-saving" state="loading" message="Saving"></k-status></p>
+                            <k-button id="status-demo-finish">Finish</k-button>
+                        </k-frame>
+                        <script>
+                            document.getElementById("status-demo-finish").addEventListener("click", () => {
+                                document.getElementById("status-demo-saving").dispatchEvent(
+                                    new CustomEvent("k:status", { detail: { state: "success", message: "Saved" } }),
+                                );
+                            });
+                        </script>
+                    `}</Demo>
+                </k-section>
+            </UsageSection>
 
-                <EventsSection
-                    events={[
-                        {
-                            name: "k:status",
-                            detail: [
-                                {
-                                    name: "state",
-                                    description: (
-                                        <>
-                                            Equivalent to the <k-code>[state]</k-code> attribute.
-                                        </>
-                                    ),
-                                },
-                                {
-                                    name: "color",
-                                    description: (
-                                        <>
-                                            Equivalent to the <k-code>[color]</k-code> attribute.
-                                        </>
-                                    ),
-                                },
-                                {
-                                    name: "message",
-                                    description: (
-                                        <>
-                                            Equivalent to the <k-code>[message]</k-code> attribute.
-                                        </>
-                                    ),
-                                },
-                            ],
-                            cancelEffect: "",
-                            description:
-                                "Listens for it on the element itself. A field that is omitted or null is a no-op, and an empty string is a clear.",
-                        },
-                    ]}
-                />
+            <EventsSection
+                events={[
+                    {
+                        name: "k:status",
+                        detail: [
+                            {
+                                name: "state",
+                                description: (
+                                    <>
+                                        Equivalent to the <k-code>[state]</k-code> attribute.
+                                    </>
+                                ),
+                            },
+                            {
+                                name: "color",
+                                description: (
+                                    <>
+                                        Equivalent to the <k-code>[color]</k-code> attribute.
+                                    </>
+                                ),
+                            },
+                            {
+                                name: "message",
+                                description: (
+                                    <>
+                                        Equivalent to the <k-code>[message]</k-code> attribute.
+                                    </>
+                                ),
+                            },
+                        ],
+                        cancelEffect: "",
+                        description:
+                            "Listens for it on the element itself. A field that is omitted or null is a no-op, and an empty string is a clear.",
+                    },
+                ]}
+            />
 
-                <PassiveSection
-                    behaviors={[
-                        {
-                            active: (
-                                <>
-                                    A <k-code>k:status</k-code> event sent to the element sets its state, color and
-                                    message
-                                </>
-                            ),
-                            passive: "Ignores the event",
-                        },
-                    ]}
-                />
+            <PassiveSection
+                behaviors={[
+                    {
+                        active: (
+                            <>
+                                A <k-code>k:status</k-code> event sent to the element sets its state, color and message
+                            </>
+                        ),
+                        passive: "Ignores the event",
+                    },
+                ]}
+            />
 
-                <VariablesSection component="status" />
-            </k-frame>
+            <VariablesSection component="status" />
         </Layout>
     );
 }

@@ -1,5 +1,7 @@
 import { type CSSResultGroup, LitElement } from "lit";
 import { listenForHtmxSwaps } from "../htmx.ts";
+import { DeviceScope } from "../responsive/device.ts";
+import type { Device } from "../responsive/devices.ts";
 import { getDeclaredDefault, property } from "./property.ts";
 import { baseStyles } from "./styles.ts";
 
@@ -10,6 +12,25 @@ export class KallistoElement extends LitElement {
     @property({ type: Boolean, reflect: true }) accessor passive = false;
     /** `passive` for this element and its descendants. */
     @property({ type: Boolean, reflect: true, attribute: "passive:inherited" }) accessor passiveInherited = false;
+    /** The device the element acts as, whatever the viewport is. `auto` follows the viewport, and unset follows what is set around the element. */
+    @property({ reflect: true }) accessor device: Device | null = null;
+
+    #deviceScope?: DeviceScope;
+
+    /** Made on first use, so that only an element that gives a device to its descendants provides the context. */
+    protected get deviceScope() {
+        this.#deviceScope ??= new DeviceScope(this);
+        return this.#deviceScope;
+    }
+
+    /** `device` for this element and its descendants. */
+    @property({ reflect: true, attribute: "device:inherited" })
+    set deviceInherited(device: Device | null) {
+        if (device !== null || this.#deviceScope) this.deviceScope.device = device;
+    }
+    get deviceInherited() {
+        return this.#deviceScope?.device ?? null;
+    }
 
     // Lit sets a property to null when its attribute is removed. Removing a reflected default, as an htmx morph does when
     // it reuses an element, would leave the property null instead of back at its default.

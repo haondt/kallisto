@@ -139,8 +139,6 @@ export class KCronControl extends KallistoFormControl implements Htmx4FormElemen
             exportparts="input"
             autocomplete="off"
             autocapitalize="off"
-            autocorrect="off"
-            spellcheck="false"
             .value=${this.value}
             placeholder=${this.placeholder}
             ?disabled=${this.disabled}

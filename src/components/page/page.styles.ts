@@ -1,7 +1,9 @@
 import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
 import { INHERIT_TYPOGRAPHY } from "../../core/base/styles.ts";
-import { BREAKPOINTS } from "../../core/responsive/breakpoints.ts";
+import { DEVICES } from "../../core/responsive/devices.ts";
+
+const mobile = unsafeCSS(`:state(${DEVICES.mobile})`);
 
 export const styles = [
     KallistoElement.styles,
@@ -47,28 +49,26 @@ export const styles = [
                 z-index: calc(var(--k-drawer-z-index) - 1);
                 background: var(--k-scrim-color);
             }
-            @media screen and ${unsafeCSS(BREAKPOINTS.mobile)} {
-                :host {
-                    overflow: clip;
-                }
-                ::slotted([slot="sidebar"]) {
-                    position: absolute;
-                    inset-block: 0;
-                    inset-inline-end: 0;
-                    z-index: var(--k-drawer-z-index);
-                    max-width: 85%;
-                    background: var(--k-color-background);
-                    border-inline-end: 0;
-                    border-inline-start: var(--k-border-width) solid var(--k-color-border);
-                    translate: 100% 0;
-                    transition: translate 0.2s ease-out;
-                }
-                :host(:dir(rtl)) ::slotted([slot="sidebar"]) {
-                    translate: -100% 0;
-                }
-                :host([sidebaropen]) ::slotted([slot="sidebar"]) {
-                    translate: 0 0;
-                }
+            :host(${mobile}) {
+                overflow: clip;
+            }
+            :host(${mobile}) ::slotted([slot="sidebar"]) {
+                position: absolute;
+                inset-block: 0;
+                inset-inline-end: 0;
+                z-index: var(--k-drawer-z-index);
+                max-width: 85%;
+                background: var(--k-color-background);
+                border-inline-end: 0;
+                border-inline-start: var(--k-border-width) solid var(--k-color-border);
+                translate: 100% 0;
+                transition: translate 0.2s ease-out;
+            }
+            :host(${mobile}:dir(rtl)) ::slotted([slot="sidebar"]) {
+                translate: -100% 0;
+            }
+            :host(${mobile}[sidebaropen]) ::slotted([slot="sidebar"]) {
+                translate: 0 0;
             }
             @media (prefers-reduced-motion: reduce) {
                 ::slotted([slot="sidebar"]) {

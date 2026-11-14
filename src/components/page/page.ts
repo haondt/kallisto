@@ -3,7 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { KPageCloseSidebarEvent } from "../../core/events/page.ts";
-import { MediaQuery } from "../../core/responsive/media-query.ts";
+import { DeviceController } from "../../core/responsive/device.ts";
 import "../frame/frame.ts";
 import "../icon-button/icon-button.ts";
 import { styles } from "./page.styles.ts";
@@ -31,7 +31,7 @@ export class KPage extends KallistoElement {
     /** Whether the sidebar drawer is showing. Only meaningful on mobile. */
     @property({ type: Boolean, reflect: true }) accessor sidebaropen = false;
 
-    #mobileQuery = new MediaQuery(this, "mobile");
+    #deviceController = new DeviceController(this);
 
     constructor() {
         super();
@@ -44,7 +44,7 @@ export class KPage extends KallistoElement {
     }
 
     get #shouldUseSidebarDrawer() {
-        return this.#mobileQuery.matches && this.hasSlotted("sidebar");
+        return this.#deviceController.isMobile && this.hasSlotted("sidebar");
     }
 
     protected override willUpdate() {

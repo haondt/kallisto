@@ -12,28 +12,26 @@ import { Layout } from "../../layout.tsx";
 export default function SkeletonCard() {
     return (
         <Layout title="k-skeleton-card" path="/components/skeleton-card">
-            <k-frame flex="column" gap="panel">
-                <ComponentTitle component="skeleton-card">
-                    <p>A card-shaped placeholder to show while the content of a card loads.</p>
-                </ComponentTitle>
+            <ComponentTitle component="skeleton-card">
+                <p>A card-shaped placeholder to show while the content of a card loads.</p>
+            </ComponentTitle>
 
-                <Demo block>{`
-                    <k-skeleton-card>Loading...</k-skeleton-card>
-                `}</Demo>
+            <Demo block>{`
+                <k-skeleton-card>Loading...</k-skeleton-card>
+            `}</Demo>
 
-                <ImportSection component="skeleton-card" />
-                <AttributesSection attributes={[]} />
+            <ImportSection component="skeleton-card" />
+            <AttributesSection attributes={[]} />
 
-                <SlotsSection slots={[{ description: "The placeholder content" }]} />
+            <SlotsSection slots={[{ description: "The placeholder content" }]} />
 
-                <PartsSection parts={[{ name: "frame", description: "The placeholder's frame" }]} />
+            <PartsSection parts={[{ name: "frame", description: "The placeholder's frame" }]} />
 
-                <EventsSection events={[]} />
+            <EventsSection events={[]} />
 
-                <PassiveSection behaviors={[]} />
+            <PassiveSection behaviors={[]} />
 
-                <VariablesSection component="skeleton-card" />
-            </k-frame>
+            <VariablesSection component="skeleton-card" />
         </Layout>
     );
 }

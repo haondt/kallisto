@@ -2,12 +2,16 @@ import type { ReactiveController, ReactiveControllerHost } from "lit";
 import { ObserveMutations } from "../observe.ts";
 
 export const TEXT_HINT_ATTRIBUTES = ["autocapitalize", "autocorrect", "spellcheck"] as const;
+/** What a text control's hints are while the host doesn't set them. */
+export const TEXT_HINT_DEFAULTS = { autocorrect: "off", spellcheck: "false" } as const;
 
 export interface ForwardOptions {
     /** The element that receives the attributes. */
     target: () => Element | null;
     /** The elements to forward */
     names: readonly string[];
+    /** The value the target gets for an attribute the host doesn't have. */
+    defaults?: Readonly<Record<string, string>>;
 }
 
 /**
@@ -34,8 +38,8 @@ export class ForwardAttributes implements ReactiveController {
         const target = this.#options.target();
         if (!target) return;
         for (const name of this.#options.names) {
-            const value = this.#host.getAttribute(name);
-            if (value !== null) {
+            const value = this.#host.getAttribute(name) ?? this.#options.defaults?.[name];
+            if (value != null) {
                 target.setAttribute(name, value);
                 this.#applied.add(name);
             } else if (this.#applied.delete(name)) {
@@ -45,7 +49,10 @@ export class ForwardAttributes implements ReactiveController {
     }
 }
 
-/** For a control that takes text: passes on `autocapitalize`, `autocorrect` and `spellcheck`. */
+/**
+ * For a control that takes text: passes on `autocapitalize`, `autocorrect` and `spellcheck`. Autocorrect and spellcheck
+ * are off unless the host sets them.
+ */
 export function forwardTextHints(host: ReactiveControllerHost & HTMLElement, target: () => Element | null) {
-    return new ForwardAttributes(host, { target, names: TEXT_HINT_ATTRIBUTES });
+    return new ForwardAttributes(host, { target, names: TEXT_HINT_ATTRIBUTES, defaults: TEXT_HINT_DEFAULTS });
 }
