@@ -47,9 +47,9 @@ export class KMenuItem extends KallistoElement {
 
     #selectItem = () => {
         const desiredState: SelectState = this.toggleable && !this.active ? "active" : "inactive";
-        if (!this.shouldProceed(new KBeforeSelectEvent(this, desiredState))) return;
+        if (!this.shouldProceed(new KBeforeSelectEvent(this, this, desiredState))) return;
         if (this.toggleable) this.active = desiredState === "active";
-        this.dispatchEvent(new KAfterSelectEvent(this, desiredState));
+        this.dispatchEvent(new KAfterSelectEvent(this, this, desiredState));
     };
 
     #clickOnEnterOrSpace = (e: KeyboardEvent) => {

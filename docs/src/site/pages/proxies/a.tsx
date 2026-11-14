@@ -6,7 +6,9 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
+import { renderMatrixCorner } from "../../helpers/render-matrix-corner.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function A() {
@@ -81,8 +83,8 @@ export default function A() {
 
                 <PartsSection parts={[]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Variants and colors" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Variants and colors" link:path gap="card" flex="column">
                         <p>
                             The <k-code>[variant]</k-code> and <k-code>[color]</k-code> attributes can be combined to
                             produce a number of different styles.
@@ -91,7 +93,7 @@ export default function A() {
                                 <k-table variant="grid:borderless" maxwidth="shrink">
                                     <k-thead>
                                         <k-tr>
-                                            <k-th></k-th>
+                                            ${renderMatrixCorner("color", "variant", 44)}
                                             <k-th><k-code>text-strong</k-code></k-th>
                                             <k-th><k-code>text</k-code></k-th>
                                             <k-th><k-code>text-weak</k-code></k-th>
@@ -195,7 +197,7 @@ export default function A() {
                                 </k-table>
                             `}</Demo>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection events={[]} />
 

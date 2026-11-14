@@ -78,7 +78,7 @@ export class KTextControl extends KallistoFormControl implements Htmx4FormElemen
             ?disabled=${this.disabled}
             @input=${(e: Event) => (this.value = (e.target as HTMLInputElement).value)}
             @change=${this.emitChange}
-        />`;
+        />${this.renderStatus()}`;
     }
 }
 

@@ -98,7 +98,7 @@ export async function VariablesSection({ component }: { component: string }) {
     }
     const derived = getDerived(shown);
     return (
-        <k-section label="Variables" indent:desktop flex="column" gap="card">
+        <k-section label="Variables" link indent:desktop flex="column" gap="card">
             {own.length > 0 && <TokenTable tokensTitle="Token" tokens={own} />}
             {inner.map(({ name, tokens }) => (
                 <TokenTable

@@ -3,7 +3,7 @@ import { html, nothing, type TemplateResult } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import { type ControlStatus, KStatusEvent, KValidateEvent } from "../../core/events/common.ts";
+import { type ControlNote, KStatusEvent, KValidateEvent } from "../../core/events/common.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
@@ -21,7 +21,7 @@ type Control = KallistoFormControl;
  * @csspart field - the column around everything
  * @csspart label - the label
  * @csspart description - the description
- * @csspart status - what the controls last said about their values, such as what a cron expression means
+ * @csspart note - what the controls last said about their values, such as what a cron expression means
  * @csspart error - the error messages, one to a line
  */
 @customElement("k-field")
@@ -51,12 +51,12 @@ export class KField extends KallistoElement {
     #reportedProblems = new Map<Control, LanguageLocalizedProblem[]>();
 
     // What the controls last said about their values: the latest one, and the control that said it.
-    #status: { control: Control; content: string | TemplateResult } | null = null;
+    #note: { control: Control; content: string | TemplateResult } | null = null;
 
     constructor() {
         super();
         this.addEventListener(KValidateEvent.type, this.#recordProblemsFromOwnControl);
-        this.addEventListener(KStatusEvent.type, this.#recordStatusFromOwnControl);
+        this.addEventListener(KStatusEvent.type, this.#recordNoteFromOwnControl);
     }
 
     // The control an event came from, if this is the nearest field around it.
@@ -69,10 +69,11 @@ export class KField extends KallistoElement {
         if (control) this.#recordReportedProblems(control, e.detail.reportedProblems);
     };
 
-    #recordStatusFromOwnControl = (e: KStatusEvent) => {
+    #recordNoteFromOwnControl = (e: KStatusEvent) => {
         const control = this.#controlOf(e.target);
-        if (!control) return;
-        this.#status = this.#statusOf(control, e.detail.status);
+        // Only a control's own report counts, not a request for it to show a state.
+        if (!control || e.detail.source !== control) return;
+        this.#note = this.#noteOf(control, e.detail.message || null);
         this.requestUpdate();
     };
 
@@ -94,15 +95,15 @@ export class KField extends KallistoElement {
         for (const control of this.#reportedProblems.keys()) {
             if (!controls.includes(control)) this.#reportedProblems.delete(control);
         }
-        // A control that left can't say its status is gone.
-        if (this.#status && !controls.includes(this.#status.control)) this.#status = null;
+        // A control that left can't say its note is gone.
+        if (this.#note && !controls.includes(this.#note.control)) this.#note = null;
         this.requestUpdate();
     }
 
     // A control that said something before this was listening: the last one in document order.
-    #initializeStatus() {
-        const control = this.#controls.findLast((c) => c.status);
-        this.#status = control ? this.#statusOf(control, control.status) : null;
+    #initializeNote() {
+        const control = this.#controls.findLast((c) => c.note);
+        this.#note = control ? this.#noteOf(control, control.note) : null;
     }
 
     // The controls' messages in document order, then the field's own.
@@ -129,7 +130,7 @@ export class KField extends KallistoElement {
         super.willUpdate(changed);
         if (!this.hasUpdated) {
             this.#sync();
-            this.#initializeStatus();
+            this.#initializeNote();
         }
     }
 
@@ -148,21 +149,21 @@ export class KField extends KallistoElement {
         this.#controls[0]?.focus();
     }
 
-    #statusOf(control: Control, status: ControlStatus | null) {
-        if (!status) return null;
-        return { control, content: typeof status === "string" ? status : status.template };
+    #noteOf(control: Control, note: ControlNote | null) {
+        if (!note) return null;
+        return { control, content: typeof note === "string" ? note : note.template };
     }
 
     protected override render() {
         const errorMessages = this.#errorMessages;
-        const status = this.#status?.content;
+        const note = this.#note?.content;
         return html`<div part="field" class="field">
             ${this.label && !this.seamless ? html`<label part="label" @click=${this.#focus}>${this.label}</label>` : nothing}
             <p part="description" ?hidden=${(!this.description && !this.#slottedDescription) || this.seamless}>
                 <slot name="description" @slotchange=${() => this.requestUpdate()}>${this.description}</slot>
             </p>
             <slot @slotchange=${() => this.#sync()}></slot>
-            <div part="status" ?hidden=${!status || this.seamless}>${status}</div>
+            <div part="note" ?hidden=${!note || this.seamless}>${note}</div>
             <p part="error" role="alert" ?hidden=${!errorMessages.length || this.seamless}>${errorMessages.map((message, i) => html`${i ? html`<br />` : nothing}${message}`)}</p>
         </div>`;
     }

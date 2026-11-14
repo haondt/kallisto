@@ -125,9 +125,9 @@ export class KPopover extends KallistoElement {
 
     #closeOnScrollHandler = () => {
         if (!this.closeonscroll) return this.#positionSurface();
-        if (!this.shouldProceed(new KBeforeOffEvent("scroll"))) return;
+        if (!this.shouldProceed(new KBeforeOffEvent(this, "scroll"))) return;
         this.open = false;
-        this.dispatchEvent(new KAfterOffEvent("scroll"));
+        this.dispatchEvent(new KAfterOffEvent(this, "scroll"));
     };
 
     #hideSurface() {

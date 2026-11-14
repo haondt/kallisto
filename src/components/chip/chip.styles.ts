@@ -8,9 +8,9 @@ export const styles = [
             :host {
                 display: inline-flex;
                 vertical-align: middle;
-                --chip-text: var(--k-color-text);
-                --chip-fill: var(--k-color-chip-background);
-                --chip-border: none;
+                --_chip-text: var(--k-color-text);
+                --_chip-fill: var(--k-color-chip-background);
+                --_chip-border: none;
             }
             :host([hidden]) {
                 display: none;
@@ -43,8 +43,8 @@ export const styles = [
                 background: var(--k-color-chip-background);
             }
             .text {
-                color: var(--chip-text);
-                background: var(--chip-fill);
+                color: var(--_chip-text);
+                background: var(--_chip-fill);
             }
             .delete {
                 padding-inline: var(--k-chip-padding-y);
@@ -54,59 +54,59 @@ export const styles = [
                 background: hsl(from var(--k-color-chip-background) h s calc(l + var(--k-button-hover-delta)));
             }
             .delete k-icon {
-                --icon-size: var(--k-chip-font-size);
+                --_icon-size: var(--k-chip-font-size);
             }
             :host([monospace]) .text {
                 font-family: var(--k-monospace-fonts);
             }
 
             :host([color="text-strong"]) {
-                --chip-text: var(--k-color-text-strong);
+                --_chip-text: var(--k-color-text-strong);
             }
             :host([color="text"]) {
-                --chip-text: var(--k-color-text);
+                --_chip-text: var(--k-color-text);
             }
             :host([color="text-weak"]) {
-                --chip-text: var(--k-color-text-weak);
+                --_chip-text: var(--k-color-text-weak);
             }
             :host([color="primary"]) {
-                --chip-text: var(--k-color-primary);
+                --_chip-text: var(--k-color-primary);
             }
             :host([color="border"]) {
-                --chip-text: var(--k-color-border);
+                --_chip-text: var(--k-color-border);
             }
             :host([color="background-strong"]) {
-                --chip-text: var(--k-color-background-strong);
+                --_chip-text: var(--k-color-background-strong);
             }
             :host([color="chip-background"]) {
-                --chip-text: var(--k-color-chip-background);
+                --_chip-text: var(--k-color-chip-background);
             }
 
             /* fill: the colour becomes the background */
             :host([variant="fill"]) {
-                --chip-fill: var(--chip-text);
+                --_chip-fill: var(--_chip-text);
             }
             :host([variant="fill"]) .text {
                 color: var(--k-color-background);
             }
 
             :host(:is([variant="border"], [variant="outline"])) {
-                --chip-fill: var(--k-color-background);
-                --chip-border: var(--k-border-width) solid var(--k-color-border);
+                --_chip-fill: var(--k-color-background);
+                --_chip-border: var(--k-border-width) solid var(--k-color-border);
             }
             :host([variant="outline"]) {
-                --chip-border: var(--k-border-width) solid var(--chip-text);
+                --_chip-border: var(--k-border-width) solid var(--_chip-text);
             }
             :host(:is([variant="border"], [variant="outline"])) .segment:not(.label) {
-                border-top: var(--chip-border);
-                border-bottom: var(--chip-border);
+                border-top: var(--_chip-border);
+                border-bottom: var(--_chip-border);
                 padding-block: calc(var(--k-chip-padding-y) - var(--k-border-width));
             }
             :host(:is([variant="border"], [variant="outline"])) .segment:not(.label):first-child {
-                border-left: var(--chip-border);
+                border-left: var(--_chip-border);
             }
             :host(:is([variant="border"], [variant="outline"])) .segment:last-child {
-                border-right: var(--chip-border);
+                border-right: var(--_chip-border);
             }
             :host(:is([variant="border"], [variant="outline"])) .label {
                 border-right: none;
@@ -119,7 +119,7 @@ export const styles = [
             }
 
             :host(:is([variant="ghost"], [variant="borderless"])) {
-                --chip-fill: transparent;
+                --_chip-fill: transparent;
             }
             :host(:is([variant="ghost"], [variant="borderless"])) .delete {
                 background: transparent;

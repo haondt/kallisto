@@ -7,7 +7,9 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
+import { renderMatrixCorner } from "../../helpers/render-matrix-corner.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function Menu() {
@@ -54,10 +56,8 @@ export default function Menu() {
                             name: "anchor",
                             description: (
                                 <>
-                                    A selector for the one element it opens beside, in place of the element in the{" "}
-                                    <k-code>anchor</k-code> slot. See{" "}
-                                    <a href={url("concepts/selecting-elements")}>Selecting elements</a> for the keywords
-                                    it can start with
+                                    Extended CSS selector for the element it opens beside. See{" "}
+                                    <a href={url("concepts/selecting-elements")}>Selecting elements</a>
                                 </>
                             ),
                         },
@@ -96,8 +96,8 @@ export default function Menu() {
 
                 <PartsSection parts={[{ name: "menu", description: "The menu's frame" }]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Opening and closing" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Opening and closing" link:path gap="card" flex="column">
                         <p>
                             A menu does nothing to its anchor until <k-code>[show]</k-code>, <k-code>[hide]</k-code> or{" "}
                             <k-code>[toggle]</k-code> names the events that open or close it. <k-code>[toggle]</k-code>{" "}
@@ -113,7 +113,7 @@ export default function Menu() {
                             </k-menu>
                         `}</Demo>
                     </k-section>
-                    <k-section label="At the pointer" gap="card" flex="column">
+                    <k-section label="At the pointer" link:path gap="card" flex="column">
                         <p>
                             With <k-code>[atpointer]</k-code>, an event that has a pointer position opens the menu
                             there, and a later event moves it. An event without one, such as a keyboard click, opens it
@@ -128,7 +128,7 @@ export default function Menu() {
                             <k-frame id="menu-demo-region" border="card" radius="card" padding="card">Click anywhere here</k-frame>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Placement and alignment" gap="card" flex="column">
+                    <k-section label="Placement and alignment" link:path gap="card" flex="column">
                         <p>
                             Each combination of <k-code>[placement]</k-code> and <k-code>[align]</k-code> opens the menu
                             in a different spot around its anchor.
@@ -137,7 +137,7 @@ export default function Menu() {
                             <k-table variant="grid:borderless" maxwidth="shrink">
                                 <k-thead>
                                     <k-tr>
-                                        <k-th></k-th>
+                                        ${renderMatrixCorner("align", "placement", 40)}
                                         <k-th><k-code>start</k-code></k-th>
                                         <k-th><k-code>center</k-code></k-th>
                                         <k-th><k-code>end</k-code></k-th>
@@ -166,7 +166,7 @@ export default function Menu() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Anchoring" gap="card" flex="column">
+                    <k-section label="Anchoring" link:path gap="card" flex="column">
                         <p>
                             A menu opens beside the element in its <k-code>anchor</k-code> slot, as in the demos above.
                             Set <k-code>[anchor]</k-code> to a selector that matches exactly one element to anchor it to
@@ -199,7 +199,7 @@ export default function Menu() {
                             </script>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Choosing an item" gap="card" flex="column">
+                    <k-section label="Choosing an item" link:path gap="card" flex="column">
                         <p>
                             Choosing an item closes the menu and fires <k-code>k:after:select</k-code> on the item,
                             which bubbles up to the menu.
@@ -219,7 +219,7 @@ export default function Menu() {
                             </script>
                         `}</Demo>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection
                     events={[

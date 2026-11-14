@@ -102,7 +102,7 @@ export class KButton extends KallistoElement {
     #loadingDelay() {
         return (
             parseDuration(this.loadingDelay) ??
-            parseDuration(getComputedStyle(this).getPropertyValue("--button-loading-delay")) ??
+            parseDuration(getComputedStyle(this).getPropertyValue("--_button-loading-delay")) ??
             0
         );
     }
@@ -115,9 +115,9 @@ export class KButton extends KallistoElement {
 
     #toggle() {
         const state = this.toggled ? TOGGLE_STATES.off : TOGGLE_STATES.on;
-        if (!this.shouldProceed(new KBeforeToggleEvent(state))) return;
+        if (!this.shouldProceed(new KBeforeToggleEvent(this, state))) return;
         this.toggled = state === TOGGLE_STATES.on;
-        this.dispatchEvent(new KAfterToggleEvent(state));
+        this.dispatchEvent(new KAfterToggleEvent(this, state));
     }
 
     // The inner button is in the shadow root, so it can't submit or reset the page's form itself. Submitting through a

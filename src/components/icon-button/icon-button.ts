@@ -32,9 +32,9 @@ export class KIconButton extends KallistoElement {
     #relayBeforeToggle = (e: KBeforeToggleEvent) => {
         if (e.target !== e.currentTarget) return;
         e.stopPropagation();
-        if (!this.shouldProceed(new KBeforeToggleEvent(e.detail.state))) return;
+        if (!this.shouldProceed(new KBeforeToggleEvent(this, e.detail.state))) return;
         this.toggled = e.detail.state === TOGGLE_STATES.on;
-        this.dispatchEvent(new KAfterToggleEvent(e.detail.state));
+        this.dispatchEvent(new KAfterToggleEvent(this, e.detail.state));
     };
 
     protected override render() {

@@ -8,12 +8,14 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                --_content-max-width: initial;
                 ${INHERIT_TYPOGRAPHY}
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 flex: 1 1 auto;
                 min-height: 0;
+                min-width: 0;
                 width: 100%;
                 overflow: auto;
             }
@@ -21,26 +23,26 @@ export const styles = [
             [part="container"] {
                 flex: 0 0 auto;
                 width: 100%;
-                max-width: var(--content-max-width);
+                max-width: var(--_content-max-width);
             }
 
             :host([maxwidth="s"]) {
-                --content-max-width: var(--k-content-max-width-s);
+                --_content-max-width: var(--k-content-max-width-s);
             }
             :host([maxwidth="m"]) {
-                --content-max-width: var(--k-content-max-width-m);
+                --_content-max-width: var(--k-content-max-width-m);
             }
             :host([maxwidth="l"]) {
-                --content-max-width: var(--k-content-max-width-l);
+                --_content-max-width: var(--k-content-max-width-l);
             }
             :host([maxwidth="xl"]) {
-                --content-max-width: var(--k-content-max-width-xl);
+                --_content-max-width: var(--k-content-max-width-xl);
             }
             :host([maxwidth="full"]) {
-                --content-max-width: none;
+                --_content-max-width: none;
             }
             :host([maxwidth="shrink"]) {
-                --content-max-width: 100%;
+                --_content-max-width: 100%;
             }
             :host([maxwidth="shrink"]) [part="container"] {
                 width: fit-content;

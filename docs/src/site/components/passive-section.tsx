@@ -15,7 +15,7 @@ type PassiveBehavior = {
 export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) {
     if (behaviors.length === 0) {
         return (
-            <k-section label="Passive behavior" indent:desktop>
+            <k-section label="Passive behavior" link indent:desktop>
                 <k-skeleton-card>
                     <p>
                         <k-code>[passive]</k-code> has no effect on this component
@@ -25,7 +25,7 @@ export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) 
         );
     }
     return (
-        <k-section label="Passive behavior" indent:desktop flex="column" gap="card">
+        <k-section label="Passive behavior" link indent:desktop flex="column" gap="card">
             <p>
                 <k-code>[passive]</k-code> turns off the behavior in the Active column. See{" "}
                 <a href={url("concepts/passive-components")}>Passive components</a>.

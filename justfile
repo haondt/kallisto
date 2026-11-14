@@ -5,7 +5,7 @@ setup:
 
 # the docs import the built library, so dist/ is rebuilt as src/ changes, and docs/dist is rebuilt as either changes;
 # docs/dist is served as a static host would. ctrl-c stops all three
-[arg("port", short="p")]
+[arg("port", long="port", short="p")]
 demo port="3000":
     #!/usr/bin/env bash
     bun scripts/build.ts --watch &

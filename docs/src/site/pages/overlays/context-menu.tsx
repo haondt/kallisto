@@ -7,6 +7,7 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -38,9 +39,8 @@ export default function ContextMenu() {
                             required: true,
                             description: (
                                 <>
-                                    A selector for the one element whose right-click opens the menu. See{" "}
-                                    <a href={url("concepts/selecting-elements")}>Selecting elements</a> for the keywords
-                                    it can start with
+                                    Extended CSS selector for the element whose right-click opens the menu. See{" "}
+                                    <a href={url("concepts/selecting-elements")}>Selecting elements</a>
                                 </>
                             ),
                         },
@@ -55,15 +55,15 @@ export default function ContextMenu() {
 
                 <PartsSection parts={[]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Where it opens" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Where it opens" link:path gap="card" flex="column">
                         <p>
                             The menu opens at the pointer, and a right-click while it is open moves it. It is a{" "}
                             <a href={url("overlays/menu")}>Menu</a> that always opens on <k-code>contextmenu</k-code>
                             at the pointer, and the browser's own menu doesn't show.
                         </p>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection
                     events={[

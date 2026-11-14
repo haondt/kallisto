@@ -1,5 +1,6 @@
 import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../base/element.ts";
+import { STATUS_CLASS } from "../status.ts";
 import { CONTROL_STATES } from "./control-states.ts";
 
 /** What every form control shares: the control's own look. */
@@ -8,11 +9,19 @@ export const formStyles = [
     css`
         @layer k-component {
             :host {
+                position: relative;
                 display: block;
-                --control-disabled-opacity: var(--k-disabled-opacity);
+                --_control-disabled-opacity: var(--k-disabled-opacity);
             }
             :host([disabled]) {
-                opacity: var(--control-disabled-opacity);
+                opacity: var(--_control-disabled-opacity);
+            }
+            /* Laid over the end of the control, where --_status-width makes room for it. Controls that lay it out themselves reset these. */
+            .${unsafeCSS(STATUS_CLASS)} {
+                position: absolute;
+                inset-block-start: 0;
+                inset-inline-end: var(--k-control-padding-x);
+                height: var(--k-control-height);
             }
             .control {
                 color: var(--k-color-text);

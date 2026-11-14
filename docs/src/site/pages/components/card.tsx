@@ -6,7 +6,9 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
+import { renderMatrixCorner } from "../../helpers/render-matrix-corner.ts";
 import { Layout } from "../../layout.tsx";
 
 const COLORS = [
@@ -93,8 +95,8 @@ export default function Card() {
 
                 <PartsSection parts={[{ name: "frame", description: "The card's frame" }]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Variants and colors" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Variants and colors" link:path gap="card" flex="column">
                         <p>
                             The <k-code>[variant]</k-code> and <k-code>[color]</k-code> attributes can be combined to
                             produce a number of different styles. The <k-code>default</k-code> color is neutral: the
@@ -105,7 +107,7 @@ export default function Card() {
                             <k-table variant="grid:borderless" maxwidth="shrink">
                                 <k-thead>
                                     <k-tr>
-                                        <k-th></k-th>
+                                        ${renderMatrixCorner("color", "variant", 40)}
                                         ${COLORS.map((color) => `<k-th><k-code>${color}</k-code></k-th>`).join(`\n${" ".repeat(40)}`)}
                                     </k-tr>
                                 </k-thead>
@@ -122,7 +124,7 @@ export default function Card() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Labels" gap="card" flex="column">
+                    <k-section label="Labels" link:path gap="card" flex="column">
                         <p>
                             The header is the <k-code>[label]</k-code> attribute, or markup in the{" "}
                             <k-code>label</k-code> slot. A card with neither has no header.
@@ -136,7 +138,7 @@ export default function Card() {
                             <k-card>Without a label</k-card>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Templates" gap="card" flex="column">
+                    <k-section label="Templates" link:path gap="card" flex="column">
                         <p>
                             A template sets the color and a label with an icon, for notices. A <k-code>[color]</k-code>{" "}
                             or <k-code>[label]</k-code> on the card takes the template's place.
@@ -145,7 +147,7 @@ export default function Card() {
                             <k-table variant="grid:borderless" maxwidth="shrink">
                                 <k-thead>
                                     <k-tr>
-                                        <k-th></k-th>
+                                        ${renderMatrixCorner("template", "variant", 40)}
                                         ${TEMPLATES.map((template) => `<k-th><k-code>${template}</k-code></k-th>`).join(`\n${" ".repeat(40)}`)}
                                     </k-tr>
                                 </k-thead>
@@ -162,7 +164,7 @@ export default function Card() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection events={[]} />
 

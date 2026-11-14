@@ -66,10 +66,10 @@ export class KChip extends KallistoElement implements Htmx4FormElement {
     }
 
     #deleteChip() {
-        if (!this.shouldProceed(new KBeforeDeleteEvent(this))) return;
+        if (!this.shouldProceed(new KBeforeDeleteEvent(this, this))) return;
         const parent = this.parentNode;
         this.remove();
-        parent?.dispatchEvent(new KAfterDeleteEvent(this));
+        parent?.dispatchEvent(new KAfterDeleteEvent(this, this));
     }
 
     protected override render() {

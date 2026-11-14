@@ -14,7 +14,7 @@ export const styles = [
             }
             k-chip::part(label) {
                 box-sizing: content-box;
-                width: var(--skeleton-label-width);
+                width: var(--_skeleton-label-width);
             }
             .skeleton {
                 display: block;

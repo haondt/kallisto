@@ -1,9 +1,12 @@
-import type { TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { KallistoElement } from "../base/element.ts";
 import { property } from "../base/property.ts";
-import { type ControlStatus, KStatusEvent, KValidateEvent } from "../events/common.ts";
+import { type ControlNote, KStatusEvent, KValidateEvent } from "../events/common.ts";
 import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
+import { LayoutObservers } from "../observe.ts";
+import { CONTROL_STATUS_SLOTS, STATUS_CLASS, STATUS_SLOTS, type StatusColor, type StatusState } from "../status.ts";
 import type { FormAssociated, ReportsProblems } from "./contracts.ts";
 import { CONTROL_STATES } from "./control-states.ts";
 import { formStyles } from "./styles.ts";
@@ -15,8 +18,8 @@ const VALIDATION_SETTINGS = {
     clearValidationOn: { attribute: "clearvalidationon", fallback: "none" },
 } as const;
 
-// The key of a control with no status.
-const EMPTY_STATUS_KEY = "";
+// The key of a control with no note.
+const EMPTY_NOTE_KEY = "";
 
 /** The control's `error`, and whether a change to it is reported. */
 interface FormControlError {
@@ -40,6 +43,12 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     @property({ reflect: true }) accessor name = "";
     @property({ type: Boolean, reflect: true }) accessor required = false;
     @property({ type: Boolean, reflect: true }) accessor disabled = false;
+    /** Shows a symbol for the state of the control, such as `loading` or `danger`. Slotted `status` content shows in place of it. */
+    @property({ reflect: true }) accessor status: StatusState = "";
+    /** A color name, in place of the status's color. */
+    @property({ reflect: true, attribute: "status:color" }) accessor statusColor: StatusColor | null = null;
+    /** Shows in a tooltip over the status symbol. Slotted `status:message` content shows in place of it. */
+    @property({ attribute: "status:message" }) accessor statusMessage = "";
     // An error from outside, such as a server's. A write through here is the page's own.
     @property()
     set error(value: string) {
@@ -50,6 +59,8 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     }
 
     #internals = this.attachInternals();
+    #layoutObservers = new LayoutObservers(this);
+    #slotObserver = new MutationObserver(() => this.requestUpdate());
     // Whether the user has changed the control since it loaded or was reset.
     #touched = false;
     // Live list of problems with the control
@@ -57,8 +68,8 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     // What the control last emitted as its visible list of problems
     #reportedProblems: LanguageLocalizedProblem[] = [];
     #error: FormControlError = { message: "", reportChanges: true };
-    // What the control last told its field its status was
-    #reportedStatus = EMPTY_STATUS_KEY;
+    // What the control last told its field its note was
+    #reportedNote = EMPTY_NOTE_KEY;
 
     /** The element a user focuses, which the validation message points at and which the ARIA attributes go on. */
     protected abstract get anchorElement(): HTMLElement | null;
@@ -68,7 +79,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     protected abstract resetValue(): void;
     protected abstract renderControl(): TemplateResult;
     /** What the control says about its current value, such as what a cron expression means. `null` if nothing. */
-    protected getStatus(): ControlStatus | null {
+    protected getNote(): ControlNote | null {
         return null;
     }
 
@@ -95,8 +106,8 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         return [...this.#reportedProblems];
     }
     /** What the control says about its current value, for the field around it to show. `null` if nothing. */
-    get status() {
-        return this.getStatus() || null;
+    get note() {
+        return this.getNote() || null;
     }
     /** Whether or not the control participates in form validation */
     get willValidate() {
@@ -114,6 +125,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
             this.requestUpdate();
             this.#syncValidity();
         });
+        this.addEventListener(KStatusEvent.type, this.#passRequestedStatusToStatusTarget);
         // sent by the control (#elementInternals) when one of the following occurs:
         // form is submitted
         // form.reportValidity() / this.reportValidity() / #elementInternals.reportValidity()
@@ -143,7 +155,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         // `:user-invalid` doesn't apply to custom elements, and the error styling follows what the control shows.
         if (problems.length) this.#internals.states?.add(CONTROL_STATES.reporting);
         else this.#internals.states?.delete(CONTROL_STATES.reporting);
-        this.dispatchEvent(new KValidateEvent(this.#problems.length === 0, problems, requestsFocus));
+        this.dispatchEvent(new KValidateEvent(this, this.#problems.length === 0, problems, requestsFocus));
     }
 
     async #validationTriggerHandler(trigger: Trigger) {
@@ -185,15 +197,23 @@ export abstract class KallistoFormControl extends KallistoElement implements For
 
     override connectedCallback() {
         super.connectedCallback();
+        this.#slotObserver.observe(this, { childList: true });
         this.#internals.setFormValue(this.formValue);
         // A control that moves into a field tells it again, since the new field hasn't heard it.
-        this.#reportedStatus = EMPTY_STATUS_KEY;
-        if (this.hasUpdated) this.#reportStatus();
+        this.#reportedNote = EMPTY_NOTE_KEY;
+        if (this.hasUpdated) this.#reportNote();
+    }
+
+    override disconnectedCallback() {
+        super.disconnectedCallback();
+        this.#slotObserver.disconnect();
     }
 
     protected override firstUpdated(changed: Map<PropertyKey, unknown>) {
         super.firstUpdated(changed);
         if (this.autofocus) this.focus();
+        const status = this.renderRoot.querySelector<HTMLElement>(`.${STATUS_CLASS}`);
+        if (status) this.#layoutObservers.observeSize(status, () => this.#reserveRoomForStatus(status));
     }
 
     protected override updated(changed: Map<PropertyKey, unknown>) {
@@ -201,16 +221,16 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         this.#internals.setFormValue(this.formValue);
         this.#syncValidity();
         if (changed.has("error")) this.#errorChanged();
-        this.#reportStatus();
+        this.#reportNote();
     }
 
-    // Tells the field the control's status when it has changed
-    #reportStatus() {
-        const status = this.status;
-        const key = typeof status === "string" ? status : (status?.key ?? EMPTY_STATUS_KEY);
-        if (key === this.#reportedStatus) return;
-        this.#reportedStatus = key;
-        this.dispatchEvent(new KStatusEvent(status));
+    // Tells the field the control's note when it has changed
+    #reportNote() {
+        const note = this.note;
+        const key = typeof note === "string" ? note : (note?.key ?? EMPTY_NOTE_KEY);
+        if (key === this.#reportedNote) return;
+        this.#reportedNote = key;
+        this.dispatchEvent(new KStatusEvent(this, { message: note ?? "" }));
     }
 
     // Called whenever something changes the error property.
@@ -258,6 +278,44 @@ export abstract class KallistoFormControl extends KallistoElement implements For
 
     formDisabledCallback(disabled: boolean) {
         this.disabled = disabled;
+    }
+
+    /** What shows the status, which a request for a new one is passed on to. Defaults to the control's own `k-status`. */
+    protected get statusTarget(): Element | null {
+        return this.renderRoot.querySelector("k-status");
+    }
+
+    // A request sent to the control itself, not one that bubbled up or that the control sent.
+    #passRequestedStatusToStatusTarget = (e: KStatusEvent) => {
+        if (e.target !== this || e.detail.source === this || this.isPassive) return;
+        const { state, color, message } = e.detail;
+        this.statusTarget?.dispatchEvent(
+            new KStatusEvent(this, { state, color, message: typeof message === "object" ? undefined : message }, false),
+        );
+    };
+
+    // Leaves the end of the text clear of the status when it is overlaid on the control.
+    #reserveRoomForStatus(status: HTMLElement) {
+        const width = status.offsetWidth;
+        this.style.setProperty("--_status-width", width ? `calc(${width}px + var(--k-line-spacing))` : "0px");
+    }
+
+    /** The control's `k-status`, which is overlaid on the end of the control unless the control styles `STATUS_CLASS` otherwise. */
+    protected renderStatus() {
+        return html`<k-status
+            class=${STATUS_CLASS}
+            part="status"
+            state=${this.status}
+            color=${ifDefined(this.statusColor ?? undefined)}
+            message=${this.statusMessage}
+            >${this.renderStatusSlots(STATUS_SLOTS.state, STATUS_SLOTS.message)}</k-status
+        >`;
+    }
+
+    /** Passes the control's slotted `status` and `status:message` content on, as the slots `statusSlot` and `messageSlot` of the element it goes into. */
+    protected renderStatusSlots(statusSlot: string, messageSlot: string) {
+        const { status, statusMessage } = CONTROL_STATUS_SLOTS;
+        return html`${this.hasSlotted(status) ? html`<slot name=${status} slot=${statusSlot}></slot>` : nothing}${this.hasSlotted(statusMessage) ? html`<slot name=${statusMessage} slot=${messageSlot}></slot>` : nothing}`;
     }
 
     protected override render() {

@@ -6,7 +6,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { COLORS } from "../../core/colors.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
-import { msg, t } from "../../core/i18n/index.ts";
+import { STATUS_TEMPLATES } from "../../core/status.ts";
 import "../frame/frame.ts";
 import "../icon/icon.ts";
 import "../section/section.ts";
@@ -26,25 +26,6 @@ export const CARD_TEMPLATES = {
     secret: "secret",
 } as const;
 export type CardTemplate = (typeof CARD_TEMPLATES)[keyof typeof CARD_TEMPLATES];
-
-// A template sets a color and a label, which `color` and `label` override.
-const TEMPLATES = {
-    info: { color: CARD_COLORS.text, icon: "info", label: () => t(msg("cardInfo")) },
-    attention: {
-        color: CARD_COLORS.accent,
-        icon: "circle-exclamation-point",
-        label: () => t(msg("cardAttention")),
-    },
-    success: { color: CARD_COLORS.success, icon: "circle-check", label: () => t(msg("cardSuccess")) },
-    important: {
-        color: CARD_COLORS.primary,
-        icon: "square-exclamation-point",
-        label: () => t(msg("cardImportant")),
-    },
-    warning: { color: CARD_COLORS.warning, icon: "triangle-alert", label: () => t(msg("cardWarning")) },
-    danger: { color: CARD_COLORS.danger, icon: "octagon-alert", label: () => t(msg("cardDanger")) },
-    secret: { color: CARD_COLORS.secret, icon: "gem", label: () => t(msg("cardSecret")) },
-} as const;
 
 /**
  * A `k-frame` with the `card` template, a color and an optional titled `k-section` inside.
@@ -79,7 +60,7 @@ export class KCard extends KallistoElement {
         this.#observer.disconnect();
     }
 
-    #renderLabelContent(template: (typeof TEMPLATES)[CardTemplate] | undefined) {
+    #renderLabelContent(template: (typeof STATUS_TEMPLATES)[CardTemplate] | undefined) {
         // A slot in the section's label slot would count as a label even when it is empty.
         if (this.hasSlotted("label")) return html`<slot name="label" slot="label"></slot>`;
         if (this.label || !template) return nothing;
@@ -89,13 +70,13 @@ export class KCard extends KallistoElement {
     }
 
     protected override render() {
-        const template = this.template === null ? undefined : TEMPLATES[this.template];
+        const template = this.template === null ? undefined : STATUS_TEMPLATES[this.template];
         const color = this.color ?? template?.color ?? CARD_COLORS.default;
         const isDefault = color === CARD_COLORS.default;
         // The color tokens are named like the colors.
         const hue = isDefault
             ? {}
-            : { "--card-color": `var(--k-color-${color})`, "--card-fg": "var(--k-color-background)" };
+            : { "--_card-color": `var(--k-color-${color})`, "--_card-fg": "var(--k-color-background)" };
         return html`<k-frame part="frame" template="card" style=${styleMap(hue)}>
             <k-section
                 label=${this.label}

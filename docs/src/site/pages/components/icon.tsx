@@ -7,6 +7,7 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -49,8 +50,8 @@ export default function Icon() {
 
                 <PartsSection parts={[{ name: "icon", description: "The icon's wrapper around the SVG" }]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Sizes" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Sizes" link:path gap="card" flex="column">
                         <p>Each size scales the icon, and the default size is set by a variable.</p>
                         <Demo>{`
                             <k-table variant="grid:borderless" maxwidth="shrink">
@@ -67,7 +68,7 @@ export default function Icon() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection events={[]} />
 

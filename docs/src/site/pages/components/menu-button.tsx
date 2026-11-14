@@ -6,6 +6,7 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -106,8 +107,8 @@ export default function MenuButton() {
 
                 <PartsSection parts={[]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Label in a slot" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Label in a slot" link:path gap="card" flex="column">
                         <p>
                             Put the label in the <k-code>label</k-code> slot to give it markup.
                         </p>
@@ -119,7 +120,7 @@ export default function MenuButton() {
                             </k-menu-button>
                         `}</Demo>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection
                     events={[

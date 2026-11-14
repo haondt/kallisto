@@ -5,6 +5,17 @@ export function boxesOverlap(a: Box, b: Box) {
     return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
 
+/** The area all of `boxes` share, or null without any. It has no area if they don't overlap. */
+export function intersectBoxes(boxes: Box[]): Box | null {
+    if (!boxes.length) return null;
+    return boxes.reduce((shared, box) => ({
+        left: Math.max(shared.left, box.left),
+        top: Math.max(shared.top, box.top),
+        right: Math.min(shared.right, box.right),
+        bottom: Math.min(shared.bottom, box.bottom),
+    }));
+}
+
 /** `value`, moved the least it takes to be between `min` and `max`. It is `min` if `min` is above `max`. */
 export function clamp(value: number, min: number, max: number) {
     return Math.max(min, Math.min(value, max));

@@ -98,7 +98,7 @@ export class KFileControl extends KallistoFormControl implements Htmx4FileContro
                     this.file = (e.target as HTMLInputElement).files?.[0] ?? null;
                     this.emitChange();
                 }}
-            />
+            />${this.renderStatus()}
         </div>`;
     }
 }

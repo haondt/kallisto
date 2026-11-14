@@ -13,7 +13,7 @@ type SlotDescriptor = {
 export function SlotsSection({ slots }: { slots: SlotDescriptor[] }) {
     if (slots.length === 0) {
         return (
-            <k-section label="Slots" indent:desktop>
+            <k-section label="Slots" link indent:desktop>
                 <k-skeleton-card>
                     <p>This component does not have any slots</p>
                 </k-skeleton-card>
@@ -21,7 +21,7 @@ export function SlotsSection({ slots }: { slots: SlotDescriptor[] }) {
         );
     }
     return (
-        <k-section label="Slots" indent:desktop>
+        <k-section label="Slots" link indent:desktop>
             <k-table maxwidth="full">
                 <k-thead>
                     <k-tr>

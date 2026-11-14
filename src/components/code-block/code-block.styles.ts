@@ -8,6 +8,7 @@ export const styles = [
         @layer k-component {
             :host {
                 display: block;
+                min-width: 0;
             }
             .box {
                 position: relative;
@@ -39,7 +40,7 @@ export const styles = [
             }
             .numbered .line {
                 display: grid;
-                grid-template-columns: calc(var(--digits) * 1ch) 1fr;
+                grid-template-columns: calc(var(--_digits) * 1ch) 1fr;
                 column-gap: var(--k-card-spacing);
             }
             .numbered .line::before {

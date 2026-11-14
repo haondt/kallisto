@@ -25,7 +25,7 @@ export class KSkeletonChip extends KallistoElement {
             variant=${this.variant}
             color=${this.color}
             label=${ifDefined(this.labelWidth === null ? undefined : "\u00a0")}
-            style=${ifDefined(this.labelWidth === null ? undefined : `--skeleton-label-width: ${this.labelWidth}`)}
+            style=${ifDefined(this.labelWidth === null ? undefined : `--_skeleton-label-width: ${this.labelWidth}`)}
             ><span class="skeleton" style="width: ${this.width}"></span
         ></k-chip>`;
     }

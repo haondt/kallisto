@@ -76,7 +76,7 @@ export class KTextareaControl extends KallistoFormControl implements Htmx4FormEl
             ?disabled=${this.disabled}
             @input=${(e: Event) => (this.value = (e.target as HTMLTextAreaElement).value)}
             @change=${this.emitChange}
-        ></textarea>`;
+        ></textarea>${this.renderStatus()}`;
     }
 }
 

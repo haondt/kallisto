@@ -6,22 +6,22 @@ export const styles = [
     css`
         @layer k-component {
             :host {
-                --icon-size: var(--k-icon-size);
+                --_icon-size: var(--k-icon-size);
                 display: inline-flex;
                 flex: none;
-                width: var(--icon-size);
-                height: var(--icon-size);
+                width: var(--_icon-size);
+                height: var(--_icon-size);
                 vertical-align: -0.125em;
                 color: inherit;
             }
             :host([size="s"]) {
-                --icon-size: 12px;
+                --_icon-size: 12px;
             }
             :host([size="l"]) {
-                --icon-size: 24px;
+                --_icon-size: 24px;
             }
             :host([size="xl"]) {
-                --icon-size: 32px;
+                --_icon-size: 32px;
             }
             span {
                 display: flex;

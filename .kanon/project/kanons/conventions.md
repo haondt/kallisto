@@ -5,9 +5,15 @@ kanon:
 
 # Kallisto conventions
 
-- Tunables follow the token pattern: a `--k-*` token, read in the component through a local alias
+- Tunables follow the token pattern: a `--k-*` token, read in the component through a local alias, which is a `--_*` custom property (see Custom properties)
 - Compose components rather than extending them
 - Attribute names are lowercase with no hyphens, native or invented (`readonly`, `validateon`).
+
+## Custom properties
+- `--k-*` tokens are the only custom properties a consumer sets. Every other custom property is `--_*`: internal to Kallisto, including one a component hands to another
+- Custom properties inherit through shadow boundaries, into nested instances of the same component and into slotted content. A component resets each `--_*` it owns on `:host` (`--_name: initial`), before any rule that sets it for an attribute
+- A component gives a value to a child it renders by setting the child's `--_*` on the child element, from its own styles. That beats the child's reset
+- Where a parent can't reach its children's elements (`k-table` and its cells), it sets the values on its own `:host`, and resets them there
 
 ## Attributes vs tokens
 - When it comes to styling, attribute selects which token to use, from a fixed set of values (enumerations, bools, etc)
@@ -23,6 +29,11 @@ kanon:
 - Outside of a form:
   - Attributes *are* the state, and should bidirectionally reflect the state of the component
 - Removing an attribute returns its property to the default declared on its field. `KallistoElement` handles this for properties declared with `property` from `core/base/property.ts`, never Lit's, so a new element only declares the default on the field
+
+## Slots and attributes
+
+- When a slot and an attribute set the same thing, the slot wins: the attribute's value is the slot's fallback content (`<slot name="label">${this.label}</slot>`)
+- The slot is documented as "in place of the `x` attribute"
 
 ## Passive
 
@@ -41,6 +52,11 @@ kanon:
 
 - Where one control flips a state (a section's header, a toggle button), fire `k:before:toggle` and `k:after:toggle`. `detail.state` is `"on"` or `"off"`: `on` is expanded, toggled or whichever option is closest semantically to "active".
 - Where the triggers each go one way (hover shows, `Escape` hides), fire `k:before:on` / `k:after:on` and `k:before:off` / `k:after:off`. A component with both kinds of trigger, such as a menu, fires only `on` and `off`
+
+## Shrinking in flex and grid
+
+- A component that scrolls or clips its own content sets `min-width: 0` on `:host`, plus `min-height: 0` if it scrolls vertically. Do this even when `overflow` on the host already implies it
+- Without it, a flex or grid parent can't shrink the component below its content's minimum size, so it sticks out of its container instead of scrolling
 
 # Pulling from other projects
 

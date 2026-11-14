@@ -11,10 +11,12 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                --_frame-border-color: initial;
+                --_frame-radius: initial;
                 ${INHERIT_TYPOGRAPHY}
                 display: block;
                 min-width: 0;
-                border-radius: var(--frame-radius);
+                border-radius: var(--_frame-radius);
             }
             :host([hidden]) {
                 display: none;
@@ -72,14 +74,14 @@ export const styles = [
             :host([template="panel"]) {
                 gap: var(--k-panel-spacing);
                 padding: var(--k-panel-spacing);
-                border: var(--k-border-width) solid var(--frame-border-color, var(--k-color-border));
-                --frame-radius: var(--k-panel-border-radius);
+                border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
+                --_frame-radius: var(--k-panel-border-radius);
             }
             :host([template="card"]) {
                 gap: var(--k-card-spacing);
                 padding: var(--k-card-spacing);
-                border: var(--k-border-width) solid var(--frame-border-color, var(--k-color-border));
-                --frame-radius: var(--k-card-border-radius);
+                border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
+                --_frame-radius: var(--k-card-border-radius);
             }
 
             /* Rows that wrap: what k-buttons and k-chips are. */
@@ -101,29 +103,29 @@ export const styles = [
                 border: 0;
             }
             :host(:is([border="control"], [border="card"], [border="panel"])) {
-                border: var(--k-border-width) solid var(--frame-border-color, var(--k-color-border));
+                border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
             }
             :host([border="control"]) {
-                --frame-radius: var(--k-border-radius);
+                --_frame-radius: var(--k-border-radius);
             }
             :host([border="card"]) {
-                --frame-radius: var(--k-card-border-radius);
+                --_frame-radius: var(--k-card-border-radius);
             }
             :host([border="panel"]) {
-                --frame-radius: var(--k-panel-border-radius);
+                --_frame-radius: var(--k-panel-border-radius);
             }
 
             :host([radius="none"]) {
-                --frame-radius: 0;
+                --_frame-radius: 0;
             }
             :host([radius="default"]) {
-                --frame-radius: var(--k-border-radius);
+                --_frame-radius: var(--k-border-radius);
             }
             :host([radius="card"]) {
-                --frame-radius: var(--k-card-border-radius);
+                --_frame-radius: var(--k-card-border-radius);
             }
             :host([radius="panel"]) {
-                --frame-radius: var(--k-panel-border-radius);
+                --_frame-radius: var(--k-panel-border-radius);
             }
 
             :host([gap="none"]) {
@@ -271,7 +273,7 @@ export const styles = [
                 transition: border-color var(--k-hover-transition-duration-leave) var(--k-hover-transition-timing);
             }
             :host([clickable]:hover) {
-                --frame-border-color: var(--k-color-accent);
+                --_frame-border-color: var(--k-color-accent);
                 transition-duration: var(--k-hover-transition-duration-enter);
             }
         }

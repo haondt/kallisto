@@ -165,7 +165,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
     #applyQuery(query: string) {
         this.query = query;
         this.activeIndex = 0;
-        this.#consumerWillModifyOptionsAccordingToSearch = !this.shouldProceed(new KSearchEvent(query));
+        this.#consumerWillModifyOptionsAccordingToSearch = !this.shouldProceed(new KSearchEvent(this, query));
     }
 
     #openList() {
@@ -323,9 +323,9 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
                     }}
                 >
                     <span class="value ${shown ? "" : "empty"}">${shown ?? (this.placeholder || t(msg("selectPlaceholder")))}</span>
-                    <k-icon name="chevron-down"></k-icon>
+                    ${this.renderStatus()}<k-icon name="chevron-down"></k-icon>
                 </button>
-                <k-popover anchor=".anchor" ?open=${this.open}>
+                <k-popover anchor=".anchor" ?open=${this.open} overflow="cover">
                     <k-frame class="panel" flex="column" border="control">
                         ${
                             this.searchable

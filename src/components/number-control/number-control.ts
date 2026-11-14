@@ -1,5 +1,6 @@
 import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { property } from "../../core/base/property.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
@@ -19,6 +20,7 @@ import {
     readQuantity,
     type Unit,
 } from "../../core/quantity.ts";
+import { CONTROL_STATUS_SLOTS } from "../../core/status.ts";
 import "../text-control/text-control.ts";
 import type { KTextControl } from "../text-control/text-control.ts";
 import { styles } from "./number-control.styles.ts";
@@ -165,7 +167,7 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
         this.renderRoot
             .querySelector<HTMLElement>(".wrap")
             ?.style.setProperty(
-                "--suffix-width",
+                "--_suffix-width",
                 suffix ? `calc(${suffix.offsetWidth}px + var(--k-line-spacing))` : "0px",
             );
     }
@@ -185,6 +187,11 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
         this.#editCommitListener.commit();
     };
 
+    // The status is shown by the text control inside.
+    protected override get statusTarget() {
+        return this.renderRoot.querySelector("k-text-control");
+    }
+
     protected renderControl() {
         const label = this.#label;
         return html`<div class="wrap">
@@ -195,9 +202,12 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
                 placeholder=${this.placeholder}
                 inputmode=${this.#inputmode}
                 ?disabled=${this.disabled}
+                status=${this.status}
+                status:color=${ifDefined(this.statusColor ?? undefined)}
+                status:message=${this.statusMessage}
                 @input=${this.#takeValueFromTextControl}
                 @change=${this.#commitEdit}
-            ></k-text-control>
+            >${this.renderStatusSlots(CONTROL_STATUS_SLOTS.status, CONTROL_STATUS_SLOTS.statusMessage)}</k-text-control>
             ${label ? html`<span class="suffix" part="suffix">${label}</span>` : nothing}
         </div>`;
     }

@@ -12,6 +12,7 @@ export const styles = [
                 position: relative;
                 display: flex;
                 flex-direction: column;
+                min-width: 0;
                 height: 100%;
                 background: var(--k-color-background);
             }

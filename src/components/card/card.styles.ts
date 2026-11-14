@@ -8,33 +8,33 @@ export const styles = [
             :host {
                 display: block;
                 text-align: start;
-                --card-label-gap: var(--k-line-spacing);
+                --_card-label-gap: var(--k-line-spacing);
             }
             :host([hidden]) {
                 display: none;
             }
 
-            /* The code sets --card-color and --card-fg on the frame, except for the default color, which falls back to neutral colors. */
+            /* The code sets --_card-color and --_card-fg on the frame, except for the default color, which falls back to neutral colors. */
             k-frame {
-                --card-border-color: var(--card-color, var(--k-color-border));
-                --card-fill-color: var(--card-color, var(--k-color-background-strong));
-                --card-fill-text-color: var(--card-fg, var(--k-color-text));
-                --card-fill-title-color: var(--card-fg, var(--k-color-subtitle));
-                --frame-border-color: var(--card-border-color);
+                --_card-border-color: var(--_card-color, var(--k-color-border));
+                --_card-fill-color: var(--_card-color, var(--k-color-background-strong));
+                --_card-fill-text-color: var(--_card-fg, var(--k-color-text));
+                --_card-fill-title-color: var(--_card-fg, var(--k-color-subtitle));
+                --_frame-border-color: var(--_card-border-color);
             }
             :host([variant="fill"]) k-frame {
-                --frame-border-color: var(--card-fill-color);
-                color: var(--card-fill-text-color);
-                background: var(--card-fill-color);
+                --_frame-border-color: var(--_card-fill-color);
+                color: var(--_card-fill-text-color);
+                background: var(--_card-fill-color);
             }
             :host([variant="fill"]) k-section {
-                --section-title: var(--card-fill-title-color);
+                --_section-title: var(--_card-fill-title-color);
             }
 
             .template-label {
                 display: inline-flex;
                 align-items: center;
-                gap: var(--card-label-gap);
+                gap: var(--_card-label-gap);
             }
         }
     `,

@@ -1,16 +1,26 @@
-import { css } from "lit";
+import { css, unsafeCSS } from "lit";
 import { formStyles } from "../../core/form/styles.ts";
+import { STATUS_CLASS } from "../../core/status.ts";
 
 export const styles = [
     formStyles,
     css`
         @layer k-component {
             :host {
-                --checkbox-size: var(--k-checkbox-size);
-                --tick-width: calc(var(--checkbox-size) / 8);
-                --label-font-size: var(--k-label-font-size);
-                --label-font-weight: var(--k-label-font-weight);
-                --label-color: var(--k-color-label);
+                --_checkbox-size: var(--k-checkbox-size);
+                --_tick-width: calc(var(--_checkbox-size) / 8);
+                --_label-font-size: var(--k-label-font-size);
+                --_label-font-weight: var(--k-label-font-weight);
+                --_label-color: var(--k-color-label);
+            }
+            .row {
+                display: flex;
+                align-items: center;
+                gap: var(--k-line-spacing);
+            }
+            .${unsafeCSS(STATUS_CLASS)} {
+                position: static;
+                height: auto;
             }
             .check {
                 position: relative;
@@ -27,37 +37,37 @@ export const styles = [
                 pointer-events: auto;
             }
             [part="label"] {
-                font-size: var(--label-font-size);
-                font-weight: var(--label-font-weight);
-                color: var(--label-color);
+                font-size: var(--_label-font-size);
+                font-weight: var(--_label-font-weight);
+                color: var(--_label-color);
             }
             input {
                 position: absolute;
                 opacity: 0;
                 cursor: inherit;
-                width: var(--checkbox-size);
-                height: var(--checkbox-size);
+                width: var(--_checkbox-size);
+                height: var(--_checkbox-size);
                 margin: 0;
             }
             .box {
                 display: grid;
                 place-items: center;
                 flex: none;
-                width: var(--checkbox-size);
-                height: var(--checkbox-size);
+                width: var(--_checkbox-size);
+                height: var(--_checkbox-size);
                 background: var(--k-color-chip-background);
-                border-radius: calc(var(--checkbox-size) / 5);
+                border-radius: calc(var(--_checkbox-size) / 5);
             }
             /* A tick: the right and bottom edges of a box, turned a quarter of a right angle. The turn leaves it low, so
                it is lifted by sqrt(2) / 16 of the size to centre it. */
             .box::after {
                 content: "";
                 box-sizing: content-box;
-                width: calc(var(--checkbox-size) / 4);
-                height: calc(var(--checkbox-size) / 2);
+                width: calc(var(--_checkbox-size) / 4);
+                height: calc(var(--_checkbox-size) / 2);
                 border: solid var(--k-color-chip-background);
-                border-width: 0 var(--tick-width) var(--tick-width) 0;
-                transform: translateY(calc(-1 * sqrt(2) / 16 * var(--checkbox-size))) rotate(45deg);
+                border-width: 0 var(--_tick-width) var(--_tick-width) 0;
+                transform: translateY(calc(-1 * sqrt(2) / 16 * var(--_checkbox-size))) rotate(45deg);
                 visibility: hidden;
             }
             input:checked + .box {

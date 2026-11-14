@@ -12,7 +12,7 @@ type PartDescriptor = {
 export function PartsSection({ parts }: { parts: PartDescriptor[] }) {
     if (parts.length === 0) {
         return (
-            <k-section label="Parts" indent:desktop>
+            <k-section label="Parts" link indent:desktop>
                 <k-skeleton-card>
                     <p>This component does not have any parts</p>
                 </k-skeleton-card>
@@ -20,7 +20,7 @@ export function PartsSection({ parts }: { parts: PartDescriptor[] }) {
         );
     }
     return (
-        <k-section label="Parts" indent:desktop>
+        <k-section label="Parts" link indent:desktop>
             <k-table maxwidth="full">
                 <k-thead>
                     <k-tr>

@@ -92,7 +92,7 @@ export class KCodeBlock extends KallistoElement {
                 part="pre"
                 tabindex="0"
                 class=${[this.wrapped ? "wrapped" : "", this.lineNumbers ? "numbered" : ""].join(" ")}
-                style="--digits: ${String(lines.length).length}"
+                style="--_digits: ${String(lines.length).length}"
             ><code>${unsafeHTML(rows)}</code></pre>
         </div>`;
     }

@@ -4,7 +4,7 @@ import { COLORS } from "../../core/colors.ts";
 
 const COLOR_RULES = unsafeCSS(
     Object.values(COLORS)
-        .map((color) => `:host([color="${color}"]) { --a-color: var(--k-color-${color}); }`)
+        .map((color) => `:host([color="${color}"]) { --_a-color: var(--k-color-${color}); }`)
         .join("\n"),
 );
 
@@ -13,13 +13,14 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                --_a-fg: initial;
                 display: inline;
             }
             :host([variant^="button:"]) {
                 display: inline-block;
             }
             ::slotted(a) {
-                color: var(--a-fg) !important;
+                color: var(--_a-fg) !important;
                 text-decoration: none !important;
             }
             ::slotted(a:focus-visible) {
@@ -32,7 +33,7 @@ export const styles = [
             ${COLOR_RULES}
 
             :host(:is([variant="ghost"], [variant="underline"], [variant="button:ghost"])) {
-                --a-fg: var(--a-color);
+                --_a-fg: var(--_a-color);
             }
 
             :host([variant^="button:"]) ::slotted(a) {
@@ -43,7 +44,7 @@ export const styles = [
                 height: var(--k-control-height) !important;
                 padding: 0 var(--k-control-padding-x) !important;
                 white-space: nowrap !important;
-                background: var(--a-bg) !important;
+                background: var(--_a-bg) !important;
                 border-radius: var(--k-border-radius) !important;
                 cursor: pointer !important;
             }
@@ -59,32 +60,32 @@ export const styles = [
                 font-weight: 400 !important;
             }
             :host([variant="button:fill"]) {
-                --a-fg: var(--k-color-background);
+                --_a-fg: var(--k-color-background);
             }
             :host([variant="button:fill"]) ::slotted(a) {
-                --a-bg: var(--a-color);
+                --_a-bg: var(--_a-color);
                 font-weight: 400 !important;
             }
             :host([variant="button:fill"]) ::slotted(a:hover) {
-                --a-bg: hsl(from var(--a-color) h s calc(l + var(--k-a-hover-delta)));
+                --_a-bg: hsl(from var(--_a-color) h s calc(l + var(--k-a-hover-delta)));
             }
             :host(:is([variant="button:outline"], [variant="button:border"], [variant="button:borderless"])) {
-                --a-fg: var(--a-color);
+                --_a-fg: var(--_a-color);
             }
             :host([variant="button:outline"]) ::slotted(a) {
-                --a-bg: var(--k-color-background);
-                border: var(--k-border-width) solid var(--a-color) !important;
+                --_a-bg: var(--k-color-background);
+                border: var(--k-border-width) solid var(--_a-color) !important;
             }
             :host([variant="button:border"]) ::slotted(a) {
-                --a-bg: var(--k-color-background);
+                --_a-bg: var(--k-color-background);
                 border: var(--k-border-width) solid var(--k-color-border) !important;
             }
             :host([variant="button:borderless"]) ::slotted(a) {
-                --a-bg: var(--k-color-background);
+                --_a-bg: var(--k-color-background);
             }
             :host(:is([variant="button:outline"], [variant="button:border"], [variant="button:borderless"]))
                 ::slotted(a:hover) {
-                --a-bg: var(--k-color-background-strong);
+                --_a-bg: var(--k-color-background-strong);
             }
         }
     `,

@@ -1,5 +1,7 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
 
+const OFF_SCREEN_RETRY_MS = 100;
+
 // An element can move without any scroll or resize event: content above it grows, a sibling collapses, a font loads.
 // It is watched with an IntersectionObserver whose root is shrunk to the element's box, so the ratio drops below its
 // starting value as soon as the element is no longer exactly there. Each move watches again from the new box.
@@ -34,7 +36,7 @@ function observeElementMovement(element: Element, reportMove: () => void) {
                 if (ratio !== threshold) {
                     if (!isFirstEntry) return observeCurrentBox(true);
                     // Not on screen, so it can't be told apart from a move. Look again later.
-                    if (!ratio) retryTimer = setTimeout(() => observeCurrentBox(true, 1e-7), 1000);
+                    if (!ratio) retryTimer = setTimeout(() => observeCurrentBox(true, 1e-7), OFF_SCREEN_RETRY_MS);
                     else observeCurrentBox(true, ratio);
                 }
                 const currentBox = element.getBoundingClientRect();

@@ -21,9 +21,11 @@ export const styles = [
             ::slotted(input) {
                 height: var(--k-control-height);
                 padding: 0 var(--k-control-padding-x);
+                padding-inline-end: calc(var(--k-control-padding-x) + var(--_status-width, 0px));
             }
             ::slotted(textarea) {
                 padding: var(--k-line-spacing) var(--k-control-padding-x);
+                padding-inline-end: calc(var(--k-control-padding-x) + var(--_status-width, 0px));
             }
             ::slotted(:is(input, textarea):hover) {
                 border-color: var(--k-color-border-strong);

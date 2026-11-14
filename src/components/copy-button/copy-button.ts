@@ -60,12 +60,12 @@ export class KCopyButton extends KallistoElement {
 
     async #copyAndShowCopied() {
         const text = this.text;
-        if (!this.shouldProceed(new KCopyBeforeCopyEvent(text))) return;
+        if (!this.shouldProceed(new KCopyBeforeCopyEvent(this, text))) return;
         if (!(await copyText(text))) return;
         this.copied = true;
-        this.dispatchEvent(new KCopyAfterCopyEvent(text));
+        this.dispatchEvent(new KCopyAfterCopyEvent(this, text));
         clearTimeout(this.#timer);
-        const duration = parseDuration(getComputedStyle(this).getPropertyValue("--copy-button-copied-duration"));
+        const duration = parseDuration(getComputedStyle(this).getPropertyValue("--_copy-button-copied-duration"));
         this.#timer = setTimeout(() => {
             this.copied = false;
         }, duration ?? 0);

@@ -6,7 +6,9 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
+import { renderMatrixCorner } from "../../helpers/render-matrix-corner.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function Button() {
@@ -140,8 +142,8 @@ export default function Button() {
 
                 <PartsSection parts={[{ name: "button", description: "The inner button" }]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Variants and colors" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Variants and colors" link:path gap="card" flex="column">
                         <p>
                             The <k-code>[variant]</k-code> and <k-code>[color]</k-code> attributes can be combined to
                             produce a number of different styles. <k-code>plain</k-code> provides no styling beyond
@@ -151,7 +153,7 @@ export default function Button() {
                                 <k-table variant="grid:borderless" maxwidth="shrink">
                                     <k-thead>
                                         <k-tr>
-                                            <k-th></k-th>
+                                            ${renderMatrixCorner("color", "variant", 44)}
                                             <k-th><k-code>text-strong</k-code></k-th>
                                             <k-th><k-code>text</k-code></k-th>
                                             <k-th><k-code>text-weak</k-code></k-th>
@@ -233,7 +235,7 @@ export default function Button() {
                                 </k-table>
                             `}</Demo>
                     </k-section>
-                    <k-section label="Type and form" gap="card" flex="column">
+                    <k-section label="Type and form" link:path gap="card" flex="column">
                         <p>
                             <k-code>submit</k-code> and <k-code>reset</k-code> act on the enclosing form, or on the form
                             named by <k-code>[form]</k-code>.
@@ -253,7 +255,7 @@ export default function Button() {
                                 </k-frame>
                             `}</Demo>
                     </k-section>
-                    <k-section label="Disabled state" gap="card" flex="column">
+                    <k-section label="Disabled state" link:path gap="card" flex="column">
                         <p>A disabled button is faded and can't be clicked, in each variant.</p>
                         <Demo>{`
                                 <k-table variant="grid:borderless" maxwidth="shrink">
@@ -280,7 +282,7 @@ export default function Button() {
                                 </k-table>
                             `}</Demo>
                     </k-section>
-                    <k-section label="Toggleable state" gap="card" flex="column">
+                    <k-section label="Toggleable state" link:path gap="card" flex="column">
                         <p>
                             Allows the button to act as a clickable toggle, which is reflected in its{" "}
                             <k-code>[toggled]</k-code> attribute.
@@ -310,7 +312,7 @@ export default function Button() {
                                 </k-table>
                             `}</Demo>
                     </k-section>
-                    <k-section label="Loading states" gap="card" flex="column">
+                    <k-section label="Loading states" link:path gap="card" flex="column">
                         <p>
                             The <k-code>[loading]</k-code> attribute shows a spinner and prevents the button from being
                             interacted with.
@@ -350,7 +352,7 @@ export default function Button() {
                                 </script>
                             `}</Demo>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection
                     events={[

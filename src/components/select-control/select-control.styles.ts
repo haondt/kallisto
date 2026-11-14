@@ -1,13 +1,15 @@
-import { css } from "lit";
+import { css, unsafeCSS } from "lit";
 import { formStyles } from "../../core/form/styles.ts";
+import { STATUS_CLASS } from "../../core/status.ts";
 
 export const styles = [
     formStyles,
     css`
         @layer k-component {
             :host {
-                --select-list-max-height: var(--k-select-control-list-max-height);
-                --select-disabled-opacity: var(--k-disabled-opacity);
+                --_select-list-max-height: var(--k-select-control-list-max-height);
+                --_select-chevron-color: var(--k-select-control-chevron-color);
+                --_select-disabled-opacity: var(--k-disabled-opacity);
             }
             .anchor {
                 position: relative;
@@ -28,6 +30,9 @@ export const styles = [
                 cursor: default;
             }
             .value {
+                /* Leaves the end of the value clear of the overlaid status, without the status widening the control */
+                padding-inline-end: var(--_status-width, 0px);
+                margin-inline-end: calc(-1 * var(--_status-width, 0px));
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
@@ -36,7 +41,13 @@ export const styles = [
                 color: var(--k-color-text-weak);
             }
             .trigger k-icon {
+                color: var(--_select-chevron-color);
+            }
+            .trigger k-icon {
                 flex: none;
+            }
+            .${unsafeCSS(STATUS_CLASS)} {
+                inset-inline-end: calc(var(--k-control-padding-x) + var(--k-icon-size) + var(--k-line-spacing));
             }
             .panel {
                 overflow: hidden;
@@ -44,7 +55,7 @@ export const styles = [
             .list {
                 display: flex;
                 flex-direction: column;
-                max-height: var(--select-list-max-height);
+                max-height: var(--_select-list-max-height);
                 overflow-y: auto;
             }
             .search {
@@ -66,7 +77,7 @@ export const styles = [
                 color: var(--k-color-accent);
             }
             .option[aria-disabled="true"] {
-                opacity: var(--select-disabled-opacity);
+                opacity: var(--_select-disabled-opacity);
                 cursor: default;
             }
             .option k-icon {

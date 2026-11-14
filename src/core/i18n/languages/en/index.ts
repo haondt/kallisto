@@ -211,6 +211,7 @@ export const en = {
     cardDanger: "Danger",
     cardSecret: "Secret",
     tocLabel: "Table of contents",
+    sectionLink: "Link to this section",
     // Units and numbers, for `k-number-control`
     numberFormat,
     units,

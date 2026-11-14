@@ -6,27 +6,28 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                --_field-max-width: initial;
                 display: block;
-                max-width: var(--field-max-width);
+                max-width: var(--_field-max-width);
             }
             :host([maxwidth="shrink"]) {
                 width: fit-content;
                 max-width: 100%;
             }
             :host([maxwidth="s"]) {
-                --field-max-width: var(--k-field-max-width-s);
+                --_field-max-width: var(--k-field-max-width-s);
             }
             :host([maxwidth="m"]) {
-                --field-max-width: var(--k-field-max-width-m);
+                --_field-max-width: var(--k-field-max-width-m);
             }
             :host([maxwidth="l"]) {
-                --field-max-width: var(--k-field-max-width-l);
+                --_field-max-width: var(--k-field-max-width-l);
             }
             :host([maxwidth="xl"]) {
-                --field-max-width: var(--k-field-max-width-xl);
+                --_field-max-width: var(--k-field-max-width-xl);
             }
             :host([maxwidth="full"]) {
-                --field-max-width: none;
+                --_field-max-width: none;
             }
             :host([seamless]),
             :host([seamless]) .field {
@@ -47,11 +48,11 @@ export const styles = [
                 color: var(--k-color-label);
             }
             [part="description"],
-            [part="status"],
+            [part="note"],
             [part="error"] {
                 margin: 0;
             }
-            [part="status"] {
+            [part="note"] {
                 font-size: var(--k-hint-font-size);
                 color: var(--k-color-text-weak);
             }

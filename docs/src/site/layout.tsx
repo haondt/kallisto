@@ -15,10 +15,25 @@ interface NavigationItem {
     text: string;
 }
 
+/** A labeled group of items inside a group. */
+interface NavigationSubsection {
+    label: string;
+    items: NavigationItem[];
+}
+
 interface NavigationGroup {
     label: string;
     dividerBefore?: boolean;
-    entries: (NavigationItem | NavigationItem[])[];
+    entries: (NavigationItem | NavigationItem[] | NavigationSubsection)[];
+}
+
+function isSubsection(entry: NavigationGroup["entries"][number]): entry is NavigationSubsection {
+    return "items" in entry;
+}
+
+function hrefsOf(entry: NavigationGroup["entries"][number]) {
+    if (Array.isArray(entry)) return entry.map((item) => item.href);
+    return isSubsection(entry) ? entry.items.map((item) => item.href) : [entry.href];
 }
 
 const NAVIGATION: NavigationGroup[] = [
@@ -75,8 +90,17 @@ const NAVIGATION: NavigationGroup[] = [
         ],
     },
     {
+        label: "Forms",
+        entries: [
+            {
+                label: "Controls",
+                items: [{ href: "/forms/text-control", text: "Text control" }],
+            },
+        ],
+    },
+    {
         label: "Layout",
-        entries: [],
+        entries: [{ href: "/layout/section", text: "Section" }],
     },
     {
         label: "Components",
@@ -85,6 +109,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/components/icon", text: "Icon" },
             { href: "/components/menu-button", text: "Menu button" },
             { href: "/components/skeleton-card", text: "Skeleton card" },
+            { href: "/components/status", text: "Status" },
         ],
     },
 ];
@@ -114,10 +139,18 @@ export function Layout({ title, path, children }: PropsWithChildren<{ title: str
                                 <k-sidebar-section
                                     label={group.label}
                                     collapsible
-                                    collapsed={!group.entries.flat().some((item) => item.href === path)}
+                                    collapsed={!group.entries.some((entry) => hrefsOf(entry).includes(path))}
                                 >
                                     {group.entries.map((entry) =>
-                                        Array.isArray(entry) ? (
+                                        isSubsection(entry) ? (
+                                            <k-sidebar-section label={entry.label}>
+                                                {entry.items.map((item) => (
+                                                    <Item href={item.href} current={path}>
+                                                        {item.text}
+                                                    </Item>
+                                                ))}
+                                            </k-sidebar-section>
+                                        ) : Array.isArray(entry) ? (
                                             <k-sidebar-section>
                                                 {entry.map((item) => (
                                                     <Item href={item.href} current={path}>

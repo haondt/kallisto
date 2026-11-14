@@ -9,7 +9,7 @@ export default function Navigation() {
                     <p>Taking advantage of htmx features for navigational components.</p>
                 </k-section>
 
-                <k-section label="Sidebar" indent:desktop flex="column" gap="article">
+                <k-section label="Sidebar" link indent:desktop flex="column" gap="article">
                     <k-section label="Navigation links" flex="column" gap="card">
                         <p>
                             Put <k-code safe>{"<a>"}</k-code>s inside <k-code safe>{"<k-sidebar-item>"}</k-code>s, and

@@ -32,7 +32,7 @@ function DependencyName({ name }: { name: string }) {
 export function ImportSection({ component }: { component: string }) {
     const dependencies = getDependencies(component);
     return (
-        <k-section label="Import" indent:desktop flex="column" gap="line">
+        <k-section label="Import" link indent:desktop flex="column" gap="line">
             <k-code-block language="javascript" controls="copy" code={`import "kallisto/${component}";`} />
             {dependencies.length > 0 && (
                 <p>

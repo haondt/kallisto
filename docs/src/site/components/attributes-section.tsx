@@ -18,7 +18,7 @@ type AttributeDescriptor = {
 export function AttributesSection({ attributes }: { attributes: AttributeDescriptor[] }) {
     if (attributes.length === 0) {
         return (
-            <k-section label="Attributes" indent:desktop>
+            <k-section label="Attributes" link indent:desktop>
                 <k-skeleton-card>
                     <p>This component does not have any attributes</p>
                 </k-skeleton-card>
@@ -26,7 +26,7 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
         );
     }
     return (
-        <k-section label="Attributes" indent:desktop>
+        <k-section label="Attributes" link indent:desktop>
             <k-table maxwidth="full">
                 <k-thead>
                     <k-tr>

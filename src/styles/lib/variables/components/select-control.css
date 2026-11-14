@@ -1,3 +1,4 @@
 :root {
     --k-select-control-list-max-height: 16rem;
+    --k-select-control-chevron-color: var(--k-color-border);
 }

@@ -7,23 +7,23 @@ export const FADING_ATTRIBUTE = "data-k-fading";
 export type FadeAxis = "x" | "y";
 
 /**
- * Fades `selector` out at an edge that has more to scroll to. Use it with `EdgeFade`, which sets `--fade-start` and
- * `--fade-end` (0 or 1) and the scrollbar sizes on the scroller and `FADING_ATTRIBUTE` while either edge fades, so the mask only exists then.
+ * Fades `selector` out at an edge that has more to scroll to. Use it with `EdgeFade`, which sets `--_fade-start` and
+ * `--_fade-end` (0 or 1) and the scrollbar sizes on the scroller and `FADING_ATTRIBUTE` while either edge fades, so the mask only exists then.
  * The selector should match the scroller while it has `FADING_ATTRIBUTE`, e.g. `main[data-k-fading]`.
  * A mask would fade the scrollbar too, so a second layer keeps the scrollbar's strip opaque. `EdgeFade` measures its
- * size (`--fade-scrollbar-x` for a vertical scrollbar, `--fade-scrollbar-y` for a horizontal one) and, for a vertical
+ * size (`--_fade-scrollbar-x` for a vertical scrollbar, `--_fade-scrollbar-y` for a horizontal one) and, for a vertical
  * one, which side it is on. A scrollbar that overlays the content has no width to measure, so it gets
- * `--k-fade-overlay-scrollbar-width`. In right-to-left text the horizontal fade runs the other way (`--fade-to`).
+ * `--k-fade-overlay-scrollbar-width`. In right-to-left text the horizontal fade runs the other way (`--_fade-to`).
  */
 export function fade(selector: string, axis: FadeAxis = "y") {
     const vertical = axis === "y";
-    const gradient = `linear-gradient(var(--fade-to, ${vertical ? "to bottom" : "to right"}), transparent 0, #000 calc(var(--k-fade-size) * var(--fade-start, 0)), #000 calc(100% - var(--k-fade-size) * var(--fade-end, 0)), transparent 100%)`;
+    const gradient = `linear-gradient(var(--_fade-to, ${vertical ? "to bottom" : "to right"}), transparent 0, #000 calc(var(--k-fade-size) * var(--_fade-start, 0)), #000 calc(100% - var(--k-fade-size) * var(--_fade-end, 0)), transparent 100%)`;
     const scrollbar = "linear-gradient(#000, #000)";
     const mask = unsafeCSS(`${scrollbar}, ${gradient}`);
     const size = unsafeCSS(
-        vertical ? "var(--fade-scrollbar-x, 0px) 100%, 100% 100%" : "100% var(--fade-scrollbar-y, 0px), 100% 100%",
+        vertical ? "var(--_fade-scrollbar-x, 0px) 100%, 100% 100%" : "100% var(--_fade-scrollbar-y, 0px), 100% 100%",
     );
-    const position = unsafeCSS(vertical ? "var(--fade-scrollbar-side, right) top, 0 0" : "left bottom, 0 0");
+    const position = unsafeCSS(vertical ? "var(--_fade-scrollbar-side, right) top, 0 0" : "left bottom, 0 0");
     return css`
         ${unsafeCSS(selector)} {
             -webkit-mask-image: ${mask};
@@ -117,12 +117,12 @@ export class EdgeFade implements ReactiveController {
         function set(name: string, value: string) {
             return target.setProperty(name, value);
         }
-        set("--fade-scrollbar-x", width ? `${width}px` : vertical && shown && (start || end) ? overlay : "0px");
-        set("--fade-scrollbar-y", height ? `${height}px` : !vertical && shown && (start || end) ? overlay : "0px");
-        set("--fade-scrollbar-side", rtl ? "left" : "right");
-        set("--fade-to", vertical ? "to bottom" : rtl ? "to left" : "to right");
-        set("--fade-start", start ? "1" : "0");
-        set("--fade-end", end ? "1" : "0");
+        set("--_fade-scrollbar-x", width ? `${width}px` : vertical && shown && (start || end) ? overlay : "0px");
+        set("--_fade-scrollbar-y", height ? `${height}px` : !vertical && shown && (start || end) ? overlay : "0px");
+        set("--_fade-scrollbar-side", rtl ? "left" : "right");
+        set("--_fade-to", vertical ? "to bottom" : rtl ? "to left" : "to right");
+        set("--_fade-start", start ? "1" : "0");
+        set("--_fade-end", end ? "1" : "0");
         element.toggleAttribute(FADING_ATTRIBUTE, start || end);
     }
 
@@ -132,7 +132,7 @@ export class EdgeFade implements ReactiveController {
         const element = this.#element;
         if (element) {
             for (const name of ["scrollbar-x", "scrollbar-y", "scrollbar-side", "to", "start", "end"])
-                element.style.removeProperty(`--fade-${name}`);
+                element.style.removeProperty(`--_fade-${name}`);
             element.removeAttribute(FADING_ATTRIBUTE);
         }
         this.#element = null;

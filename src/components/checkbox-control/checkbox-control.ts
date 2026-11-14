@@ -51,19 +51,22 @@ export class KCheckboxControl extends KallistoFormControl implements Htmx4Checka
     }
 
     protected renderControl() {
-        return html`<label class="check">
-            <input
-                type="checkbox"
-                .checked=${this.checked}
-                ?required=${this.required}
-                ?disabled=${this.disabled}
-                @change=${(e: Event) => {
-                    this.checked = (e.target as HTMLInputElement).checked;
-                    this.emitChange();
-                }}
-            /><span class="box control" part="box"></span
-            >${this.label ? html`<span part="label">${this.label}</span>` : nothing}
-        </label>`;
+        return html`<div class="row">
+            <label class="check">
+                <input
+                    type="checkbox"
+                    .checked=${this.checked}
+                    ?required=${this.required}
+                    ?disabled=${this.disabled}
+                    @change=${(e: Event) => {
+                        this.checked = (e.target as HTMLInputElement).checked;
+                        this.emitChange();
+                    }}
+                /><span class="box control" part="box"></span
+                >${this.label ? html`<span part="label">${this.label}</span>` : nothing}
+            </label>
+            ${this.renderStatus()}
+        </div>`;
     }
 }
 

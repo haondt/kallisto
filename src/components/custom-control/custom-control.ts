@@ -139,7 +139,7 @@ export class KCustomControl extends KallistoFormControl implements Htmx4FormElem
     }
 
     protected renderControl() {
-        return html`<slot @slotchange=${() => this.#adopt()}></slot>`;
+        return html`<slot @slotchange=${() => this.#adopt()}></slot>${this.renderStatus()}`;
     }
 }
 

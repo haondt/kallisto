@@ -7,7 +7,9 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
+import { renderMatrixCorner } from "../../helpers/render-matrix-corner.ts";
 import { Layout } from "../../layout.tsx";
 
 const TOGGLE_POPOVER = "this.parentElement.open = !this.parentElement.open";
@@ -72,50 +74,86 @@ export default function Popover() {
                             name: "fit",
                             values: FITS.map(([value]) => value),
                             default: "none",
-                            description:
-                                "How it moves to stay inside the window and the anchor's scroll container, when there is room; the most specific [fit] attribute wins",
+                            description: (
+                                <>
+                                    How it moves to stay inside the window and the anchor's scroll container, when there
+                                    is room; the most specific <k-code>[fit]</k-code> attribute wins
+                                </>
+                            ),
                         },
                         {
                             name: "fit:x",
                             values: FITS.map(([value]) => value),
-                            description: "[fit] along the x axis",
+                            description: (
+                                <>
+                                    <k-code>[fit]</k-code> along the x axis
+                                </>
+                            ),
                         },
                         {
                             name: "fit:y",
                             values: FITS.map(([value]) => value),
-                            description: "[fit] along the y axis",
+                            description: (
+                                <>
+                                    <k-code>[fit]</k-code> along the y axis
+                                </>
+                            ),
                         },
                         {
                             name: "fit:window",
                             values: FITS.map(([value]) => value),
-                            description: "[fit] for the window only",
+                            description: (
+                                <>
+                                    <k-code>[fit]</k-code> for the window only
+                                </>
+                            ),
                         },
                         {
                             name: "fit:window:x",
                             values: FITS.map(([value]) => value),
-                            description: "[fit] for the window only, along the x axis",
+                            description: (
+                                <>
+                                    <k-code>[fit]</k-code> for the window only, along the x axis
+                                </>
+                            ),
                         },
                         {
                             name: "fit:window:y",
                             values: FITS.map(([value]) => value),
-                            description: "[fit] for the window only, along the y axis",
+                            description: (
+                                <>
+                                    <k-code>[fit]</k-code> for the window only, along the y axis
+                                </>
+                            ),
                         },
                         {
                             name: "overflow",
                             values: OVERFLOWS.map(([value]) => value),
                             default: "spill",
-                            description:
-                                "What happens to it when [fit] couldn't keep it inside the window and the anchor's scroll container",
+                            description: (
+                                <>
+                                    What happens to it when <k-code>[fit]</k-code> couldn't keep it inside the window
+                                    and the anchor's scroll container
+                                </>
+                            ),
                         },
                         {
                             name: "overflow:x",
                             values: OVERFLOWS.map(([value]) => value),
-                            description: "[overflow] along the x axis",
+                            description: (
+                                <>
+                                    <k-code>[overflow]</k-code> along the x axis
+                                </>
+                            ),
                         },
                         {
                             name: "overflow:y",
                             values: OVERFLOWS.map(([value]) => value),
-                            description: "[overflow] along the y axis",
+                            description: (
+                                <>
+                                    <k-code>[overflow]</k-code> along the y axis
+                                </>
+                            ),
                         },
                         {
                             name: "closeonscroll",
@@ -138,8 +176,8 @@ export default function Popover() {
 
                 <PartsSection parts={[{ name: "surface", description: "The floating surface" }]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Opening and closing" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Opening and closing" link:path gap="card" flex="column">
                         <p>
                             The popover shows while <k-code>[open]</k-code> is set, and is hidden while its anchor is
                             scrolled out of view.
@@ -153,7 +191,7 @@ export default function Popover() {
                             </k-popover>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Placement and alignment" gap="card" flex="column">
+                    <k-section label="Placement and alignment" link:path gap="card" flex="column">
                         <p>
                             Each combination of <k-code>[placement]</k-code> and <k-code>[align]</k-code> puts the
                             popover in a different spot around its anchor.
@@ -162,10 +200,7 @@ export default function Popover() {
                             <k-table variant="grid:borderless" maxwidth="shrink">
                                 <k-thead>
                                     <k-tr>
-                                        <k-th>
-                                            <p><k-icon name="arrow-right"></k-icon><k-code>[align]</k-code></p>
-                                            <p><k-icon name="arrow-down"></k-icon><k-code>[placement]</k-code></p>
-                                        </k-th>
+                                        ${renderMatrixCorner("align", "placement", 40)}
                                         <k-th><k-code>start</k-code></k-th>
                                         <k-th><k-code>center</k-code></k-th>
                                         <k-th><k-code>end</k-code></k-th>
@@ -195,7 +230,7 @@ export default function Popover() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Fit" gap="card" flex="column">
+                    <k-section label="Fit" link:path gap="card" flex="column">
                         <p>
                             <k-code>[fit]</k-code> sets how the popover rearranges to stay inside the bounds when there
                             is room.
@@ -241,7 +276,7 @@ export default function Popover() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Overflow" gap="card" flex="column">
+                    <k-section label="Overflow" link:path gap="card" flex="column">
                         <p>
                             <k-code>[overflow]</k-code> sets what the popover does when <k-code>[fit]</k-code> couldn't
                             keep it inside the bounds.
@@ -276,10 +311,11 @@ export default function Popover() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Staying on screen" gap="card" flex="column">
+                    <k-section label="Staying on screen" link:path gap="card" flex="column">
                         <p>
-                            <k-code>[fit:window]</k-code> applies a fit to window only, so it can cover its scroll container and still stay on screen.
-                            Scroll these to the top of the window and watch for the flip.
+                            <k-code>[fit:window]</k-code> applies a fit to window only, so it can cover its scroll
+                            container and still stay on screen. Scroll these to the top of the window and watch for the
+                            flip.
                         </p>
                         <Demo>{`
                             <k-table variant="table:borderless" maxwidth="shrink">
@@ -305,7 +341,7 @@ export default function Popover() {
                             </k-table>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Anchoring" gap="card" flex="column">
+                    <k-section label="Anchoring" link:path gap="card" flex="column">
                         <p>
                             A popover sits next to the element in its <k-code>anchor</k-code> slot, as in the demos
                             above. Set <k-code>[anchor]</k-code> to a selector that matches exactly one element to
@@ -329,7 +365,7 @@ export default function Popover() {
                             </script>
                         `}</Demo>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection
                     events={[

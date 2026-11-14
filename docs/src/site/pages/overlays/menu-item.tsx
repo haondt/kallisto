@@ -6,6 +6,7 @@ import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
+import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -51,8 +52,8 @@ export default function MenuItem() {
 
                 <PartsSection parts={[]} />
 
-                <k-section label="Usage" indent:desktop flex="column" gap="card">
-                    <k-section label="Toggleable items" gap="card" flex="column">
+                <UsageSection>
+                    <k-section label="Toggleable items" link:path gap="card" flex="column">
                         <p>
                             A <k-code>[toggleable]</k-code> item shows a check while it is <k-code>[active]</k-code>,
                             and choosing it flips that.
@@ -66,7 +67,7 @@ export default function MenuItem() {
                             </k-menu>
                         `}</Demo>
                     </k-section>
-                    <k-section label="Select events" gap="card" flex="column">
+                    <k-section label="Select events" link:path gap="card" flex="column">
                         <p>
                             Choosing an item fires <k-code>k:before:select</k-code>, which can be cancelled to leave the
                             item and the menu as they are, then <k-code>k:after:select</k-code>.
@@ -84,7 +85,7 @@ export default function MenuItem() {
                             </script>
                         `}</Demo>
                     </k-section>
-                </k-section>
+                </UsageSection>
 
                 <EventsSection
                     events={[
@@ -95,7 +96,7 @@ export default function MenuItem() {
                                     name: "item",
                                     description: (
                                         <>
-                                            the <k-code>&lt;k-menu-item&gt;</k-code> that was picked
+                                            the <k-code safe>{"<k-menu-item>"}</k-code> that was picked
                                         </>
                                     ),
                                 },
@@ -119,7 +120,7 @@ export default function MenuItem() {
                                     name: "item",
                                     description: (
                                         <>
-                                            the <k-code>&lt;k-menu-item&gt;</k-code> that was picked
+                                            the <k-code safe>{"<k-menu-item>"}</k-code> that was picked
                                         </>
                                     ),
                                 },

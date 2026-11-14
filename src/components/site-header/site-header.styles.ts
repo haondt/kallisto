@@ -11,13 +11,13 @@ export const styles = [
                 align-items: center;
                 gap: var(--k-card-spacing);
                 padding: var(--k-card-spacing);
-                --site-header-brand-size: var(--k-brand-font-size);
+                --_site-header-brand-size: var(--k-brand-font-size);
             }
             .brand {
                 flex-shrink: 0;
             }
             .brand-text {
-                font-size: var(--site-header-brand-size);
+                font-size: var(--_site-header-brand-size);
                 font-weight: var(--k-brand-font-weight);
                 color: var(--k-color-primary);
                 text-transform: uppercase;
@@ -33,7 +33,7 @@ export const styles = [
             @media screen and ${unsafeCSS(BREAKPOINTS.mobile)} {
                 :host {
                     padding: var(--k-line-spacing);
-                    --site-header-brand-size: var(--k-text-font-size);
+                    --_site-header-brand-size: var(--k-text-font-size);
                 }
             }
         }

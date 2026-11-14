@@ -11,13 +11,13 @@ export default function ProvidingIcons() {
                     </p>
                 </k-section>
 
-                <k-section label="1. Built in" indent:desktop flex="column" gap="card">
+                <k-section label="1. Built in" link indent:desktop flex="column" gap="card">
                     <p>
                         A few icons, such as <k-code>check</k-code>, <k-code>copy</k-code>, <k-code>menu</k-code> and{" "}
                         <k-code>x</k-code>, work with nothing set up.
                     </p>
                 </k-section>
-                <k-section label="2. Lucide icons, bundled" indent:desktop flex="column" gap="card">
+                <k-section label="2. Lucide icons, bundled" link indent:desktop flex="column" gap="card">
                     <p>
                         Register icons from <k-code>lucide-static</k-code> by their exported names, and they go into
                         your bundle. The icon <k-code>star</k-code> maps to <k-code>Star</k-code>.
@@ -31,7 +31,7 @@ import { Star } from "lucide-static";
 registerLucideIcons({ Star });`}
                     />
                 </k-section>
-                <k-section label="3. Any SVG, in script" indent:desktop flex="column" gap="card">
+                <k-section label="3. Any SVG, in script" link indent:desktop flex="column" gap="card">
                     <p>
                         Register an SVG under any name. It takes precedence over a built-in or Lucide icon of the same
                         name.
@@ -44,7 +44,7 @@ registerLucideIcons({ Star });`}
 defineIcons({ logo: "<svg viewBox='0 0 24 24'>…</svg>" });`}
                     />
                 </k-section>
-                <k-section label="4. An icon base, from a tag" indent:desktop flex="column" gap="card">
+                <k-section label="4. An icon base, from a tag" link indent:desktop flex="column" gap="card">
                     <p>
                         An icon that isn't registered is fetched as <k-code safe>{"<name>.svg"}</k-code> from the icon
                         base, which must be a trusted location. Set the base with a tag. This one loads any Lucide icon
@@ -56,7 +56,7 @@ defineIcons({ logo: "<svg viewBox='0 0 24 24'>…</svg>" });`}
                         code={`<meta name="k-icon-base" content="https://unpkg.com/lucide-static@1.70.0/icons/">`}
                     />
                 </k-section>
-                <k-section label="5. An icon base, from script" indent:desktop flex="column" gap="card">
+                <k-section label="5. An icon base, from script" link indent:desktop flex="column" gap="card">
                     <p>Set the icon base in script instead. It takes precedence over the tag.</p>
                     <k-code-block
                         language="javascript"

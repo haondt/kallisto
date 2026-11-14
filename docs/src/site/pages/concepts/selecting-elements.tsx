@@ -8,7 +8,7 @@ export default function SelectingElements() {
                     <p>Tools for searching the DOM.</p>
                 </k-section>
 
-                <k-section label="Plain selectors" indent:desktop flex="column" gap="article">
+                <k-section label="Plain selectors" link indent:desktop flex="column" gap="article">
                     <p>
                         A CSS selector with no keyword is matched against the root of the component's tree. This means
                         selectors cannot cross between shadow roots, or across the light DOM / shadow DOM boundary. For
@@ -26,7 +26,7 @@ export default function SelectingElements() {
                     </p>
                 </k-section>
 
-                <k-section label="Extended selectors" indent:desktop flex="column" gap="article">
+                <k-section label="Extended selectors" link indent:desktop flex="column" gap="article">
                     <p>
                         Some components will use "extended selectors" in their attributes. This is simply a css selector
                         that has been enhanced with some extra keywords. It is not interchangeable with{" "}

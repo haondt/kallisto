@@ -1,4 +1,4 @@
-import { html } from "lit";
+import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { findAnchor } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
@@ -11,7 +11,7 @@ import {
     KBeforeOnEvent,
 } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
-import { type Align, OVERFLOWS, type Placement } from "../../core/placement.ts";
+import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import "../frame/frame.ts";
 import "../popover/popover.ts";
@@ -114,16 +114,16 @@ export class KMenu extends KallistoElement {
     }
 
     #turnOn() {
-        if (this.open || !this.shouldProceed(new KBeforeOnEvent())) return;
+        if (this.open || !this.shouldProceed(new KBeforeOnEvent(this))) return;
         this.open = true;
-        this.dispatchEvent(new KAfterOnEvent());
+        this.dispatchEvent(new KAfterOnEvent(this));
     }
 
     #turnOff({ refocus, reason = null }: { refocus: boolean; reason?: string | null }) {
-        if (!this.open || !this.shouldProceed(new KBeforeOffEvent(reason))) return;
+        if (!this.open || !this.shouldProceed(new KBeforeOffEvent(this, reason))) return;
         this.open = false;
         if (refocus) this.#anchor?.focus();
-        this.dispatchEvent(new KAfterOffEvent(reason));
+        this.dispatchEvent(new KAfterOffEvent(this, reason));
     }
 
     // An event with no pointer position, such as a keyboard click, opens the menu beside the anchor.
@@ -195,6 +195,7 @@ export class KMenu extends KallistoElement {
     };
 
     protected override render() {
+        const flipFit = this.noflip ? FITS.none : FITS.flip;
         return html`<slot name="anchor" @slotchange=${() => this.requestUpdate()}></slot>${this.#pointerAnchor}
             <k-popover
                 .anchor=${this.#isAtPointer ? this.#pointerAnchor : this.#anchor}
@@ -204,7 +205,10 @@ export class KMenu extends KallistoElement {
                 @k:before:off=${this.#closeOnScrollHandler}
                 placement=${this.placement}
                 align=${this.align}
-                overflow=${this.noflip ? OVERFLOWS.visible : OVERFLOWS.flipVisible}
+                fit=${this.#isAtPointer ? nothing : flipFit}
+                fit:window:x=${this.#isAtPointer ? FITS.shift : nothing}
+                fit:window:y=${this.#isAtPointer ? flipFit : nothing}
+                overflow=${OVERFLOWS.spill}
             >
                 <k-frame part="menu" role="menu" border="control"><slot></slot></k-frame>
             </k-popover>`;

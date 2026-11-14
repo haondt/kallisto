@@ -6,67 +6,68 @@ export const styles = [
     css`
         @layer k-component {
             :host {
+                --_hr-max-width: initial;
                 display: flex;
                 align-items: center;
                 gap: var(--k-line-spacing);
                 flex-shrink: 0;
                 width: 100%;
-                max-width: var(--hr-max-width);
-                --hr-line-min-width: var(--k-hr-line-min-width);
-                --hr-color: var(--k-color-border);
+                max-width: var(--_hr-max-width);
+                --_hr-line-min-width: var(--k-hr-line-min-width);
+                --_hr-color: var(--k-color-border);
             }
             .line {
                 flex: 1 1 0;
-                min-width: var(--hr-line-min-width);
+                min-width: var(--_hr-line-min-width);
                 height: var(--k-border-width);
-                background: var(--hr-color);
+                background: var(--_hr-color);
             }
             .label {
                 min-width: 0;
-                color: var(--hr-color);
+                color: var(--_hr-color);
             }
             :host([color="text-strong"]) {
-                --hr-color: var(--k-color-text-strong);
+                --_hr-color: var(--k-color-text-strong);
             }
             :host([color="text"]) {
-                --hr-color: var(--k-color-text);
+                --_hr-color: var(--k-color-text);
             }
             :host([color="text-weak"]) {
-                --hr-color: var(--k-color-text-weak);
+                --_hr-color: var(--k-color-text-weak);
             }
             :host([color="primary"]) {
-                --hr-color: var(--k-color-primary);
+                --_hr-color: var(--k-color-primary);
             }
             :host([color="accent"]) {
-                --hr-color: var(--k-color-accent);
+                --_hr-color: var(--k-color-accent);
             }
             :host([color="danger"]) {
-                --hr-color: var(--k-color-danger);
+                --_hr-color: var(--k-color-danger);
             }
             :host([color="success"]) {
-                --hr-color: var(--k-color-success);
+                --_hr-color: var(--k-color-success);
             }
             :host([color="secret"]) {
-                --hr-color: var(--k-color-secret);
+                --_hr-color: var(--k-color-secret);
             }
             :host([maxwidth="shrink"]) {
                 width: fit-content;
                 max-width: 100%;
             }
             :host([maxwidth="s"]) {
-                --hr-max-width: var(--k-hr-max-width-s);
+                --_hr-max-width: var(--k-hr-max-width-s);
             }
             :host([maxwidth="m"]) {
-                --hr-max-width: var(--k-hr-max-width-m);
+                --_hr-max-width: var(--k-hr-max-width-m);
             }
             :host([maxwidth="l"]) {
-                --hr-max-width: var(--k-hr-max-width-l);
+                --_hr-max-width: var(--k-hr-max-width-l);
             }
             :host([maxwidth="xl"]) {
-                --hr-max-width: var(--k-hr-max-width-xl);
+                --_hr-max-width: var(--k-hr-max-width-xl);
             }
             :host([maxwidth="full"]) {
-                --hr-max-width: none;
+                --_hr-max-width: none;
             }
             :host([hidden]) {
                 display: none;

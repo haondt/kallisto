@@ -1,8 +1,9 @@
 import { html } from "lit";
 import { customElement } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { property } from "../../core/base/property.ts";
 import { type CronSchedule, nextRuns, normalizeCron, parseCron } from "../../core/cron.ts";
-import type { ControlStatus } from "../../core/events/common.ts";
+import type { ControlNote } from "../../core/events/common.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { EditCommitListener } from "../../core/form/edit-commit-listener.ts";
@@ -10,13 +11,14 @@ import { forwardTextHints as forwardTextHintAttributes } from "../../core/form/f
 import { provideValidation } from "../../core/form/validation-context.ts";
 import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
+import { CONTROL_STATUS_SLOTS } from "../../core/status.ts";
 import "../section/section.ts";
 import "../text-control/text-control.ts";
 import type { KTextControl } from "../text-control/text-control.ts";
 import { styles } from "./cron-control.styles.ts";
 
 /**
- * A cron expression. Its status, which a `k-field` shows, is what it means and when it next runs. It takes part in its
+ * A cron expression. Its note, which a `k-field` shows, is what it means and when it next runs. It takes part in its
  * form (see `KallistoFormControl`) and submits the normalized expression. When the user finishes, the text is normalized: single
  * spaces, aliases like `@daily` written out, and names in capitals.
  *
@@ -106,7 +108,7 @@ export class KCronControl extends KallistoFormControl implements Htmx4FormElemen
     };
 
     // What the expression means, then the next runs under a heading.
-    protected override getStatus(): ControlStatus | null {
+    protected override getNote(): ControlNote | null {
         const schedule = this.schedule;
         if (!schedule) return null;
         const text = t(msg("describeCron", { schedule }));
@@ -117,14 +119,19 @@ export class KCronControl extends KallistoFormControl implements Htmx4FormElemen
             timeZone: this.timezone || undefined,
         });
         const label = t(msg("nextRuns"));
-        // The field renders this, so its styles can't reach it. The heading and runs take the status's text style.
+        // The field renders this, so its styles can't reach it. The heading and runs take the note's text style.
         const listStyle =
-            "--section-title: currentColor; --section-font-size: 1em; --section-font-weight: var(--k-text-font-weight); gap: 0";
+            "--_section-title: currentColor; --_section-font-size: 1em; --_section-font-weight: var(--k-text-font-weight); gap: 0";
         const runs = this.nextRuns().map((run) => format.format(run));
         return {
             key: [text, label, ...runs].join("\n"),
             template: html`${text}<k-section label=${label} indent style=${listStyle}>${runs.map((run) => html`<div>${run}</div>`)}</k-section>`,
         };
+    }
+
+    // The status is shown by the text control inside.
+    protected override get statusTarget() {
+        return this.renderRoot.querySelector("k-text-control");
     }
 
     protected renderControl() {
@@ -137,9 +144,12 @@ export class KCronControl extends KallistoFormControl implements Htmx4FormElemen
             .value=${this.value}
             placeholder=${this.placeholder}
             ?disabled=${this.disabled}
+            status=${this.status}
+            status:color=${ifDefined(this.statusColor ?? undefined)}
+            status:message=${this.statusMessage}
             @input=${this.#takeValueFromTextControl}
             @change=${this.#commitEdit}
-        ></k-text-control>`;
+        >${this.renderStatusSlots(CONTROL_STATUS_SLOTS.status, CONTROL_STATUS_SLOTS.statusMessage)}</k-text-control>`;
     }
 }
 
