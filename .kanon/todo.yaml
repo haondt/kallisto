@@ -177,3 +177,45 @@ sections:
       Components that take a value and show it formatted: `k-markdown`, `k-time`, `k-color-swatch`, a cron description, raw HTML, and so on, with options such as a time format.
 
       - Decide the shape first. Leaning toward separate components with no shared family, since a family would also have to include things like `k-code-block`.
+    - |-
+      ## `k-dialog` and `k-dialogs`
+
+      `k-dialog` is the bare building block, like `k-popover`: it wraps a native `<dialog>` opened with `showModal()` whenever `open` is set, so the top layer, backdrop, inert page and focus trap come from the browser. Modal only, with no non-modal mode: the top layer without inertness is `k-toasts`' job, on the native popover API.
+
+      - `open`, `dismissible` (Escape and a backdrop click close it; without it only the owner's buttons do), `passive`. Closing goes through one path: Escape arrives as the `cancel` event, which is prevented and routed into a cancelable `k:before:off`, then closed, then `k:after:off`. Opening fires `k:before:on` / `k:after:on`. `passive` fires the request and leaves `open` to the owner. Close the dialog in `disconnectedCallback`. A `<form method="dialog">` inside closes it through the same path.
+      - `k-dialogs` is the host, an element you put at the end of the body with an `id`, used as the swap target for modals, confirmations and prompts (not inside a button or form). It listens for `k:after:off` and manages the open dialogs by an attribute that picks a policy: overlap (top-layer stacking already gives this), replace, show only the last, show only the first, prune closed ones. Names and default (replace?) are open.
+      - No `variant` on the host and no wrapper component around `k-dialogs` and `k-toasts`: slot fallback is shadow DOM, so htmx can't target a default container.
+      - Prior art: Hermes and Odyssey's `ModalContainer` and `ModalPanel` (one fixed container, a form template and a dialog template), Web Awesome's `wa-dialog` (native `<dialog>`, cancelable request-to-close event). Add the pages under `docs/htmx` for the swap pattern, the sidebar entries and tests.
+    - |-
+      ## `k-modal`
+
+      The large dialog for forms and other content, built on `k-dialog` and dismissible: clicking outside closes it. Laid out like a `k-page` with a `k-card` around it, with header, body and footer, and sizing modes like `k-content`'s.
+
+      - Attributes: `label` (slot `label` wins), `maxwidth` (the shared enum), `noclosebutton`, `passive`. Slots: default, `label`, `footer`. Parts: `header`, `body`, `footer`. Tokens for padding and radius. The header close button is a `k-icon-button`; the body scrolls inside a `min-height: 0` flex column.
+      - "Modal" is kept as the name: both this and `k-confirm` use `showModal()`, and "modal" is what people call this large form dialog. `k-sheet` was rejected (it would sit next to `k-bottom-sheet`, which means an edge-attached panel).
+      - Open: a `fullscreen` mode on mobile; non-dismissible by cancelling `k:before:off` or by an attribute.
+    - |-
+      ## `k-confirm` and `k-prompt`
+
+      The small dialogs, built on `k-dialog` and `k-card`, not dismissible: Escape and a backdrop click do nothing, only the buttons close them. A confirmation is common enough to be its own component.
+
+      - `k-confirm`: `open`, `label`, `message` (slot wins), `confirmtext` and `canceltext` (i18n defaults), `state` reusing `STATUS_STATES` and `STATUS_TEMPLATES` to tint the card (`danger` for a destructive action), `nocancel` for an OK-only notification, `passive`. The default slot takes richer content such as a form. The close event's `detail` says which button closed it (`source: "confirm" | "cancel"`), and a listener can cancel `k:before:off` to keep it open while a request is pending.
+      - `k-prompt`: `k-confirm` with a text control inside (a `k-field` and `k-text-control`), `required`, focus on open, Enter confirms, and the value in the event's `detail`. Open: a separate component, or a `prompt` attribute on `k-confirm`.
+      - Name: `k-confirm` is a verb where the other components are nouns; `k-confirmation` is the alternative.
+      - Prior art: Odyssey's `ConfirmationDialog` and `NotificationDialog`, Hermes's `DialogContainer`.
+    - |-
+      ## htmx `hx-confirm` and `hx-prompt` with `k-confirm` and `k-prompt`
+
+      A small shim in `docs/htmx` (it is htmx-only compatibility code, so not in the components) that shows a `k-confirm` in place of `window.confirm`, and wires the result to htmx.
+
+      - htmx 4's `hx-confirm` event detail has `question` and `issueRequest(skipConfirmation)`; calling `issueRequest(true)` sends the request without the native prompt. The docs don't name the event or confirm that `preventDefault()` suppresses `window.confirm`, so verify both against the vendored 4.0.0 build first.
+      - `hx-prompt` and the `HX-Prompt` header were removed from htmx 4's core. They are now the optional `hx-prompt` extension, and the docs point to `hx-confirm` with a `js:` prefix and an async function. Verify the `js:` form, then decide how `k-prompt`'s value reaches the request.
+    - |-
+      ## `k-toasts` and `k-toast`
+
+      `k-toasts` is the stack, a sibling of `k-dialogs` (not inside it, not a dialog): a fixed region on the native popover API (`popover="manual"`, `showPopover()` on its own element, a few lines, not `k-popover`, which is anchored) with the stack layout, the live region (`aria-live`), placement, max count, an entry and exit hook, and pausing every toast's timer on hover and focus. `k-toast` is a `k-card` with a `duration` and a close button, not a popover or dialog; its `state` reuses `STATUS_STATES` and `STATUS_TEMPLATES`, so it matches `k-status` and `k-confirm`.
+
+      - Two ways to make a toast, with the same result: swap a `<k-toast>` into `k-toasts` (out-of-band), or send `k:toast:emit` (an event class in `core/events`, next to `KStatusEvent`) and `k-toasts` builds the `k-toast`. The event counts only when sent to `k-toasts` itself, as with `k:status`.
+      - htmx 4's `HX-Trigger` response header takes a per-event `target` selector, so a backend (an exception handler, say) can send `{"k:toast:emit":{"target":"#toasts","state":"danger","message":"..."}}`; the header is ignored on 3xx. Keep `detail` flat and small since it is a wire format; richer toasts use the swap. Recheck the `target` syntax against the vendored 4.0.0 build, since the htmx 4 docs were still marked under construction.
+      - `k-toasts` needs an `id` for the header to target. `passive` stops it building toasts from the event; it still fires the cancelable request event first (request, build, change). A missing `k-toasts` just drops the event. Each toast owns its timer; the host pauses and resumes it. Open: a default duration as a token on `k-toasts`.
+      - Prior art: Hermes's `#toast-container`. The htmx docs (`docs/htmx`) get the header example. Add the pages, sidebar entries and tests.
