@@ -1,4 +1,4 @@
-import { type Box, boxesOverlap, clampSpan, intersectBoxes } from "./math.ts";
+import { type Box, boxesOverlap, clampSpan, intersectBoxes } from "../math.ts";
 
 export const PLACEMENTS = { top: "top", bottom: "bottom", start: "start", end: "end" } as const;
 export type Placement = (typeof PLACEMENTS)[keyof typeof PLACEMENTS];

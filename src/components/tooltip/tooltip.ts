@@ -14,7 +14,7 @@ import {
 } from "../../core/events/common.ts";
 import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
-import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement.ts";
+import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import "../frame/frame.ts";
 import "../popover/popover.ts";

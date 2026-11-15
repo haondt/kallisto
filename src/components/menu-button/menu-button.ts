@@ -3,7 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
-import type { Align, Placement } from "../../core/placement.ts";
+import type { Align, Placement } from "../../core/placement/place.ts";
 import "../button/button.ts";
 import type { ButtonVariant } from "../button/button.ts";
 import "../menu/menu.ts";

@@ -14,7 +14,8 @@ import {
     KTriggerToggleEvent,
 } from "../../core/events/common.ts";
 import { EventListeners } from "../../core/listeners.ts";
-import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement.ts";
+import type { AnchorPoint } from "../../core/placement/measure.ts";
+import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import "../frame/frame.ts";
 import "../popover/popover.ts";
@@ -56,9 +57,7 @@ export class KMenu extends KallistoElement {
     /** Opens the menu at the pointer position of the event that showed it, in place of beside the anchor. */
     @property({ type: Boolean, reflect: true }) accessor atpointer = false;
 
-    // A zero-size point that the popover anchors to while the menu is open at the pointer. Each event gets a new one,
-    // because the popover only repositions when its anchor changes.
-    #pointerAnchor = document.createElement("span");
+    #pointer: AnchorPoint | null = null;
     #isAtPointer = false;
 
     #anchorListeners = new EventListeners(this);
@@ -139,9 +138,7 @@ export class KMenu extends KallistoElement {
         const hasPointer = e instanceof MouseEvent && (e.clientX !== 0 || e.clientY !== 0);
         this.#isAtPointer = this.atpointer && hasPointer;
         if (this.#isAtPointer) {
-            this.#pointerAnchor = Object.assign(document.createElement("span"), { className: "pointer" });
-            this.#pointerAnchor.style.left = `${(e as MouseEvent).clientX}px`;
-            this.#pointerAnchor.style.top = `${(e as MouseEvent).clientY}px`;
+            this.#pointer = { x: (e as MouseEvent).clientX, y: (e as MouseEvent).clientY };
         }
         this.requestUpdate();
         this.#turnOn();
@@ -210,9 +207,10 @@ export class KMenu extends KallistoElement {
 
     protected override render() {
         const flipFit = this.noflip ? FITS.none : FITS.flip;
-        return html`<slot name="anchor" @slotchange=${() => this.requestUpdate()}></slot>${this.#pointerAnchor}
+        return html`<slot name="anchor" @slotchange=${() => this.requestUpdate()}></slot>
             <k-popover
-                .anchor=${this.#isAtPointer ? this.#pointerAnchor : this.#anchor}
+                .anchor=${this.#anchor}
+                .anchorpoint=${this.#isAtPointer ? this.#pointer : null}
                 ?open=${this.open}
                 closeonscroll
                 passive

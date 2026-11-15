@@ -5,7 +5,7 @@ import { property } from "../../core/base/property.ts";
 import { KAfterStatusEvent, KBeforeStatusEvent, KTriggerStatusEvent } from "../../core/events/common.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { ObserveMutations } from "../../core/observe.ts";
-import type { Align, Placement } from "../../core/placement.ts";
+import type { Align, Placement } from "../../core/placement/place.ts";
 import {
     STATUS_SLOTS,
     STATUS_STATES,
