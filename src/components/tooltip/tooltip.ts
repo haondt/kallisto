@@ -1,6 +1,6 @@
 import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
-import { findAnchor } from "../../core/anchor.ts";
+import { AnchorBinding } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import {
@@ -13,7 +13,6 @@ import {
     KTriggerToggleEvent,
 } from "../../core/events/common.ts";
 import { parseDuration } from "../../core/humanize.ts";
-import { EventListeners } from "../../core/listeners.ts";
 import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import "../frame/frame.ts";
@@ -46,8 +45,13 @@ export class KTooltip extends KallistoElement {
     /** The element to watch and sit next to, or a selector for exactly one element. Without one, it uses the element in its `anchor` slot. */
     @property() accessor anchor: Element | string | null = null;
 
-    #boundAnchor: Element | null = null;
-    #anchorListeners = new EventListeners(this);
+    #anchorBinding = new AnchorBinding(this, (anchor, listeners) => {
+        listeners.add(anchor, "mouseenter", this.#turnOnAfterDelay);
+        listeners.add(anchor, "mouseleave", () => this.#turnOff());
+        listeners.add(anchor, "focusin", this.#turnOnAfterDelay);
+        listeners.add(anchor, "focusout", () => this.#turnOff());
+        listeners.add(anchor, "keydown", this.#turnOffOnEscape);
+    });
     #turnOnTimer: ReturnType<typeof setTimeout> | undefined;
 
     constructor() {
@@ -56,7 +60,7 @@ export class KTooltip extends KallistoElement {
             this,
             () => this.open || this.#turnOnTimer !== undefined,
             () => this.#turnOff(),
-            () => findAnchor(this),
+            () => this.#anchorBinding.element,
         );
         this.addTriggerListener(KTriggerOnEvent.type, () => this.#turnOn());
         this.addTriggerListener(KTriggerOffEvent.type, () => this.#turnOff());
@@ -64,37 +68,9 @@ export class KTooltip extends KallistoElement {
     }
 
     override disconnectedCallback() {
-        this.#stopListeningToAnchor();
-        super.disconnectedCallback();
-    }
-
-    // The anchor can be replaced by a swap that doesn't touch this element.
-    override swapCompletedCallback() {
-        super.swapCompletedCallback();
-        this.requestUpdate();
-    }
-
-    protected override updated() {
-        const anchor = findAnchor(this);
-        if (anchor !== this.#boundAnchor) this.#bindToAnchor(anchor);
-    }
-
-    #bindToAnchor(target: Element | null) {
-        this.#stopListeningToAnchor();
-        this.#boundAnchor = target;
-        if (!target) return;
-        this.#anchorListeners.add(target, "mouseenter", this.#turnOnAfterDelay);
-        this.#anchorListeners.add(target, "mouseleave", () => this.#turnOff());
-        this.#anchorListeners.add(target, "focusin", this.#turnOnAfterDelay);
-        this.#anchorListeners.add(target, "focusout", () => this.#turnOff());
-        this.#anchorListeners.add(target, "keydown", this.#turnOffOnEscape);
-    }
-
-    #stopListeningToAnchor() {
-        this.#anchorListeners.clear();
-        this.#boundAnchor = null;
         clearTimeout(this.#turnOnTimer);
         this.#turnOnTimer = undefined;
+        super.disconnectedCallback();
     }
 
     #turnOnAfterDelay = () => {
@@ -141,9 +117,9 @@ export class KTooltip extends KallistoElement {
     }
 
     protected override render() {
-        return html`<slot name="anchor" @slotchange=${() => this.requestUpdate()}></slot
+        return html`<slot name="anchor"></slot
             ><k-popover
-            .anchor=${findAnchor(this)}
+            .anchor=${this.#anchorBinding.element}
             ?open=${this.open}
             closeonscroll
             passive

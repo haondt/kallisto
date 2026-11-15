@@ -1,6 +1,6 @@
 import { html } from "lit";
 import { customElement } from "lit/decorators.js";
-import { findAnchor } from "../../core/anchor.ts";
+import { AnchorBinding } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import {
@@ -65,6 +65,7 @@ export class KPopover extends KallistoElement {
     /** A point in the window, in place of the anchor, for the popover to sit next to. */
     @property({ attribute: false }) accessor anchorpoint: AnchorPoint | null = null;
 
+    #anchorBinding = new AnchorBinding(this);
     #isShowingSurface = false;
     #positioner = new Positioner(this, {
         getSurface: () => this.#surface,
@@ -80,7 +81,7 @@ export class KPopover extends KallistoElement {
     }
 
     get #anchorTarget() {
-        return this.anchorpoint ?? findAnchor(this);
+        return this.anchorpoint ?? this.#anchorBinding.element;
     }
 
     get #surface() {
@@ -130,7 +131,7 @@ export class KPopover extends KallistoElement {
     }
 
     protected override render() {
-        return html`<slot name="anchor" @slotchange=${() => this.requestUpdate()}></slot
+        return html`<slot name="anchor"></slot
             ><div class="surface" part="surface" popover="manual"><slot></slot></div>`;
     }
 }

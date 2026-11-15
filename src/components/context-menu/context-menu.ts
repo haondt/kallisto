@@ -1,10 +1,9 @@
 import { html } from "lit";
 import { customElement } from "lit/decorators.js";
-import { findAnchor } from "../../core/anchor.ts";
+import { AnchorBinding } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { KTriggerOffEvent, KTriggerOnEvent, KTriggerToggleEvent } from "../../core/events/common.ts";
-import { EventListeners } from "../../core/listeners.ts";
 import "../menu/menu.ts";
 import { styles } from "./context-menu.styles.ts";
 
@@ -26,8 +25,10 @@ export class KContextMenu extends KallistoElement {
     /** The element that is right-clicked, or a selector for exactly one element. */
     @property() accessor anchor: Element | string | null = null;
 
-    #anchorListeners = new EventListeners(this);
-    #boundAnchor: Element | null = null;
+    // The menu is passive when this is, but the browser's menu still gives way to the page's.
+    #anchorBinding = new AnchorBinding(this, (anchor, listeners) =>
+        listeners.add(anchor, "contextmenu", (e: Event) => e.preventDefault()),
+    );
 
     constructor() {
         super();
@@ -37,22 +38,6 @@ export class KContextMenu extends KallistoElement {
 
     get #menu() {
         return this.renderRoot.querySelector("k-menu");
-    }
-
-    // The anchor can be replaced by a swap that doesn't touch this element.
-    override swapCompletedCallback() {
-        super.swapCompletedCallback();
-        this.requestUpdate();
-    }
-
-    protected override updated() {
-        const anchor = findAnchor(this);
-        if (anchor === this.#boundAnchor) return;
-        this.#anchorListeners.clear();
-        this.#boundAnchor = anchor;
-        this.requestUpdate();
-        // The menu is passive when this is, but the browser's menu still gives way to the page's.
-        anchor && this.#anchorListeners.add(anchor, "contextmenu", (e: Event) => e.preventDefault());
     }
 
     // Only the menu's own events: those of slotted content pass through here too.
@@ -65,7 +50,7 @@ export class KContextMenu extends KallistoElement {
         return html`<k-menu
             show="contextmenu"
             atpointer
-            .anchor=${this.#boundAnchor}
+            .anchor=${this.#anchorBinding.element}
             ?open=${this.open}
             ?passive=${this.isPassive}
             @k:after:on=${this.#followMenuOpen}

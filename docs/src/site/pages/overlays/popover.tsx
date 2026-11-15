@@ -1,4 +1,5 @@
 import { url } from "../../../config.ts";
+import { ApiSection } from "../../components/api-section.tsx";
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -478,6 +479,27 @@ export default function Popover() {
                     },
                 ]}
             />
+
+            <ApiSection>
+                <k-table>
+                    <k-thead>
+                        <k-tr>
+                            <k-th>Properties</k-th>
+                            <k-th></k-th>
+                        </k-tr>
+                    </k-thead>
+                    <k-tbody>
+                        <k-tr>
+                            <k-td><k-code>anchorpoint</k-code></k-td>
+                            <k-td>
+                                A point <k-code>{"{ x, y }"}</k-code> in viewport coordinates for
+                                the popover to sit next to in place of its anchor. Set it as a property;{" "}
+                                <k-code>null</k-code> returns the popover to its anchor.
+                            </k-td>
+                        </k-tr>
+                    </k-tbody>
+                </k-table>
+            </ApiSection>
 
             <VariablesSection component="popover" />
         </Layout>

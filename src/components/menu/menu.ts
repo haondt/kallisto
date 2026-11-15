@@ -1,6 +1,6 @@
 import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
-import { findAnchor } from "../../core/anchor.ts";
+import { AnchorBinding } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import {
@@ -13,7 +13,6 @@ import {
     KTriggerOnEvent,
     KTriggerToggleEvent,
 } from "../../core/events/common.ts";
-import { EventListeners } from "../../core/listeners.ts";
 import type { AnchorPoint } from "../../core/placement/measure.ts";
 import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
@@ -60,8 +59,12 @@ export class KMenu extends KallistoElement {
     #pointer: AnchorPoint | null = null;
     #isAtPointer = false;
 
-    #anchorListeners = new EventListeners(this);
-    #boundAnchor: Element | null = null;
+    #anchorBinding = new AnchorBinding(this, (anchor, listeners) => {
+        for (const name of this.show.split(/\s+/).filter(Boolean)) listeners.add(anchor, name, this.#turnOnForEvent);
+        for (const name of this.hide.split(/\s+/).filter(Boolean)) listeners.add(anchor, name, this.#turnOffForEvent);
+        for (const name of this.toggle.split(/\s+/).filter(Boolean)) listeners.add(anchor, name, this.#toggleForEvent);
+        listeners.add(anchor, "keydown", this.#keyboardNavigationHandler as EventListener);
+    });
 
     constructor() {
         super();
@@ -82,7 +85,7 @@ export class KMenu extends KallistoElement {
     }
 
     get #anchor() {
-        return findAnchor(this) as HTMLElement | null;
+        return this.#anchorBinding.element as HTMLElement | null;
     }
 
     // The items come through the slot, so a wrapper that slots its own items into this menu still has them found.
@@ -93,31 +96,15 @@ export class KMenu extends KallistoElement {
         );
     }
 
-    // The anchor can be replaced by a swap that doesn't touch this element.
-    override swapCompletedCallback() {
-        super.swapCompletedCallback();
-        this.requestUpdate();
+    protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+        super.willUpdate(changed);
+        if (changed.has("show") || changed.has("hide") || changed.has("toggle")) this.#anchorBinding.rebind();
     }
 
-    protected override updated(changed: Map<PropertyKey, unknown>) {
+    protected override updated() {
         const anchor = this.#anchor;
         anchor?.setAttribute("aria-haspopup", "menu");
         anchor?.setAttribute("aria-expanded", String(this.open));
-        const rebind = changed.has("show") || changed.has("hide") || changed.has("toggle");
-        if (anchor !== this.#boundAnchor || rebind) this.#bindToAnchor(anchor);
-    }
-
-    #bindToAnchor(anchor: HTMLElement | null) {
-        this.#anchorListeners.clear();
-        this.#boundAnchor = anchor;
-        if (!anchor) return;
-        for (const name of this.show.split(/\s+/).filter(Boolean))
-            this.#anchorListeners.add(anchor, name, this.#turnOnForEvent);
-        for (const name of this.hide.split(/\s+/).filter(Boolean))
-            this.#anchorListeners.add(anchor, name, this.#turnOffForEvent);
-        for (const name of this.toggle.split(/\s+/).filter(Boolean))
-            this.#anchorListeners.add(anchor, name, this.#toggleForEvent);
-        this.#anchorListeners.add(anchor, "keydown", this.#keyboardNavigationHandler as EventListener);
     }
 
     #turnOn() {
@@ -207,7 +194,7 @@ export class KMenu extends KallistoElement {
 
     protected override render() {
         const flipFit = this.noflip ? FITS.none : FITS.flip;
-        return html`<slot name="anchor" @slotchange=${() => this.requestUpdate()}></slot>
+        return html`<slot name="anchor"></slot>
             <k-popover
                 .anchor=${this.#anchor}
                 .anchorpoint=${this.#isAtPointer ? this.#pointer : null}

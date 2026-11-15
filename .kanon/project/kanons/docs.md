@@ -29,8 +29,8 @@ kanon:
 
 ## Component pages
 
-- A component page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, `SlotsSection`, `PartsSection`, `UsageSection`, `EventsSection`, `PassiveSection`, `VariablesSection`
-- Every page has every section, even when its table will be empty, except `UsageSection`, which is left out when there is no use case to show
+- A component page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, `SlotsSection`, `PartsSection`, `UsageSection`, `EventsSection`, `PassiveSection`, `ApiSection`, `VariablesSection`
+- Every page has every section, even when its table will be empty, except `UsageSection`, which is left out when there is no use case to show, and `ApiSection`, which is left out when there is nothing to put in it
 - The text under the title is one or two sentences on what the component is for
 - Every section on the page has `link`, and each `UsageSection` subsection has `link:path` in its place. The title section has neither
 - A table row's description is one sentence or less, and an event's is up to two
@@ -60,6 +60,11 @@ kanon:
 ### Passive behavior
 - Every piece of wiring that passive turns off gets a row: `active` says what the component does on its own, `passive` what it does in place of that
 - With none, `behaviors` is empty and the section says `[passive]` has no effect
+
+### API
+- For what is only read or set from script: public properties with no attribute, and public methods
+- One `k-table` per kind of member, headed `Properties` (or `Methods`), with an empty second header. A row is the member's name in `k-code` and a description
+- A description says what the member is, then what it does
 
 ## htmx
 - htmx is used by the docs site and the htmx pages only, never in component page examples
