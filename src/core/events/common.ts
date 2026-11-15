@@ -182,29 +182,48 @@ export class KAfterValidateEvent extends KallistoAfterEvent<{
  */
 export type ControlNote = string | { key: string; template: TemplateResult };
 
-// A control's status changed: it reports what it says about its current value, such as what a cron expression means. A
-// control with nothing to say reports an empty `message`. It can't be cancelled.
-export class KAfterStatusEvent extends KallistoAfterEvent<{ message: ControlNote }> {
-    static readonly type = "k:after:status";
-    constructor(source: Element | null, message: ControlNote) {
-        super(KAfterStatusEvent.type, source, { message });
+// A control's note changed: it reports what it says about its current value, such as what a cron expression means. A
+// control with nothing to say reports an empty `note`. It can't be cancelled.
+export class KControlNoteEvent extends KallistoAfterEvent<{ note: ControlNote }> {
+    static readonly type = "k:control:note";
+    constructor(source: Element | null, note: ControlNote) {
+        super(KControlNoteEvent.type, source, { note });
     }
 }
 
-// Asks a `k-status` or a control to show a state. Everything but `source` is optional. A field that is left out or
-// `null` stays as it was, and `""` clears it.
-export class KTriggerStatusEvent extends KallistoTriggerEvent<{
+// The state a `k-status` or a control is asked to show. Everything is optional. A field that is left out or `null`
+// stays as it was, and `""` clears it.
+export type RequestedStatus = {
     state?: StatusState | null;
     color?: StatusColor | "" | null;
     message?: string | null;
-}> {
+};
+
+// Asks a `k-status` or a control to show a state, through `k:before:status`.
+export class KTriggerStatusEvent extends KallistoTriggerEvent<RequestedStatus> {
     static readonly type = "k:trigger:status";
-    constructor(
-        source: Element | null,
-        detail: { state?: StatusState | null; color?: StatusColor | "" | null; message?: string | null },
-        bubbles = false,
-    ) {
+    constructor(source: Element | null, detail: RequestedStatus, bubbles = false) {
         super(KTriggerStatusEvent.type, source, detail, bubbles);
+    }
+}
+
+// A `k-status` or a control is about to show the state a `k:trigger:status` asked for.
+export class KBeforeStatusEvent extends KallistoEvent<RequestedStatus> {
+    static readonly type = "k:before:status";
+    constructor(source: Element | null, detail: RequestedStatus) {
+        super(KBeforeStatusEvent.type, source, detail);
+    }
+}
+
+// What a `k-status` or a control shows, once a `k:trigger:status` has changed it. `color` is `null` when the state's own
+// color is used.
+export type ShownStatus = { state: StatusState; color: StatusColor | null; message: string };
+
+// A `k-status` or a control changed what it shows. It reports the status it now shows, not the one that was asked for.
+export class KAfterStatusEvent extends KallistoAfterEvent<ShownStatus> {
+    static readonly type = "k:after:status";
+    constructor(source: Element | null, detail: ShownStatus) {
+        super(KAfterStatusEvent.type, source, detail);
     }
 }
 
@@ -229,8 +248,10 @@ declare global {
         [KAfterSortEvent.type]: KAfterSortEvent;
         [KBeforeSearchEvent.type]: KBeforeSearchEvent;
         [KAfterValidateEvent.type]: KAfterValidateEvent;
+        [KControlNoteEvent.type]: KControlNoteEvent;
         [KAfterStatusEvent.type]: KAfterStatusEvent;
         [KTriggerStatusEvent.type]: KTriggerStatusEvent;
+        [KBeforeStatusEvent.type]: KBeforeStatusEvent;
         [KAfterValueEvent.type]: KAfterValueEvent;
         [KTriggerOnEvent.type]: KTriggerOnEvent;
         [KTriggerOffEvent.type]: KTriggerOffEvent;

@@ -3,7 +3,7 @@ import { html, nothing, type TemplateResult } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import { type ControlNote, KAfterStatusEvent, KAfterValidateEvent } from "../../core/events/common.ts";
+import { type ControlNote, KAfterValidateEvent, KControlNoteEvent } from "../../core/events/common.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
@@ -56,7 +56,7 @@ export class KField extends KallistoElement {
     constructor() {
         super();
         this.addEventListener(KAfterValidateEvent.type, this.#recordProblemsFromOwnControl);
-        this.addEventListener(KAfterStatusEvent.type, this.#recordNoteFromOwnControl);
+        this.addEventListener(KControlNoteEvent.type, this.#recordNoteFromOwnControl);
     }
 
     // The control an event came from, if this is the nearest field around it.
@@ -69,10 +69,10 @@ export class KField extends KallistoElement {
         if (control) this.#recordReportedProblems(control, e.detail.reportedProblems);
     };
 
-    #recordNoteFromOwnControl = (e: KAfterStatusEvent) => {
+    #recordNoteFromOwnControl = (e: KControlNoteEvent) => {
         const control = this.#controlOf(e.target);
         if (!control) return;
-        this.#note = this.#noteOf(control, e.detail.message || null);
+        this.#note = this.#noteOf(control, e.detail.note || null);
         this.requestUpdate();
     };
 

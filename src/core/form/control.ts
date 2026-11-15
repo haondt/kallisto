@@ -2,7 +2,14 @@ import { html, nothing, type TemplateResult } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { KallistoElement } from "../base/element.ts";
 import { property } from "../base/property.ts";
-import { type ControlNote, KAfterStatusEvent, KAfterValidateEvent, KTriggerStatusEvent } from "../events/common.ts";
+import {
+    type ControlNote,
+    KAfterStatusEvent,
+    KAfterValidateEvent,
+    KBeforeStatusEvent,
+    KControlNoteEvent,
+    KTriggerStatusEvent,
+} from "../events/common.ts";
 import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
 import { LayoutObservers } from "../observe.ts";
@@ -212,6 +219,8 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     protected override firstUpdated(changed: Map<PropertyKey, unknown>) {
         super.firstUpdated(changed);
         if (this.autofocus) this.focus();
+        this.renderRoot.addEventListener(KBeforeStatusEvent.type, this.#stopStatusTargetRequest);
+        this.renderRoot.addEventListener(KAfterStatusEvent.type, this.#reportStatusTargetChange);
         const status = this.renderRoot.querySelector<HTMLElement>(`.${STATUS_CLASS}`);
         if (status) this.#layoutObservers.observeSize(status, () => this.#reserveRoomForStatus(status));
     }
@@ -230,7 +239,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         const key = typeof note === "string" ? note : (note?.key ?? EMPTY_NOTE_KEY);
         if (key === this.#reportedNote) return;
         this.#reportedNote = key;
-        this.dispatchEvent(new KAfterStatusEvent(this, note ?? ""));
+        this.dispatchEvent(new KControlNoteEvent(this, note ?? ""));
     }
 
     // Called whenever something changes the error property.
@@ -287,7 +296,21 @@ export abstract class KallistoFormControl extends KallistoElement implements For
 
     #passRequestedStatusToStatusTarget = (e: KTriggerStatusEvent) => {
         const { state, color, message } = e.detail;
+        if (!this.shouldProceed(new KBeforeStatusEvent(this, { state, color, message }))) return;
         this.statusTarget?.dispatchEvent(new KTriggerStatusEvent(this, { state, color, message }));
+    };
+
+    // The control has already asked, so listeners see its own request and not the status target's.
+    #stopStatusTargetRequest = (e: Event) => {
+        if (e.target === this.statusTarget) e.stopPropagation();
+    };
+
+    // Listeners see the control's own change and not the status target's.
+    #reportStatusTargetChange = (e: Event) => {
+        if (e.target !== this.statusTarget) return;
+        e.stopPropagation();
+        const { state, color, message } = (e as KAfterStatusEvent).detail;
+        this.dispatchEvent(new KAfterStatusEvent(this, { state, color, message }));
     };
 
     // Leaves the end of the text clear of the status when it is overlaid on the control.

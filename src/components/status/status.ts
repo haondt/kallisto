@@ -2,7 +2,7 @@ import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import { KTriggerStatusEvent } from "../../core/events/common.ts";
+import { KAfterStatusEvent, KBeforeStatusEvent, KTriggerStatusEvent } from "../../core/events/common.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import type { Align, Placement } from "../../core/placement.ts";
@@ -22,7 +22,7 @@ const LOADING_COLOR = "text-weak";
 
 /**
  * A symbol that says what state something is in, with a message in a tooltip. It shows nothing while its state is
- * empty. A `k:trigger:status` event sent to it sets its state, color and message.
+ * empty. A `k:trigger:status` event sent to it sets its state, color and message, through `k:before:status` and `k:after:status`.
  *
  * @slot state - the symbol, in place of the `state` attribute's
  * @slot message - the tooltip's content, in place of `message`
@@ -47,9 +47,13 @@ export class KStatus extends KallistoElement {
 
     #applyRequestedStatus = (e: KTriggerStatusEvent) => {
         const { state, color, message } = e.detail;
+        if (!this.shouldProceed(new KBeforeStatusEvent(this, { state, color, message }))) return;
         if (state != null) this.state = state;
         if (color != null) this.color = color || null;
         if (typeof message === "string") this.message = message;
+        this.dispatchEvent(
+            new KAfterStatusEvent(this, { state: this.state, color: this.color, message: this.message }),
+        );
     };
 
     protected override willUpdate(changed: Map<PropertyKey, unknown>) {

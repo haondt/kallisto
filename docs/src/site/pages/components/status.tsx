@@ -181,6 +181,30 @@ export default function Status() {
                         description:
                             "Listens for it on the element itself. A field that is omitted or null is a no-op, and an empty string is a clear.",
                     },
+                    {
+                        name: "k:before:status",
+                        detail: [
+                            { name: "state", description: "The requested state" },
+                            { name: "color", description: "The requested color" },
+                            { name: "message", description: "The requested message" },
+                        ],
+                        cancelEffect: "Keeps the status as it is.",
+                        description: (
+                            <>
+                                Fires when a <k-code>k:trigger:status</k-code> event reaches the element, before the
+                                status changes.
+                            </>
+                        ),
+                    },
+                    {
+                        name: "k:after:status",
+                        detail: [
+                            { name: "state", description: "The state it now shows" },
+                            { name: "color", description: "The color it now shows, null for the state's own" },
+                            { name: "message", description: "The message it now shows" },
+                        ],
+                        description: "Fires after the element has changed what it shows.",
+                    },
                 ]}
             />
 
@@ -189,11 +213,16 @@ export default function Status() {
                     {
                         active: (
                             <>
-                                A <k-code>k:trigger:status</k-code> event sent to the element sets its state, color and
-                                message
+                                A <k-code>k:trigger:status</k-code> event sent to the element fires{" "}
+                                <k-code>k:before:status</k-code>, sets its state, color and message and fires{" "}
+                                <k-code>k:after:status</k-code>
                             </>
                         ),
-                        passive: "Ignores the event",
+                        passive: (
+                            <>
+                                Fires <k-code>k:before:status</k-code> only
+                            </>
+                        ),
                     },
                 ]}
             />

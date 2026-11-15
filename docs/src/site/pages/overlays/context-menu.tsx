@@ -160,7 +160,11 @@ export default function ContextMenu() {
                                 <k-code>k:trigger:toggle</k-code> event sent to the menu opens or closes it
                             </>
                         ),
-                        passive: "Ignores the event",
+                        passive: (
+                            <>
+                                Fires <k-code>k:before:on</k-code> or <k-code>k:before:off</k-code> only
+                            </>
+                        ),
                     },
                     {
                         active: (
