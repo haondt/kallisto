@@ -142,8 +142,8 @@ export default function Tooltip() {
                 </k-section>
                 <k-section label="Showing immediately" link:path gap="card" flex="column">
                     <p>
-                        A tooltip waits for a delay before it shows on hover. Set <k-code>[instant]</k-code> to show
-                        it straight away.
+                        A tooltip waits for a delay before it shows on hover. Set <k-code>[instant]</k-code> to show it
+                        straight away.
                     </p>
                     <Demo>{`
                         <k-frame flex="row" gap="card">
@@ -158,9 +158,12 @@ export default function Tooltip() {
                 </k-section>
                 <k-section label="Anchoring" link:path gap="card" flex="column">
                     <p>
-                        The <k-code>anchor</k-code> slot and <k-code>[anchor]</k-code> attribute
-                        point to the element the tooltip is bound to.
-                        See <a href={url("overlays/popover#usage_anchoring")}><k-code safe>{"<k-popover>"}</k-code> Anchoring</a>.
+                        The <k-code>anchor</k-code> slot and <k-code>[anchor]</k-code> attribute point to the element
+                        the tooltip is bound to. See{" "}
+                        <a href={url("overlays/popover#usage_anchoring")}>
+                            <k-code safe>{"<k-popover>"}</k-code> Anchoring
+                        </a>
+                        .
                     </p>
                 </k-section>
             </UsageSection>

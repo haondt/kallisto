@@ -1,12 +1,8 @@
 import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
-import { ifDefined } from "lit/directives/if-defined.js";
 import { property } from "../../core/base/property.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
-import { KallistoFormControl } from "../../core/form/control.ts";
-import { EditCommitListener } from "../../core/form/edit-commit-listener.ts";
-import { forwardTextHints } from "../../core/form/forward.ts";
-import { provideValidation } from "../../core/form/validation-context.ts";
+import { KallistoTextBackedControl } from "../../core/form/text-backed-control.ts";
 import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
 import { msg } from "../../core/i18n/index.ts";
 import { getLogger } from "../../core/log.ts";
@@ -20,9 +16,7 @@ import {
     readQuantity,
     type Unit,
 } from "../../core/quantity.ts";
-import { CONTROL_STATUS_SLOTS } from "../../core/status.ts";
 import "../text-control/text-control.ts";
-import type { KTextControl } from "../text-control/text-control.ts";
 import { styles } from "./number-control.styles.ts";
 
 const logger = getLogger("k-number-control");
@@ -38,13 +32,9 @@ const logger = getLogger("k-number-control");
  * @csspart suffix - the resolved unit
  */
 @customElement("k-number-control")
-export class KNumberControl extends KallistoFormControl implements Htmx4FormElement {
+export class KNumberControl extends KallistoTextBackedControl implements Htmx4FormElement {
     static override styles = styles;
-    static override readonly defaultAttributes = ["value"];
 
-    /** The text shown. The `value` attribute is the starting text, and what reset restores. */
-    @property() accessor value = "";
-    @property() accessor placeholder = "";
     @property({ reflect: true }) accessor type: QuantityType = "number";
     /** The lowest value, written as a value of the type. */
     @property() accessor min = "";
@@ -94,16 +84,6 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
         return this.#quantity?.base ?? Number.NaN;
     }
 
-    constructor() {
-        super();
-        provideValidation(this);
-        forwardTextHints(this, () => this.anchorElement);
-    }
-
-    protected get anchorElement() {
-        return this.renderRoot.querySelector<HTMLElement>("k-text-control");
-    }
-
     protected get formValue() {
         const q = this.#quantity;
         return q ? String(q.base) : "";
@@ -137,7 +117,7 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
     }
 
     // iOS's decimal keypad has no minus key, and no letters for units.
-    get #inputmode() {
+    protected override get textInputMode() {
         const type = this.#type;
         const pure = type === "number" || type === "percent";
         if (this.scientific || !(pure || this.#resolvedUnit)) return "text";
@@ -146,19 +126,9 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
         return this.decimals === 0 ? "numeric" : "decimal";
     }
 
-    #normalize() {
+    protected normalizeText() {
         const q = this.#quantity;
         if (q) this.value = formatQuantity(q, this.#type, this.#options);
-    }
-
-    protected resetValue() {
-        this.value = this.getAttribute("value") ?? "";
-        this.#normalize();
-    }
-
-    protected override willUpdate(changed: Map<PropertyKey, unknown>) {
-        super.willUpdate(changed);
-        if (!this.hasUpdated) this.#normalize();
     }
 
     protected override updated(changed: Map<PropertyKey, unknown>) {
@@ -172,42 +142,10 @@ export class KNumberControl extends KallistoFormControl implements Htmx4FormElem
             );
     }
 
-    #takeValueFromTextControl = (e: Event) => {
-        this.value = (e.target as KTextControl).value;
-    };
-
-    #editCommitListener = new EditCommitListener(this, {
-        value: () => this.value,
-        normalizeText: () => this.#normalize(),
-        reportChange: () => this.emitChange(),
-    });
-
-    #commitEdit = (e: Event) => {
-        e.stopPropagation();
-        this.#editCommitListener.commit();
-    };
-
-    // The status is shown by the text control inside.
-    protected override get statusTarget() {
-        return this.renderRoot.querySelector("k-text-control");
-    }
-
-    protected renderControl() {
+    protected override renderControl() {
         const label = this.#label;
         return html`<div class="wrap">
-            <k-text-control
-                exportparts="input"
-                autocomplete="off"
-                .value=${this.value}
-                placeholder=${this.placeholder}
-                inputmode=${this.#inputmode}
-                ?disabled=${this.disabled}
-                status=${this.status}
-                status:color=${ifDefined(this.statusColor ?? undefined)}
-                status:message=${this.statusMessage}
-                @input=${this.#takeValueFromTextControl}
-                @change=${this.#commitEdit}
-            >${this.renderStatusSlots(CONTROL_STATUS_SLOTS.status, CONTROL_STATUS_SLOTS.statusMessage)}</k-text-control>
+            ${super.renderControl()}
             ${label ? html`<span class="suffix" part="suffix">${label}</span>` : nothing}
         </div>`;
     }

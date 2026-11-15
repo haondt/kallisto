@@ -219,3 +219,10 @@ sections:
       - htmx 4's `HX-Trigger` response header takes a per-event `target` selector, so a backend (an exception handler, say) can send `{"k:toast:emit":{"target":"#toasts","state":"danger","message":"..."}}`; the header is ignored on 3xx. Keep `detail` flat and small since it is a wire format; richer toasts use the swap. Recheck the `target` syntax against the vendored 4.0.0 build, since the htmx 4 docs were still marked under construction.
       - `k-toasts` needs an `id` for the header to target. `passive` stops it building toasts from the event; it still fires the cancelable request event first (request, build, change). A missing `k-toasts` just drops the event. Each toast owns its timer; the host pauses and resumes it. Open: a default duration as a token on `k-toasts`.
       - Prior art: Hermes's `#toast-container`. The htmx docs (`docs/htmx`) get the header example. Add the pages, sidebar entries and tests.
+    - |-
+      ## `k-duration-control`
+
+      A control for entering a timespan, form-participating like `k-number-control` (its value in `FormData`, `form.reset()`, `required`, `min`, `max`).
+
+      - Open: the input (one text field such as `1h 30m`, or a field per unit), the submitted format (ISO 8601 `PT1H30M`, or a number of seconds), and which units it offers.
+      - Related: the date/time input components item (a `k-time-input` would share the segmented and text entry).

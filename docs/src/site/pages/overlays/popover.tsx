@@ -338,7 +338,9 @@ export default function Popover() {
                 <k-section label="Anchoring" link:path gap="card" flex="column">
                     <p>
                         A popover sits next to the element in its <k-code>anchor</k-code> slot, as in the demos above.
-                        Set <k-code>[anchor]</k-code> to an <a href={url("concepts/selecting-elements#extended-selectors")}>extended selector</a>, or the <k-code>anchor</k-code> property to an element, to target an element from elsewhere.
+                        Set <k-code>[anchor]</k-code> to an{" "}
+                        <a href={url("concepts/selecting-elements#extended-selectors")}>extended selector</a>, or the{" "}
+                        <k-code>anchor</k-code> property to an element, to target an element from elsewhere.
                     </p>
                     <Demo>{`
                         <k-button variant="ghost"
