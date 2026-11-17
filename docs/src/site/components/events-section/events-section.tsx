@@ -1,19 +1,16 @@
-import type { Children } from "@kitajs/html";
-
-type EventDescriptor = {
-    name: string;
-    detail?: { name: string; description: Children }[];
-    /** What cancelling the event does. Left out when the event can't be cancelled. */
-    cancelEffect?: Children;
-    description: Children;
-};
+import { type EventEntry, resolveEvents } from "./resolve.ts";
 
 const SOURCE_FIELD = { name: "source", description: "The element that dispatched the event" };
 
 /**
  * The "Events" section of a component page: a table of each event, the fields of its detail (every `k:` event has a `source`), what cancelling it does and when it fires. With no events, it says so in place of the table.
+ *
+ * An entry is the class of a standard event, `{ event, ...options }` for one with changes, `{ family, ...options }` for
+ * every event of a family with the same options, or an event written out in full. Entries for the same standard event
+ * merge in the order given, and the rows are sorted by the parts of their names, last first.
  */
-export function EventsSection({ events }: { events: EventDescriptor[] }) {
+export function EventsSection({ events: entries }: { events: EventEntry[] }) {
+    const events = resolveEvents(entries);
     if (events.length === 0) {
         return (
             <k-section label="Events" link indent:desktop>
