@@ -1,7 +1,7 @@
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
-import { EventsSection } from "../../components/events-section.tsx";
+import { EventsSection } from "../../components/events-section/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";

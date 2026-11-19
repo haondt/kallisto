@@ -2,6 +2,8 @@ import type { Children } from "@kitajs/html";
 import { url } from "../../config.ts";
 
 type PassiveBehavior = {
+    /** What sets the behavior off, when the behavior's row needs it said. */
+    input?: Children;
     /** What the component does on its own. */
     active: Children;
     /** What it does in place of that when passive. */
@@ -10,9 +12,11 @@ type PassiveBehavior = {
 
 /**
  * The "Passive behavior" section of a component page: a table of what the component does on its own and what it does in
- * place of that when passive. With no behaviors, it says so in place of the table.
+ * place of that when passive, with a column for what sets each off when any behavior gives one. With no behaviors, it
+ * says so in place of the table.
  */
 export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) {
+    const hasInputs = behaviors.some((behavior) => behavior.input !== undefined);
     if (behaviors.length === 0) {
         return (
             <k-section label="Passive behavior" link indent:desktop>
@@ -33,6 +37,7 @@ export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) 
             <k-table maxwidth="full">
                 <k-thead>
                     <k-tr>
+                        {hasInputs && <k-th grow>Input</k-th>}
                         <k-th grow>Active</k-th>
                         <k-th grow>Passive</k-th>
                     </k-tr>
@@ -40,6 +45,7 @@ export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) 
                 <k-tbody>
                     {behaviors.map((behavior) => (
                         <k-tr>
+                            {hasInputs && <k-td>{behavior.input}</k-td>}
                             <k-td>{behavior.active}</k-td>
                             <k-td>{behavior.passive}</k-td>
                         </k-tr>

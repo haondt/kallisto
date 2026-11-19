@@ -1,3 +1,4 @@
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
 export default function PassiveComponents() {
@@ -10,15 +11,15 @@ export default function PassiveComponents() {
             <k-section flex="column" gap="line">
                 <p>
                     <k-code>[passive]</k-code> disables mutating behavior, such as a{" "}
-                    <k-code safe>{"<k-section>"}</k-code> collapsing when its header is clicked, or a{" "}
-                    <k-code safe>{"<k-table>"}</k-code> sorting its rows. Use <k-code>[passive]</k-code> when you want
-                    to handle operating the component, but still want Kallisto to handle the internals. For example, a
-                    passive <k-code safe>{"<k-menu>"}</k-code> won't close when you click out of it, but it will
+                    <ComponentTag component="section" /> collapsing when its header is clicked, or a{" "}
+                    <ComponentTag component="table" /> sorting its rows. Use <k-code>[passive]</k-code> when you want to
+                    handle operating the component, but still want Kallisto to handle the internals. For example, a
+                    passive <ComponentTag component="menu" /> won't close when you click out of it, but it will
                     reposition the menu according to its <k-code>[noflip]</k-code> attribute.
                 </p>
                 <p>
                     Most passive components still emit events that signal when they would have done some mutation. A
-                    passive <k-code safe>{"<k-menu>"}</k-code> will still emit a <k-code>k:before:off</k-code>
+                    passive <ComponentTag component="menu" /> will still emit a <k-code>k:before:off</k-code>
                     when the user attempts to click out of it. You can hook into these events from your own code. The
                     exact effect differs between components, and is listed under "Passive behavior" on the component's
                     page.

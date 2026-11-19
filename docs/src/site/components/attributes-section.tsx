@@ -12,7 +12,7 @@ type AttributeDescriptor = {
 };
 
 /**
- * The "Attributes" section of a component page: a table of each attribute, whether it is required, its values, its default and what it does.
+ * The "Attributes" section of a component page: a table of each attribute: what it does, its values and default, and whether it is required.
  * With no attributes, it says so in place of the table.
  */
 export function AttributesSection({ attributes }: { attributes: AttributeDescriptor[] }) {
@@ -31,12 +31,12 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
                 <k-thead>
                     <k-tr>
                         <k-th></k-th>
-                        <k-th>Required</k-th>
-                        <k-th>Values</k-th>
-                        <k-th>Default</k-th>
                         <k-th grow style="min-width: 16rem;">
                             Description
                         </k-th>
+                        <k-th>Values</k-th>
+                        <k-th>Default</k-th>
+                        <k-th>Required</k-th>
                     </k-tr>
                 </k-thead>
                 <k-tbody>
@@ -45,7 +45,7 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
                             <k-td>
                                 <k-code>[{attribute.name}]</k-code>
                             </k-td>
-                            <k-td>{attribute.required && "Yes"}</k-td>
+                            <k-td>{attribute.description}</k-td>
                             <k-td>
                                 {attribute.values && (
                                     <k-frame flex="row-wrap" gap="line">
@@ -59,7 +59,7 @@ export function AttributesSection({ attributes }: { attributes: AttributeDescrip
                                 {attribute.default && <k-code>{attribute.default}</k-code>}
                                 {attribute.defaultText}
                             </k-td>
-                            <k-td>{attribute.description}</k-td>
+                            <k-td>{attribute.required && "Yes"}</k-td>
                         </k-tr>
                     ))}
                 </k-tbody>

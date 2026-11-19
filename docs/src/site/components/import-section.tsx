@@ -1,15 +1,7 @@
 import { readFileSync } from "node:fs";
-import { Glob } from "bun";
-import { url } from "../../config.ts";
+import { ComponentTag } from "./component-tag.tsx";
 
 const COMPONENTS_DIR = `${import.meta.dir}/../../../../src/components`;
-const PAGES_DIR = `${import.meta.dir}/../pages`;
-
-/** The path of a component's page, whichever section it is in, or undefined if it has none. */
-function findPagePath(name: string) {
-    const [file] = new Glob(`*/${name}.tsx`).scanSync({ cwd: PAGES_DIR });
-    return file?.replace(/\.tsx$/, "");
-}
 
 /** The components a component's import also defines: what its source imports at runtime, and what those import. */
 function getDependencies(name: string, found = new Set<string>()) {
@@ -20,12 +12,6 @@ function getDependencies(name: string, found = new Set<string>()) {
         getDependencies(dep!, found);
     }
     return [...found].sort();
-}
-
-function DependencyName({ name }: { name: string }) {
-    const pagePath = findPagePath(name);
-    const tag = <k-code safe>{`<k-${name}>`}</k-code>;
-    return pagePath ? <a href={url(pagePath)}>{tag}</a> : tag;
 }
 
 /** The "Import" section of a component page: the import line, and the other components it also defines. */
@@ -40,7 +26,7 @@ export function ImportSection({ component }: { component: string }) {
                     {dependencies.map((dep, i) => (
                         <>
                             {i > 0 && (i === dependencies.length - 1 ? " and " : ", ")}
-                            <DependencyName name={dep} />
+                            <ComponentTag component={dep} />
                         </>
                     ))}
                     .

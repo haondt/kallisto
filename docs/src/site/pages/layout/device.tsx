@@ -1,8 +1,9 @@
 import { url } from "../../../config.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
-import { EventsSection } from "../../components/events-section.tsx";
+import { EventsSection } from "../../components/events-section/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
@@ -52,8 +53,8 @@ export default function Device() {
             <UsageSection>
                 <k-section label="Setting and unsetting the override" link:path flex="column" gap="card">
                     <p>
-                        Wrap components in <k-code safe>{"<k-device>"}</k-code> to override the device for all its
-                        descendants. A nested <k-code safe>{"<k-device>"}</k-code> will override its ancestors.
+                        Wrap components in <ComponentTag component="device" /> to override the device for all its
+                        descendants. A nested <ComponentTag component="device" /> will override its ancestors.
                     </p>
                     <Demo block>{`
                         <k-device value="mobile">

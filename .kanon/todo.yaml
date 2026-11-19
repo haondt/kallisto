@@ -226,3 +226,19 @@ sections:
 
       - Open: the input (one text field such as `1h 30m`, or a field per unit), the submitted format (ISO 8601 `PT1H30M`, or a number of seconds), and which units it offers.
       - Related: the date/time input components item (a `k-time-input` would share the segmented and text entry).
+    - |-
+      ## htmx docs page: `hyperscript`
+
+      A page in the htmx section showing how Kallisto works with hyperscript. The `k:trigger:*` events and the way hyperscript handles events make components easy to compose: for example, a `k-status` wired to a `k-form` shows a warning while the form is dirty (only whether it has been changed, not a comparison of state).
+    - |-
+      ## Toasts take `k:trigger:status` in place of `k:toast:emit`
+
+      Drop `k:toast:emit` from the `k-toasts` design: `k-toasts` answers `k:trigger:status` sent to it, as `k-status` and the controls do, and builds a `k-toast` from the status. Update the `k-toasts` and `k-toast` item and the `HX-Trigger` header example to match.
+    - |-
+      ## Auto-submitted field
+
+      A field that submits itself after a debounce when its value changes, like a live sync, and shows the request state in its `k-status`. Since this starts to assume how the server is set up, pick the shape first:
+
+      - A small `k-form-field` that wraps the field in a form, wired up with events.
+      - A usage example with htmx (`hx-trigger` with a delay, a response header, and the in-flight request state, or hyperscript if htmx has none).
+      - An extension: a bundle of components built around htmx and hyperscript; see "Extensions: a separate package per heavy component".

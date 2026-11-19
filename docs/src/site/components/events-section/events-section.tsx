@@ -1,3 +1,4 @@
+import type { PropsWithChildren } from "@kitajs/html";
 import { type EventEntry, resolveEvents } from "./resolve.ts";
 
 const SOURCE_FIELD = { name: "source", description: "The element that dispatched the event" };
@@ -7,9 +8,9 @@ const SOURCE_FIELD = { name: "source", description: "The element that dispatched
  *
  * An entry is the class of a standard event, `{ event, ...options }` for one with changes, `{ family, ...options }` for
  * every event of a family with the same options, or an event written out in full. Entries for the same standard event
- * merge in the order given, and the rows are sorted by the parts of their names, last first.
+ * merge in the order given, and the rows are sorted by the parts of their names, last first. Children go after the table.
  */
-export function EventsSection({ events: entries }: { events: EventEntry[] }) {
+export function EventsSection({ events: entries, children }: PropsWithChildren<{ events: EventEntry[] }>) {
     const events = resolveEvents(entries);
     if (events.length === 0) {
         return (
@@ -21,7 +22,13 @@ export function EventsSection({ events: entries }: { events: EventEntry[] }) {
         );
     }
     return (
-        <k-section label="Events" link indent:desktop>
+        <k-section
+            label="Events"
+            link
+            indent:desktop
+            flex={children ? "column" : undefined}
+            gap={children ? "card" : undefined}
+        >
             <k-table maxwidth="full">
                 <k-thead>
                     <k-tr>
@@ -62,6 +69,7 @@ export function EventsSection({ events: entries }: { events: EventEntry[] }) {
                     })}
                 </k-tbody>
             </k-table>
+            {children}
         </k-section>
     );
 }

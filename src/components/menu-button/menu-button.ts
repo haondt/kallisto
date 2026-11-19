@@ -3,6 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
+import { relayTriggerEvents } from "../../core/events/relay.ts";
 import type { Align, Placement } from "../../core/placement/place.ts";
 import "../button/button.ts";
 import type { ButtonVariant } from "../button/button.ts";
@@ -14,9 +15,9 @@ import { styles } from "./menu-button.styles.ts";
  *
  * @slot label - the button's label, in place of `label`
  * @slot - the `k-menu-item`s, and `k-menu-hr`s between them
- * @fires k:before:on - before a click opens the menu; cancelable
- * @fires k:after:on - after a click opened the menu
- * @fires k:before:off - before a click, `Escape`, `Tab`, a click outside, a chosen item or a scroll closes the menu; cancelable
+ * @fires k:before:on - before the menu opens; cancelable
+ * @fires k:after:on - after the menu opened
+ * @fires k:before:off - before the menu closes; cancelable
  * @fires k:after:off - after the menu closed itself
  */
 @customElement("k-menu-button")
@@ -34,6 +35,11 @@ export class KMenuButton extends KallistoElement {
     @property({ reflect: true }) accessor placement: Placement = "bottom";
     @property({ reflect: true }) accessor align: Align = "start";
     @property({ type: Boolean, reflect: true }) accessor noflip = false;
+
+    constructor() {
+        super();
+        relayTriggerEvents(this, () => this.renderRoot.querySelector("k-menu"));
+    }
 
     // Only the menu's own events: those of slotted content pass through here too.
     #followMenuOpen = (e: Event) => {

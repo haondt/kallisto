@@ -52,6 +52,10 @@ kanon:
 - Where one control flips a state (a section's header, a toggle button), fire `k:before:toggle` and `k:after:toggle`. `detail.state` is `"on"` or `"off"`: `on` is expanded, pressed or whichever option is closest semantically to "active"
 - Where the inputs each go one way (hover shows, `Escape` hides), fire `k:before:on` / `k:after:on` and `k:before:off` / `k:after:off`. A component with both kinds of input, such as a menu, fires only `on` and `off`
 
+## Controllers
+
+- A controller reads its host's state through callbacks, not by assuming properties on the host (`getAnchor: () => this.anchor`, `isOn: () => this.open`)
+
 ## Shrinking in flex and grid
 
 - A component that scrolls or clips its own content sets `min-width: 0` on `:host`, plus `min-height: 0` if it scrolls vertically, even when `overflow` on the host already implies it. Otherwise a flex or grid parent can't shrink it below its content's minimum size

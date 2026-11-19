@@ -1,4 +1,5 @@
 import { url } from "../../../config.ts";
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
 export default function Navigation() {
@@ -11,8 +12,8 @@ export default function Navigation() {
             <k-section label="Sidebar" link indent:desktop flex="column" gap="article">
                 <k-section label="Navigation links" flex="column" gap="card">
                     <p>
-                        Put <k-code safe>{"<a>"}</k-code>s inside <k-code safe>{"<k-sidebar-item>"}</k-code>s, and set
-                        the <k-code>hx-boost:inherited</k-code> on the <k-code safe>{"<k-sidebar>"}</k-code>.
+                        Put <k-code safe>{"<a>"}</k-code>s inside <ComponentTag component="sidebar-item" />
+                        s, and set the <k-code>hx-boost:inherited</k-code> on the <ComponentTag component="sidebar" />.
                     </p>
                     <k-code-block
                         language="html"

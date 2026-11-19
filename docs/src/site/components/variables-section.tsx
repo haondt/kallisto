@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import type { Children } from "@kitajs/html";
 import type { CSSResult, CSSResultGroup } from "lit";
+import { ComponentTag } from "./component-tag.tsx";
 
 const SRC_DIR = `${import.meta.dir}/../../../../src`;
 
@@ -104,7 +105,7 @@ export async function VariablesSection({ component }: { component: string }) {
                 <TokenTable
                     tokensTitle={
                         <>
-                            Read by its internal <k-code safe>{`<k-${name}>`}</k-code>
+                            Read by its internal <ComponentTag component={name} />
                         </>
                     }
                     tokens={tokens}

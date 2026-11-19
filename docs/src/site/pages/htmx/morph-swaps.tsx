@@ -1,3 +1,4 @@
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
 export default function MorphSwaps() {
@@ -33,7 +34,7 @@ export default function MorphSwaps() {
                             <k-td>an attribute is removed</k-td>
                             <k-td>
                                 restore that attribute's default value, such as <k-code>bottom</k-code> for the{" "}
-                                <k-code>[placement]</k-code> of a <k-code safe>{"<k-menu>"}</k-code>
+                                <k-code>[placement]</k-code> of a <ComponentTag component="menu" />
                             </k-td>
                         </k-tr>
                         <k-tr>
@@ -51,7 +52,7 @@ export default function MorphSwaps() {
                             </k-td>
                             <k-td>
                                 look up the elements it refers to by selector again, such as the anchor of a{" "}
-                                <k-code safe>{"<k-menu>"}</k-code>
+                                <ComponentTag component="menu" />
                             </k-td>
                         </k-tr>
                     </k-tbody>

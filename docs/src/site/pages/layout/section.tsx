@@ -1,8 +1,9 @@
 import { url } from "../../../config.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
-import { EventsSection } from "../../components/events-section.tsx";
+import { EventsSection } from "../../components/events-section/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
@@ -56,8 +57,8 @@ export default function Section() {
                         name: "link:path",
                         description: (
                             <>
-                                <k-code>[link]</k-code>, but will consider ancestor{" "}
-                                <k-code safe>{"<k-section>"}</k-code>s when generating the <k-code>id</k-code>.
+                                <k-code>[link]</k-code>, but will consider ancestor <ComponentTag component="section" />
+                                s when generating the <k-code>id</k-code>.
                             </>
                         ),
                     },
@@ -165,9 +166,9 @@ export default function Section() {
                         The layout attributes (<k-code>[flex]</k-code>, <k-code>[gap]</k-code>, etc) can be used to lay
                         out the content. The attributes are a subset of those in{" "}
                         <a href={url("layout/frame")}>
-                            <k-code safe>{"<k-frame>"}</k-code>
+                            <ComponentTag component="frame" />
                         </a>
-                        , and for more bespoke layouts, a <k-code safe>{"<k-frame>"}</k-code> or a plain{" "}
+                        , and for more bespoke layouts, a <ComponentTag component="frame" /> or a plain{" "}
                         <k-code safe>{"<div>"}</k-code>
                         can instead be slotted in.
                     </p>
