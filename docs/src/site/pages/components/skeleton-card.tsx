@@ -16,9 +16,9 @@ export default function SkeletonCard() {
                 <p>A card-shaped placeholder to show while the content of a card loads.</p>
             </ComponentTitle>
 
-            <Demo block>{`
+            <Demo block>
                 <k-skeleton-card>Loading...</k-skeleton-card>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="skeleton-card" />
             <AttributesSection attributes={[]} />

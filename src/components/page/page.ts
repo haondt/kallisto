@@ -31,7 +31,10 @@ export class KPage extends KallistoElement {
     /** Whether the sidebar drawer is showing. Only meaningful on mobile. */
     @property({ type: Boolean, reflect: true }) accessor sidebaropen = false;
 
-    #deviceController = new DeviceController(this);
+    #deviceController = new DeviceController(this, {
+        getDevice: () => this.device,
+        getInheritedDevice: () => this.deviceInherited,
+    });
 
     constructor() {
         super();

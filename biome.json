@@ -44,5 +44,15 @@
                 }
             }
         }
-    }
+    },
+    "overrides": [
+        {
+            "includes": ["docs/src/site/pages/proxies/a.tsx"],
+            "linter": {
+                "rules": {
+                    "a11y": { "useValidAnchor": "off" }
+                }
+            }
+        }
+    ]
 }

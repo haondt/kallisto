@@ -20,9 +20,9 @@ export default function Spinner() {
                 <p>A spinning indicator.</p>
             </ComponentTitle>
 
-            <Demo>{`
+            <Demo>
                 <k-spinner></k-spinner>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="spinner" />
             <AttributesSection
@@ -53,24 +53,34 @@ export default function Spinner() {
             <UsageSection>
                 <k-section label="Sizes and colors" link:path gap="card" flex="column">
                     <p>Each size scales the spinner, and each color tints it.</p>
-                    <Demo>{`
+                    <Demo>
                         <k-table variant="grid:borderless" maxwidth="shrink">
                             <k-thead>
                                 <k-tr>
                                     <k-th></k-th>
-                                    ${COLORS.map((color) => `<k-th><k-code>${color}</k-code></k-th>`).join(`\n${" ".repeat(36)}`)}
+                                    {COLORS.map((color) => (
+                                        <k-th>
+                                            <k-code>{color}</k-code>
+                                        </k-th>
+                                    ))}
                                 </k-tr>
                             </k-thead>
                             <k-tbody>
-                                ${SIZES.map(
-                                    (size) => `<k-tr>
-                                    <k-th><k-code>${size}</k-code></k-th>
-                                    ${COLORS.map((color) => `<k-td><k-spinner size="${size}" color="${color}"></k-spinner></k-td>`).join(`\n${" ".repeat(36)}`)}
-                                </k-tr>`,
-                                ).join(`\n${" ".repeat(32)}`)}
+                                {SIZES.map((size) => (
+                                    <k-tr>
+                                        <k-th>
+                                            <k-code>{size}</k-code>
+                                        </k-th>
+                                        {COLORS.map((color) => (
+                                            <k-td>
+                                                <k-spinner size={size} color={color}></k-spinner>
+                                            </k-td>
+                                        ))}
+                                    </k-tr>
+                                ))}
                             </k-tbody>
                         </k-table>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
             </UsageSection>
 

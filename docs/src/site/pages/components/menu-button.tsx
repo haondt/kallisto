@@ -19,14 +19,14 @@ export default function MenuButton() {
                 <p>A button that opens a menu beside it when clicked.</p>
             </ComponentTitle>
 
-            <Demo>{`
+            <Demo>
                 <k-menu-button label="Actions" variant="border">
                     <k-menu-item>Rename</k-menu-item>
                     <k-menu-item>Duplicate</k-menu-item>
                     <k-menu-hr></k-menu-hr>
                     <k-menu-item>Delete</k-menu-item>
                 </k-menu-button>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="menu-button" />
             <AttributesSection
@@ -116,20 +116,22 @@ export default function MenuButton() {
                     <p>
                         Use the <k-code>label</k-code> slot for rich content.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-menu-button variant="borderless">
-                            <span slot="label">Options <k-icon name="chevron-down" /></span>
+                            <span slot="label">
+                                Options <k-icon name="chevron-down" />
+                            </span>
                             <k-menu-item>Name</k-menu-item>
                             <k-menu-item>Date</k-menu-item>
                         </k-menu-button>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
             </UsageSection>
 
             <EventsSection events={[{ family: "on-off", subject: "menu", wording: SHOW_HIDE }]}>
                 <p>
-                    Note: setting <k-code>[open]</k-code> opens or closes the menu without firing <k-code>k:before:*</k-code>{" "}
-                    or <k-code>k:after:*</k-code> events.
+                    Note: setting <k-code>[open]</k-code> opens or closes the menu without firing{" "}
+                    <k-code>k:before:*</k-code> or <k-code>k:after:*</k-code> events.
                 </p>
             </EventsSection>
 
@@ -138,8 +140,8 @@ export default function MenuButton() {
                     {
                         input: (
                             <>
-                                A <k-code>k:trigger:*</k-code> event sent to the button, clicking the button,
-                                pressing Escape or Tab, choosing an item, pressing outside or scrolling
+                                A <k-code>k:trigger:*</k-code> event sent to the button, clicking the button, pressing
+                                Escape or Tab, choosing an item, pressing outside or scrolling
                             </>
                         ),
                         active: (

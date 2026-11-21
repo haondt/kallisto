@@ -18,9 +18,9 @@ export default function Icon() {
                 <p>An SVG icon shown by name.</p>
             </ComponentTitle>
 
-            <Demo>{`
+            <Demo>
                 <k-icon name="sparkle"></k-icon>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="icon" />
             <AttributesSection
@@ -51,20 +51,28 @@ export default function Icon() {
             <UsageSection>
                 <k-section label="Sizes" link:path gap="card" flex="column">
                     <p>Each size scales the icon, and the default size is set by a variable.</p>
-                    <Demo>{`
+                    <Demo>
                         <k-table variant="grid:borderless" maxwidth="shrink">
                             <k-thead>
                                 <k-tr>
-                                    ${["s", "m", "l", "xl"].map((size) => `<k-th><k-code>${size}</k-code></k-th>`).join(`\n${" ".repeat(36)}`)}
+                                    {["s", "m", "l", "xl"].map((size) => (
+                                        <k-th>
+                                            <k-code>{size}</k-code>
+                                        </k-th>
+                                    ))}
                                 </k-tr>
                             </k-thead>
                             <k-tbody>
                                 <k-tr>
-                                    ${["s", "m", "l", "xl"].map((size) => `<k-td><k-icon name="sparkle" size="${size}"></k-icon></k-td>`).join(`\n${" ".repeat(36)}`)}
+                                    {["s", "m", "l", "xl"].map((size) => (
+                                        <k-td>
+                                            <k-icon name="sparkle" size={size}></k-icon>
+                                        </k-td>
+                                    ))}
                                 </k-tr>
                             </k-tbody>
                         </k-table>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
             </UsageSection>
 

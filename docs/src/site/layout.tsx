@@ -109,6 +109,7 @@ const NAVIGATION: NavigationGroup[] = [
         label: "Layout",
         entries: [
             { href: "/layout/device", text: "Device" },
+            { href: "/layout/page", text: "Page" },
             { href: "/layout/section", text: "Section" },
         ],
     },

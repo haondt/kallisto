@@ -5,11 +5,11 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
+import { dedent, splitLines } from "../../core/string.ts";
 import "../copy-button/copy-button.ts";
 import "../icon-button/icon-button.ts";
 import type { KIconButton } from "../icon-button/icon-button.ts";
 import { styles } from "./code-block.styles.ts";
-import { dedent, splitLines } from "./lines.ts";
 
 export const CODE_CONTROLS = { copy: "copy", wrap: "wrap" } as const;
 export type CodeControl = (typeof CODE_CONTROLS)[keyof typeof CODE_CONTROLS];
