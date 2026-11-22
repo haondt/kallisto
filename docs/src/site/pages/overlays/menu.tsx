@@ -1,15 +1,17 @@
 import { url } from "../../../config.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
-import { EventsSection } from "../../components/events-section.tsx";
+import { EventsSection } from "../../components/events-section/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
+import { MatrixCorner } from "../../components/matrix-corner.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
 import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
-import { renderMatrixCorner } from "../../helpers/render-matrix-corner.ts";
+import { SHOW_HIDE } from "../../domain/popover.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function Menu() {
@@ -21,15 +23,17 @@ export default function Menu() {
                 </p>
             </ComponentTitle>
 
-            <Demo>{`
+            <Demo>
                 <k-menu toggle="click">
-                    <k-button slot="anchor" variant="border">Actions</k-button>
+                    <k-button slot="anchor" variant="border">
+                        Actions
+                    </k-button>
                     <k-menu-item>Rename</k-menu-item>
                     <k-menu-item>Duplicate</k-menu-item>
                     <k-menu-hr></k-menu-hr>
                     <k-menu-item>Delete</k-menu-item>
                 </k-menu>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="menu" />
             <AttributesSection
@@ -54,8 +58,8 @@ export default function Menu() {
                         name: "anchor",
                         description: (
                             <>
-                                Extended CSS selector for the element it opens beside. See{" "}
-                                <a href={url("concepts/selecting-elements")}>Selecting elements</a>
+                                <a href={url("concepts/selecting-elements")}>Extended CSS selector</a> for the element
+                                it opens beside.
                             </>
                         ),
                     },
@@ -101,13 +105,15 @@ export default function Menu() {
                         <k-code>click</k-code> suits a button. Whichever way it opened, pressing <k-code>Escape</k-code>{" "}
                         or <k-code>Tab</k-code>, choosing an item, pressing outside it or scrolling closes it.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-menu show="mouseenter">
-                            <k-button slot="anchor" variant="border">Hover</k-button>
+                            <k-button slot="anchor" variant="border">
+                                Hover
+                            </k-button>
                             <k-menu-item>One</k-menu-item>
                             <k-menu-item>Two</k-menu-item>
                         </k-menu>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
                 <k-section label="At the pointer" link:path gap="card" flex="column">
                     <p>
@@ -115,58 +121,66 @@ export default function Menu() {
                         and a later event moves it. An event without one, such as a keyboard click, opens it beside the
                         anchor. For a context menu, see <a href={url("overlays/context-menu")}>Context menu</a>.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-menu show="click" atpointer anchor="#menu-demo-region">
                             <k-menu-item>One</k-menu-item>
                             <k-menu-item>Two</k-menu-item>
                         </k-menu>
-                        <k-frame id="menu-demo-region" border="card" radius="card" padding="card">Click anywhere here</k-frame>
-                    `}</Demo>
+                        <k-frame id="menu-demo-region" border="card" radius="card" padding="card">
+                            Click anywhere here
+                        </k-frame>
+                    </Demo>
                 </k-section>
                 <k-section label="Placement and alignment" link:path gap="card" flex="column">
                     <p>
                         Each combination of <k-code>[placement]</k-code> and <k-code>[align]</k-code> opens the menu in
                         a different spot around its anchor.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-table variant="grid:borderless" maxwidth="shrink">
                             <k-thead>
                                 <k-tr>
-                                    ${renderMatrixCorner("align", "placement", 36)}
-                                    <k-th><k-code>start</k-code></k-th>
-                                    <k-th><k-code>center</k-code></k-th>
-                                    <k-th><k-code>end</k-code></k-th>
+                                    <MatrixCorner across="align" down="placement" />
+                                    <k-th>
+                                        <k-code>start</k-code>
+                                    </k-th>
+                                    <k-th>
+                                        <k-code>center</k-code>
+                                    </k-th>
+                                    <k-th>
+                                        <k-code>end</k-code>
+                                    </k-th>
                                 </k-tr>
                             </k-thead>
                             <k-tbody>
-                                ${["top", "bottom", "start", "end"]
-                                    .map(
-                                        (placement) => `<k-tr>
-                                    <k-td><k-code>${placement}</k-code></k-td>
-                                    ${["start", "center", "end"]
-                                        .map(
-                                            (align) => `<k-td>
-                                        <k-menu toggle="click" noflip placement="${placement}" align="${align}">
-                                            <k-button slot="anchor" variant="border">Open</k-button>
-                                            <k-menu-item>One</k-menu-item>
-                                            <k-menu-item>Two</k-menu-item>
-                                        </k-menu>
-                                    </k-td>`,
-                                        )
-                                        .join(`\n${" ".repeat(36)}`)}
-                                </k-tr>`,
-                                    )
-                                    .join(`\n${" ".repeat(32)}`)}
+                                {["top", "bottom", "start", "end"].map((placement) => (
+                                    <k-tr>
+                                        <k-td>
+                                            <k-code>{placement}</k-code>
+                                        </k-td>
+                                        {["start", "center", "end"].map((align) => (
+                                            <k-td>
+                                                <k-menu toggle="click" noflip placement={placement} align={align}>
+                                                    <k-button slot="anchor" variant="border">
+                                                        Open
+                                                    </k-button>
+                                                    <k-menu-item>One</k-menu-item>
+                                                    <k-menu-item>Two</k-menu-item>
+                                                </k-menu>
+                                            </k-td>
+                                        ))}
+                                    </k-tr>
+                                ))}
                             </k-tbody>
                         </k-table>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
                 <k-section label="Anchoring" link:path gap="card" flex="column">
                     <p>
                         The <k-code>anchor</k-code> slot and <k-code>[anchor]</k-code> attribute point to the element
                         the menu is bound to. See{" "}
                         <a href={url("overlays/popover#usage_anchoring")}>
-                            <k-code safe>{"<k-popover>"}</k-code> Anchoring
+                            <ComponentTag component="popover" /> Anchoring
                         </a>
                         .
                     </p>
@@ -176,103 +190,26 @@ export default function Menu() {
                         Choosing an item closes the menu and fires <k-code>k:after:select</k-code> on the item, which
                         bubbles up to the menu.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-menu toggle="click" id="menu-demo-select">
-                            <k-button slot="anchor" variant="border">Sort by</k-button>
+                            <k-button slot="anchor" variant="border">
+                                Sort by
+                            </k-button>
                             <k-menu-item>Name</k-menu-item>
                             <k-menu-item>Date</k-menu-item>
                             <k-menu-item>Size</k-menu-item>
                         </k-menu>
                         <output id="menu-demo-output"></output>
-                        <script>
+                        <script>{`
                             document.getElementById("menu-demo-select").addEventListener("k:after:select", (event) => {
                                 document.getElementById("menu-demo-output").value = event.detail.item.textContent.trim();
                             });
-                        </script>
-                    `}</Demo>
+                        `}</script>
+                    </Demo>
                 </k-section>
             </UsageSection>
 
-            <EventsSection
-                events={[
-                    {
-                        name: "k:before:on",
-                        cancelEffect: "Keeps the menu hidden.",
-                        description: (
-                            <>
-                                Fires when an event named in <k-code>[show]</k-code> or <k-code>[toggle]</k-code>{" "}
-                                reaches the anchor, or a <k-code>k:trigger:on</k-code> or{" "}
-                                <k-code>k:trigger:toggle</k-code> event reaches the menu, while it is hidden, before it
-                                shows.
-                            </>
-                        ),
-                    },
-                    {
-                        name: "k:after:on",
-                        description: "Fires after the menu has shown itself.",
-                    },
-                    {
-                        name: "k:before:off",
-                        detail: [
-                            {
-                                name: "reason",
-                                description: (
-                                    <>
-                                        What asked for it, such as <k-code>"scroll"</k-code> when a scroll closed it, or{" "}
-                                        <k-code>null</k-code> when no reason was given
-                                    </>
-                                ),
-                            },
-                        ],
-                        cancelEffect: "Keeps the menu showing.",
-                        description: (
-                            <>
-                                Fires when an event named in <k-code>[hide]</k-code> or <k-code>[toggle]</k-code>{" "}
-                                reaches the anchor, Escape or Tab is pressed, an item is chosen, something outside is
-                                pressed, a scroll happens, or a <k-code>k:trigger:off</k-code> or{" "}
-                                <k-code>k:trigger:toggle</k-code> event reaches the menu, before the menu hides.
-                            </>
-                        ),
-                    },
-                    {
-                        name: "k:after:off",
-                        detail: [
-                            {
-                                name: "reason",
-                                description: (
-                                    <>
-                                        What asked for it, such as <k-code>"scroll"</k-code> when a scroll closed it, or{" "}
-                                        <k-code>null</k-code> when no reason was given
-                                    </>
-                                ),
-                            },
-                        ],
-                        description: "Fires after the menu has hidden itself.",
-                    },
-                    {
-                        name: "k:trigger:on",
-                        description: (
-                            <>
-                                Sent to the menu, opens it beside the anchor, through <k-code>k:before:on</k-code> and{" "}
-                                <k-code>k:after:on</k-code>.
-                            </>
-                        ),
-                    },
-                    {
-                        name: "k:trigger:off",
-                        description: (
-                            <>
-                                Sent to the menu, closes it, through <k-code>k:before:off</k-code> and{" "}
-                                <k-code>k:after:off</k-code>.
-                            </>
-                        ),
-                    },
-                    {
-                        name: "k:trigger:toggle",
-                        description: "Sent to the menu, opens it if it is hidden and closes it if it is showing.",
-                    },
-                ]}
-            />
+            <EventsSection events={[{ family: "on-off", subject: "menu", wording: SHOW_HIDE }]} />
 
             <PassiveSection
                 behaviors={[

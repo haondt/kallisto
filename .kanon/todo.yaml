@@ -256,3 +256,11 @@ sections:
       ## Declare slots and parts through a `KallistoElement` helper
 
       Add a helper on `KallistoElement` for defining a component's slots and parts, so every implementation has to declare them, with a description for each. The docs site's `SlotsSection` and `PartsSection` tables would read from those declarations instead of being written by hand.
+    - |-
+      ## `k-page` sidebar and aside attributes
+
+      Move `variant="seamless"` on the sidebar to `sidebar:variant="seamless"`, and `sidebaropen` to `sidebar:open`. Add `aside:position` (`end|top|bottom|hidden`), with `aside:position:mobile` and `aside:position:desktop` taking the same values for each breakpoint.
+    - |-
+      ## `k-page` trigger events
+
+      Rename `k:page:closesidebar` to `k:trigger:page:sidebar:off`, `k:page:railsidebar` to `k:trigger:page:rail:on` and `k:page:unrailsidebar` to `k:trigger:page:rail:off`. Related to the `k-page` sidebar and aside attributes item.

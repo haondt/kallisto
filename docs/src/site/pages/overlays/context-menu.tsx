@@ -40,8 +40,8 @@ export default function ContextMenu() {
                         required: true,
                         description: (
                             <>
-                                Extended CSS selector for the element whose right-click opens the menu. See{" "}
-                                <a href={url("concepts/selecting-elements")}>Selecting elements</a>
+                                <a href={url("concepts/selecting-elements")}>Extended CSS selector</a> for the element
+                                it opens beside.
                             </>
                         ),
                     },

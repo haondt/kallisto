@@ -37,11 +37,7 @@ export default function Spinner() {
                         name: "color",
                         values: COLORS,
                         default: "",
-                        description: (
-                            <>
-                                The spinner's color. Defaults to <k-code>currentColor</k-code>
-                            </>
-                        ),
+                        description: "Override the spinner's color",
                     },
                 ]}
             />

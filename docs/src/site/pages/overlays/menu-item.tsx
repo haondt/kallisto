@@ -1,7 +1,8 @@
 import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
-import { EventsSection } from "../../components/events-section.tsx";
+import { EventsSection } from "../../components/events-section/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
@@ -17,13 +18,17 @@ export default function MenuItem() {
                 <p>One entry in a menu, which can also act as a checkable option.</p>
             </ComponentTitle>
 
-            <Demo>{`
+            <Demo>
                 <k-menu toggle="click">
-                    <k-button slot="anchor" variant="border">View</k-button>
+                    <k-button slot="anchor" variant="border">
+                        View
+                    </k-button>
                     <k-menu-item>Refresh</k-menu-item>
-                    <k-menu-item toggleable active>Show hidden files</k-menu-item>
+                    <k-menu-item toggleable active>
+                        Show hidden files
+                    </k-menu-item>
                 </k-menu>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="menu-item" />
             <AttributesSection
@@ -57,32 +62,40 @@ export default function MenuItem() {
                         A <k-code>[toggleable]</k-code> item shows a check while it is <k-code>[active]</k-code>, and
                         choosing it flips that.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-menu toggle="click">
-                            <k-button slot="anchor" variant="border">Columns</k-button>
-                            <k-menu-item toggleable active>Name</k-menu-item>
-                            <k-menu-item toggleable active>Date</k-menu-item>
+                            <k-button slot="anchor" variant="border">
+                                Columns
+                            </k-button>
+                            <k-menu-item toggleable active>
+                                Name
+                            </k-menu-item>
+                            <k-menu-item toggleable active>
+                                Date
+                            </k-menu-item>
                             <k-menu-item toggleable>Size</k-menu-item>
                         </k-menu>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
                 <k-section label="Select events" link:path gap="card" flex="column">
                     <p>
                         Choosing an item fires <k-code>k:before:select</k-code>, which can be cancelled to leave the
                         item and the menu as they are, then <k-code>k:after:select</k-code>.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-menu toggle="click">
-                            <k-button slot="anchor" variant="border">Account</k-button>
+                            <k-button slot="anchor" variant="border">
+                                Account
+                            </k-button>
                             <k-menu-item>Profile</k-menu-item>
                             <k-menu-item id="menu-item-demo-locked">Sign out (cancelled)</k-menu-item>
                         </k-menu>
-                        <script>
+                        <script>{`
                             document.getElementById("menu-item-demo-locked").addEventListener("k:before:select", (event) => {
                                 event.preventDefault();
                             });
-                        </script>
-                    `}</Demo>
+                        `}</script>
+                    </Demo>
                 </k-section>
             </UsageSection>
 
@@ -95,7 +108,7 @@ export default function MenuItem() {
                                 name: "item",
                                 description: (
                                     <>
-                                        the <k-code safe>{"<k-menu-item>"}</k-code> that was picked
+                                        the <ComponentTag component="menu-item" /> that was picked
                                     </>
                                 ),
                             },
@@ -119,7 +132,7 @@ export default function MenuItem() {
                                 name: "item",
                                 description: (
                                     <>
-                                        the <k-code safe>{"<k-menu-item>"}</k-code> that was picked
+                                        the <ComponentTag component="menu-item" /> that was picked
                                     </>
                                 ),
                             },

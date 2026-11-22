@@ -15,7 +15,10 @@ export default function Icon() {
     return (
         <Layout title="k-icon" path="/components/icon">
             <ComponentTitle component="icon">
-                <p>An SVG icon shown by name.</p>
+                <p>
+                    An SVG icon shown by name. See <a href={url("configuration/providing-icons")}>Providing icons</a>{" "}
+                    for how to wire up a library of icons.
+                </p>
             </ComponentTitle>
 
             <Demo>
@@ -28,12 +31,7 @@ export default function Icon() {
                     {
                         name: "name",
                         required: true,
-                        description: (
-                            <>
-                                The icon to show. See <a href={url("configuration/providing-icons")}>Providing icons</a>{" "}
-                                for where icons come from
-                            </>
-                        ),
+                        description: <>The name of the icon to show.</>,
                     },
                     {
                         name: "size",
