@@ -1,4 +1,3 @@
-import { KBeforeOffEvent, KBeforeOnEvent } from "../../../../../src/core/events/common.ts";
 import { url } from "../../../config.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
@@ -185,11 +184,7 @@ export default function Tooltip() {
                 </k-section>
             </UsageSection>
 
-            <EventsSection
-                events={[
-                    { family: "on-off", subject: "tooltip", wording: SHOW_HIDE },
-                ]}
-            />
+            <EventsSection events={[{ family: "on-off", subject: "tooltip", wording: SHOW_HIDE }]} />
 
             <PassiveSection
                 behaviors={[

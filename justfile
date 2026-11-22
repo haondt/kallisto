@@ -31,6 +31,7 @@ lint:
     bun check
     bun check -p docs
     bunx @biomejs/biome check
+    bun --cwd docs ../scripts/lint-docs.ts
 
 fix:
-    bunx @biomejs/biome check --write
+    bunx @biomejs/biome check --write --unsafe

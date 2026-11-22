@@ -1,4 +1,3 @@
-import { KBeforeOffEvent, KBeforeOnEvent } from "../../../../../src/core/events/common.ts";
 import { url } from "../../../config.ts";
 import { ApiSection } from "../../components/api-section.tsx";
 import { AttributesSection } from "../../components/attributes-section.tsx";
@@ -429,11 +428,7 @@ export default function Popover() {
                 </k-section>
             </UsageSection>
 
-            <EventsSection
-                events={[
-                    { family: "on-off", subject: "popover", wording: SHOW_HIDE },
-                ]}
-            />
+            <EventsSection events={[{ family: "on-off", subject: "popover", wording: SHOW_HIDE }]} />
 
             <PassiveSection
                 behaviors={[
