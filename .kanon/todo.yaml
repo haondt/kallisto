@@ -248,3 +248,7 @@ sections:
       ## Fill out the events page
 
       Fill out the Events page under Concepts, which is an empty title section now.
+    - |-
+      ## Fill out the internationalization page
+
+      Fill out the Internationalization page under Configuration, which is an empty title section now.
