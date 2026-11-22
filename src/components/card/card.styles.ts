@@ -21,6 +21,7 @@ export const styles = [
                 --_card-fill-text-color: var(--_card-fg, var(--k-color-text));
                 --_card-fill-title-color: var(--_card-fg, var(--k-color-subtitle));
                 --_frame-border-color: var(--_card-border-color);
+                background: var(--k-color-background);
             }
             :host([variant="fill"]) k-frame {
                 --_frame-border-color: var(--_card-fill-color);
