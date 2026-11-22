@@ -178,15 +178,6 @@ sections:
 
       - Decide the shape first. Leaning toward separate components with no shared family, since a family would also have to include things like `k-code-block`.
     - |-
-      ## `k-dialog` and `k-dialogs`
-
-      `k-dialog` is the bare building block, like `k-popover`: it wraps a native `<dialog>` opened with `showModal()` whenever `open` is set, so the top layer, backdrop, inert page and focus trap come from the browser. Modal only, with no non-modal mode: the top layer without inertness is `k-toasts`' job, on the native popover API.
-
-      - `open`, `dismissible` (Escape and a backdrop click close it; without it only the owner's buttons do), `passive`. Closing goes through one path: Escape arrives as the `cancel` event, which is prevented and routed into a cancelable `k:before:off`, then closed, then `k:after:off`. Opening fires `k:before:on` / `k:after:on`. `passive` fires the request and leaves `open` to the owner. Close the dialog in `disconnectedCallback`. A `<form method="dialog">` inside closes it through the same path.
-      - `k-dialogs` is the host, an element you put at the end of the body with an `id`, used as the swap target for modals, confirmations and prompts (not inside a button or form). It listens for `k:after:off` and manages the open dialogs by an attribute that picks a policy: overlap (top-layer stacking already gives this), replace, show only the last, show only the first, prune closed ones. Names and default (replace?) are open.
-      - No `variant` on the host and no wrapper component around `k-dialogs` and `k-toasts`: slot fallback is shadow DOM, so htmx can't target a default container.
-      - Prior art: Hermes and Odyssey's `ModalContainer` and `ModalPanel` (one fixed container, a form template and a dialog template), Web Awesome's `wa-dialog` (native `<dialog>`, cancelable request-to-close event). Add the pages under `docs/htmx` for the swap pattern, the sidebar entries and tests.
-    - |-
       ## `k-modal`
 
       The large dialog for forms and other content, built on `k-dialog` and dismissible: clicking outside closes it. Laid out like a `k-page` with a `k-card` around it, with header, body and footer, and sizing modes like `k-content`'s.
@@ -246,3 +237,14 @@ sections:
       ## Keep a textarea's scrollbar inside its rounded corners
 
       The scrollbar on `k-textarea-control` runs the full height of the border box, so its square ends poke out over the border radius. Move the border, radius and background from the textarea to a wrapper (`.control` in `src/core/form/styles.ts` styles the element directly today), and make the textarea borderless with `margin-block: var(--k-border-radius)` so the scrollbar sits inside the corners. This works in every browser. Text now clips a radius away from the top and bottom border, so rebalance the textarea's block padding.
+    - |-
+      ## `k-dialogs`
+
+      The host for `k-dialog`: an element you put at the end of the body with an `id`, used as the swap target for modals, confirmations and prompts (not inside a button or form). It listens for `k:after:off` and manages the open dialogs by an attribute that picks a policy: overlap (top-layer stacking already gives this), replace, show only the last, show only the first, prune closed ones. Names and default (replace?) are open.
+
+      - No `variant` on the host and no wrapper component around `k-dialogs` and `k-toasts`: slot fallback is shadow DOM, so htmx can't target a default container.
+      - Prior art: Hermes and Odyssey's `ModalContainer` and `ModalPanel` (one fixed container, a form template and a dialog template). Add the pages under `docs/htmx` for the swap pattern, the sidebar entries and tests.
+    - |-
+      ## Fill out the events page
+
+      Fill out the Events page under Concepts, which is an empty title section now.
