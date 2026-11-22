@@ -10,9 +10,9 @@ import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
 import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
+import { STATUS_COLOR_NAMES } from "../../domain/status.ts";
 import { Layout } from "../../layout.tsx";
 
-const COLORS = ["text-strong", "text", "text-weak", "primary", "accent", "danger", "success", "warning", "secret"];
 const VARIANTS = ["title", "subtitle", "label"] as const;
 
 export default function Section() {
@@ -22,11 +22,11 @@ export default function Section() {
                 <p>A titled block of content.</p>
             </ComponentTitle>
 
-            <Demo>{`
+            <Demo>
                 <k-section label="Section title" flex="column" gap="card">
                     <p>The content of the section.</p>
                 </k-section>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="section" />
             <AttributesSection
@@ -38,7 +38,7 @@ export default function Section() {
                         default: "subtitle",
                         description: "The header's style",
                     },
-                    { name: "color", values: COLORS, description: "The header's color" },
+                    { name: "color", values: STATUS_COLOR_NAMES, description: "The header's color" },
                     { name: "collapsible", description: "Lets the header open and close the section" },
                     { name: "collapsed", description: "Whether a collapsible section is closed" },
                     { name: "indent", description: "Adds a border and padding on the left side of the content" },
@@ -98,41 +98,62 @@ export default function Section() {
                         <k-code>title</k-code> and <k-code>subtitle</k-code> headers are headings, and{" "}
                         <k-code>label</k-code> looks like a subtitle without being one.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-table variant="grid:borderless" maxwidth="shrink">
                             <k-thead>
                                 <k-tr>
-                                    <k-th><k-code>[variant]</k-code></k-th>
-                                    ${VARIANTS.map((variant) => `<k-th><k-code>${variant}</k-code></k-th>`).join(`\n${" ".repeat(36)}`)}
+                                    <k-th>
+                                        <k-code>[variant]</k-code>
+                                    </k-th>
+                                    {VARIANTS.map((variant) => (
+                                        <k-th>
+                                            <k-code>{variant}</k-code>
+                                        </k-th>
+                                    ))}
                                 </k-tr>
                             </k-thead>
                             <k-tbody>
                                 <k-tr>
                                     <k-td>Example</k-td>
-                                    ${VARIANTS.map((variant) => `<k-td><k-section variant="${variant}" label="Section"></k-section></k-td>`).join(`\n${" ".repeat(36)}`)}
+                                    {VARIANTS.map((variant) => (
+                                        <k-td>
+                                            <k-section variant={variant} label="Section"></k-section>
+                                        </k-td>
+                                    ))}
                                 </k-tr>
                             </k-tbody>
                         </k-table>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
 
                 <k-section label="Colors" link:path gap="card" flex="column">
                     <p>
                         Set <k-code>[color]</k-code> to draw the header in another color.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-table variant="grid:borderless" maxwidth="shrink">
                             <k-thead>
                                 <k-tr>
-                                    <k-th><k-code>[color]</k-code></k-th>
+                                    <k-th>
+                                        <k-code>[color]</k-code>
+                                    </k-th>
                                     <k-th>Example</k-th>
                                 </k-tr>
                             </k-thead>
                             <k-tbody>
-                                ${COLORS.map((color) => `<k-tr>\n                                    <k-td><k-code>${color}</k-code></k-td>\n                                    <k-td><k-section color="${color}" label="Section"></k-section></k-td>\n                                </k-tr>`).join(`\n${" ".repeat(32)}`)}
+                                {STATUS_COLOR_NAMES.map((color) => (
+                                    <k-tr>
+                                        <k-td>
+                                            <k-code>{color}</k-code>
+                                        </k-td>
+                                        <k-td>
+                                            <k-section color={color} label="Section"></k-section>
+                                        </k-td>
+                                    </k-tr>
+                                ))}
                             </k-tbody>
                         </k-table>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
 
                 <k-section label="Header flourishes" link:path gap="card" flex="column">
@@ -140,7 +161,7 @@ export default function Section() {
                         <k-code safe>{"[collapsible]"}</k-code>, <k-code safe>{"[link]"}</k-code>, and the related
                         attributes can be used to add extra controls around the header.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-section flex="column" gap="line" indent label="Parent">
                             <k-section indent label="Child 1">
                                 <k-section indent label="Grandchild 1" link>
@@ -158,7 +179,7 @@ export default function Section() {
                                 </k-section>
                             </k-section>
                         </k-section>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
 
                 <k-section label="Controlling layout" link:path gap="card" flex="column">
@@ -172,7 +193,7 @@ export default function Section() {
                         <k-code safe>{"<div>"}</k-code>
                         can instead be slotted in.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-section indent label="Chips" flex="row-wrap" gap="line">
                             <k-chip>chip</k-chip>
                             <k-chip>chip</k-chip>
@@ -214,7 +235,7 @@ export default function Section() {
                             <k-chip>chip</k-chip>
                             <k-chip>chip</k-chip>
                         </k-section>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
             </UsageSection>
 

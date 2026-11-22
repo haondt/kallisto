@@ -22,7 +22,7 @@ export default function Device() {
                 </p>
             </ComponentTitle>
 
-            <Demo block>{`
+            <Demo block>
                 <k-device value="mobile">
                     <k-section label="Indented on mobile" indent:mobile>
                         <p>This indent is usually only visible on narrow (mobile) screens.</p>
@@ -33,7 +33,7 @@ export default function Device() {
                         <p>This indent is usually only visible on wide (desktop) screens.</p>
                     </k-section>
                 </k-device>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="device" />
             <AttributesSection
@@ -56,18 +56,22 @@ export default function Device() {
                         Wrap components in <ComponentTag component="device" /> to override the device for all its
                         descendants. A nested <ComponentTag component="device" /> will override its ancestors.
                     </p>
-                    <Demo block>{`
+                    <Demo block>
                         <k-device value="mobile">
                             <k-section label="Section 1" indent:mobile>
                                 <p>This indent is usually only visible on mobile, but the device is overridden.</p>
                             </k-section>
                             <k-device value="auto">
                                 <k-section label="Section 2" indent:mobile>
-                                    <p>This indent is only visible on mobile, and remains so, since the nested <k-code>&lt;k-device&gt;</k-code> returns the device to <k-code>auto</k-code>.</p>
+                                    <p>
+                                        This indent is only visible on mobile, and remains so, since the nested{" "}
+                                        <k-code safe>{"<k-device>"}</k-code> returns the device to <k-code>auto</k-code>
+                                        .
+                                    </p>
                                 </k-section>
                             </k-device>
                         </k-device>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
             </UsageSection>
 
