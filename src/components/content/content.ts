@@ -13,6 +13,7 @@ export const CONTENT_LAYOUTS = {
     hero: "hero",
     fill: "fill",
     stretch: "stretch",
+    document: "document",
 } as const;
 export type ContentLayout = (typeof CONTENT_LAYOUTS)[keyof typeof CONTENT_LAYOUTS];
 

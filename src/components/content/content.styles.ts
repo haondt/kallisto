@@ -21,6 +21,7 @@ export const styles = [
             }
             ${fade(`:host([${FADING_ATTRIBUTE}])`)}
             [part="container"] {
+                position: relative;
                 flex: 0 0 auto;
                 width: 100%;
                 max-width: var(--_content-max-width);
@@ -62,6 +63,10 @@ export const styles = [
             :host([layout="stretch"]) [part="container"] {
                 flex: 1 1 0;
                 min-height: 0;
+            }
+            :host([layout="document"]) {
+                overflow: visible;
+                min-height: auto;
             }
         }
     `,
