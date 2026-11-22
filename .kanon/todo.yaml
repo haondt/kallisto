@@ -252,3 +252,7 @@ sections:
       ## Fill out the internationalization page
 
       Fill out the Internationalization page under Configuration, which is an empty title section now.
+    - |-
+      ## Declare slots and parts through a `KallistoElement` helper
+
+      Add a helper on `KallistoElement` for defining a component's slots and parts, so every implementation has to declare them, with a description for each. The docs site's `SlotsSection` and `PartsSection` tables would read from those declarations instead of being written by hand.

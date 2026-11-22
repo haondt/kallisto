@@ -48,7 +48,7 @@ export default function Section() {
                         name: "link",
                         description: (
                             <>
-                                Shows an anchor link to the section. Uses the existing <k-code>id</k-code>, or generates
+                                Shows an anchor link to the section using the existing <k-code>id</k-code>, or generates
                                 one.
                             </>
                         ),

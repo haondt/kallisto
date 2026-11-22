@@ -1,7 +1,7 @@
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
-import { EventsSection } from "../../components/events-section.tsx";
+import { EventsSection } from "../../components/events-section/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
@@ -16,15 +16,17 @@ export default function MenuHr() {
                 <p>A divider between groups of items in a menu.</p>
             </ComponentTitle>
 
-            <Demo>{`
+            <Demo>
                 <k-menu toggle="click">
-                    <k-button slot="anchor" variant="border">File</k-button>
+                    <k-button slot="anchor" variant="border">
+                        File
+                    </k-button>
                     <k-menu-item>New</k-menu-item>
                     <k-menu-item>Open</k-menu-item>
                     <k-menu-hr></k-menu-hr>
                     <k-menu-item>Exit</k-menu-item>
                 </k-menu>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="menu-hr" />
             <AttributesSection attributes={[]} />
