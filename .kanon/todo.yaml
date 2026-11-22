@@ -242,3 +242,7 @@ sections:
       - A small `k-form-field` that wraps the field in a form, wired up with events.
       - A usage example with htmx (`hx-trigger` with a delay, a response header, and the in-flight request state, or hyperscript if htmx has none).
       - An extension: a bundle of components built around htmx and hyperscript; see "Extensions: a separate package per heavy component".
+    - |-
+      ## Keep a textarea's scrollbar inside its rounded corners
+
+      The scrollbar on `k-textarea-control` runs the full height of the border box, so its square ends poke out over the border radius. Move the border, radius and background from the textarea to a wrapper (`.control` in `src/core/form/styles.ts` styles the element directly today), and make the textarea borderless with `margin-block: var(--k-border-radius)` so the scrollbar sits inside the corners. This works in every browser. Text now clips a radius away from the top and bottom border, so rebalance the textarea's block padding.

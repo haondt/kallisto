@@ -18,6 +18,10 @@ kanon:
 ## Attributes vs tokens
 - A styling attribute picks one token from a fixed set (`maxwidth="m"` on `k-table` reads `--k-table-max-width-m`). Themes and consumers override the token, so the attribute keeps working
 
+## Marking state for styles
+- Classes are preferred for shadow-root-only states (e.g. `blended`)
+- When CSS can't reach it through `:state()`, or it is publicly visible (light-DOM), use `data-k-*` attributes
+
 ## Managing state
 - Within a form:
   - Attributes represent "default" state, properties (accessors) represent "live" state
