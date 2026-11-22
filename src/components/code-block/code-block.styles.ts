@@ -7,16 +7,25 @@ export const styles = [
     css`
         @layer k-component {
             :host {
-                display: block;
+                display: flex;
+                flex-direction: column;
                 min-width: 0;
+                min-height: 0;
             }
             .box {
                 position: relative;
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 auto;
+                min-height: 0;
                 background: var(--k-color-background-strong);
                 border-radius: var(--k-card-border-radius);
             }
             pre {
-                padding: var(--k-card-spacing);
+                flex: 1 1 auto;
+                min-height: 0;
+                margin: var(--k-card-border-radius);
+                padding: max(0px, calc(var(--k-card-spacing) - var(--k-card-border-radius)));
                 overflow-x: auto;
                 font-family: var(--k-monospace-fonts);
                 font-size: var(--k-hint-font-size);
