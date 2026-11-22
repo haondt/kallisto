@@ -18,7 +18,7 @@ interface NavigationItem {
 /** A labeled group of items inside a group. */
 interface NavigationSubsection {
     label: string;
-    items: NavigationItem[];
+    items: (NavigationItem | NavigationItem[])[];
 }
 
 interface NavigationGroup {
@@ -31,9 +31,28 @@ function isSubsection(entry: NavigationGroup["entries"][number]): entry is Navig
     return "items" in entry;
 }
 
-function hrefsOf(entry: NavigationGroup["entries"][number]) {
+function hrefsOf(entry: NavigationGroup["entries"][number]): string[] {
     if (Array.isArray(entry)) return entry.map((item) => item.href);
-    return isSubsection(entry) ? entry.items.map((item) => item.href) : [entry.href];
+    return isSubsection(entry) ? entry.items.flatMap(hrefsOf) : [entry.href];
+}
+
+function renderEntry(entry: NavigationItem | NavigationItem[], path: string) {
+    if (!Array.isArray(entry)) {
+        return (
+            <Item href={entry.href} current={path}>
+                {entry.text}
+            </Item>
+        );
+    }
+    return (
+        <k-sidebar-section>
+            {entry.map((item) => (
+                <Item href={item.href} current={path}>
+                    {item.text}
+                </Item>
+            ))}
+        </k-sidebar-section>
+    );
 }
 
 const NAVIGATION: NavigationGroup[] = [
@@ -69,6 +88,10 @@ const NAVIGATION: NavigationGroup[] = [
         ],
     },
     {
+        label: "Composition",
+        entries: [{ href: "/composition/layering", text: "Layering" }],
+    },
+    {
         label: "Kallisto × htmx",
         entries: [
             { href: "/htmx/navigation", text: "Navigation" },
@@ -86,14 +109,23 @@ const NAVIGATION: NavigationGroup[] = [
     {
         label: "Overlays",
         entries: [
-            { href: "/overlays/context-menu", text: "Context menu" },
-            { href: "/overlays/menu", text: "Menu" },
-            [
-                { href: "/overlays/menu-hr", text: "Menu hr" },
-                { href: "/overlays/menu-item", text: "Menu item" },
-            ],
-            { href: "/overlays/popover", text: "Popover" },
-            { href: "/overlays/tooltip", text: "Tooltip" },
+            {
+                label: "Menus",
+                items: [
+                    { href: "/overlays/context-menu", text: "Context menu" },
+                    { href: "/overlays/menu", text: "Menu" },
+                    [
+                        { href: "/overlays/menu-hr", text: "Menu hr" },
+                        { href: "/overlays/menu-item", text: "Menu item" },
+                    ],
+                    { href: "/overlays/popover", text: "Popover" },
+                    { href: "/overlays/tooltip", text: "Tooltip" },
+                ],
+            },
+            {
+                label: "Modals",
+                items: [{ href: "/overlays/dialog", text: "Dialog" }],
+            },
         ],
     },
     {
@@ -130,12 +162,12 @@ export function Layout({
     title,
     path,
     children,
-    layout,
-}: PropsWithChildren<{ title: string; path: string; layout?: "fill" }>) {
+    fill,
+}: PropsWithChildren<{ title: string; path: string; fill?: boolean }>) {
     return (
         <Page title={title}>
-            <k-content layout="stretch" maxwidth="l">
-                <k-page>
+            <k-content layout="document" maxwidth="l">
+                <k-page variant="seamless:sidebar">
                     <k-site-header slot="header">
                         <a slot="brand" href="/" hx-boost>
                             <img src={url("logo.svg")} alt="Kallisto" height="32" />
@@ -143,7 +175,6 @@ export function Layout({
                     </k-site-header>
                     <k-sidebar
                         slot="sidebar"
-                        variant="seamless"
                         hx-swap:inherited="outerMorph"
                         hx-boost:inherited="true"
                         hx-select:inherited="#content"
@@ -161,35 +192,21 @@ export function Layout({
                                     {group.entries.map((entry) =>
                                         isSubsection(entry) ? (
                                             <k-sidebar-section label={entry.label}>
-                                                {entry.items.map((item) => (
-                                                    <Item href={item.href} current={path}>
-                                                        {item.text}
-                                                    </Item>
-                                                ))}
-                                            </k-sidebar-section>
-                                        ) : Array.isArray(entry) ? (
-                                            <k-sidebar-section>
-                                                {entry.map((item) => (
-                                                    <Item href={item.href} current={path}>
-                                                        {item.text}
-                                                    </Item>
-                                                ))}
+                                                {entry.items.map((item) => renderEntry(item, path))}
                                             </k-sidebar-section>
                                         ) : (
-                                            <Item href={entry.href} current={path}>
-                                                {entry.text}
-                                            </Item>
+                                            renderEntry(entry, path)
                                         ),
                                     )}
                                 </k-sidebar-section>
                             </>
                         ))}
                     </k-sidebar>
-                    <k-content id="content" maxwidth="full" layout={layout}>
+                    <k-content id="content" maxwidth="full" layout={fill ? "stretch" : "document"}>
                         <k-frame
-                            class={layout === "fill" ? "height-full" : undefined}
+                            class={fill ? "height-full" : undefined}
                             flex="column"
-                            spacing={layout === "fill" ? "card" : "article"}
+                            spacing={fill ? "card" : "article"}
                         >
                             {children}
                         </k-frame>

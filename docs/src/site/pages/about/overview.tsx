@@ -1,3 +1,4 @@
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
 export default function Overview() {
@@ -44,7 +45,11 @@ export default function Overview() {
                         controls="copy"
                     />
                 </k-section>
-                <k-section label="Starter page">
+                <k-section label="Document page" flex="column" gap="line">
+                    <p>
+                        A <ComponentTag component="page" />
+                        -based page with overflowing content. Suitable for document-style sites.
+                    </p>
                     <k-code-block
                         language="html"
                         code={`<!DOCTYPE html>
@@ -60,17 +65,48 @@ export default function Overview() {
         <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>
     </head>
     <body>
-        <k-content layout="stretch" maxwidth="l">
-            <k-page>
-                <k-content id="content-container" layout="hero"  maxwidth="full">
-                    <k-frame align="center" id="content" flex="column">
-                        <k-section variant="title" label="Kallisto">
-                            <p>Web components for server-rendered apps.</p>
-                        </k-section>
-                    </k-frame>
-                </k-content>
-            </k-page>
-        </k-content>
+        <k-page>
+            <k-content id="content" layout="document" maxwidth="l">
+                <k-frame padding="card">
+                    <k-section variant="title" label="Kallisto">
+                        <p>Web components for server-rendered apps.</p>
+                    </k-section>
+                </k-frame>
+            </k-content>
+        </k-page>
+    </body>
+</html>`}
+                        controls="copy"
+                    />
+                </k-section>
+                <k-section label="App page" flex="column" gap="line">
+                    <p>
+                        A <ComponentTag component="page" />
+                        -based page with full-screen content. Suitable for application-style sites.
+                    </p>
+                    <k-code-block
+                        language="html"
+                        code={`<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>Kallisto</title>
+        <meta name="k-icon-base" content="https://cdn.haondt.dev/lucide-static/latest/icons/">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.utils.min.css">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
+        <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>
+    </head>
+    <body>
+        <k-page flow="fill">
+            <k-content id="content-container" layout="hero"  maxwidth="full">
+                <k-frame align="center" id="content" flex="column" gap="line">
+                    <h1 class="title">Kallisto</h1>
+                    <p>Web components for server-rendered apps.</p>
+                </k-frame>
+            </k-content>
+        </k-page>
     </body>
 </html>`}
                         controls="copy"

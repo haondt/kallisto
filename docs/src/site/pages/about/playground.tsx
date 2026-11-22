@@ -42,7 +42,7 @@ const PREVIEW_DOCUMENT = `<!doctype html>
 
 export default function Playground() {
     return (
-        <Layout title="Playground" path="/about/playground" layout="fill">
+        <Layout title="Playground" path="/about/playground" fill>
             <h1 class="title">Playground</h1>
 
             <style>{`
