@@ -1,7 +1,8 @@
+import { KTriggerStatusEvent } from "../../../../../src/core/events/common.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
-import { EventsSection } from "../../components/events-section.tsx";
+import { EventsSection } from "../../components/events-section/events-section.tsx";
 import { ImportSection } from "../../components/import-section.tsx";
 import { PartsSection } from "../../components/parts-section.tsx";
 import { PassiveSection } from "../../components/passive-section.tsx";
@@ -20,9 +21,9 @@ export default function Status() {
                 <p>A general-purpose status indicator, with optional pop-up message.</p>
             </ComponentTitle>
 
-            <Demo>{`
+            <Demo>
                 <k-status state="warning" message="Some status message"></k-status>
-            `}</Demo>
+            </Demo>
 
             <ImportSection component="status" />
             <AttributesSection
@@ -87,22 +88,32 @@ export default function Status() {
             <UsageSection>
                 <k-section label="States" link:path gap="card" flex="column">
                     <p>Each state has its own symbol and color.</p>
-                    <Demo>{`
+                    <Demo>
                         <k-table variant="grid:borderless" maxwidth="shrink">
                             <k-thead>
                                 <k-tr>
-                                    <k-th><k-code>[state]</k-code></k-th>
-                                    ${STATES.map((state) => `<k-th><k-code>${state}</k-code></k-th>`).join(`\n${" ".repeat(36)}`)}
+                                    <k-th>
+                                        <k-code>[state]</k-code>
+                                    </k-th>
+                                    {STATES.map((state) => (
+                                        <k-th>
+                                            <k-code>{state}</k-code>
+                                        </k-th>
+                                    ))}
                                 </k-tr>
                             </k-thead>
                             <k-tbody>
                                 <k-tr>
                                     <k-td>Example</k-td>
-                                    ${STATES.map((state) => `<k-td><k-status state="${state}"></k-status></k-td>`).join(`\n${" ".repeat(36)}`)}
+                                    {STATES.map((state) => (
+                                        <k-td>
+                                            <k-status state={state}></k-status>
+                                        </k-td>
+                                    ))}
                                 </k-tr>
                             </k-tbody>
                         </k-table>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
 
                 <k-section label="Color and message" link:path gap="card" flex="column">
@@ -110,19 +121,21 @@ export default function Status() {
                         Set <k-code>[color]</k-code> to override the symbol color, and <k-code>[message]</k-code> for
                         the tooltip text.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-status state="info" color="primary" message="Drawn in the primary color"></k-status>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
 
                 <k-section label="Custom symbol and rich message" link:path gap="card" flex="column">
                     <p>They symbol and message can also be provided via slots.</p>
-                    <Demo>{`
+                    <Demo>
                         <k-status state="success">
                             <k-icon slot="state" name="sparkle"></k-icon>
-                            <span slot="message">A <b class="fg-primary">custom</b> message</span>
+                            <span slot="message">
+                                A <b class="fg-primary">custom</b> message
+                            </span>
                         </k-status>
-                    `}</Demo>
+                    </Demo>
                 </k-section>
 
                 <k-section label="Changing it with an event" link:path gap="card" flex="column">
@@ -131,26 +144,29 @@ export default function Status() {
                         <k-code>detail</k-code>: <k-code>state</k-code>, <k-code>color</k-code> and{" "}
                         <k-code>message</k-code>.
                     </p>
-                    <Demo>{`
+                    <Demo>
                         <k-frame flex="column" gap="card">
-                            <p>Saving... <k-status id="status-demo-saving" state="loading" message="Saving"></k-status></p>
+                            <p>
+                                Saving... <k-status id="status-demo-saving" state="loading" message="Saving"></k-status>
+                            </p>
                             <k-button id="status-demo-finish">Finish</k-button>
                         </k-frame>
-                        <script>
+                        <script>{`
                             document.getElementById("status-demo-finish").addEventListener("click", () => {
                                 document.getElementById("status-demo-saving").dispatchEvent(
                                     new CustomEvent("k:trigger:status", { detail: { state: "success", message: "Saved" } }),
                                 );
                             });
-                        </script>
-                    `}</Demo>
+                        `}</script>
+                    </Demo>
                 </k-section>
             </UsageSection>
 
             <EventsSection
                 events={[
+                    { family: "status" },
                     {
-                        name: "k:trigger:status",
+                        event: KTriggerStatusEvent,
                         detail: [
                             {
                                 name: "state",
@@ -177,33 +193,6 @@ export default function Status() {
                                 ),
                             },
                         ],
-                        cancelEffect: "",
-                        description:
-                            "Listens for it on the element itself. A field that is omitted or null is a no-op, and an empty string is a clear.",
-                    },
-                    {
-                        name: "k:before:status",
-                        detail: [
-                            { name: "state", description: "The requested state" },
-                            { name: "color", description: "The requested color" },
-                            { name: "message", description: "The requested message" },
-                        ],
-                        cancelEffect: "Keeps the status as it is.",
-                        description: (
-                            <>
-                                Fires when a <k-code>k:trigger:status</k-code> event reaches the element, before the
-                                status changes.
-                            </>
-                        ),
-                    },
-                    {
-                        name: "k:after:status",
-                        detail: [
-                            { name: "state", description: "The state it now shows" },
-                            { name: "color", description: "The color it now shows, null for the state's own" },
-                            { name: "message", description: "The message it now shows" },
-                        ],
-                        description: "Fires after the element has changed what it shows.",
                     },
                 ]}
             />
