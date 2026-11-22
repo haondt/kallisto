@@ -9,10 +9,8 @@ import { PassiveSection } from "../../components/passive-section.tsx";
 import { SlotsSection } from "../../components/slots-section.tsx";
 import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
+import { STATUS_COLOR_NAMES, STATUS_STATE_NAMES } from "../../domain/status.ts";
 import { Layout } from "../../layout.tsx";
-
-const COLORS = ["text-strong", "text", "text-weak", "primary", "accent", "danger", "success", "warning", "secret"];
-const STATES = ["info", "attention", "important", "success", "warning", "danger", "secret", "loading"] as const;
 
 export default function Status() {
     return (
@@ -30,12 +28,12 @@ export default function Status() {
                 attributes={[
                     {
                         name: "state",
-                        values: [...STATES],
+                        values: [...STATUS_STATE_NAMES],
                         description: "Which symbol to show",
                     },
                     {
                         name: "color",
-                        values: COLORS,
+                        values: STATUS_COLOR_NAMES,
                         description: (
                             <>
                                 The symbol's color, which will override the default color associated with the given{" "}
@@ -95,7 +93,7 @@ export default function Status() {
                                     <k-th>
                                         <k-code>[state]</k-code>
                                     </k-th>
-                                    {STATES.map((state) => (
+                                    {STATUS_STATE_NAMES.map((state) => (
                                         <k-th>
                                             <k-code>{state}</k-code>
                                         </k-th>
@@ -105,7 +103,7 @@ export default function Status() {
                             <k-tbody>
                                 <k-tr>
                                     <k-td>Example</k-td>
-                                    {STATES.map((state) => (
+                                    {STATUS_STATE_NAMES.map((state) => (
                                         <k-td>
                                             <k-status state={state}></k-status>
                                         </k-td>

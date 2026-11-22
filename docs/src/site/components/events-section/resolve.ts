@@ -1,12 +1,13 @@
 import { type EventCatalog, type EventDescriptor, type EventOverrides, mergeDetail } from "./catalog.ts";
+import { CONTROL_CATALOG, type ControlEntry } from "./control.tsx";
 import { ON_OFF_CATALOG, type OnOffEntry } from "./on-off.tsx";
 import { STATUS_CATALOG, type StatusEntry } from "./status.tsx";
 
 /** The catalogs a page can name events from. A new one goes here and in `EventEntry`. */
-const CATALOGS: EventCatalog[] = [ON_OFF_CATALOG, STATUS_CATALOG];
+const CATALOGS: EventCatalog[] = [ON_OFF_CATALOG, STATUS_CATALOG, CONTROL_CATALOG];
 
 /** An event from a catalog, or one written out in full. */
-export type EventEntry = OnOffEntry | StatusEntry | EventDescriptor;
+export type EventEntry = OnOffEntry | StatusEntry | ControlEntry | EventDescriptor;
 
 function mergeOptions(base: EventOverrides | undefined, over: EventOverrides): EventOverrides {
     return { ...base, ...over, detail: mergeDetail(base?.detail, over.detail) };
