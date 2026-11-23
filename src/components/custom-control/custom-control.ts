@@ -58,11 +58,10 @@ export class KCustomControl extends KallistoFormControl implements Htmx4FormElem
         // Before the base class's listeners, which validate after the next update and need to find the new value.
         this.addEventListener("input", this.#readAnchorValue, { capture: true });
         this.addEventListener("change", this.#readAnchorValue, { capture: true });
-        this.addEventListener(KAfterValueEvent.type, (e) => {
-            e.stopPropagation();
+        this.addEventListener(KAfterValueEvent.type, this.createDirectEventConsumer(e => {
             this.#value = e.detail.value;
             this.requestUpdate();
-        });
+        }));
     }
 
     // Focus doesn't delegate to slotted content.
