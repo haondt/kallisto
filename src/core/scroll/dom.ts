@@ -18,3 +18,15 @@ export function getVisibleBoxOf(scroller: Element): Box {
     const top = outer.top + scroller.clientTop;
     return { left, top, right: left + scroller.clientWidth, bottom: top + scroller.clientHeight };
 }
+
+// The width of the vertical scrollbar that takes space beside the content: 0 for one that overlays it, or none.
+export function getScrollbarWidthOf(element: HTMLElement) {
+    const view = element.ownerDocument.defaultView;
+    if (element === element.ownerDocument.documentElement)
+        return Math.max(0, (view?.innerWidth ?? 0) - element.clientWidth);
+    const style = view?.getComputedStyle(element);
+    const borders =
+        (Number.parseFloat(style?.borderLeftWidth ?? "") || 0) +
+        (Number.parseFloat(style?.borderRightWidth ?? "") || 0);
+    return Math.max(0, element.offsetWidth - element.clientWidth - borders);
+}

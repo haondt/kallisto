@@ -10,7 +10,7 @@ fieldset, form, label, legend,
 table, caption, tbody, tfoot, thead, tr, th, td,
 article, aside, canvas, details, embed,
 figure, figcaption, footer, header, hgroup,
-menu, nav, output, ruby, section, summary,
+dialog, menu, nav, output, ruby, section, summary,
 time, mark, audio, video, button, textarea {
   background: transparent;
   border: 0;
@@ -46,5 +46,20 @@ input {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+a,
+button,
+dialog,
+input,
+select,
+textarea {
+    color: inherit;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
 }
 `;

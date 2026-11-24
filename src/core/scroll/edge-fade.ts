@@ -1,5 +1,6 @@
 import { css, type ReactiveController, type ReactiveControllerHost, unsafeCSS } from "lit";
 import { EventListeners } from "../listeners.ts";
+import { getScrollbarWidthOf } from "./dom.ts";
 
 /** The attribute `EdgeFade` sets on the scroller while either edge fades. */
 export const FADING_ATTRIBUTE = "data-k-fading";
@@ -104,13 +105,11 @@ export class EdgeFade implements ReactiveController {
         const end = position + visible < total - 1;
 
         // A scrollbar takes the space between the border and the padding. One that overlays the content takes none.
-        const borderX =
-            (Number.parseFloat(style.borderLeftWidth) || 0) + (Number.parseFloat(style.borderRightWidth) || 0);
         const borderY =
             (Number.parseFloat(style.borderTopWidth) || 0) + (Number.parseFloat(style.borderBottomWidth) || 0);
         const overlay = "var(--k-fade-overlay-scrollbar-width)";
         const shown = style.scrollbarWidth !== "none";
-        const width = Math.max(0, element.offsetWidth - element.clientWidth - borderX);
+        const width = getScrollbarWidthOf(element);
         const height = Math.max(0, element.offsetHeight - element.clientHeight - borderY);
 
         const target = element.style;

@@ -22,19 +22,7 @@ export const baseStyles = css`
         :host([align]) {
             text-align: inherit;
         }
-        *,
-        *::before,
-        *::after {
-            box-sizing: inherit;
-        }
-        /* The reset doesn't touch color: links and form controls would otherwise use the browser's. */
-        a,
-        button,
-        input,
-        select,
-        textarea {
-            color: inherit;
-        }
+        :host([hidden]),
         [hidden] {
             display: none !important;
         }
