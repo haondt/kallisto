@@ -1,3 +1,8 @@
 :root {
     --k-page-border-width: var(--k-border-width);
+    --k-page-viewport-height: 100dvh;
+    /* The border on the sidebar's side facing the main area, the dividers between the sidebar and its header and footer, and the drawer's edge. */
+    --k-page-sidebar-border-width: var(--k-border-width);
+    /* `auto` shows the sidebar's scrollbar, `thin` a slimmer one and `none` hides it. The sidebar still scrolls. */
+    --k-page-sidebar-scrollbar-width: auto;
 }

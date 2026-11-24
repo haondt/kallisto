@@ -37,5 +37,5 @@
     --k-fade-size: 0;
 
     /* hide sidebar scrollbar */
-    --k-sidebar-scrollbar-width: none;
+    --k-page-sidebar-scrollbar-width: none;
 }

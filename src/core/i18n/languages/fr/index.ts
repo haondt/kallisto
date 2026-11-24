@@ -186,6 +186,10 @@ const fr = {
     cardSecret: "Secret",
     tocLabel: "Table des matières",
     sectionLink: "Lien vers cette section",
+    pageOpenMenu: "Ouvrir le menu",
+    pageMenu: "Menu",
+    pageExpandSidebar: "Développer la barre latérale",
+    pageCollapseSidebar: "Réduire la barre latérale",
     numberFormat: { decimal: "," },
     units: {
         bytes: {

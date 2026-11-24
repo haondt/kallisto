@@ -2,13 +2,10 @@
 @layer kallisto {
     html,
     body {
-        height: 100%;
         margin: 0;
     }
 
     body {
-        display: flex;
-        flex-direction: column;
         font-family: var(--k-font-family);
         font-size: var(--k-text-font-size);
         font-weight: var(--k-text-font-weight);

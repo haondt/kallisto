@@ -4,13 +4,16 @@ import { EventListeners } from "./listeners.ts";
 /**
  * Calls `dismiss` when a pointer presses outside the host, while `isOpen` returns true. It checks `isOpen` after each
  * host update, so the host needs no code of its own to start or stop listening. A press on `getInside()`, an element
- * outside the host that belongs to it, doesn't count as outside.
+ * outside the host that belongs to it, doesn't count as outside. A press on `getBackdrop()`, an element inside the host
+ * that is all there is to press around the content (a modal dialog's backdrop is a press on the dialog itself), counts
+ * as outside.
  */
 export class DismissOnOutsidePress implements ReactiveController {
     #host: ReactiveControllerHost & EventTarget;
     #isOpen: () => boolean;
     #dismiss: () => void;
     #getInside: () => Element | null;
+    #getBackdrop: () => Element | null;
     #listeners: EventListeners;
     #listening = false;
 
@@ -19,11 +22,13 @@ export class DismissOnOutsidePress implements ReactiveController {
         isOpen: () => boolean,
         dismiss: () => void,
         getInside: () => Element | null = () => null,
+        getBackdrop: () => Element | null = () => null,
     ) {
         this.#host = host;
         this.#isOpen = isOpen;
         this.#dismiss = dismiss;
         this.#getInside = getInside;
+        this.#getBackdrop = getBackdrop;
         this.#listeners = new EventListeners(host);
         host.addController(this);
     }
@@ -43,6 +48,7 @@ export class DismissOnOutsidePress implements ReactiveController {
     #dismissOnOutsidePress = (e: Event) => {
         const path = e.composedPath();
         const inside = this.#getInside();
-        if (!path.includes(this.#host) && !(inside && path.includes(inside))) this.#dismiss();
+        const isOutside = !path.includes(this.#host) && !(inside && path.includes(inside));
+        if (isOutside || path[0] === this.#getBackdrop()) this.#dismiss();
     };
 }

@@ -1,9 +1,6 @@
 :root {
     --k-sidebar-width-base: 14rem;
     --k-sidebar-width: var(--k-sidebar-width-base);
-    /* The padding either side of a default icon, before the border. A classic scrollbar needs more. */
+    /* The padding either side of a default icon. A classic scrollbar needs more. */
     --k-sidebar-rail-width: calc(2 * var(--k-card-spacing) + var(--k-icon-size));
-    /* `auto` shows the sidebar's scrollbar, `thin` a slimmer one and `none` hides it. The sidebar still scrolls. */
-    --k-sidebar-scrollbar-width: auto;
-    --k-sidebar-border-width: var(--k-border-width);
 }

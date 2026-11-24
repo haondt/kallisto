@@ -213,6 +213,10 @@ export const en = {
     cardSecret: "Secret",
     tocLabel: "Table of contents",
     sectionLink: "Link to this section",
+    pageOpenMenu: "Open menu",
+    pageMenu: "Menu",
+    pageExpandSidebar: "Expand sidebar",
+    pageCollapseSidebar: "Collapse sidebar",
     // Units and numbers, for `k-number-control`
     numberFormat,
     units,

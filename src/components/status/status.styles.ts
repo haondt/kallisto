@@ -10,9 +10,6 @@ export const styles = [
                 align-items: center;
                 color: var(--_status-color);
             }
-            :host([hidden]) {
-                display: none;
-            }
             .symbol,
             .anchor {
                 display: inline-flex;

@@ -9,6 +9,9 @@ import {
     KTriggerToggleEvent,
 } from "./events/common.ts";
 
+/** The events that ask something to turn on, turn off or toggle. */
+export const ON_OFF_TRIGGER_EVENTS = [KTriggerOnEvent, KTriggerOffEvent, KTriggerToggleEvent] as const;
+
 export interface OnOffStateOptions {
     isOn: () => boolean;
     setOn: (isOn: boolean) => void;
@@ -36,16 +39,17 @@ export class OnOffStateController {
     constructor(host: KallistoElement, options: OnOffStateOptions) {
         this.#host = host;
         this.#options = options;
-        host.addTriggerListener(KTriggerOnEvent.type, () => this.turnOn());
-        host.addTriggerListener(KTriggerOffEvent.type, () => this.turnOff());
-        host.addTriggerListener(KTriggerToggleEvent.type, () => this.toggle());
-    }
-
-    turnOn() {
-        this.#turn(true, null);
+        host.addDirectEventListener(KTriggerOnEvent.type, () => this.turnOn());
+        host.addDirectEventListener(KTriggerOffEvent.type, () => this.turnOff());
+        host.addDirectEventListener(KTriggerToggleEvent.type, () => this.toggle());
     }
 
     /** `reason` is a free-form string for what asked for it, which listeners read from the events. */
+    turnOn(reason: string | null = null) {
+        this.#turn(true, reason);
+    }
+
+    /** Like `turnOn`, with a `reason` for turning off. */
     turnOff(reason: string | null = null) {
         this.#turn(false, reason);
     }
@@ -58,11 +62,13 @@ export class OnOffStateController {
     #turn(isTurningOn: boolean, reason: string | null) {
         const { isOn, setOn, beforeTurn, afterTurn } = this.#options;
         beforeTurn?.(isTurningOn, reason);
-        const request = isTurningOn ? new KBeforeOnEvent(this.#host) : new KBeforeOffEvent(this.#host, reason);
+        const request = isTurningOn ? new KBeforeOnEvent(this.#host, reason) : new KBeforeOffEvent(this.#host, reason);
         const didChange = isOn() !== isTurningOn && this.#host.shouldProceed(request);
         if (didChange) setOn(isTurningOn);
         afterTurn?.(didChange, isTurningOn, reason);
         if (!didChange) return;
-        this.#host.dispatchEvent(isTurningOn ? new KAfterOnEvent(this.#host) : new KAfterOffEvent(this.#host, reason));
+        this.#host.dispatchEvent(
+            isTurningOn ? new KAfterOnEvent(this.#host, reason) : new KAfterOffEvent(this.#host, reason),
+        );
     }
 }

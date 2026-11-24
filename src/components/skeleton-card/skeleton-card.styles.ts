@@ -11,9 +11,6 @@ export const styles = [
                 --_skeleton-card-text-color: var(--k-color-text-weak);
                 --_skeleton-card-fill-color: var(--k-color-background-strong);
             }
-            :host([hidden]) {
-                display: none;
-            }
             k-frame {
                 color: var(--_skeleton-card-text-color);
                 background: var(--_skeleton-card-fill-color);

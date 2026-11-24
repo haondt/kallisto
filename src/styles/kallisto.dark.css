@@ -33,5 +33,5 @@
     --k-color-syntax-operator: #5cb3c4;
 
     /* hide sidebar scrollbar */
-    --k-sidebar-scrollbar-width: none;
+    --k-page-sidebar-scrollbar-width: none;
 }

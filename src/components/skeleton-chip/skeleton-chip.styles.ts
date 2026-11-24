@@ -9,9 +9,6 @@ export const styles = [
                 display: inline-flex;
                 vertical-align: middle;
             }
-            :host([hidden]) {
-                display: none;
-            }
             k-chip::part(label) {
                 box-sizing: content-box;
                 width: var(--_skeleton-label-width);
