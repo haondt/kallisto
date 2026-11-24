@@ -2,6 +2,7 @@ import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
 import { INHERIT_TYPOGRAPHY } from "../../core/base/styles.ts";
 import { BREAKPOINTS } from "../../core/responsive/breakpoints.ts";
+import { DEVICES } from "../../core/responsive/devices.ts";
 
 const lteS = unsafeCSS(BREAKPOINTS["lte-s"]);
 
@@ -17,9 +18,6 @@ export const styles = [
                 display: block;
                 min-width: 0;
                 border-radius: var(--_frame-radius);
-            }
-            :host([hidden]) {
-                display: none;
             }
             /* The frame spaces its children with gap, so the browser's default margins would add to it. */
             ::slotted(*) {
@@ -214,10 +212,8 @@ export const styles = [
             :host([flex="responsive"]) {
                 flex-flow: row nowrap;
             }
-            @media screen and ${lteS} {
-                :host([flex="responsive"]) {
-                    flex-direction: column;
-                }
+            :host([flex="responsive"]:state(${unsafeCSS(DEVICES.mobile)})) {
+                flex-direction: column;
             }
 
             /* minmax(0, 1fr), not 1fr: a column may be narrower than its content, which then scrolls or wraps. */

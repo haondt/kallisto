@@ -2,6 +2,7 @@ import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import { DeviceController } from "../../core/responsive/device.ts";
 import { styles } from "./frame.styles.ts";
 
 export const FRAME_SPACINGS = {
@@ -79,6 +80,11 @@ export class KFrame extends KallistoElement {
     /** Defaults to the border's radius. */
     @property({ reflect: true }) accessor radius: FrameRadius | null = null;
     @property({ type: Boolean, reflect: true }) accessor clickable = false;
+
+    constructor() {
+        super();
+        new DeviceController(this);
+    }
 
     protected override render() {
         return html`<slot></slot>`;

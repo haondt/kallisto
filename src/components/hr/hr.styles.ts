@@ -69,9 +69,6 @@ export const styles = [
             :host([maxwidth="full"]) {
                 --_hr-max-width: none;
             }
-            :host([hidden]) {
-                display: none;
-            }
             :host([spacing="none"]) {
                 margin-block: 0;
             }

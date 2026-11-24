@@ -3,7 +3,8 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
-import { relayTriggerEvents } from "../../core/events/relay.ts";
+import { EventRelay } from "../../core/events/relay.ts";
+import { ON_OFF_TRIGGER_EVENTS } from "../../core/on-off.ts";
 import type { Align, Placement } from "../../core/placement/place.ts";
 import "../button/button.ts";
 import type { ButtonVariant } from "../button/button.ts";
@@ -38,14 +39,16 @@ export class KMenuButton extends KallistoElement {
 
     constructor() {
         super();
-        relayTriggerEvents(this, () => this.renderRoot.querySelector("k-menu"));
+        new EventRelay(this, {
+            getRecipient: () => this.renderRoot.querySelector("k-menu"),
+            events: ON_OFF_TRIGGER_EVENTS,
+        });
     }
 
     // Only the menu's own events: those of slotted content pass through here too.
-    #followMenuOpen = (e: Event) => {
-        if (e.target !== e.currentTarget) return;
+    #followMenuOpen = this.createDirectEventHandler((e: Event) => {
         this.open = e.type === "k:after:on";
-    };
+    });
 
     protected override render() {
         return html`<k-menu

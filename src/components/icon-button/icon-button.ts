@@ -27,15 +27,12 @@ export class KIconButton extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor toggleable = false;
     @property({ type: Boolean, reflect: true }) accessor toggled = false;
 
-    // The button is passive, so it only asks to toggle, and this element answers. Stopped here so listeners see this
-    // element's own event and not the button's.
-    #relayBeforeToggle = (e: KBeforeToggleEvent) => {
-        if (e.target !== e.currentTarget) return;
-        e.stopPropagation();
+    // The button is passive, so it only asks to toggle, and this element answers.
+    #relayBeforeToggle = this.createDirectEventConsumer((e: KBeforeToggleEvent) => {
         if (!this.shouldProceed(new KBeforeToggleEvent(this, e.detail.state))) return;
         this.toggled = e.detail.state === TOGGLE_STATES.on;
         this.dispatchEvent(new KAfterToggleEvent(this, e.detail.state));
-    };
+    });
 
     protected override render() {
         return html`<k-button variant="${this.variant}" color=${this.color} aria-label=${this.label || this.icon} ?disabled=${this.disabled} ?toggleable=${this.toggleable} ?toggled=${this.toggled} passive @k:before:toggle=${this.#relayBeforeToggle}>
