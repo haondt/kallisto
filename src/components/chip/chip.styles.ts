@@ -12,9 +12,6 @@ export const styles = [
                 --_chip-fill: var(--k-color-chip-background);
                 --_chip-border: none;
             }
-            :host([hidden]) {
-                display: none;
-            }
             .segment {
                 display: flex;
                 align-items: center;

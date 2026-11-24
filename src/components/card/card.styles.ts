@@ -10,9 +10,6 @@ export const styles = [
                 text-align: start;
                 --_card-label-gap: var(--k-line-spacing);
             }
-            :host([hidden]) {
-                display: none;
-            }
 
             /* The code sets --_card-color and --_card-fg on the frame, except for the default color, which falls back to neutral colors. */
             k-frame {

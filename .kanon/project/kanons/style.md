@@ -34,9 +34,10 @@ kanon:
 
 ## Comments
 
-- Reach for a better name, a smaller function or a named constant before a comment
+- Don't add comments to components (`src/components/`), doc comments included. Prefer self-documenting code and locality of behavior
+- Elsewhere, reach for a better name, a smaller function or a named constant before a comment
 - A comment that explains a confusing name means the name should change
-- Document a member above the member, not in its type's header comment. The header says what the type is for and what its members can't express
+- Outside components, document a member above the member, not in its type's header comment. The header says what the type is for and what its members can't express
 
 ## Modules
 
