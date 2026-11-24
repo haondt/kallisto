@@ -10,9 +10,6 @@ import { VariablesSection } from "../../components/variables-section.tsx";
 import { OPEN_CLOSE } from "../../domain/dialog.ts";
 import { Layout } from "../../layout.tsx";
 
-const OPEN_DIALOG = "this.nextElementSibling.open = true";
-const CLOSE_DIALOG = "this.closest('k-dialog').open = false";
-
 export default function Dialog() {
     return (
         <Layout title="k-dialog" path="/overlays/dialog">
@@ -24,15 +21,12 @@ export default function Dialog() {
             </ComponentTitle>
 
             <Demo>
-                <k-button variant="border" onclick={OPEN_DIALOG}>
+                <k-button variant="border" onclick="this.nextElementSibling.open = true">
                     Open dialog
                 </k-button>
                 <k-dialog label="Example" dismissible>
                     <k-frame flex="column" gap="line">
                         <p>Press Escape or click outside to close.</p>
-                        <k-button variant="border" onclick={CLOSE_DIALOG}>
-                            Close
-                        </k-button>
                     </k-frame>
                 </k-dialog>
             </Demo>
