@@ -9,17 +9,13 @@ export default function Installation() {
                 <k-code-block
                     language="html"
                     controls="copy"
-                    code={`<link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
-<!-- Optional reset + style utilities -->
-<link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.utils.min.css">
-<!-- Optional theme -->
-<link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
-
-<script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>`}
+                    code={`
+                        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
+                        <!-- Theme (optional) -->
+                        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
+                        <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>
+                    `}
                 />
-                <p>
-                    <k-code>kallisto.min.js</k-code> registers all components, so nothing else is needed.
-                </p>
             </k-section>
 
             <k-section label="Bundler" link indent:desktop flex="column" gap="card">
@@ -27,21 +23,24 @@ export default function Installation() {
                 <k-code-block
                     language="javascript"
                     controls="copy"
-                    code={`import "@haondt/kallisto/kallisto.css";
-// Option 1: import individual components
-import "@haondt/kallisto/button";
-// Option 2: import all components
-import "@haondt/kallisto";
-// Optional reset + style utilities
-import "@haondt/kallisto/kallisto.utils.css";
-// Optional theme
-import "@haondt/kallisto/kallisto.ichor.css";
-`}
+                    code={`
+                        import "@haondt/kallisto/kallisto.css";
+                        // Option 1: import all components
+                        import "@haondt/kallisto";
+                        // Option 2: import individual components
+                        import "@haondt/kallisto/button";
+                        // Theme (optional)
+                        import "@haondt/kallisto/kallisto.ichor.css";
+                    `}
                 />
             </k-section>
-            <p>
-                See <a href="/styling/stylesheets">Stylesheets</a> for more info on the <k-code>css</k-code> files.
-            </p>
+            <k-section label="Stylesheets">
+                <p>
+                    Only <k-code>kallisto[.min].css</k-code> is required. There are, however, several other optional
+                    stylesheets for themeing, utilities, and <a href="/concepts/lite-components">lite components</a>.
+                    See <a href="/styling/stylesheets">Stylesheets</a> for more info.
+                </p>
+            </k-section>
         </Layout>
     );
 }

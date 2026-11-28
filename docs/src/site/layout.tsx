@@ -62,6 +62,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/about/overview", text: "Overview" },
             { href: "/about/installation", text: "Installation" },
             { href: "/about/playground", text: "Playground" },
+            { href: "/about/performance", text: "Performance" },
             { href: "/about/release-notes", text: "Release notes" },
         ],
     },
@@ -76,6 +77,7 @@ const NAVIGATION: NavigationGroup[] = [
         label: "Concepts",
         entries: [
             { href: "/concepts/events", text: "Events" },
+            { href: "/concepts/lite-components", text: "Lite components" },
             { href: "/concepts/passive-components", text: "Passive components" },
             { href: "/concepts/selecting-elements", text: "Selecting elements" },
         ],
@@ -97,6 +99,10 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/htmx/navigation", text: "Navigation" },
             { href: "/htmx/morph-swaps", text: "Morph swaps" },
         ],
+    },
+    {
+        label: "Helpers",
+        entries: [{ href: "/helpers/loader", text: "Loader" }],
     },
     {
         label: "Proxies",
@@ -141,8 +147,10 @@ const NAVIGATION: NavigationGroup[] = [
         label: "Layout",
         entries: [
             { href: "/layout/device", text: "Device" },
+            { href: "/layout/frame", text: "Frame" },
             { href: "/layout/page", text: "Page" },
             { href: "/layout/section", text: "Section" },
+            { href: "/layout/tabbed-layout", text: "Tabbed layout" },
         ],
     },
     {
@@ -154,6 +162,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/components/skeleton-card", text: "Skeleton card" },
             { href: "/components/spinner", text: "Spinner" },
             { href: "/components/status", text: "Status" },
+            { href: "/components/tabs", text: "Tabs" },
         ],
     },
 ];

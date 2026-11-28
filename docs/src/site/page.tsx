@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from "@kitajs/html";
-import { getAssetUrl, url } from "../config.ts";
+import { getAssetUrl, LOADER_FILE, url } from "../config.ts";
 
 export function Page({ title, children }: PropsWithChildren<{ title: string }>) {
     return (
@@ -13,7 +13,8 @@ export function Page({ title, children }: PropsWithChildren<{ title: string }>) 
                     <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
                     <link rel="stylesheet" href={getAssetUrl("client.css")} />
                     <script src={url("vendor/htmx.org/4.0.0/dist/htmx.min.js")} />
-                    <script type="module" src={getAssetUrl("client.js")} />
+                    <link rel="modulepreload" href={getAssetUrl("client.js")} />
+                    <script src={getAssetUrl(LOADER_FILE)} data-k-src={getAssetUrl("client.js")} defer />
                 </head>
                 <body>{children}</body>
             </html>
