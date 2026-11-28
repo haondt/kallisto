@@ -15,6 +15,12 @@ kanon:
 - "component": `k-*` elements
 - "proxy": component that provides an equivalent, alternative or enhanced version of a native element's behavior
   - doesn't have to keep the native element's contract, just more or less fill the same role practically (e.g. `<k-select-control>` for `<select>`, `<k-code-block>` for `<pre>`)
+- "lite component": `<k-lite-*>` element that is the CSS-only version of a component. It is never registered, only styled by a stylesheet
+
+## Naming components in prose
+
+- Write a component's tag with `<ComponentTag component="section" />`
+- Use `<k-code safe>` for any other tag or pattern: `<k-code safe>{"<k-lite-*>"}</k-code>`.
 
 ## Sidebar
 
@@ -29,8 +35,8 @@ kanon:
 
 ## Component pages
 
-- A component page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, `SlotsSection`, `PartsSection`, `UsageSection`, `EventsSection`, `PassiveSection`, `ApiSection`, `VariablesSection`
-- Every page has every section, even when its table will be empty, except `UsageSection`, which is left out when there is no use case to show, and `ApiSection`, which is left out when there is nothing to put in it
+- A component page has, in order: `ComponentTitle`, a `Demo` of typical use, `ImportSection`, `AttributesSection`, `SlotsSection`, `PartsSection`, `UsageSection`, `EventsSection`, `PassiveSection`, `LiteSection`, `ApiSection`, `VariablesSection`
+- Every page has every section, even when its table will be empty, except `UsageSection`, which is left out when there is no use case to show, `LiteSection`, which is left out when the component has no lite version, and `ApiSection`, which is left out when there is nothing to put in it
 - The text under the title is one or two sentences on what the component is for
 - Every section on the page has `link`, and each `UsageSection` subsection has `link:path` in its place. The title section has neither
 - A table row's description is one sentence or less, and an event's is up to two
@@ -60,6 +66,9 @@ kanon:
 ### Passive behavior
 - Every piece of wiring that passive turns off gets a row: `active` says what the component does on its own, `passive` what it does in place of that. `input` says what sets it off, and is given on every row or none
 - With none, `behaviors` is empty and the section says `[passive]` has no effect
+
+### Lite component
+- Lists the attributes the lite component supports, then each way it behaves differently from the component
 
 ### API
 - For what is only read or set from script: public properties with no attribute, and public methods

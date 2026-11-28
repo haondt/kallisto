@@ -10,3 +10,6 @@ export function url(path: string) {
 export function getAssetUrl(file: string) {
     return url(`assets/${file}`);
 }
+
+/** The loader that Kallisto ships, copied into the site's assets. */
+export const LOADER_FILE = "kallisto.loader.min.js";

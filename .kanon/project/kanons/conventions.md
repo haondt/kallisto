@@ -36,6 +36,11 @@ kanon:
 
 - When a slot and an attribute set the same thing, the slot wins: the attribute's value is the slot's fallback content (`<slot name="label">${this.label}</slot>`)
 
+## Fields and controls
+
+- `k-field` is the component. It takes any content, and has no attribute for the type of field
+- A `k-*-control` is what you slot into a `k-field` to set one up around that control. It always sits inside a `k-field`
+
 ## Passive
 
 - Passive components listen to their inputs but don't perform the corresponding changes

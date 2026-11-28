@@ -135,3 +135,7 @@ typings/
 
 /dist
 /docs/dist
+/perf/dist
+/perf/src/contenders/*/.generated
+/perf/src/contenders/next/site/out
+/perf/src/contenders/next/site/next-env.d.ts

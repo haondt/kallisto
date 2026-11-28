@@ -7,6 +7,7 @@
 // `--watch` rebuilds on every change to the docs or the library, for `just demo`.
 import { watch } from "node:fs";
 import { Glob } from "bun";
+import { LOADER_FILE } from "../src/config.ts";
 import { getPlaygroundThemeFileName, PLAYGROUND_LIBRARY_FILES, PLAYGROUND_THEMES } from "../src/playground.ts";
 
 const dir = `${import.meta.dir}/..`;
@@ -74,6 +75,8 @@ async function build() {
     for (const file of previewFiles) {
         await Bun.write(`${out}/assets/${file}`, Bun.file(`${dir}/../dist/${file}`));
     }
+
+    await Bun.write(`${out}/assets/${LOADER_FILE}`, Bun.file(`${dir}/../dist/${LOADER_FILE}`));
 
     for (const file of new Glob("**/*.tsx").scanSync({ cwd: `${dir}/src/site/pages` })) {
         const path = file.replace(/\.tsx$/, "").replace(/(^|\/)index$/, "");

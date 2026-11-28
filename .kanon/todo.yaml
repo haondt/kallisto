@@ -30,8 +30,8 @@ sections:
     - |-
       ## Flash of unstyled content before components upgrade
 
-      Partly done. The cloak CSS in `kallisto.css` (`internal-docs/development/distribution.md`) hides undefined
-      elements on the first paint. Remaining ideas:
+      Partly done. The until-ready CSS in `kallisto.css` (`internal-docs/development/distribution.md`) hides
+      elements that aren't ready on the first paint. Remaining ideas:
 
       - Reserve dimensions for undefined structural elements (`k-page`, `k-sidebar`) in the global CSS, so the
         layout doesn't shift when they upgrade.
@@ -264,3 +264,23 @@ sections:
       ## `k-page` trigger events
 
       Rename `k:page:closesidebar` to `k:trigger:page:sidebar:off`, `k:page:railsidebar` to `k:trigger:page:rail:on` and `k:page:unrailsidebar` to `k:trigger:page:rail:off`. Related to the `k-page` sidebar and aside attributes item.
+    - |-
+      ## Why `k-card` is 3.4× slower than `wa-card` (perf benchmarks)
+
+      From `perf/` (`just perf`), at 4× CPU throttle, 500 of each element created alone in an empty page, to the second frame:
+      `k-card` 1.03 ms each vs `wa-card` 0.30; `k-field` + `k-text-control` 1.11 vs `wa-input` 0.73; `k-chip` 0.21 vs `wa-tag`
+      0.17; `k-button` 0.25 vs `wa-button` 0.49 (Kallisto is faster). One card's four components sum to ~2.6 ms vs ~1.7, the
+      same 1.5× as the benchmark's painted time.
+
+      - `k-card` renders a `k-frame` containing a `k-section`, which renders another `k-frame`. `k-section` brings a context
+        provider and consumer for its path, a `DeviceController`, a `LanguageController`, a `window` `hashchange` listener, and
+        collapse/link/indent properties, none of which the card uses. Each `k-frame` also has a `DeviceController`.
+      - `k-field` renders twice per element (1000 `performUpdate`s for 500 elements); guess: its `slotchange` handler calling
+        `requestUpdate()`, not confirmed. `wa-input`, `wa-button` and `wa-card` also update twice.
+      - Next: profile `k-card` and `k-section` on their own to find which feature costs the most.
+    - |-
+      ## `k-table` sticky header rows
+
+      Header rows that stay in view, stuck below the page's bars. The table reads `--_sticky-bars-height` through an alias on its host (`--_sticky-bars-inherited`) for its sticky `top`, and publishes `calc(var(--_sticky-bars-inherited) + <header height>)` as `--_sticky-bars-height` on the element its slot sits in (`.grid`), with a `ResizeObserver` on the header; see `core/scroll/offset.ts`. The header row sets its own `scroll-margin-top` from the alias, so it doesn't offset itself.
+
+      - Open: `.scroller` (`overflow-x: auto`) is the nearest scrollport, so sticky inside it never reaches the page. Choose between sticky only with `[noscroll]`, making the table its own vertical scroller (it publishes `0px`), or lifting the header out of the scroller and syncing it in JS.
