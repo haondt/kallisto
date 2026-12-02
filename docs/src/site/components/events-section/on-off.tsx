@@ -120,14 +120,17 @@ const SENTENCES: Record<string, (sentence: Sentence) => EventDescriptor> = {
     }),
     [KTriggerOnEvent.type]: ({ subject, on }) => ({
         name: KTriggerOnEvent.type,
+        detail: [REASON_FIELD],
         description: `Tells the ${subject} to ${on.infinitive}.`,
     }),
     [KTriggerOffEvent.type]: ({ subject, off }) => ({
         name: KTriggerOffEvent.type,
+        detail: [REASON_FIELD],
         description: `Tells the ${subject} to ${off.infinitive}.`,
     }),
     [KTriggerToggleEvent.type]: ({ subject, on, off, itIs }) => ({
         name: KTriggerToggleEvent.type,
+        detail: [REASON_FIELD],
         description: `Tells the ${subject} to ${on.infinitive} if ${itIs} ${off.state}, or ${off.infinitive} if ${itIs} ${on.state}.`,
     }),
 };

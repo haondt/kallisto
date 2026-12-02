@@ -36,7 +36,7 @@ const SENTENCES: Record<string, (subject: Children) => EventDescriptor> = {
         name: KBeforeSelectEvent.type,
         detail: [
             describeItem(subject),
-            { name: "desiredState", description: <>{STATE_VALUES}, the state the item is about to have</> },
+            { name: "state", description: <>{STATE_VALUES}, the state the item is about to have</> },
         ],
         cancelEffect: "Keeps the item's state as it is.",
         description: <>Fires when the item is chosen, before its state changes.</>,
@@ -51,7 +51,7 @@ const SENTENCES: Record<string, (subject: Children) => EventDescriptor> = {
         detail: [
             { name: "item", description: <>A {subject}, an extended selector, or an array of either</> },
             {
-                name: "desiredState",
+                name: "state",
                 description: (
                     <>
                         {STATE_VALUES}. Defaults to <k-code>"active"</k-code>
