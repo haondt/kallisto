@@ -1,4 +1,5 @@
 import { url } from "../../../config.ts";
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
 export default function LiteComponents() {
@@ -32,7 +33,8 @@ export default function LiteComponents() {
                     <a href={url("styling/breakpoints")}>
                         <k-code>[device]</k-code> machinery
                     </a>
-                    . Namely, lite components cannot follow <k-code>[device:inherited]</k-code> on an ancestor.
+                    . Namely, lite components cannot follow <k-code>[device:inherited]</k-code> or{" "}
+                    <ComponentTag component="device" />.
                 </p>
             </k-section>
         </Layout>
