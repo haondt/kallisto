@@ -27,7 +27,8 @@ export default function Loader() {
                     `}
                 />
                 <p>
-                    A <k-code>[rel="preload"]</k-code> link can be used to start the download while the page is still being parsed.
+                    A <k-code>[rel="preload"]</k-code> link can be used to start the download while the page is still
+                    being parsed.
                 </p>
             </k-section>
 

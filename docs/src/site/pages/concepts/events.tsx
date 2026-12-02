@@ -153,8 +153,9 @@ export default function Events() {
                                 <k-code>k:before:select</k-code>, <k-code>k:after:select</k-code>
                             </k-td>
                             <k-td>
-                                Events for selecting an item. The events carry a <k-code>detail.state</k-code> (<k-code>"active"</k-code>{" "}
-                                or <k-code>"inactive"</k-code>), which reflect the desired and resultant states of the item, respectively.
+                                Events for selecting an item. The events carry a <k-code>detail.state</k-code> (
+                                <k-code>"active"</k-code> or <k-code>"inactive"</k-code>), which reflect the desired and
+                                resultant states of the item, respectively.
                             </k-td>
                         </k-tr>
                         <k-tr>

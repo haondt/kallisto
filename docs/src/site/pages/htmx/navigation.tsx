@@ -12,8 +12,9 @@ export default function Navigation() {
             <k-section label="Sidebar" link indent:desktop flex="column" gap="article">
                 <k-section label="Navigation links" flex="column" gap="card">
                     <p>
-                        Put <k-code safe>{"<a>"}</k-code>s inside <ComponentTag component="sidebar-item" />
-                        s, and set the <k-code>hx-boost:inherited</k-code> on the <ComponentTag component="sidebar" />.
+                        Put <k-code safe>{"<a>"}</k-code> elements inside <ComponentTag component="sidebar-item" />
+                        components, and set the <k-code>hx-boost:inherited</k-code> on the{" "}
+                        <ComponentTag component="sidebar" />.
                     </p>
                     <k-code-block
                         language="html"
