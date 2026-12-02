@@ -163,6 +163,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/components/spinner", text: "Spinner" },
             { href: "/components/status", text: "Status" },
             { href: "/components/tabs", text: "Tabs" },
+            [{ href: "/components/tab", text: "Tab" }],
         ],
     },
 ];

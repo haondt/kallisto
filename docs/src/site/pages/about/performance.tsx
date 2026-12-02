@@ -1,15 +1,8 @@
 import { PERF_RESULTS } from "../../../../../perf/perf.ts";
-import {
-    Scenario,
-    type Contender,
-    CPU_THROTTLE_RATE,
-    type Metric,
-    type Result,
-    SCENARIOS,
-} from "../../../../../perf/src/types.ts";
+import { type Contender, type Metric, type Result, SCENARIOS, type Scenario } from "../../../../../perf/src/types.ts";
 import { Layout } from "../../layout.tsx";
 
-const CONTENDER_DESCRIPTIONS: Record<Contender, { name: string; description: string }> = {
+const CONTENDER_NAMES: Record<Contender, { name: string }> = {
     "kallisto-bundled": {
         name: "Kallisto (bundler)",
     },
@@ -34,7 +27,8 @@ const SCENARIO_DESCRIPTIONS: Record<Scenario, { label: string; description: stri
     },
     scrollers: {
         label: "Scrolling regions",
-        description: "410 scrolling regions, composed of lists with scrollers nested three deep, wide tables and wide code blocks",
+        description:
+            "410 scrolling regions, composed of lists with scrollers nested three deep, wide tables and wide code blocks",
     },
 };
 
@@ -45,9 +39,15 @@ interface MetricColumn {
     format: (value: number) => string;
 }
 
-const formatKilobytes = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
-const formatMegabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
-const readMedian = (metric: Metric) => (result: Result) => result.metrics[metric].median;
+function formatKilobytes(bytes: number) {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+}
+function formatMegabytes(bytes: number) {
+    return `${(bytes / 1_000_000).toFixed(1)} MB`;
+}
+function readMedian(metric: Metric) {
+    return (result: Result) => result.metrics[metric].median;
+}
 
 const METRIC_DESCRIPTIONS: MetricColumn[] = [
     {
@@ -128,7 +128,7 @@ function renderRow(contender: Contender, scenario: Scenario) {
     if (!result) return null;
     return (
         <k-tr>
-            <k-td>{CONTENDER_DESCRIPTIONS[contender].name}</k-td>
+            <k-td>{CONTENDER_NAMES[contender].name}</k-td>
             {METRIC_DESCRIPTIONS.map((metric) => (
                 <k-td>{metric.format(metric.read(result))}</k-td>
             ))}
@@ -146,7 +146,7 @@ function renderRelativeRow(contender: Contender, scenario: Scenario) {
     if (!result || !baseline) return null;
     return (
         <k-tr>
-            <k-td>{CONTENDER_DESCRIPTIONS[contender].name}</k-td>
+            <k-td>{CONTENDER_NAMES[contender].name}</k-td>
             {METRIC_DESCRIPTIONS.map((metric) => (
                 <k-td>{formatRatio(metric.read(result), metric.read(baseline))}</k-td>
             ))}
@@ -163,10 +163,13 @@ export default function Performance() {
 
             <k-section label="Overview" link flex="column" gap="card">
                 <p>
-                    Each scenario is written using the frameworks idiomatic implementation. The scenarios are as follows:
+                    Each scenario is written using the frameworks idiomatic implementation. The scenarios are as
+                    follows:
                     <ul class="list">
                         {SCENARIOS.map((scenario) => (
-                            <li>{SCENARIO_DESCRIPTIONS[scenario].label}: {SCENARIO_DESCRIPTIONS[scenario].description}</li>
+                            <li>
+                                {SCENARIO_DESCRIPTIONS[scenario].label}: {SCENARIO_DESCRIPTIONS[scenario].description}
+                            </li>
                         ))}
                     </ul>
                 </p>
@@ -182,7 +185,7 @@ export default function Performance() {
                     <k-tbody>
                         {PERFORMANCE_PAGE_CONTENDERS.map((contender) => (
                             <k-tr>
-                                <k-td>{CONTENDER_DESCRIPTIONS[contender].name}</k-td>
+                                <k-td>{CONTENDER_NAMES[contender].name}</k-td>
                                 {SCENARIOS.map((scenario) => {
                                     const result = PERF_RESULTS[contender]?.[scenario];
                                     return <k-td>{result ? formatMedian(result, "timeUntilPaintedMs") : "–"}</k-td>;
@@ -239,7 +242,7 @@ export default function Performance() {
                             <k-table>
                                 <k-thead>
                                     <k-tr>
-                                        <k-th>Relative to {CONTENDER_DESCRIPTIONS[RELATIVE_BASELINE].name}</k-th>
+                                        <k-th>Relative to {CONTENDER_NAMES[RELATIVE_BASELINE].name}</k-th>
                                         {METRIC_DESCRIPTIONS.map((metric) => (
                                             <k-th>
                                                 <k-tooltip noflip align="start">
@@ -262,7 +265,6 @@ export default function Performance() {
                     ))}
                 </k-tabbed-layout>
             </k-section>
-
         </Layout>
     );
 }
