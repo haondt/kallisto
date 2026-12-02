@@ -64,7 +64,9 @@ export default function Tab() {
                     </p>
                     <Demo>
                         <k-tab onclick="toggleAttribute('active')">Overview</k-tab>
-                        <k-tab onclick="toggleAttribute('active')" active>Active</k-tab>
+                        <k-tab onclick="toggleAttribute('active')" active>
+                            Active
+                        </k-tab>
                         <k-tab onclick="toggleAttribute('active')">Settings</k-tab>
                     </Demo>
                 </k-section>
