@@ -1,0 +1,75 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+}
+
+.units {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 16px;
+}
+
+.scroller {
+    height: 12rem;
+    overflow-y: auto;
+    border: 1px solid #c8ccd0;
+    border-radius: 6px;
+}
+
+.scroller .scroller {
+    margin: 8px 0 0 12px;
+    height: 7rem;
+}
+
+.scroller-x {
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.row {
+    padding: 6px 8px;
+}
+
+.row-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.button {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid #3b6fd4;
+    border-radius: 6px;
+    background: #3b6fd4;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+table {
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 6px 12px;
+    border: 1px solid #c8ccd0;
+    text-align: left;
+}
+
+pre {
+    margin: 0;
+    padding: 12px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+}

@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "Preserve",
+        "moduleResolution": "bundler",
+        "strict": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "types": [
+            "bun"
+        ],
+        "paths": {
+            "kallisto/*": [
+                "../dist/components/*/index.js"
+            ]
+        },
+        "jsx": "react-jsx"
+    },
+    "include": [
+        "perf.ts",
+        "src"
+    ],
+    "exclude": [
+        "src/contenders/next/site/.next",
+        "src/contenders/next/site/out"
+    ]
+}
