@@ -8,7 +8,6 @@ import { COLORS } from "../../core/colors.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { STATUS_TEMPLATES } from "../../core/status.ts";
-import "../frame/frame.ts";
 import "../icon/icon.ts";
 import "../section/section.ts";
 import { styles } from "./card.styles.ts";
@@ -29,7 +28,7 @@ export const CARD_TEMPLATES = {
 export type CardTemplate = (typeof CARD_TEMPLATES)[keyof typeof CARD_TEMPLATES];
 
 /**
- * A `k-frame` with the `card` template, a color and an optional titled `k-section` inside.
+ * A `k-lite-frame` with the `card` template, a color and an optional titled `k-section` inside.
  *
  * @slot - the content
  * @slot label - the header, in place of the `label` attribute
@@ -67,7 +66,7 @@ export class KCard extends KallistoElement {
         const hue = isDefault
             ? {}
             : { "--_card-color": `var(--k-color-${color})`, "--_card-fg": "var(--k-color-background)" };
-        return html`<k-frame part="frame" template="card" style=${styleMap(hue)}>
+        return html`<k-lite-frame part="frame" template="card" style=${styleMap(hue)}>
             <k-section
                 label=${this.label}
                 color=${ifDefined(isDefault ? undefined : color)}
@@ -75,7 +74,7 @@ export class KCard extends KallistoElement {
                 gap="card"
                 >${this.#renderLabelContent(template)}<slot></slot
             ></k-section>
-        </k-frame>`;
+        </k-lite-frame>`;
     }
 }
 

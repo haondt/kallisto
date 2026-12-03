@@ -1,8 +1,10 @@
 import { css } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
+import { LITE_FRAME_STYLES } from "../frame/frame.lite.ts";
 
 export const styles = [
     KallistoElement.styles,
+    LITE_FRAME_STYLES,
     css`
         @layer k-component {
             :host {
@@ -12,7 +14,7 @@ export const styles = [
             }
 
             /* The code sets --_card-color and --_card-fg on the frame, except for the default color, which falls back to neutral colors. */
-            k-frame {
+            k-lite-frame {
                 --_card-border-color: var(--_card-color, var(--k-color-border));
                 --_card-fill-color: var(--_card-color, var(--k-color-background-strong));
                 --_card-fill-text-color: var(--_card-fg, var(--k-color-text));
@@ -20,7 +22,7 @@ export const styles = [
                 --_frame-border-color: var(--_card-border-color);
                 background: var(--k-color-background);
             }
-            :host([variant="fill"]) k-frame {
+            :host([variant="fill"]) k-lite-frame {
                 --_frame-border-color: var(--_card-fill-color);
                 color: var(--_card-fill-text-color);
                 background: var(--_card-fill-color);

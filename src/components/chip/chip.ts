@@ -50,19 +50,17 @@ export class KChip extends KallistoElement implements Htmx4FormElement {
     @property({ reflect: true }) accessor name: string | null = null;
     @property() accessor value: string | null = null;
 
-    #internals = this.attachInternals();
-
     constructor() {
         super();
         new LanguageController(this);
     }
 
     get form() {
-        return this.#internals.form;
+        return this.elementInternals.form;
     }
 
     protected override updated(changed: Map<PropertyKey, unknown>) {
-        if (changed.has("value")) this.#internals.setFormValue(this.value);
+        if (changed.has("value")) this.elementInternals.setFormValue(this.value);
     }
 
     #deleteChip() {

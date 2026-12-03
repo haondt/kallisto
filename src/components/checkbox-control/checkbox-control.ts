@@ -6,6 +6,7 @@ import type { Htmx4Checkable } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { styles } from "./checkbox-control.styles.ts";
+import "../status/status.ts";
 
 /**
  * A checkbox that takes part in its form (see `KallistoFormControl`). Checked, it submits its `value`; unchecked, it

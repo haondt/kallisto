@@ -1,7 +1,8 @@
 // Builds dist/ for the two ways Kallisto is consumed:
 //
 // 1. Bundler users (npm): `import "kallisto/button"`, Lit peer dependency, .d.ts files.
-// 2. Vendoring (cdn): kallisto.min.js: every component, Lit and the stylesheets
+// 2. Vendoring (cdn): kallisto.min.js: every component, Lit and the stylesheets, and kallisto.loader.min.js, which loads
+//    it after the first paint
 //
 // `--watch` rebuilds on every change in src/ for the demo: it keeps dist/ (and so the .d.ts files) and skips the .d.ts
 // step, so stale chunks build up until the next full build.
@@ -46,6 +47,7 @@ async function build() {
         // Nesting works in Chrome 120+, Safari 17.2+ and Firefox 117+.
         Bun.build({ ...common, target: "bun", root: "./src", entrypoints: stylesheets, plugins: [cssPlugin] }),
         Bun.build({ ...common, entrypoints: ["./src/index.ts"], format: "iife", naming: "kallisto.min.[ext]" }),
+        Bun.build({ ...common, entrypoints: ["./src/loader.ts"], format: "iife", naming: "kallisto.loader.min.[ext]" }),
     ]);
     for (const result of builds) {
         if (result.success) continue;

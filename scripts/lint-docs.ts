@@ -14,10 +14,11 @@ const SECTION_COMPONENTS = {
     Usage: "UsageSection",
     Events: "EventsSection",
     "Passive behavior": "PassiveSection",
+    "Lite component": "LiteSection",
     Variables: "VariablesSection",
 } as const;
 const SECTION_LABELS = Object.keys(SECTION_COMPONENTS);
-const OPTIONAL_SECTION_LABELS = ["Usage"];
+const OPTIONAL_SECTION_LABELS = ["Usage", "Lite component"];
 const MAX_SENTENCES = { Attributes: 1, Slots: 1, Parts: 1, Events: 2 } as const;
 const CLOSING_TAG_BEFORE_OPENING_TAG = /<\/[\w-]+>[ \t]*<[A-Za-z]/;
 const HTMX_ATTRIBUTE = /\bhx-[a-z]/;
