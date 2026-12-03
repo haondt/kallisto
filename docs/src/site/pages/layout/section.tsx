@@ -58,7 +58,7 @@ export default function Section() {
                         description: (
                             <>
                                 <k-code>[link]</k-code>, but will consider ancestor <ComponentTag component="section" />
-                                s when generating the <k-code>id</k-code>.
+                                components when generating the <k-code>id</k-code>.
                             </>
                         ),
                     },

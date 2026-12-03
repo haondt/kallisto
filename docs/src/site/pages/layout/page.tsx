@@ -31,7 +31,7 @@ export default function Page() {
             <Demo block>
                 <PageDemoBox height="20rem">
                     <k-device value="desktop">
-                        <k-page variant="seamless">
+                        <k-page flow="fill" variant="seamless">
                             <LayoutDemoCard padding="b" slot="header">
                                 <k-code>header</k-code>
                             </LayoutDemoCard>

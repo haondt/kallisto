@@ -168,27 +168,15 @@ export default function Status() {
                         detail: [
                             {
                                 name: "state",
-                                description: (
-                                    <>
-                                        Equivalent to the <k-code>[state]</k-code> attribute.
-                                    </>
-                                ),
+                                description: "Which symbol to show",
                             },
                             {
                                 name: "color",
-                                description: (
-                                    <>
-                                        Equivalent to the <k-code>[color]</k-code> attribute.
-                                    </>
-                                ),
+                                description: "The symbol's color, overriding the one the state gives it",
                             },
                             {
                                 name: "message",
-                                description: (
-                                    <>
-                                        Equivalent to the <k-code>[message]</k-code> attribute.
-                                    </>
-                                ),
+                                description: "The tooltip text",
                             },
                         ],
                     },
