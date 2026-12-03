@@ -38,6 +38,8 @@
     "./kallisto.light.css": "./dist/styles/kallisto.light.css",
     "./kallisto.utils.css": "./dist/styles/kallisto.utils.css",
     "./kallisto.elements.css": "./dist/styles/kallisto.elements.css",
+    "./kallisto.lite.css": "./dist/styles/kallisto.lite.css",
+    "./kallisto.lite-frame.css": "./dist/styles/kallisto.lite-frame.css",
     "./kallisto.extras.css": "./dist/styles/kallisto.extras.css",
     "./i18n/languages/*": {
       "types": "./dist/core/i18n/languages/*/index.d.ts",
@@ -54,8 +56,5 @@
   ],
   "type": "module",
   "types": "./dist/index.d.ts",
-  "license": "MIT",
-  "dependencies": {
-    "@lit/context": "^1.1.6"
-  }
+  "license": "MIT"
 }

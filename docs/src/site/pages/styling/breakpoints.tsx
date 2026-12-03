@@ -36,7 +36,7 @@ export default function Breakpoints() {
 
             <k-section label="Overriding the device" link indent:desktop flex="column" gap="card">
                 <p>
-                    The <k-code>[device]</k-code> attribute can be used to force a componet to act like it is on the
+                    The <k-code>[device]</k-code> attribute can be used to force a component to act like it is on the
                     given device, regardless of the viewport width. <k-code>[device:inherited]</k-code> is applied to
                     its descendants as well.
                 </p>

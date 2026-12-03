@@ -37,10 +37,24 @@ export default function Stylesheets() {
                         </k-tr>
                         <k-tr>
                             <k-td>
+                                <k-code>kallisto.lite.css</k-code>
+                            </k-td>
+                            <k-td>
+                                The styles of every <a href="/concepts/lite-components">lite component</a>
+                            </k-td>
+                        </k-tr>
+                        <k-tr>
+                            <k-td>
+                                <k-code safe>kallisto.lite-{"<component>"}.css</k-code>
+                            </k-td>
+                            <k-td>The styles of a given lite component</k-td>
+                        </k-tr>
+                        <k-tr>
+                            <k-td>
                                 <k-code>kallisto.extras.css</k-code>
                             </k-td>
                             <k-td>
-                                All stylesheets besides <k-code>kallisto.css</k-code>
+                                All stylesheets besides <k-code>kallisto.css</k-code> and themes.
                             </k-td>
                         </k-tr>
                         <k-tr>

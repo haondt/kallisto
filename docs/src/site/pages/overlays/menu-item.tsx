@@ -1,3 +1,4 @@
+import { KAfterSelectEvent, KBeforeSelectEvent } from "../../../../../src/core/events/common.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
@@ -102,51 +103,12 @@ export default function MenuItem() {
             <EventsSection
                 events={[
                     {
-                        name: "k:before:select",
-                        detail: [
-                            {
-                                name: "item",
-                                description: (
-                                    <>
-                                        the <ComponentTag component="menu-item" /> that was picked
-                                    </>
-                                ),
-                            },
-                            {
-                                name: "desiredState",
-                                description: (
-                                    <>
-                                        <k-code>"active"</k-code> or <k-code>"inactive"</k-code>, the state the item is
-                                        about to have
-                                    </>
-                                ),
-                            },
-                        ],
-                        cancelEffect: "Keeps the item in its current state.",
-                        description: "Fires when the user picks the item, before its state changes.",
+                        event: KBeforeSelectEvent,
+                        subject: <ComponentTag component="menu-item" />,
                     },
                     {
-                        name: "k:after:select",
-                        detail: [
-                            {
-                                name: "item",
-                                description: (
-                                    <>
-                                        the <ComponentTag component="menu-item" /> that was picked
-                                    </>
-                                ),
-                            },
-                            {
-                                name: "state",
-                                description: (
-                                    <>
-                                        <k-code>"active"</k-code> or <k-code>"inactive"</k-code>, the state the item now
-                                        has
-                                    </>
-                                ),
-                            },
-                        ],
-                        description: "Fires after the item's state has changed.",
+                        event: KAfterSelectEvent,
+                        subject: <ComponentTag component="menu-item" />,
                     },
                 ]}
             />
