@@ -5,6 +5,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
+import "./default-languages.ts";
 import { styles } from "./code.styles.ts";
 
 /**

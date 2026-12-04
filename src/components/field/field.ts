@@ -1,8 +1,8 @@
-import { ContextProvider } from "@lit/context";
 import { html, nothing, type TemplateResult } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import { ContextProvider } from "../../core/context.ts";
 import { type ControlNote, KAfterValidateEvent, KControlNoteEvent } from "../../core/events/common.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
@@ -42,10 +42,7 @@ export class KField extends KallistoElement {
     @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
 
     // What the field says about itself to the controls inside it, which decide what to do with it.
-    #provider = new ContextProvider(this, {
-        context: CONTROL_CONTEXT,
-        initialValue: { label: "", description: "", seamless: false },
-    });
+    #provider = new ContextProvider(this, CONTROL_CONTEXT);
 
     // What each control last told the field to show. A new `k:after:validate` from the control replaces it.
     #reportedProblems = new Map<Control, LanguageLocalizedProblem[]>();
@@ -141,7 +138,7 @@ export class KField extends KallistoElement {
             seamless: this.seamless,
         };
         if (next.label !== label || next.description !== description || next.seamless !== seamless)
-            this.#provider.setValue(next);
+            this.#provider.publish(next);
     }
 
     #focus() {

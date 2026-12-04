@@ -3,6 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { AnchorBinding } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import type { ElementReference } from "../../core/dom/element-reference.ts";
 import { EventRelay } from "../../core/events/relay.ts";
 import { ON_OFF_TRIGGER_EVENTS } from "../../core/on-off.ts";
 import "../menu/menu.ts";
@@ -13,7 +14,7 @@ export class KContextMenu extends KallistoElement {
     static override styles = styles;
 
     @property({ type: Boolean, reflect: true }) accessor open = false;
-    @property() accessor anchor: Element | string | null = null;
+    @property() accessor anchor: ElementReference | null = null;
 
     #anchorBinding: AnchorBinding = new AnchorBinding(this, {
         getAnchor: () => this.anchor,

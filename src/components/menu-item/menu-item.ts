@@ -3,7 +3,6 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { KAfterSelectEvent, KBeforeSelectEvent, type SelectState } from "../../core/events/common.ts";
-import "../frame/frame.ts";
 import "../icon/icon.ts";
 import { styles } from "./menu-item.styles.ts";
 
@@ -69,8 +68,8 @@ export class KMenuItem extends KallistoElement {
     }
 
     protected override render() {
-        return html`<k-frame flex="row" align="center" justify="space-between" gap="control" padding="control"
-            ><span class="label"><slot></slot></span>${this.toggleable ? html`<k-icon name="check"></k-icon>` : nothing}</k-frame
+        return html`<k-lite-frame flex="row" align="center" justify="space-between" gap="control" padding="control"
+            ><span class="label"><slot></slot></span>${this.toggleable ? html`<k-icon name="check"></k-icon>` : nothing}</k-lite-frame
         >`;
     }
 }

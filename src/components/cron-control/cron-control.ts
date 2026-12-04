@@ -10,6 +10,7 @@ import { msg, t } from "../../core/i18n/index.ts";
 import "../section/section.ts";
 import "../text-control/text-control.ts";
 import { styles } from "./cron-control.styles.ts";
+import "../status/status.ts";
 
 /**
  * A cron expression. Its note, which a `k-field` shows, is what it means and when it next runs. It takes part in its

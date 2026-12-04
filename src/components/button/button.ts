@@ -4,6 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
+import { resolveEventTypes } from "../../core/events/resolve.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
@@ -80,9 +81,9 @@ export class KButton extends KallistoElement {
         // A source selector means listening on the document, in the capture phase so that events that don't bubble count.
         const target = this.loadingSource === null ? this : document;
         const options = { capture: this.loadingSource !== null };
-        for (const name of this.showLoading.split(/\s+/).filter(Boolean))
+        for (const name of resolveEventTypes(this.showLoading))
             this.#listeners.add(target, name, this.#showLoadingHandler, options);
-        for (const name of this.hideLoading.split(/\s+/).filter(Boolean))
+        for (const name of resolveEventTypes(this.hideLoading))
             this.#listeners.add(target, name, this.#hideLoadingHandler, options);
     }
 

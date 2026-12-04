@@ -8,6 +8,7 @@ import { type FormValue, KallistoFormControl } from "../../core/form/control.ts"
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import type { Problem } from "../../core/form/validity.ts";
 import { styles } from "./custom-control.styles.ts";
+import "../status/status.ts";
 
 /** An element that holds a value, and may check it, the way a native field does. */
 type ValuedElement = HTMLElement &

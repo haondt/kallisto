@@ -8,6 +8,7 @@ import { KallistoFormControl } from "../../core/form/control.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { styles } from "./file-control.styles.ts";
+import "../status/status.ts";
 
 /**
  * A file picker that takes part in its form (see `KallistoFormControl`): the chosen file is submitted under `name`.

@@ -216,7 +216,6 @@ export const styles = [
                 flex-direction: column;
             }
 
-            /* minmax(0, 1fr), not 1fr: a column may be narrower than its content, which then scrolls or wraps. */
             :host([grid]) {
                 display: grid;
             }
@@ -229,8 +228,17 @@ export const styles = [
             :host(:is([grid="fill-4"], [grid="fill-4-collapsible"])) {
                 grid-template-columns: repeat(4, minmax(0, 1fr));
             }
+            :host(:is([grid="2"], [grid="2-collapsible"])) {
+                grid-template-columns: max-content minmax(0, 1fr);
+            }
+            :host(:is([grid="3"], [grid="3-collapsible"])) {
+                grid-template-columns: repeat(2, max-content) minmax(0, 1fr);
+            }
+            :host(:is([grid="4"], [grid="4-collapsible"])) {
+                grid-template-columns: repeat(3, max-content) minmax(0, 1fr);
+            }
             @media screen and ${lteS} {
-                :host(:is([grid="fill-2-collapsible"], [grid="fill-3-collapsible"], [grid="fill-4-collapsible"])) {
+                :host(:is([grid="fill-2-collapsible"], [grid="fill-3-collapsible"], [grid="fill-4-collapsible"], [grid="2-collapsible"], [grid="3-collapsible"], [grid="4-collapsible"])) {
                     grid-template-columns: minmax(0, 1fr);
                 }
             }

@@ -5,7 +5,8 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
-import { dedent, splitLines } from "../../core/string.ts";
+import { splitLines, splitTokens, trimEnds, trimMargin } from "../../core/string.ts";
+import "../code/default-languages.ts";
 import "../copy-button/copy-button.ts";
 import "../icon-button/icon-button.ts";
 import type { KIconButton } from "../icon-button/icon-button.ts";
@@ -13,6 +14,8 @@ import { styles } from "./code-block.styles.ts";
 
 export const CODE_CONTROLS = { copy: "copy", wrap: "wrap" } as const;
 export type CodeControl = (typeof CODE_CONTROLS)[keyof typeof CODE_CONTROLS];
+
+const TRIM_DISABLED = "none";
 
 /**
  * A highlighted block of code.
@@ -33,6 +36,18 @@ export class KCodeBlock extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor lineNumbers = false;
     @property() accessor controls = "";
 
+    /**
+     * The characters removed from both ends of the code: whitespace when empty, none of them for `none`.
+     * Applied after `trim:margin`.
+     */
+    @property() accessor trim = "";
+    /** The characters removed from the start, in place of `trim`. */
+    @property({ attribute: "trim:start" }) accessor trimStart: string | null = null;
+    /** The characters removed from the end, in place of `trim`. */
+    @property({ attribute: "trim:end" }) accessor trimEnd: string | null = null;
+    /** The leading characters the lines share, removed from every line: spaces and tabs when empty, none of them for `none`. */
+    @property({ attribute: "trim:margin" }) accessor trimMargin = "";
+
     /** Whether lines wrap. The wrap button toggles it. */
     @property({ type: Boolean, reflect: true }) accessor wrapped = false;
     @state() accessor content = "";
@@ -48,11 +63,22 @@ export class KCodeBlock extends KallistoElement {
     }
 
     #readContent() {
-        this.content = dedent(this.textContent ?? "");
+        this.content = this.textContent ?? "";
+    }
+
+    #resolveTrimCharacters(characters: string | null) {
+        return characters === TRIM_DISABLED ? null : characters;
     }
 
     get source() {
-        return this.code === null ? this.content : this.code.replace(/\r\n?/g, "\n").replace(/\n$/, "");
+        let text = (this.code ?? this.content).replace(/\r\n?/g, "\n");
+        const margin = this.#resolveTrimCharacters(this.trimMargin);
+        if (margin !== null) text = trimMargin(text, margin);
+        return trimEnds(
+            text,
+            this.#resolveTrimCharacters(this.trimStart ?? this.trim),
+            this.#resolveTrimCharacters(this.trimEnd ?? this.trim),
+        );
     }
 
     // The button toggles itself, so wrapping takes its state from it.
@@ -61,7 +87,7 @@ export class KCodeBlock extends KallistoElement {
     }
 
     #controls() {
-        const wanted = this.controls.split(/\s+/);
+        const wanted = splitTokens(this.controls);
         if (!Object.values(CODE_CONTROLS).some((c) => wanted.includes(c))) return nothing;
         return html`<div part="controls" class="controls">
             ${
