@@ -18,6 +18,7 @@ import {
 } from "../../core/quantity.ts";
 import "../text-control/text-control.ts";
 import { styles } from "./number-control.styles.ts";
+import "../status/status.ts";
 
 const logger = getLogger("k-number-control");
 

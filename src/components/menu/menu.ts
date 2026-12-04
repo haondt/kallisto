@@ -3,23 +3,19 @@ import { customElement } from "lit/decorators.js";
 import { AnchorBinding } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import {
-    KAfterOffEvent,
-    KAfterOnEvent,
-    KAfterSelectEvent,
-    KBeforeOffEvent,
-    KBeforeOnEvent,
-    KTriggerOffEvent,
-    KTriggerOnEvent,
-    KTriggerToggleEvent,
-} from "../../core/events/common.ts";
+import type { ElementReference } from "../../core/dom/element-reference.ts";
+import { KAfterSelectEvent, type KBeforeOffEvent, TOGGLE_STATES } from "../../core/events/common.ts";
+import { resolveEventTypes } from "../../core/events/resolve.ts";
+import { OnOffStateController } from "../../core/on-off.ts";
 import type { AnchorPoint } from "../../core/placement/measure.ts";
 import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
-import "../frame/frame.ts";
 import "../popover/popover.ts";
 import { KMenuItem } from "../menu-item/menu-item.ts";
 import { styles } from "./menu.styles.ts";
+
+/** The reasons a menu closes that return focus to its anchor. */
+export const MENU_CLOSE_REASONS = { escape: "escape", select: "select" } as const;
 
 /**
  * A list of `k-menu-item`s that opens beside its anchor, or at the pointer, when an event named in `show` or `toggle`
@@ -31,9 +27,9 @@ import { styles } from "./menu.styles.ts";
  *
  * @slot anchor - the element that opens the menu
  * @slot - the `k-menu-item`s, and `k-menu-hr`s between them
- * @fires k:before:on - before an event on the anchor, or a `k:trigger:on` or `k:trigger:toggle`, opens the menu; cancelable
+ * @fires k:before:on - before the menu opens; cancelable
  * @fires k:after:on - after the menu opened
- * @fires k:before:off - before an event on the anchor, `Escape`, `Tab`, a click outside, a chosen item, a scroll, or a `k:trigger:off` or `k:trigger:toggle` closes the menu; cancelable
+ * @fires k:before:off - before the menu closes; cancelable
  * @fires k:after:off - after the menu closed itself
  */
 @customElement("k-menu")
@@ -42,7 +38,7 @@ export class KMenu extends KallistoElement {
 
     @property({ type: Boolean, reflect: true }) accessor open = false;
     /** The element that opens the menu, or a selector for exactly one element. Without one, it uses the element in its `anchor` slot. */
-    @property() accessor anchor: Element | string | null = null;
+    @property() accessor anchor: ElementReference | null = null;
     @property({ reflect: true }) accessor placement: Placement = "bottom";
     @property({ reflect: true }) accessor align: Align = "start";
     /** Keeps the menu on its side of the anchor when its scroll container would cover it, instead of moving it to the opposite side. */
@@ -59,11 +55,23 @@ export class KMenu extends KallistoElement {
     #pointer: AnchorPoint | null = null;
     #isAtPointer = false;
 
-    #anchorBinding = new AnchorBinding(this, (anchor, listeners) => {
-        for (const name of this.show.split(/\s+/).filter(Boolean)) listeners.add(anchor, name, this.#turnOnForEvent);
-        for (const name of this.hide.split(/\s+/).filter(Boolean)) listeners.add(anchor, name, this.#turnOffForEvent);
-        for (const name of this.toggle.split(/\s+/).filter(Boolean)) listeners.add(anchor, name, this.#toggleForEvent);
-        listeners.add(anchor, "keydown", this.#keyboardNavigationHandler as EventListener);
+    #onOff = new OnOffStateController(this, {
+        isOn: () => this.open,
+        setOn: (isOn) => (this.open = isOn),
+        afterTurn: (hadChange, requestedState, reason) => {
+            const hasRefocusReason = reason === MENU_CLOSE_REASONS.escape || reason === MENU_CLOSE_REASONS.select;
+            if (hadChange && requestedState === TOGGLE_STATES.off && hasRefocusReason) this.#anchor?.focus();
+        },
+    });
+
+    #anchorBinding = new AnchorBinding(this, {
+        getAnchor: () => this.anchor,
+        getAnchorListeners: () => [
+            ...resolveEventTypes(this.show).map((event) => ({ event, handler: this.#turnOnForEvent })),
+            ...resolveEventTypes(this.hide).map((event) => ({ event, handler: this.#turnOffForEvent })),
+            ...resolveEventTypes(this.toggle).map((event) => ({ event, handler: this.#toggleForEvent })),
+            { event: "keydown", handler: this.#keyboardNavigationHandler as EventListener },
+        ],
     });
 
     constructor() {
@@ -71,17 +79,12 @@ export class KMenu extends KallistoElement {
         new DismissOnOutsidePress(
             this,
             () => this.open,
-            () => this.#turnOff({ refocus: false }),
+            () => this.#onOff.turnOff(),
             () => this.#anchor,
         );
         this.addEventListener("keydown", this.#keyboardNavigationOutsideAnchorHandler);
         this.addEventListener(KAfterSelectEvent.type, this.#closeOnItemSelectHandler);
         this.addEventListener("pointerover", this.#focusHoveredItem);
-        this.addTriggerListener(KTriggerOnEvent.type, this.#turnOnBesideAnchor);
-        this.addTriggerListener(KTriggerOffEvent.type, this.#turnOffForEvent);
-        this.addTriggerListener(KTriggerToggleEvent.type, () =>
-            this.open ? this.#turnOffForEvent() : this.#turnOnBesideAnchor(),
-        );
     }
 
     get #anchor() {
@@ -99,25 +102,13 @@ export class KMenu extends KallistoElement {
     protected override willUpdate(changed: Map<PropertyKey, unknown>) {
         super.willUpdate(changed);
         if (changed.has("show") || changed.has("hide") || changed.has("toggle")) this.#anchorBinding.rebind();
+        if (changed.get("open") === true && !this.open) this.#isAtPointer = false;
     }
 
     protected override updated() {
         const anchor = this.#anchor;
         anchor?.setAttribute("aria-haspopup", "menu");
         anchor?.setAttribute("aria-expanded", String(this.open));
-    }
-
-    #turnOn() {
-        if (this.open || !this.shouldProceed(new KBeforeOnEvent(this))) return;
-        this.open = true;
-        this.dispatchEvent(new KAfterOnEvent(this));
-    }
-
-    #turnOff({ refocus, reason = null }: { refocus: boolean; reason?: string | null }) {
-        if (!this.open || !this.shouldProceed(new KBeforeOffEvent(this, reason))) return;
-        this.open = false;
-        if (refocus) this.#anchor?.focus();
-        this.dispatchEvent(new KAfterOffEvent(this, reason));
     }
 
     // An event with no pointer position, such as a keyboard click, opens the menu beside the anchor.
@@ -128,16 +119,10 @@ export class KMenu extends KallistoElement {
             this.#pointer = { x: (e as MouseEvent).clientX, y: (e as MouseEvent).clientY };
         }
         this.requestUpdate();
-        this.#turnOn();
+        this.#onOff.turnOn();
     };
 
-    #turnOnBesideAnchor = () => {
-        this.#isAtPointer = false;
-        this.requestUpdate();
-        this.#turnOn();
-    };
-
-    #turnOffForEvent = () => this.#turnOff({ refocus: false });
+    #turnOffForEvent = () => this.#onOff.turnOff();
 
     #toggleForEvent = (e: Event) => {
         if (this.open) this.#turnOffForEvent();
@@ -146,17 +131,13 @@ export class KMenu extends KallistoElement {
 
     // Only an item reporting itself is a choice of this menu.
     #closeOnItemSelectHandler = (e: KAfterSelectEvent) => {
-        if (e.target === e.detail.item && e.target instanceof KMenuItem) this.#turnOff({ refocus: true });
+        if (e.target === e.detail.item && e.target instanceof KMenuItem) this.#onOff.turnOff(MENU_CLOSE_REASONS.select);
     };
 
-    // The popover is passive, so it only asks to close on a scroll, and the menu answers. Stopped here so listeners see
-    // the menu's own event and not the popover's. An event from
-    // something slotted into the popover passes through here too, and isn't this menu's to act on.
-    #closeOnScrollHandler = (e: KBeforeOffEvent) => {
-        if (e.target !== e.currentTarget) return;
-        e.stopPropagation();
-        this.#turnOff({ refocus: false, reason: e.detail.reason });
-    };
+    // The popover is passive, so it only asks to close on a scroll, and the menu answers.
+    #closeOnScrollHandler = this.createDirectEventConsumer((e: KBeforeOffEvent) =>
+        this.#onOff.turnOff(e.detail.reason),
+    );
 
     // Hovering an item makes it the current one, so the pointer and the arrow keys share one highlight.
     #focusHoveredItem = (e: Event) => {
@@ -176,9 +157,9 @@ export class KMenu extends KallistoElement {
         if (!this.open) return;
         if (e.key === "Escape") {
             e.stopPropagation();
-            return this.#turnOff({ refocus: true });
+            return this.#onOff.turnOff(MENU_CLOSE_REASONS.escape);
         }
-        if (e.key === "Tab") return this.#turnOff({ refocus: false });
+        if (e.key === "Tab") return this.#onOff.turnOff();
         const items = this.#items;
         const currentIndex = items.indexOf(document.activeElement as KMenuItem);
         const nextIndex = {
@@ -209,7 +190,7 @@ export class KMenu extends KallistoElement {
                 fit:window:y=${this.#isAtPointer ? flipFit : nothing}
                 overflow=${OVERFLOWS.spill}
             >
-                <k-frame part="menu" role="menu" border="control"><slot></slot></k-frame>
+                <k-lite-frame part="menu" role="menu" border="control"><slot></slot></k-lite-frame>
             </k-popover>`;
     }
 }
