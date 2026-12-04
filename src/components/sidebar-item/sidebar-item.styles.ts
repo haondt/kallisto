@@ -6,7 +6,7 @@ export const styles = [
     css`
         @layer k-component {
             :host {
-                --icon-gap: var(--k-line-spacing);
+                --_icon-gap: var(--k-line-spacing);
                 display: block;
             }
             :host([active]) {
@@ -16,7 +16,7 @@ export const styles = [
                 position: relative;
                 display: flex;
                 align-items: center;
-                gap: var(--icon-gap);
+                gap: var(--_icon-gap);
                 width: 100%;
                 text-align: left;
             }

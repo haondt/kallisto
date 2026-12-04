@@ -1,8 +1,8 @@
-import { ContextProvider } from "@lit/context";
 import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { property } from "../../core/base/property.ts";
+import { ContextProvider } from "../../core/context.ts";
 import { KBeforeSearchEvent } from "../../core/events/common.ts";
 import { bindAriaToContext } from "../../core/form/bind.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
@@ -12,12 +12,12 @@ import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
-import "../frame/frame.ts";
 import "../icon/icon.ts";
 import "../popover/popover.ts";
 import "../text-control/text-control.ts";
 import type { KTextControl } from "../text-control/text-control.ts";
 import { styles } from "./select-control.styles.ts";
+import "../status/status.ts";
 
 type Choice = { value: string; text: string };
 type Option = Choice & { disabled: boolean };
@@ -76,10 +76,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
     }
 
     // The search box is a control of its own, so it would take the field's label. It is named for what it does instead.
-    #searchField = new ContextProvider(this, {
-        context: CONTROL_CONTEXT,
-        initialValue: { label: t(msg("selectSearch")), description: "", seamless: false },
-    });
+    #searchField = new ContextProvider(this, CONTROL_CONTEXT);
 
     constructor() {
         super();
@@ -107,7 +104,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
         super.willUpdate(changed);
         const label = t(msg("selectSearch"));
         if (label !== this.#searchField.value.label)
-            this.#searchField.setValue({ label, description: "", seamless: false });
+            this.#searchField.publish({ label, description: "", seamless: false });
     }
 
     protected get anchorElement() {
@@ -323,7 +320,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
                     ${this.renderStatus()}<k-icon name="chevron-down"></k-icon>
                 </button>
                 <k-popover anchor=".anchor" ?open=${this.open} overflow="cover">
-                    <k-frame class="panel" flex="column" border="control">
+                    <k-lite-frame class="panel" flex="column" border="control">
                         ${
                             this.searchable
                                 ? html`<k-text-control
@@ -351,7 +348,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
                         >
                             ${this.#renderOptions()}
                         </div>
-                    </k-frame>
+                    </k-lite-frame>
                 </k-popover>
             </div>`;
     }

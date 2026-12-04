@@ -297,36 +297,39 @@ export class KPage extends KallistoElement {
                     <div class="expanded">${renderSlot("sidebar-footer")}</div>
                     <div class="railed">${renderSlot("sidebar-rail-footer")}</div>
                 </div>
-                ${showRailToggle
-                ? html`<k-button class="rail-toggle" variant="plain" color="text" @click=${this.#toggleRail}>
+                ${
+                    showRailToggle
+                        ? html`<k-button class="rail-toggle" variant="plain" color="text" @click=${this.#toggleRail}>
                             <k-icon name=${isRailed ? "arrow-right-to-line" : "arrow-left-to-line"}></k-icon>
                             <span class="text">${railToggleLabel}</span>
                             ${isRailed ? html`<k-tooltip anchor=".rail-toggle" placement="end" text=${railToggleLabel}></k-tooltip>` : nothing}
                         </k-button>`
-                : nothing
-            }
+                        : nothing
+                }
             </div>
         </div>`;
         return html`
             <div part="banner" ?hidden=${!this.hasSlotted("banner")}>${renderSlot("banner")}</div>
             <header part="header" ?hidden=${!this.hasSlotted("header") && !useSidebarDrawer}>
                 <div class="header-content">${renderSlot("header")}</div>
-                ${useSidebarDrawer
-                ? html`<k-lite-frame padding="line"><k-icon-button
+                ${
+                    useSidebarDrawer
+                        ? html`<k-lite-frame padding="line"><k-icon-button
                               class="menu"
                               icon="menu"
                               label=${t(msg("pageOpenMenu"))}
                               @click=${() => (this.sidebaropen = true)}
                           ></k-icon-button></k-lite-frame>`
-                : nothing
-            }
+                        : nothing
+                }
             </header>
             <div class="sentinel" aria-hidden="true"></div>
             <div part="subheader" ?hidden=${!this.hasSlotted("subheader")}>${renderSlot("subheader")}</div>
             <div class="sentinel" aria-hidden="true"></div>
             <k-lite-frame class=${PAGE_CLASSES.middle} flex="row">
-                ${useSidebarDrawer
-                ? html`<k-dialog
+                ${
+                    useSidebarDrawer
+                        ? html`<k-dialog
                               class=${PAGE_CLASSES.sidebar}
                               passive
                               dismissible
@@ -334,8 +337,8 @@ export class KPage extends KallistoElement {
                               ?open=${this.sidebaropen}
                               @k:before:off=${this.#closeSidebarOnDialogRequest}
                           >${sidebarColumn}</k-dialog>`
-                : html`<div class=${PAGE_CLASSES.sidebar} ?hidden=${!hasSidebar}>${sidebarColumn}</div>`
-            }
+                        : html`<div class=${PAGE_CLASSES.sidebar} ?hidden=${!hasSidebar}>${sidebarColumn}</div>`
+                }
                 <k-lite-frame class="column" flex="column">
                     <div part="main-header" ?hidden=${!this.hasSlotted("main-header")}>${renderSlot("main-header")}</div>
                     <div class="sentinel" aria-hidden="true"></div>

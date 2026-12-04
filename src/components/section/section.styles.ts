@@ -2,6 +2,8 @@ import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
 import { INHERIT_TYPOGRAPHY } from "../../core/base/styles.ts";
 import { DEVICES } from "../../core/responsive/devices.ts";
+import { STICKY_BARS_HEIGHT } from "../../core/scroll/offset.ts";
+import { LITE_FRAME_STYLES } from "../frame/frame.lite.ts";
 
 const desktop = unsafeCSS(`:state(${DEVICES.desktop})`);
 const mobile = unsafeCSS(`:state(${DEVICES.mobile})`);
@@ -14,6 +16,7 @@ const line = css`
 
 export const styles = [
     KallistoElement.styles,
+    LITE_FRAME_STYLES,
     css`
         @layer k-component {
             :host {
@@ -23,7 +26,7 @@ export const styles = [
                 display: flex;
                 flex-direction: column;
                 gap: var(--k-line-spacing);
-                scroll-margin-top: var(--_section-scroll-margin);
+                scroll-margin-top: calc(var(--_section-scroll-margin) + var(${unsafeCSS(STICKY_BARS_HEIGHT)}, 0px));
                 --_section-title: var(--k-color-subtitle);
                 --_section-font-size: var(--k-subtitle-font-size);
                 --_section-font-weight: var(--k-subtitle-font-weight);
@@ -39,9 +42,6 @@ export const styles = [
                 --_section-title: var(--k-color-label);
                 --_section-font-size: var(--k-label-font-size);
                 --_section-font-weight: var(--k-label-font-weight);
-            }
-            :host([hidden]) {
-                display: none;
             }
             :host([color="text-strong"]) {
                 --_section-title: var(--k-color-text-strong);

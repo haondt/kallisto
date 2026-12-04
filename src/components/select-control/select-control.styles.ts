@@ -1,9 +1,11 @@
 import { css, unsafeCSS } from "lit";
 import { formStyles } from "../../core/form/styles.ts";
 import { STATUS_CLASS } from "../../core/status.ts";
+import { LITE_FRAME_STYLES } from "../frame/frame.lite.ts";
 
 export const styles = [
     formStyles,
+    LITE_FRAME_STYLES,
     css`
         @layer k-component {
             :host {

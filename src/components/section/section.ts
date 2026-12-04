@@ -1,18 +1,16 @@
-import { ContextConsumer, ContextProvider } from "@lit/context";
 import { html, nothing, type PropertyValues } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { COLORS } from "../../core/colors.ts";
-import "../../core/context.ts";
+import { ContextConsumer, ContextProvider } from "../../core/context.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
-import "../frame/frame.ts";
 import "../icon/icon.ts";
-import { findHashTarget } from "../../core/location.ts";
+import { findHashTarget, listenForHashChange } from "../../core/location.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { slugify } from "../../core/string.ts";
 import { styles } from "./section.styles.ts";
@@ -22,14 +20,14 @@ export const SECTION_COLORS = { ...COLORS, warning: "warning" } as const;
 export type SectionColor = (typeof SECTION_COLORS)[keyof typeof SECTION_COLORS];
 export const SECTION_VARIANTS = { subtitle: "subtitle", title: "title", label: "label" } as const;
 export type SectionVariant = (typeof SECTION_VARIANTS)[keyof typeof SECTION_VARIANTS];
-/** The `k-frame` attributes that the section passes on to its content. */
+/** The `k-lite-frame` attributes that the section passes on to its content. */
 export const SECTION_FRAME_ATTRIBUTES = ["flex", "grid", "gap", "justify", "align"] as const;
 /** Between the segments of a path. Slugs never contain it, so two different paths never make the same id. */
 const PATH_SEPARATOR = "_";
 const HEADING_LEVELS: Partial<Record<SectionVariant, string>> = { title: "1", subtitle: "2" };
 
 /**
- * A titled block of content. With `collapsible`, the header opens and closes it. With `link`, the header has a link to the section, whose `id` is the one set on it, or one made from its label. With `link:path`, the made id also has the labels of the sections it is inside. Its content is a `k-frame`: the
+ * A titled block of content. With `collapsible`, the header opens and closes it. With `link`, the header has a link to the section, whose `id` is the one set on it, or one made from its label. With `link:path`, the made id also has the labels of the sections it is inside. Its content is a `k-lite-frame`: the
  * `flex`, `grid`, `gap`, `justify` and `align` attributes go to it.
  *
  * @slot - the content
@@ -59,32 +57,32 @@ export class KSection extends KallistoElement {
 
     /** The id this section made from its label, so that it can tell it from one set on the section. */
     #generatedId = "";
-    #sectionContextProvider = new ContextProvider(this, { context: SECTION_CONTEXT, initialValue: { path: [] } });
-    #sectionContextConsumer = new ContextConsumer(this, {
-        context: SECTION_CONTEXT,
-        subscribe: true,
-        callback: () => this.requestUpdate(),
-    });
+    #device: DeviceController;
+    #sectionContextProvider = new ContextProvider(this, SECTION_CONTEXT);
+    #sectionContextConsumer = new ContextConsumer(this, SECTION_CONTEXT);
 
     constructor() {
         super();
         new LanguageController(this);
-        new DeviceController(this);
+        this.#device = new DeviceController(this);
         new ObserveMutations(this, { attributes: true, attributeFilter: ["id"] });
         new ForwardAttributes(this, {
-            target: () => this.renderRoot.querySelector("k-frame"),
+            target: () => this.renderRoot.querySelector("k-lite-frame"),
             names: SECTION_FRAME_ATTRIBUTES,
         });
     }
 
+    #stopListeningForHashChange: (() => void) | null = null;
+
     override connectedCallback() {
         super.connectedCallback();
-        window.addEventListener("hashchange", this.#expandForHash);
+        this.#stopListeningForHashChange = listenForHashChange(this.#expandForHash);
     }
 
     override disconnectedCallback() {
         super.disconnectedCallback();
-        window.removeEventListener("hashchange", this.#expandForHash);
+        this.#stopListeningForHashChange?.();
+        this.#stopListeningForHashChange = null;
     }
 
     protected override firstUpdated(changed: PropertyValues) {
@@ -100,7 +98,7 @@ export class KSection extends KallistoElement {
 
     protected override willUpdate(changed: Map<PropertyKey, unknown>) {
         super.willUpdate(changed);
-        const parentPath = this.#sectionContextConsumer.value?.path ?? [];
+        const parentPath = this.#sectionContextConsumer.value.path;
         const slug = slugify(this.label || this.getSlotted("label")?.textContent || "");
         if (this.link || this.linkPath) this.#generateId(parentPath, slug);
         const segment = this.id && this.id !== this.#generatedId ? this.id : slug;
@@ -120,7 +118,7 @@ export class KSection extends KallistoElement {
         const currentPath = this.#sectionContextProvider.value.path;
         if (currentPath.length === path.length && currentPath.every((segment, index) => segment === path[index]))
             return;
-        this.#sectionContextProvider.setValue({ path });
+        this.#sectionContextProvider.publish({ path });
     }
 
     #toggleCollapsed() {
@@ -179,7 +177,7 @@ export class KSection extends KallistoElement {
     protected override render() {
         const hidden = this.collapsible && this.collapsed;
         return html`${this.#header()}
-            <k-frame part="content" class="content" ?hidden=${hidden}><slot></slot></k-frame>`;
+            <k-lite-frame part="content" class="content" device=${this.#device.device} ?hidden=${hidden}><slot></slot></k-lite-frame>`;
     }
 }
 

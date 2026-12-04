@@ -3,15 +3,8 @@ import { customElement } from "lit/decorators.js";
 import { AnchorBinding } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import {
-    KAfterOffEvent,
-    KAfterOnEvent,
-    KBeforeOffEvent,
-    KBeforeOnEvent,
-    KTriggerOffEvent,
-    KTriggerOnEvent,
-    KTriggerToggleEvent,
-} from "../../core/events/common.ts";
+import type { ElementReference } from "../../core/dom/element-reference.ts";
+import { OnOffStateController } from "../../core/on-off.ts";
 import type { AnchorPoint } from "../../core/placement/measure.ts";
 import { type Align, FITS, type Fit, OVERFLOWS, type Overflow, type Placement } from "../../core/placement/place.ts";
 import { Positioner } from "../../core/placement/positioner.ts";
@@ -61,24 +54,21 @@ export class KPopover extends KallistoElement {
     /** Turns off the soft fade around the surface. */
     @property({ type: Boolean, reflect: true }) accessor nofade = false;
     /** The element it sits next to, or a selector for exactly one element. Without one, it sits next to the element in its `anchor` slot. */
-    @property() accessor anchor: Element | string | null = null;
+    @property() accessor anchor: ElementReference | null = null;
     /** A point in the window, in place of the anchor, for the popover to sit next to. */
     @property({ attribute: false }) accessor anchorpoint: AnchorPoint | null = null;
 
-    #anchorBinding = new AnchorBinding(this);
+    #onOff = new OnOffStateController(this, {
+        isOn: () => this.open,
+        setOn: (isOn) => (this.open = isOn),
+    });
+    #anchorBinding = new AnchorBinding(this, { getAnchor: () => this.anchor });
     #isShowingSurface = false;
     #positioner = new Positioner(this, {
         getSurface: () => this.#surface,
         readSettings: () => this,
         reportScroll: () => this.#closeOnScrollHandler(),
     });
-
-    constructor() {
-        super();
-        this.addTriggerListener(KTriggerOnEvent.type, () => this.#turnOn());
-        this.addTriggerListener(KTriggerOffEvent.type, () => this.#turnOff());
-        this.addTriggerListener(KTriggerToggleEvent.type, () => (this.open ? this.#turnOff() : this.#turnOn()));
-    }
 
     get #anchorTarget() {
         return this.anchorpoint ?? this.#anchorBinding.element;
@@ -108,20 +98,8 @@ export class KPopover extends KallistoElement {
 
     #closeOnScrollHandler = () => {
         if (!this.closeonscroll) return this.#positioner.update();
-        this.#turnOff("scroll");
+        this.#onOff.turnOff("scroll");
     };
-
-    #turnOn() {
-        if (this.open || !this.shouldProceed(new KBeforeOnEvent(this))) return;
-        this.open = true;
-        this.dispatchEvent(new KAfterOnEvent(this));
-    }
-
-    #turnOff(reason: string | null = null) {
-        if (!this.open || !this.shouldProceed(new KBeforeOffEvent(this, reason))) return;
-        this.open = false;
-        this.dispatchEvent(new KAfterOffEvent(this, reason));
-    }
 
     #hideSurface() {
         if (!this.#isShowingSurface) return;
