@@ -8,6 +8,7 @@ import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import "../icon-button/icon-button.ts";
 import { styles } from "./copy-button.styles.ts";
+import { K_COPY_BUTTON } from "./tag.ts";
 
 async function copyText(text: string) {
     try {
@@ -36,7 +37,7 @@ async function copyText(text: string) {
  * @fires k:copy:beforecopy - before a click copies the text; cancelable
  * @fires k:copy:aftercopy - after the text was copied
  */
-@customElement("k-copy-button")
+@customElement(K_COPY_BUTTON)
 export class KCopyButton extends KallistoElement {
     static override styles = styles;
 
@@ -84,6 +85,6 @@ export class KCopyButton extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-copy-button": KCopyButton;
+        [K_COPY_BUTTON]: KCopyButton;
     }
 }

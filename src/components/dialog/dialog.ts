@@ -7,8 +7,9 @@ import { OnOffStateController } from "../../core/on-off.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import { lockScrolling } from "../../core/scroll/lock.ts";
 import { styles } from "./dialog.styles.ts";
+import { K_DIALOG } from "./tag.ts";
 
-@customElement("k-dialog")
+@customElement(K_DIALOG)
 export class KDialog extends KallistoElement {
     static override styles = styles;
 
@@ -89,6 +90,6 @@ export class KDialog extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-dialog": KDialog;
+        [K_DIALOG]: KDialog;
     }
 }

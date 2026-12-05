@@ -7,10 +7,12 @@ import type { ElementReference } from "../../core/dom/element-reference.ts";
 import { KAfterOnEvent } from "../../core/events/common.ts";
 import { ProxyEvents } from "../../core/events/proxy.ts";
 import { ON_OFF_AFTER_EVENTS, ON_OFF_BEFORE_EVENTS, ON_OFF_TRIGGER_EVENTS } from "../../core/on-off.ts";
+import { K_MENU } from "../menu/tag.ts";
 import "../menu/menu.ts";
 import { styles } from "./context-menu.styles.ts";
+import { K_CONTEXT_MENU } from "./tag.ts";
 
-@customElement("k-context-menu")
+@customElement(K_CONTEXT_MENU)
 export class KContextMenu extends KallistoElement {
     static override styles = styles;
 
@@ -38,7 +40,7 @@ export class KContextMenu extends KallistoElement {
     }
 
     get #menu() {
-        return this.renderRoot.querySelector("k-menu");
+        return this.renderRoot.querySelector(K_MENU);
     }
 
     protected override render() {
@@ -55,6 +57,6 @@ export class KContextMenu extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-context-menu": KContextMenu;
+        [K_CONTEXT_MENU]: KContextMenu;
     }
 }

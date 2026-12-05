@@ -11,6 +11,7 @@ import "../copy-button/copy-button.ts";
 import "../icon-button/icon-button.ts";
 import type { KIconButton } from "../icon-button/icon-button.ts";
 import { styles } from "./code-block.styles.ts";
+import { K_CODE_BLOCK } from "./tag.ts";
 
 export const CODE_CONTROLS = { copy: "copy", wrap: "wrap" } as const;
 export type CodeControl = (typeof CODE_CONTROLS)[keyof typeof CODE_CONTROLS];
@@ -26,7 +27,7 @@ const TRIM_DISABLED = "none";
  * @csspart controls - the row of buttons
  * @csspart pre - the scrolling `pre`
  */
-@customElement("k-code-block")
+@customElement(K_CODE_BLOCK)
 export class KCodeBlock extends KallistoElement {
     static override styles = styles;
 
@@ -124,6 +125,6 @@ export class KCodeBlock extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-code-block": KCodeBlock;
+        [K_CODE_BLOCK]: KCodeBlock;
     }
 }

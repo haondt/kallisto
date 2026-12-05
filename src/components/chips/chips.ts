@@ -5,6 +5,7 @@ import { property } from "../../core/base/property.ts";
 import type { RowWrap } from "../../core/layout.ts";
 import type { FrameJustify } from "../frame/frame.ts";
 import { styles } from "./chips.styles.ts";
+import { K_CHIPS } from "./tag.ts";
 
 /**
  * A wrapping row of chips: centred, line gap. Shorthand for `<k-lite-frame template="chip-container">`:
@@ -12,7 +13,7 @@ import { styles } from "./chips.styles.ts";
  *
  * @slot - the chips
  */
-@customElement("k-chips")
+@customElement(K_CHIPS)
 export class KChips extends KallistoElement {
     static override styles = styles;
 
@@ -32,6 +33,6 @@ export class KChips extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-chips": KChips;
+        [K_CHIPS]: KChips;
     }
 }

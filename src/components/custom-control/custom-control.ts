@@ -8,6 +8,7 @@ import { type FormValue, KallistoFormControl } from "../../core/form/control.ts"
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import type { Problem } from "../../core/form/validity.ts";
 import { styles } from "./custom-control.styles.ts";
+import { K_CUSTOM_CONTROL } from "./tag.ts";
 import "../status/status.ts";
 
 /** An element that holds a value, and may check it, the way a native field does. */
@@ -40,7 +41,7 @@ const VALIDITY_FLAGS = [
  * @slot - the content
  * @fires k:after:value - handled here: the content's new value, in `detail.value`
  */
-@customElement("k-custom-control")
+@customElement(K_CUSTOM_CONTROL)
 export class KCustomControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
 
@@ -148,6 +149,6 @@ export class KCustomControl extends KallistoFormControl implements Htmx4FormElem
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-custom-control": KCustomControl;
+        [K_CUSTOM_CONTROL]: KCustomControl;
     }
 }

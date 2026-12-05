@@ -6,6 +6,7 @@ import type { Htmx4Checkable } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { styles } from "./checkbox-control.styles.ts";
+import { K_CHECKBOX_CONTROL } from "./tag.ts";
 import "../status/status.ts";
 
 /**
@@ -15,7 +16,7 @@ import "../status/status.ts";
  * @fires change - when it is checked or unchecked
  * @csspart box - the box
  */
-@customElement("k-checkbox-control")
+@customElement(K_CHECKBOX_CONTROL)
 export class KCheckboxControl extends KallistoFormControl implements Htmx4Checkable {
     static override styles = styles;
     static override readonly defaultAttributes = ["checked"];
@@ -73,6 +74,6 @@ export class KCheckboxControl extends KallistoFormControl implements Htmx4Checka
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-checkbox-control": KCheckboxControl;
+        [K_CHECKBOX_CONTROL]: KCheckboxControl;
     }
 }

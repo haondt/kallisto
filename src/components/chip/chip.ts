@@ -8,6 +8,7 @@ import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import "../icon/icon.ts";
 import { styles } from "./chip.styles.ts";
+import { K_CHIP } from "./tag.ts";
 
 export const CHIP_VARIANTS = {
     default: "default",
@@ -37,7 +38,7 @@ export type ChipColor = (typeof CHIP_COLORS)[keyof typeof CHIP_COLORS];
  * @fires k:before:delete - before a delete-button click removes the chip; cancelable
  * @fires k:after:delete - after the chip was removed, on the element it was in
  */
-@customElement("k-chip")
+@customElement(K_CHIP)
 export class KChip extends KallistoElement implements Htmx4FormElement {
     static override styles = styles;
     static formAssociated = true;
@@ -93,6 +94,6 @@ export class KChip extends KallistoElement implements Htmx4FormElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-chip": KChip;
+        [K_CHIP]: KChip;
     }
 }

@@ -4,12 +4,13 @@ import { property } from "../../core/base/property.ts";
 import { type CronSchedule, nextRuns, normalizeCron, parseCron } from "../../core/cron.ts";
 import type { ControlNote } from "../../core/events/common.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
-import { KallistoTextBackedControl } from "../../core/form/text-backed-control.ts";
 import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
+import { KallistoTextBackedControl } from "../text-control/text-backed-control.ts";
 import "../section/section.ts";
 import "../text-control/text-control.ts";
 import { styles } from "./cron-control.styles.ts";
+import { K_CRON_CONTROL } from "./tag.ts";
 import "../status/status.ts";
 
 /**
@@ -21,7 +22,7 @@ import "../status/status.ts";
  * @fires change - when the user finishes, after the text is normalized
  * @csspart input - the text input
  */
-@customElement("k-cron-control")
+@customElement(K_CRON_CONTROL)
 export class KCronControl extends KallistoTextBackedControl implements Htmx4FormElement {
     static override styles = styles;
 
@@ -88,6 +89,6 @@ export class KCronControl extends KallistoTextBackedControl implements Htmx4Form
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-cron-control": KCronControl;
+        [K_CRON_CONTROL]: KCronControl;
     }
 }

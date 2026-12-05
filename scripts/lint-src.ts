@@ -3,6 +3,8 @@
 // A component imports every component it renders, so importing it alone (`import "kallisto/text-control"`) registers
 // everything its template uses. What a component renders is in its own files and in the classes it extends, so a
 // `class` whose base can't be traced to a declaration is reported rather than skipped.
+//
+// Each component folder, and `core` as a whole, is one module. Modules must not import each other in a cycle.
 
 import { dirname, resolve } from "node:path";
 import { Glob } from "bun";
@@ -23,8 +25,10 @@ function report(file: string, message: string) {
 
 const transpiler = new Bun.Transpiler({ loader: "ts" });
 const sources = new Map<string, string>();
+const rawSources = new Map<string, string>();
 for await (const path of new Glob("**/*.ts").scan({ cwd: SRC_DIR })) {
     const source = await Bun.file(`${SRC_DIR}/${path}`).text();
+    rawSources.set(`${SRC_DIR}/${path}`, source);
     sources.set(`${SRC_DIR}/${path}`, source.replace(BLOCK_COMMENT, "").replace(LINE_COMMENT, ""));
 }
 
@@ -115,6 +119,60 @@ for (const name of componentNames) {
         report(file, `${name} renders <k-${tag}> but never imports components/${tag}`);
     }
 }
+
+/** The module a source file belongs to: its component folder, or `core`. Other files, such as `index.ts`, have none. */
+function getModuleOf(file: string) {
+    const [area, name] = file.slice(SRC_DIR.length + 1).split("/");
+    if (area === "components") return `components/${name}`;
+    return area === "core" ? "core" : null;
+}
+
+/** For each module, the modules it imports a value from, each with the first import found. */
+function collectModuleImports() {
+    const moduleImports = new Map<string, Map<string, string>>();
+    for (const [file, source] of rawSources) {
+        const module = getModuleOf(file);
+        if (!module) continue;
+        for (const { path } of transpiler.scan(source).imports) {
+            if (!path.startsWith(".")) continue;
+            const imported = resolve(dirname(file), path);
+            const importedModule = getModuleOf(imported);
+            if (!importedModule || importedModule === module) continue;
+            const imports = moduleImports.get(module) ?? new Map<string, string>();
+            if (!imports.has(importedModule)) {
+                imports.set(
+                    importedModule,
+                    `${file.replace(`${SRC_DIR}/`, "")} imports ${imported.replace(`${SRC_DIR}/`, "")}`,
+                );
+            }
+            moduleImports.set(module, imports);
+        }
+    }
+    return moduleImports;
+}
+
+function reportImportCycles() {
+    const moduleImports = collectModuleImports();
+    const finished = new Set<string>();
+    const visiting: string[] = [];
+    function visit(module: string) {
+        const cycleStart = visiting.indexOf(module);
+        if (cycleStart !== -1) {
+            const cycle = [...visiting.slice(cycleStart), module];
+            const edges = cycle.slice(0, -1).map((from, i) => moduleImports.get(from)?.get(cycle[i + 1] as string));
+            report(`${SRC_DIR}/${module}`, `import cycle ${cycle.join(" → ")} (${edges.join("; ")})`);
+            return;
+        }
+        if (finished.has(module)) return;
+        visiting.push(module);
+        for (const imported of moduleImports.get(module)?.keys() ?? []) visit(imported);
+        visiting.pop();
+        finished.add(module);
+    }
+    for (const module of moduleImports.keys()) visit(module);
+}
+
+reportImportCycles();
 
 if (problems.length) {
     console.error([...new Set(problems)].join("\n"));

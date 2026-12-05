@@ -7,13 +7,14 @@ import { ObserveMutations } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
 import "./default-languages.ts";
 import { styles } from "./code.styles.ts";
+import { K_CODE } from "./tag.ts";
 
 /**
  * Highlighted inline code. Markup in the element is parsed as HTML, so escape `<` and `&`, or use `code`.
  *
  * @csspart code - the `code` element
  */
-@customElement("k-code")
+@customElement(K_CODE)
 export class KCode extends KallistoElement {
     static override styles = styles;
 
@@ -44,6 +45,6 @@ export class KCode extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-code": KCode;
+        [K_CODE]: KCode;
     }
 }

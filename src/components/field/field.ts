@@ -9,6 +9,7 @@ import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { styles } from "./field.styles.ts";
+import { K_FIELD } from "./tag.ts";
 
 type Control = KallistoFormControl;
 
@@ -24,7 +25,7 @@ type Control = KallistoFormControl;
  * @csspart note - what the controls last said about their values, such as what a cron expression means
  * @csspart error - the error messages, one to a line
  */
-@customElement("k-field")
+@customElement(K_FIELD)
 export class KField extends KallistoElement {
     static override styles = styles;
 
@@ -167,6 +168,6 @@ export class KField extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-field": KField;
+        [K_FIELD]: KField;
     }
 }

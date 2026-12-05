@@ -10,6 +10,7 @@ import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import "../spinner/spinner.ts";
 import { styles } from "./button.styles.ts";
+import { K_BUTTON } from "./tag.ts";
 
 export const BUTTON_VARIANTS = {
     fill: "fill",
@@ -23,7 +24,7 @@ export type ButtonVariant = (typeof BUTTON_VARIANTS)[keyof typeof BUTTON_VARIANT
 export const BUTTON_TYPES = { button: "button", submit: "submit", reset: "reset" } as const;
 export type ButtonType = (typeof BUTTON_TYPES)[keyof typeof BUTTON_TYPES];
 
-@customElement("k-button")
+@customElement(K_BUTTON)
 export class KButton extends KallistoElement {
     static override styles = styles;
     static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
@@ -159,6 +160,6 @@ export class KButton extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-button": KButton;
+        [K_BUTTON]: KButton;
     }
 }

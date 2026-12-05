@@ -4,6 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import { styles } from "./a.styles.ts";
+import { K_A } from "./tag.ts";
 
 export const ANCHOR_VARIANTS = {
     buttonFill: "button:fill",
@@ -26,7 +27,7 @@ export type AnchorVariant = (typeof ANCHOR_VARIANTS)[keyof typeof ANCHOR_VARIANT
  *
  * @slot - the `<a>`
  */
-@customElement("k-a")
+@customElement(K_A)
 export class KA extends KallistoElement {
     static override styles = styles;
 
@@ -40,6 +41,6 @@ export class KA extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-a": KA;
+        [K_A]: KA;
     }
 }

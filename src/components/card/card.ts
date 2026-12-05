@@ -11,6 +11,7 @@ import { STATUS_TEMPLATES } from "../../core/status.ts";
 import "../icon/icon.ts";
 import "../section/section.ts";
 import { styles } from "./card.styles.ts";
+import { K_CARD } from "./tag.ts";
 
 export const CARD_VARIANTS = { fill: "fill", outline: "outline" } as const;
 export type CardVariant = (typeof CARD_VARIANTS)[keyof typeof CARD_VARIANTS];
@@ -33,7 +34,7 @@ export type CardTemplate = (typeof CARD_TEMPLATES)[keyof typeof CARD_TEMPLATES];
  * @slot - the content
  * @slot label - the header, in place of the `label` attribute
  */
-@customElement("k-card")
+@customElement(K_CARD)
 export class KCard extends KallistoElement {
     static override styles = styles;
 
@@ -80,6 +81,6 @@ export class KCard extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-card": KCard;
+        [K_CARD]: KCard;
     }
 }

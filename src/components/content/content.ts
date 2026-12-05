@@ -6,6 +6,7 @@ import type { MaxWidth } from "../../core/layout.ts";
 import { findHashTarget } from "../../core/location.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { styles } from "./content.styles.ts";
+import { K_CONTENT } from "./tag.ts";
 
 export const CONTENT_LAYOUTS = {
     top: "top",
@@ -23,7 +24,7 @@ export type ContentLayout = (typeof CONTENT_LAYOUTS)[keyof typeof CONTENT_LAYOUT
  * @slot - the content
  * @csspart container - the box around the slot
  */
-@customElement("k-content")
+@customElement(K_CONTENT)
 export class KContent extends KallistoElement {
     static override styles = styles;
 
@@ -59,6 +60,6 @@ export class KContent extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-content": KContent;
+        [K_CONTENT]: KContent;
     }
 }

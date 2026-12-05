@@ -5,6 +5,7 @@ import { property } from "../../core/base/property.ts";
 import type { RowWrap } from "../../core/layout.ts";
 import type { FrameJustify } from "../frame/frame.ts";
 import { styles } from "./buttons.styles.ts";
+import { K_BUTTONS } from "./tag.ts";
 
 /**
  * A wrapping row of buttons: right-aligned, centred, line gap. Shorthand for `<k-lite-frame template="button-container">`:
@@ -12,7 +13,7 @@ import { styles } from "./buttons.styles.ts";
  *
  * @slot - the buttons
  */
-@customElement("k-buttons")
+@customElement(K_BUTTONS)
 export class KButtons extends KallistoElement {
     static override styles = styles;
 
@@ -32,6 +33,6 @@ export class KButtons extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-buttons": KButtons;
+        [K_BUTTONS]: KButtons;
     }
 }
