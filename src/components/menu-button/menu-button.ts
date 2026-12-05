@@ -3,8 +3,9 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
-import { EventRelay } from "../../core/events/relay.ts";
-import { ON_OFF_TRIGGER_EVENTS } from "../../core/on-off.ts";
+import { KAfterOnEvent } from "../../core/events/common.ts";
+import { ProxyEvents } from "../../core/events/proxy.ts";
+import { ON_OFF_AFTER_EVENTS, ON_OFF_BEFORE_EVENTS, ON_OFF_TRIGGER_EVENTS } from "../../core/on-off.ts";
 import type { Align, Placement } from "../../core/placement/place.ts";
 import "../button/button.ts";
 import type { ButtonVariant } from "../button/button.ts";
@@ -39,16 +40,18 @@ export class KMenuButton extends KallistoElement {
 
     constructor() {
         super();
-        new EventRelay(this, {
-            getRecipient: () => this.renderRoot.querySelector("k-menu"),
-            events: ON_OFF_TRIGGER_EVENTS,
+        new ProxyEvents(this, {
+            getSource: () => this.renderRoot.querySelector("k-menu"),
+            trigger: { events: ON_OFF_TRIGGER_EVENTS },
+            before: { events: ON_OFF_BEFORE_EVENTS },
+            after: {
+                events: ON_OFF_AFTER_EVENTS,
+                beforeSend: (copy) => {
+                    this.open = copy.type === KAfterOnEvent.type;
+                },
+            },
         });
     }
-
-    // Only the menu's own events: those of slotted content pass through here too.
-    #followMenuOpen = this.createDirectEventHandler((e: Event) => {
-        this.open = e.type === "k:after:on";
-    });
 
     protected override render() {
         return html`<k-menu
@@ -58,8 +61,6 @@ export class KMenuButton extends KallistoElement {
             align=${this.align}
             ?noflip=${this.noflip}
             ?passive=${this.isPassive}
-            @k:after:on=${this.#followMenuOpen}
-            @k:after:off=${this.#followMenuOpen}
         >
             <k-button slot="anchor" variant=${this.variant} color=${this.color} ?disabled=${this.disabled} ?loading=${this.loading}
                 >${this.label}<slot name="label"></slot

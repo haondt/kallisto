@@ -57,7 +57,8 @@ export class KSidebarItem extends KallistoElement {
     // add aria-current to slotted element if it is a <a> or a <button>
     #forwardAriaCurrentToSlottedLinkElement() {
         const link = this.href ? null : this.querySelector(":scope > :is(a, button)");
-        if (this.#slottedLinkElement && this.#slottedLinkElement !== link) this.#slottedLinkElement.removeAttribute("aria-current");
+        if (this.#slottedLinkElement && this.#slottedLinkElement !== link)
+            this.#slottedLinkElement.removeAttribute("aria-current");
         this.#slottedLinkElement = link;
         if (!link) return;
         if (this.active) link.setAttribute("aria-current", "page");
