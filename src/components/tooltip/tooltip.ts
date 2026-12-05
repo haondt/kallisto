@@ -3,20 +3,14 @@ import { customElement } from "lit/decorators.js";
 import { AnchorBinding } from "../../core/anchor.ts";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import {
-    KAfterOffEvent,
-    KAfterOnEvent,
-    KBeforeOffEvent,
-    KBeforeOnEvent,
-    KTriggerOffEvent,
-    KTriggerOnEvent,
-    KTriggerToggleEvent,
-} from "../../core/events/common.ts";
+import type { ElementReference } from "../../core/dom/element-reference.ts";
+import { type KBeforeOffEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { parseDuration } from "../../core/humanize.ts";
+import { OnOffStateController } from "../../core/on-off.ts";
 import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
-import "../frame/frame.ts";
 import "../popover/popover.ts";
+import { K_TOOLTIP } from "./tag.ts";
 import { styles } from "./tooltip.styles.ts";
 
 /**
@@ -30,7 +24,7 @@ import { styles } from "./tooltip.styles.ts";
  * @fires k:before:off - before the anchor, `Escape`, a press elsewhere, a scroll, or a `k:trigger:off` or `k:trigger:toggle` hides it; cancelable
  * @fires k:after:off - after it hid
  */
-@customElement("k-tooltip")
+@customElement(K_TOOLTIP)
 export class KTooltip extends KallistoElement {
     static override styles = styles;
 
@@ -43,14 +37,24 @@ export class KTooltip extends KallistoElement {
     /** Keeps the tooltip on its side of the anchor when its scroll container would cover it, instead of moving it to the opposite side. */
     @property({ type: Boolean, reflect: true }) accessor noflip = false;
     /** The element to watch and sit next to, or a selector for exactly one element. Without one, it uses the element in its `anchor` slot. */
-    @property() accessor anchor: Element | string | null = null;
+    @property() accessor anchor: ElementReference | null = null;
 
-    #anchorBinding = new AnchorBinding(this, (anchor, listeners) => {
-        listeners.add(anchor, "mouseenter", this.#turnOnAfterDelay);
-        listeners.add(anchor, "mouseleave", () => this.#turnOff());
-        listeners.add(anchor, "focusin", this.#turnOnAfterDelay);
-        listeners.add(anchor, "focusout", () => this.#turnOff());
-        listeners.add(anchor, "keydown", this.#turnOffOnEscape);
+    #onOff = new OnOffStateController(this, {
+        isOn: () => this.open,
+        setOn: (isOn) => (this.open = isOn),
+        beforeTurn: (requestedState) => {
+            if (requestedState === TOGGLE_STATES.off) this.#cancelTurnOnTimer();
+        },
+    });
+    #anchorBinding = new AnchorBinding(this, {
+        getAnchor: () => this.anchor,
+        getAnchorListeners: () => [
+            { event: "mouseenter", handler: this.#turnOnAfterDelay },
+            { event: "mouseleave", handler: () => this.#onOff.turnOff() },
+            { event: "focusin", handler: this.#turnOnAfterDelay },
+            { event: "focusout", handler: () => this.#onOff.turnOff() },
+            { event: "keydown", handler: this.#turnOffOnEscape },
+        ],
     });
     #turnOnTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -59,12 +63,9 @@ export class KTooltip extends KallistoElement {
         new DismissOnOutsidePress(
             this,
             () => this.open || this.#turnOnTimer !== undefined,
-            () => this.#turnOff(),
+            () => this.#onOff.turnOff(),
             () => this.#anchorBinding.element,
         );
-        this.addTriggerListener(KTriggerOnEvent.type, () => this.#turnOn());
-        this.addTriggerListener(KTriggerOffEvent.type, () => this.#turnOff());
-        this.addTriggerListener(KTriggerToggleEvent.type, () => (this.open ? this.#turnOff() : this.#turnOn()));
     }
 
     override disconnectedCallback() {
@@ -78,7 +79,7 @@ export class KTooltip extends KallistoElement {
         const delay = this.instant ? 0 : parseDuration(getComputedStyle(this).getPropertyValue("--_tooltip-delay"));
         this.#turnOnTimer = setTimeout(() => {
             this.#cancelTurnOnTimer();
-            this.#turnOn();
+            this.#onOff.turnOn();
         }, delay ?? 0);
         this.requestUpdate();
     };
@@ -91,30 +92,13 @@ export class KTooltip extends KallistoElement {
     }
 
     #turnOffOnEscape = (e: Event) => {
-        if ((e as KeyboardEvent).key === "Escape") this.#turnOff();
+        if ((e as KeyboardEvent).key === "Escape") this.#onOff.turnOff();
     };
 
-    // The popover is passive, so it only asks to turn off, and the tooltip answers. Stopped here so listeners see the
-    // tooltip's own event and not the popover's. An event from something slotted into the popover passes through here
-    // too, and isn't this tooltip's to act on.
-    #closeOnScrollHandler = (e: KBeforeOffEvent) => {
-        if (e.target !== e.currentTarget) return;
-        e.stopPropagation();
-        this.#turnOff(e.detail.reason);
-    };
-
-    #turnOn() {
-        if (this.open || !this.shouldProceed(new KBeforeOnEvent(this))) return;
-        this.open = true;
-        this.dispatchEvent(new KAfterOnEvent(this));
-    }
-
-    #turnOff(reason: string | null = null) {
-        this.#cancelTurnOnTimer();
-        if (!this.open || !this.shouldProceed(new KBeforeOffEvent(this, reason))) return;
-        this.open = false;
-        this.dispatchEvent(new KAfterOffEvent(this, reason));
-    }
+    // The popover is passive, so it only asks to turn off, and the tooltip answers.
+    #closeOnScrollHandler = this.createDirectEventConsumer((e: KBeforeOffEvent) =>
+        this.#onOff.turnOff(e.detail.reason),
+    );
 
     protected override render() {
         return html`<slot name="anchor"></slot
@@ -129,14 +113,14 @@ export class KTooltip extends KallistoElement {
             overflow=${OVERFLOWS.spill}
             placement=${this.placement}
             align=${this.align}
-            ><k-frame padding="line" border="control"><slot @slotchange=${() => this.requestUpdate()}></slot
-            >${this.hasDefaultSlotContent() ? nothing : this.text}</k-frame></k-popover
+            ><k-lite-frame padding="line" border="control"><slot @slotchange=${() => this.requestUpdate()}></slot
+            >${this.hasDefaultSlotContent() ? nothing : this.text}</k-lite-frame></k-popover
         >`;
     }
 }
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-tooltip": KTooltip;
+        [K_TOOLTIP]: KTooltip;
     }
 }
