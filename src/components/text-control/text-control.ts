@@ -7,7 +7,9 @@ import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { forwardTextHints } from "../../core/form/forward.ts";
 import { type TextType, textProblems } from "../../core/form/validity.ts";
+import { K_TEXT_CONTROL } from "./tag.ts";
 import { styles } from "./text-control.styles.ts";
+import "../status/status.ts";
 
 export type TextInputType = TextType;
 
@@ -17,7 +19,7 @@ export type TextInputType = TextType;
  * @fires change - when the value is committed, like a native input
  * @csspart input - the input
  */
-@customElement("k-text-control")
+@customElement(K_TEXT_CONTROL)
 export class KTextControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
     static override readonly defaultAttributes = ["value"];
@@ -84,6 +86,6 @@ export class KTextControl extends KallistoFormControl implements Htmx4FormElemen
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-text-control": KTextControl;
+        [K_TEXT_CONTROL]: KTextControl;
     }
 }

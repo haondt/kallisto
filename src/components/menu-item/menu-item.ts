@@ -64,8 +64,7 @@ export class KMenuItem extends KallistoElement {
 
     #applyRole() {
         this.setAttribute("role", this.toggleable ? "menuitemcheckbox" : "menuitem");
-        if (this.toggleable) this.setAttribute("aria-checked", String(this.active));
-        else this.removeAttribute("aria-checked");
+        this.syncAttribute("aria-checked", String(this.active), this.toggleable);
     }
 
     protected override render() {

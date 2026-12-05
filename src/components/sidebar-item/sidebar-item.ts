@@ -4,6 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { ContextConsumer } from "../../core/context.ts";
 import { createRandomId } from "../../core/crypto.ts";
+import { syncAttribute } from "../../core/dom/attribute.ts";
 import { KAfterSelectEvent, KBeforeSelectEvent } from "../../core/events/common.ts";
 import { KSidebarActivatedEvent, KSidebarSelectEvent } from "../../core/events/sidebar.ts";
 import { SIDEBAR_CONTEXT } from "../../core/sidebar.ts";
@@ -62,8 +63,7 @@ export class KSidebarItem extends KallistoElement {
             this.#slottedLinkElement.removeAttribute("aria-current");
         this.#slottedLinkElement = link;
         if (!link) return;
-        if (this.active) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
+        syncAttribute(link, "aria-current", "page", this.active);
     }
 
     override reconnectedCallback() {
