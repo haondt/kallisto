@@ -4,6 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
+import { ProxyEvents } from "../../core/events/proxy.ts";
 import "../button/button.ts";
 import type { ButtonVariant } from "../button/button.ts";
 import "../icon/icon.ts";
@@ -27,15 +28,22 @@ export class KIconButton extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor toggleable = false;
     @property({ type: Boolean, reflect: true }) accessor toggled = false;
 
-    // The button is passive, so it only asks to toggle, and this element answers.
-    #relayBeforeToggle = this.createDirectEventConsumer((e: KBeforeToggleEvent) => {
-        if (!this.shouldProceed(new KBeforeToggleEvent(this, e.detail.state))) return;
-        this.toggled = e.detail.state === TOGGLE_STATES.on;
-        this.dispatchEvent(new KAfterToggleEvent(this, e.detail.state));
-    });
+    constructor() {
+        super();
+        new ProxyEvents(this, {
+            getSource: () => this.renderRoot.querySelector("k-button"),
+            before: { events: [KBeforeToggleEvent] },
+            after: {
+                events: [KAfterToggleEvent],
+                beforeSend: (copy) => {
+                    this.toggled = (copy as KAfterToggleEvent).detail.state === TOGGLE_STATES.on;
+                },
+            },
+        });
+    }
 
     protected override render() {
-        return html`<k-button variant="${this.variant}" color=${this.color} aria-label=${this.label || this.icon} ?disabled=${this.disabled} ?toggleable=${this.toggleable} ?toggled=${this.toggled} passive @k:before:toggle=${this.#relayBeforeToggle}>
+        return html`<k-button variant="${this.variant}" color=${this.color} aria-label=${this.label || this.icon} ?disabled=${this.disabled} ?toggleable=${this.toggleable} ?toggled=${this.toggled}>
             <k-icon name=${this.icon}></k-icon>
         </k-button>`;
     }

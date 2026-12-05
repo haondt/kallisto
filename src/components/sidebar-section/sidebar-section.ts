@@ -4,6 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { ContextConsumer } from "../../core/context.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
+import { ProxyEvents } from "../../core/events/proxy.ts";
 import "../icon/icon.ts";
 import "../section/section.ts";
 import { SIDEBAR_CONTEXT } from "../sidebar/sidebar-context.ts";
@@ -28,16 +29,19 @@ export class KSidebarSection extends KallistoElement {
 
     #sidebarInfo = new ContextConsumer(this, SIDEBAR_CONTEXT);
 
-    // The section's own event is re-sent from this element, so listeners see the sidebar section as its target.
-    #relayBeforeToggle = this.createDirectEventConsumer((e: KBeforeToggleEvent) => {
-        if (this.shouldProceed(new KBeforeToggleEvent(this, e.detail.state)))
-            this.collapsed = e.detail.state === TOGGLE_STATES.off;
-        else e.preventDefault();
-    });
-
-    #relayAfterToggle = this.createDirectEventConsumer((e: KAfterToggleEvent) =>
-        this.dispatchEvent(new KAfterToggleEvent(this, e.detail.state)),
-    );
+    constructor() {
+        super();
+        new ProxyEvents(this, {
+            getSource: () => this.renderRoot.querySelector("k-section"),
+            before: { events: [KBeforeToggleEvent] },
+            after: {
+                events: [KAfterToggleEvent],
+                beforeSend: (copy) => {
+                    this.collapsed = (copy as KAfterToggleEvent).detail.state === TOGGLE_STATES.off;
+                },
+            },
+        });
+    }
 
     protected override render() {
         if (this.#sidebarInfo.value.rail)
@@ -54,8 +58,6 @@ export class KSidebarSection extends KallistoElement {
             label=${this.label}
             ?collapsible=${this.collapsible}
             ?collapsed=${this.collapsed}
-            @k:before:toggle=${this.#relayBeforeToggle}
-            @k:after:toggle=${this.#relayAfterToggle}
             ><k-lite-frame flex="column" gap="line"><slot></slot></k-lite-frame
         ></k-section>`;
     }
