@@ -188,8 +188,23 @@
 .bg-accent {
     background-color: var(--k-color-accent) !important;
 }
+.bg-success {
+    background-color: var(--k-color-success) !important;
+}
 .bg-text {
     background-color: var(--k-color-text) !important;
+}
+.bg-text-weak {
+    background-color: var(--k-color-text-weak) !important;
+}
+.bg-text-strong {
+    background-color: var(--k-color-text-strong) !important;
+}
+.bg-border {
+    background-color: var(--k-color-border) !important;
+}
+.bg-border-strong {
+    background-color: var(--k-color-border-strong) !important;
 }
 
 /* border */

@@ -1,6 +1,9 @@
 import { COLORS } from "./colors.ts";
 import { msg, t } from "./i18n/index.ts";
 
+/** The tag name of `k-status`, which form controls look up in their own templates. */
+export const K_STATUS = "k-status";
+
 /** What a state says: the color and symbol that show it, and its name. Cards and `k-status` share them. */
 export const STATUS_TEMPLATES = {
     info: { color: "text", icon: "info", label: () => t(msg("cardInfo")) },
