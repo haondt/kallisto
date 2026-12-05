@@ -1,11 +1,11 @@
-import { ContextConsumer } from "@lit/context";
 import { html, nothing } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { customElement, state } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import "../../core/context.ts";
+import { property } from "../../core/base/property.ts";
+import { ContextConsumer } from "../../core/context.ts";
+import { createRandomId } from "../../core/crypto.ts";
 import { KAfterSelectEvent, KBeforeSelectEvent } from "../../core/events/common.ts";
 import { KSidebarActivatedEvent, KSidebarSelectEvent } from "../../core/events/sidebar.ts";
-import { createRandomId } from "../../core/random-id.ts";
 import { SIDEBAR_CONTEXT } from "../sidebar/sidebar-context.ts";
 import "../icon/icon.ts";
 import "../tooltip/tooltip.ts";
@@ -35,60 +35,61 @@ export class KSidebarItem extends KallistoElement {
 
     #hasCompletedFirstUpdate = false;
 
-    #sidebarInfo = new ContextConsumer(this, {
-        context: SIDEBAR_CONTEXT,
-        subscribe: true,
-        callback: ({ lastActivatedId }) => {
-            // An item marked `active` declares it is active in its first update, so a context change before then must not
-            // switch it off.
-            if (!this.#hasCompletedFirstUpdate || lastActivatedId === this.#activationId || !this.active) return;
-            if (this.isPassive) return;
-            this.active = false;
-        },
+    #sidebarContext = new ContextConsumer(this, SIDEBAR_CONTEXT, ({ lastActivatedId }) => {
+        // An item marked `active` declares it is active in its first update, so a context change before then must not
+        // switch it off.
+        if (!this.#hasCompletedFirstUpdate || lastActivatedId === this.#activationId || !this.active) return;
+        if (this.isPassive) return;
+        this.active = false;
     });
 
     get #rail() {
-        return this.#sidebarInfo.value?.rail ?? false;
+        return this.#sidebarContext.value.rail;
     }
 
     #updateLabelAndCurrentLink = () => {
         this.label = this.textContent?.trim() ?? "";
-        this.#forwardCurrentToSlottedLink();
+        this.#forwardAriaCurrentToSlottedLinkElement();
     };
 
-    #currentLink: Element | null = null;
+    #slottedLinkElement: Element | null = null;
 
-    // Without an href, the link or button is the page's. It, not the row around it, is what the current page marks.
-    #forwardCurrentToSlottedLink() {
+    // add aria-current to slotted element if it is a <a> or a <button>
+    #forwardAriaCurrentToSlottedLinkElement() {
         const link = this.href ? null : this.querySelector(":scope > :is(a, button)");
-        if (this.#currentLink && this.#currentLink !== link) this.#currentLink.removeAttribute("aria-current");
-        this.#currentLink = link;
+        if (this.#slottedLinkElement && this.#slottedLinkElement !== link) this.#slottedLinkElement.removeAttribute("aria-current");
+        this.#slottedLinkElement = link;
         if (!link) return;
         if (this.active) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
     }
 
+    override reconnectedCallback() {
+        super.reconnectedCallback();
+        this.#forwardAriaCurrentToSlottedLinkElement();
+    }
+
     protected override updated(changed: Map<PropertyKey, unknown>) {
         this.#hasCompletedFirstUpdate = true;
-        if (changed.has("active") || changed.has("href")) this.#forwardCurrentToSlottedLink();
-        if (changed.has("active") && this.active) this.dispatchEvent(new KSidebarActivatedEvent(this.#activationId));
+        if (changed.has("active") || changed.has("href")) this.#forwardAriaCurrentToSlottedLinkElement();
+        if (changed.has("active") && this.active)
+            this.dispatchEvent(new KSidebarActivatedEvent(this, this.#activationId));
     }
 
     constructor() {
         super();
-        this.addEventListener("click", this.#onClick);
+        this.addEventListener("click", this.#clickHandler);
     }
 
-    #onClick = async (e: MouseEvent) => {
+    #clickHandler = async (e: MouseEvent) => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const before = new KBeforeSelectEvent(this, "active");
-        const proceed = this.shouldProceed(before);
-        if (!before.defaultPrevented) this.dispatchEvent(new KSidebarSelectEvent());
-        if (!proceed) return;
+        const before = new KBeforeSelectEvent(this, this, "active");
+        if (!this.shouldProceed(before)) return;
+        this.dispatchEvent(new KSidebarSelectEvent(this));
         this.active = true;
-        // The item declares it is active in its update, which is when the others switch off.
+        // wait for updated() to fire its k:sidebar:activated
         await this.updateComplete;
-        this.dispatchEvent(new KAfterSelectEvent(this, "active"));
+        this.dispatchEvent(new KAfterSelectEvent(this, this, "active"));
     };
 
     #renderIcon() {
@@ -105,10 +106,10 @@ export class KSidebarItem extends KallistoElement {
         const content = html`
             ${this.#renderIcon()}
             <span class=${this.#rail ? "label railed" : "label"}><slot @slotchange=${this.#updateLabelAndCurrentLink}></slot></span>
-            ${this.#rail ? html`<k-tooltip placement="end" align="center" text=${this.label}></k-tooltip>` : nothing}
+            ${this.#rail ? html`<k-tooltip anchor=".row" placement="end" align="center" text=${this.label}></k-tooltip>` : nothing}
         `;
         return this.href
-            ? html`<k-a variant="skeleton"><a class="row" part="link" aria-current=${ariaCurrent} href=${this.href}>${content}</a></k-a>`
+            ? html`<k-a variant="plain"><a class="row" part="link" aria-current=${ariaCurrent} href=${this.href}>${content}</a></k-a>`
             : html`<span class="row" part="link">${content}</span>`;
     }
 }
