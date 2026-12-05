@@ -1,4 +1,5 @@
 import { css, unsafeCSS } from "lit";
+import { STICKY_BARS_HEIGHT, STICKY_DOCKS_HEIGHT } from "../scroll/offset.ts";
 import { reset } from "./reset.ts";
 
 /** For a container that takes its text from what it sits in, not from the tokens. Goes inside `:host`. */
@@ -21,6 +22,11 @@ export const baseStyles = css`
         /* Chrome turns the legacy align attribute into text-align, so align="end" would right-align the text. */
         :host([align]) {
             text-align: inherit;
+        }
+        :host,
+        :where(*) {
+            scroll-margin-top: var(${unsafeCSS(STICKY_BARS_HEIGHT)}, 0px);
+            scroll-margin-bottom: var(${unsafeCSS(STICKY_DOCKS_HEIGHT)}, 0px);
         }
         :host([hidden]),
         [hidden] {
