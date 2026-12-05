@@ -1,8 +1,3 @@
-// What the node is drawn inside: the slot it is assigned to, else its parent, else the host of the shadow root it tops.
-export function getFlatTreeParent(node: Element): Element | null {
-    return node.assignedSlot ?? node.parentElement ?? (node.getRootNode() as ShadowRoot).host ?? null;
-}
-
 const KEYWORD_SELECTOR =
     /^(parent|ancestors?|child|children|descendants?|next|previous|siblings?|seniors?|juniors?)(?:\s+(\S.*))?$/s;
 

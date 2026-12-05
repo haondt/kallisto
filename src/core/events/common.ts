@@ -1,4 +1,5 @@
 import type { TemplateResult } from "lit";
+import { type ElementReference, resolveElementReferences } from "../dom/element-reference.ts";
 import type { FormValue } from "../form/control.ts";
 import type { LanguageLocalizedProblem } from "../form/validity.ts";
 import type { StatusColor, StatusState } from "../status.ts";
@@ -8,35 +9,38 @@ export const TOGGLE_STATES = { on: "on", off: "off" } as const;
 export type ToggleState = (typeof TOGGLE_STATES)[keyof typeof TOGGLE_STATES];
 
 // One control is about to flip something between two states (a section's header, a toggle button). `state` is the state
-// it is about to have: `on` is expanded, toggled or railed.
-export class KBeforeToggleEvent extends KallistoEvent<{ state: ToggleState }> {
+// it is about to have: `on` is expanded, toggled or railed. `reason` is a free-form string for what asked for it, or
+// `null`.
+export class KBeforeToggleEvent extends KallistoEvent<{ state: ToggleState; reason: string | null }> {
     static readonly type = "k:before:toggle";
-    constructor(source: Element | null, state: ToggleState) {
-        super(KBeforeToggleEvent.type, source, { state });
+    constructor(source: Element | null, state: ToggleState, reason: string | null = null) {
+        super(KBeforeToggleEvent.type, source, { state, reason });
     }
 }
 
-// Something was flipped between two states. `state` is its new state.
-export class KAfterToggleEvent extends KallistoAfterEvent<{ state: ToggleState }> {
+// Something was flipped between two states. `state` is its new state. `reason` is a free-form string for what asked for
+// it, or `null`.
+export class KAfterToggleEvent extends KallistoAfterEvent<{ state: ToggleState; reason: string | null }> {
     static readonly type = "k:after:toggle";
-    constructor(source: Element | null, state: ToggleState) {
-        super(KAfterToggleEvent.type, source, { state });
+    constructor(source: Element | null, state: ToggleState, reason: string | null = null) {
+        super(KAfterToggleEvent.type, source, { state, reason });
     }
 }
 
-// Something that turns on and off through separate triggers (a menu, a tooltip) is about to turn on.
-export class KBeforeOnEvent extends KallistoEvent<NoDetail> {
+// Something that turns on and off through separate triggers (a menu, a tooltip) is about to turn on. `reason` is a
+// free-form string for what asked for it, or `null`.
+export class KBeforeOnEvent extends KallistoEvent<{ reason: string | null }> {
     static readonly type = "k:before:on";
-    constructor(source: Element | null) {
-        super(KBeforeOnEvent.type, source, {});
+    constructor(source: Element | null, reason: string | null = null) {
+        super(KBeforeOnEvent.type, source, { reason });
     }
 }
 
-// Something turned on.
-export class KAfterOnEvent extends KallistoAfterEvent<NoDetail> {
+// Something turned on. `reason` is a free-form string for what asked for it, or `null`.
+export class KAfterOnEvent extends KallistoAfterEvent<{ reason: string | null }> {
     static readonly type = "k:after:on";
-    constructor(source: Element | null) {
-        super(KAfterOnEvent.type, source, {});
+    constructor(source: Element | null, reason: string | null = null) {
+        super(KAfterOnEvent.type, source, { reason });
     }
 }
 
@@ -56,41 +60,51 @@ export class KAfterOffEvent extends KallistoAfterEvent<{ reason: string | null }
     }
 }
 
+// An element rendered for the first time, and has nothing left to update.
+export class KAfterReadyEvent extends KallistoAfterEvent<NoDetail> {
+    static readonly type = "k:after:ready";
+    constructor(source: Element | null) {
+        super(KAfterReadyEvent.type, source, {});
+    }
+}
+
 // Asks something that turns on and off through separate triggers (a menu, a tooltip, a popover) to turn on. It goes through the
-// same `k:before:on` and `k:after:on` as any other trigger.
-export class KTriggerOnEvent extends KallistoTriggerEvent<NoDetail> {
+// same `k:before:on` and `k:after:on` as any other trigger. `reason` is a free-form string for what asked for it, or
+// `null`, which the events carry.
+export class KTriggerOnEvent extends KallistoTriggerEvent<{ reason: string | null }> {
     static readonly type = "k:trigger:on";
-    constructor(source: Element | null, bubbles = false) {
-        super(KTriggerOnEvent.type, source, {}, bubbles);
+    constructor(source: Element | null, reason: string | null = null, bubbles = false) {
+        super(KTriggerOnEvent.type, source, { reason }, bubbles);
     }
 }
 
-// Asks something to turn off, through the same `k:before:off` and `k:after:off` as any other trigger.
-export class KTriggerOffEvent extends KallistoTriggerEvent<NoDetail> {
+// Asks something to turn off, through the same `k:before:off` and `k:after:off` as any other trigger. `reason` is as on
+// `k:trigger:on`.
+export class KTriggerOffEvent extends KallistoTriggerEvent<{ reason: string | null }> {
     static readonly type = "k:trigger:off";
-    constructor(source: Element | null, bubbles = false) {
-        super(KTriggerOffEvent.type, source, {}, bubbles);
+    constructor(source: Element | null, reason: string | null = null, bubbles = false) {
+        super(KTriggerOffEvent.type, source, { reason }, bubbles);
     }
 }
 
-// Asks something to turn on if it is off, and off if it is on.
-export class KTriggerToggleEvent extends KallistoTriggerEvent<NoDetail> {
+// Asks something to turn on if it is off, and off if it is on. `reason` is as on `k:trigger:on`.
+export class KTriggerToggleEvent extends KallistoTriggerEvent<{ reason: string | null }> {
     static readonly type = "k:trigger:toggle";
-    constructor(source: Element | null, bubbles = false) {
-        super(KTriggerToggleEvent.type, source, {}, bubbles);
+    constructor(source: Element | null, reason: string | null = null, bubbles = false) {
+        super(KTriggerToggleEvent.type, source, { reason }, bubbles);
     }
 }
 
 export type SelectState = "active" | "inactive";
 
-// Something in a list (a sidebar item, a tab, a menu item) was picked. `desiredState` is the state it is about to have.
+// Something in a list (a sidebar item, a tab, a menu item) was picked. `state` is the state it is about to have.
 export class KBeforeSelectEvent<Item extends HTMLElement = HTMLElement> extends KallistoEvent<{
     item: Item;
-    desiredState: SelectState;
+    state: SelectState;
 }> {
     static readonly type = "k:before:select";
-    constructor(source: Element | null, item: Item, desiredState: SelectState) {
-        super(KBeforeSelectEvent.type, source, { item, desiredState });
+    constructor(source: Element | null, item: Item, state: SelectState) {
+        super(KBeforeSelectEvent.type, source, { item, state });
     }
 }
 
@@ -103,6 +117,22 @@ export class KAfterSelectEvent<Item extends HTMLElement = HTMLElement> extends K
     constructor(source: Element | null, item: Item, state: SelectState) {
         super(KAfterSelectEvent.type, source, { item, state });
     }
+}
+
+// Asks a list (a `k-tabs`) to pick `item`, through the same `k:before:select` and `k:after:select` as any other input. `item`
+// is an element, an extended selector evaluated from the list, or an array of either. `state` is `"active"` when left out.
+export class KTriggerSelectEvent extends KallistoTriggerEvent<{
+    item: ElementReference;
+    state?: SelectState;
+}> {
+    static readonly type = "k:trigger:select";
+    constructor(source: Element | null, item: ElementReference, state?: SelectState, bubbles = false) {
+        super(KTriggerSelectEvent.type, source, { item, state }, bubbles);
+    }
+}
+
+export function resolveTriggerSelectItem(event: KTriggerSelectEvent, origin: Element) {
+    event.detail.item = resolveElementReferences(origin, event.detail.item);
 }
 
 // Something is about to remove itself (a chip). Cancel it to keep it.
@@ -240,6 +270,7 @@ declare global {
     interface HTMLElementEventMap {
         [KBeforeSelectEvent.type]: KBeforeSelectEvent;
         [KAfterSelectEvent.type]: KAfterSelectEvent;
+        [KTriggerSelectEvent.type]: KTriggerSelectEvent;
         [KBeforeToggleEvent.type]: KBeforeToggleEvent;
         [KAfterToggleEvent.type]: KAfterToggleEvent;
         [KBeforeDeleteEvent.type]: KBeforeDeleteEvent;
@@ -260,5 +291,6 @@ declare global {
         [KAfterOnEvent.type]: KAfterOnEvent;
         [KBeforeOffEvent.type]: KBeforeOffEvent;
         [KAfterOffEvent.type]: KAfterOffEvent;
+        [KAfterReadyEvent.type]: KAfterReadyEvent;
     }
 }
