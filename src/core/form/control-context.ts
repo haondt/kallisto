@@ -1,4 +1,4 @@
-import { createContext } from "@lit/context";
+import { createContext } from "../context.ts";
 
 /** What a control is told about itself by whatever surrounds it, such as a `k-field`. */
 export interface ControlInfo {
@@ -8,5 +8,9 @@ export interface ControlInfo {
     seamless: boolean;
 }
 
-/** The Context Protocol key a provider offers and a control asks for: https://github.com/webcomponents-cg/community-protocols */
-export const CONTROL_CONTEXT = createContext<ControlInfo>("kallisto-control");
+/** What a provider offers and a control asks for. */
+export const CONTROL_CONTEXT = createContext<ControlInfo>("kallisto-control", {
+    label: "",
+    description: "",
+    seamless: false,
+});

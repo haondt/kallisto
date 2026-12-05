@@ -1,3 +1,5 @@
+import { splitTokens } from "../string.ts";
+
 export type Trigger = "blur" | "focus" | "input";
 
 /**
@@ -7,7 +9,7 @@ export type Trigger = "blur" | "focus" | "input";
  * States can be `invalid` or `valid`.
  */
 export function validationTriggerMatches(list: string, trigger: Trigger, hasReportedProblems: boolean) {
-    return list.split(/\s+/).some((token) => {
+    return splitTokens(list).some((token) => {
         const [state, name] = token.includes(":") ? token.split(":") : [undefined, token];
         return name === trigger && (state === undefined || state === (hasReportedProblems ? "invalid" : "valid"));
     });

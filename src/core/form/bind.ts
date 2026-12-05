@@ -1,6 +1,5 @@
-import { ContextConsumer } from "@lit/context";
 import type { ReactiveControllerHost } from "lit";
-import "../context.ts";
+import { ContextConsumer } from "../context.ts";
 import { KAfterValidateEvent } from "../events/common.ts";
 import type { KallistoFormControl } from "./control.ts";
 import { CONTROL_CONTEXT } from "./control-context.ts";
@@ -19,23 +18,15 @@ export function bindAriaToContext(
     includeLabel?: () => boolean,
 ) {
     const applied = new Set<string>();
-    const controlCtx = new ContextConsumer(control, {
-        context: CONTROL_CONTEXT,
-        subscribe: true,
-        callback: () => apply(),
-    });
-    const validationCtx = new ContextConsumer(control, {
-        context: VALIDATION_CONTEXT,
-        subscribe: true,
-        callback: () => apply(),
-    });
+    const controlCtx = new ContextConsumer(control, CONTROL_CONTEXT, () => apply());
+    const validationCtx = new ContextConsumer(control, VALIDATION_CONTEXT, () => apply());
     function apply() {
         const element = target();
         if (!element) return;
         const values = {
-            "aria-label": includeLabel?.() === false ? "" : controlCtx.value?.label,
-            "aria-description": controlCtx.value?.description,
-            "aria-invalid": control.reportedProblems.length || validationCtx.value?.invalid ? "true" : "",
+            "aria-label": includeLabel?.() === false ? "" : controlCtx.value.label,
+            "aria-description": controlCtx.value.description,
+            "aria-invalid": control.reportedProblems.length || validationCtx.value.invalid ? "true" : "",
         };
         for (const [name, value] of Object.entries(values)) {
             if (value) {
@@ -57,10 +48,7 @@ export function bindSeamlessToContext(
     host: ReactiveControllerHost & HTMLElement,
     states: () => CustomStateSet | undefined,
 ) {
-    return new ContextConsumer(host, {
-        context: CONTROL_CONTEXT,
-        subscribe: true,
-        callback: (info) =>
-            info.seamless ? states()?.add(CONTROL_STATES.seamless) : states()?.delete(CONTROL_STATES.seamless),
-    });
+    return new ContextConsumer(host, CONTROL_CONTEXT, (info) =>
+        info.seamless ? states()?.add(CONTROL_STATES.seamless) : states()?.delete(CONTROL_STATES.seamless),
+    );
 }

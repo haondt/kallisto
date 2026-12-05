@@ -1,4 +1,4 @@
-import type { Teardown } from "../function.ts";
+import { createSharedListener } from "../shared-listener.ts";
 import { en, plural } from "./languages/en/index.ts";
 
 export { plural };
@@ -46,16 +46,26 @@ export type CompleteTranslation = Required<Translation>;
 type Entry = string | ((params: object, locale: string) => string);
 
 const translations = new Map<string, Translation>([["en", en]]);
-const changes = new EventTarget();
-
 function locale() {
     return document.documentElement.lang.toLowerCase();
 }
 
 // The tags a lookup tries, in order.
-function lookup(tag: string) {
-    return [tag, tag.split("-")[0] ?? "", "en"];
+function getLanguageCascades(first: string) {
+    return [first, first.split("-")[0] ?? "", "en"];
 }
+
+const languageChanges = createSharedListener((notify) => {
+    const observer = new MutationObserver(notify);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    return () => observer.disconnect();
+});
+
+/**
+ * Calls back when the text a page shows may have changed: the `lang` of the `<html>` element changed, or a translation
+ * was registered for a language it uses. Returns a function that stops it.
+ */
+export const listenForLanguageChange = languageChanges.listen;
 
 /**
  * Adds a translation for a language, like `"fr"` or `"pt-br"`, over any already there. Messages are looked up by the
@@ -64,37 +74,12 @@ function lookup(tag: string) {
 export function registerTranslation(tag: string, translation: Translation) {
     const key = tag.toLowerCase();
     translations.set(key, { ...translations.get(key), ...translation });
-    if (lookup(locale()).includes(key)) changes.dispatchEvent(new Event("change"));
-}
-
-let observer: MutationObserver | undefined;
-let listeners = 0;
-
-/**
- * Calls back when the text a page shows may have changed: the `lang` of the `<html>` element changed, or a translation
- * was registered for a language it uses. Returns a function that stops it.
- */
-export function listenForLanguageChange(listener: () => void): Teardown {
-    changes.addEventListener("change", listener);
-    if (listeners++ === 0) {
-        observer = new MutationObserver(() => changes.dispatchEvent(new Event("change")));
-        observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    }
-    let stopped = false;
-    return () => {
-        if (stopped) return;
-        stopped = true;
-        changes.removeEventListener("change", listener);
-        if (--listeners === 0) {
-            observer?.disconnect();
-            observer = undefined;
-        }
-    };
+    if (getLanguageCascades(locale()).includes(key)) languageChanges.notify();
 }
 
 /** The data of the page's language, like `numberFormat`: the exact tag, then the language alone, then English. */
 export function getLanguageData<K extends DataKey>(key: K): (typeof en)[K] {
-    const found = lookup(locale())
+    const found = getLanguageCascades(locale())
         .map((candidate) => translations.get(candidate)?.[key])
         .find((entry) => entry !== undefined);
     return found as (typeof en)[K];
@@ -103,7 +88,7 @@ export function getLanguageData<K extends DataKey>(key: K): (typeof en)[K] {
 /** The text of a message, in the language of the `<html>` element. */
 export function t(message: Message): string {
     const tag = locale();
-    const entry = lookup(tag)
+    const entry = getLanguageCascades(tag)
         .map((candidate) => translations.get(candidate)?.[message.key])
         .find((found) => found !== undefined) as Entry | undefined;
     if (entry === undefined) return message.key;

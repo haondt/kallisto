@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
+import type { Teardown } from "./function.ts";
 
 const OFF_SCREEN_RETRY_MS = 100;
 
@@ -60,11 +61,11 @@ function observeElementMovement(element: Element, reportMove: () => void) {
 }
 
 /**
- * Watchers on elements that tell a component when they change size or move on screen, dropped together. They are also
+ * Watchers on elements that tell a component when they change size, move on screen or scroll, dropped together. They are also
  * dropped when the component disconnects.
  */
 export class LayoutObservers implements ReactiveController {
-    #disconnectors: (() => void)[] = [];
+    #disconnectors: Teardown[] = [];
 
     constructor(host: ReactiveControllerHost) {
         host.addController(this);
@@ -82,6 +83,42 @@ export class LayoutObservers implements ReactiveController {
     observeMovement(element: Element, reportMove: () => void) {
         if (typeof IntersectionObserver === "undefined") return;
         this.#disconnectors.push(observeElementMovement(element, reportMove));
+    }
+
+    /** Calls `reportIntersection` with the last entry each time `element` crosses an edge of `root`, shrunk by `rootMargin`, and once now. Returns a function that stops it. */
+    observeIntersection(
+        element: Element,
+        reportIntersection: (entry: IntersectionObserverEntry) => void,
+        options: IntersectionObserverInit = {},
+    ): Teardown {
+        if (typeof IntersectionObserver === "undefined") return () => {};
+        const observer = new IntersectionObserver(
+            (entries) => reportIntersection(entries[entries.length - 1]!),
+            options,
+        );
+        observer.observe(element);
+        const stop = () => {
+            observer.disconnect();
+            this.#disconnectors = this.#disconnectors.filter((disconnect) => disconnect !== stop);
+        };
+        this.#disconnectors.push(stop);
+        return stop;
+    }
+
+    /** Calls `reportVisibility` with whether `element` is on screen, now and each time that changes. Returns a function that stops it. */
+    observeVisibility(element: Element, reportVisibility: (isVisible: boolean) => void): Teardown {
+        return this.observeIntersection(element, (entry) => reportVisibility(entry.isIntersecting));
+    }
+
+    /** Calls `reportScroll` each time `scroller` scrolls. Returns a function that stops it. */
+    observeScroll(scroller: EventTarget, reportScroll: () => void): Teardown {
+        scroller.addEventListener("scroll", reportScroll, { passive: true });
+        const stop = () => {
+            scroller.removeEventListener("scroll", reportScroll);
+            this.#disconnectors = this.#disconnectors.filter((disconnect) => disconnect !== stop);
+        };
+        this.#disconnectors.push(stop);
+        return stop;
     }
 
     clear() {
@@ -103,11 +140,11 @@ export class ObserveMutations implements ReactiveController {
     constructor(
         host: ReactiveControllerHost & Element,
         options: MutationObserverInit,
-        onMutation: () => void = () => host.requestUpdate(),
+        respondToMutations: () => void = () => host.requestUpdate(),
     ) {
         this.#host = host;
         this.#options = options;
-        this.#observer = new MutationObserver(onMutation);
+        this.#observer = new MutationObserver(respondToMutations);
         host.addController(this);
     }
 
@@ -119,7 +156,7 @@ export class ObserveMutations implements ReactiveController {
         this.#observer.disconnect();
     }
 
-    /** Drops the changes not yet reported, for a callback that is itself the cause of some. */
+    /* Drops DOM changes that have been detected but not yet processed by the callback */
     takeRecords() {
         return this.#observer.takeRecords();
     }

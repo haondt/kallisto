@@ -7,6 +7,15 @@ export const FADING_ATTRIBUTE = "data-k-fading";
 
 export type FadeAxis = "x" | "y";
 
+interface FadeEdges {
+    scrollbarX: string;
+    scrollbarY: string;
+    scrollbarSide: string;
+    to: string;
+    start: boolean;
+    end: boolean;
+}
+
 /**
  * Fades `selector` out at an edge that has more to scroll to. Use it with `EdgeFade`, which sets `--_fade-start` and
  * `--_fade-end` (0 or 1) and the scrollbar sizes on the scroller and `FADING_ATTRIBUTE` while either edge fades, so the mask only exists then.
@@ -39,7 +48,13 @@ export function fade(selector: string, axis: FadeAxis = "y") {
     `;
 }
 
-/** Tells `fade` which edges of the scroller have more to scroll to, as it scrolls and as its content changes. */
+/**
+ * Tells `fade` which edges of the scroller have more to scroll to, as it scrolls and as its content changes.
+ *
+ * The updates of every `EdgeFade` run together in the next animation frame, every measurement before any change.
+ * Measuring reads the layout, and the browser has to recalculate style for a read that comes after a change, so a
+ * measurement and a change per fade would recalculate it once for each.
+ */
 export class EdgeFade implements ReactiveController {
     #host: ReactiveControllerHost & HTMLElement;
     #scroller: () => HTMLElement | null;
@@ -47,7 +62,17 @@ export class EdgeFade implements ReactiveController {
     #enabled: () => boolean;
     #element: HTMLElement | null = null;
     #listeners: EventListeners;
-    #resize = new ResizeObserver(() => this.update());
+    #resize = new ResizeObserver(() => this.scheduleUpdate());
+
+    static #pending = new Set<EdgeFade>();
+    static #frame = 0;
+    static #updatePending = () => {
+        EdgeFade.#frame = 0;
+        const fades = [...EdgeFade.#pending];
+        EdgeFade.#pending.clear();
+        const measured = fades.map((fade) => [fade, fade.#measure()] as const);
+        for (const [fade, edges] of measured) if (edges) fade.#apply(edges);
+    };
 
     constructor(
         host: ReactiveControllerHost & HTMLElement,
@@ -69,13 +94,13 @@ export class EdgeFade implements ReactiveController {
             this.#detach();
             this.#element = element;
             if (element) {
-                this.#listeners.add(element, "scroll", () => this.update(), { passive: true });
+                this.#listeners.add(element, "scroll", () => this.scheduleUpdate(), { passive: true });
                 const root = this.#host.shadowRoot;
                 if (root) this.#listeners.add(root, "slotchange", () => this.#observe(), { passive: true });
             }
         }
         this.#observe();
-        this.update();
+        this.scheduleUpdate();
     }
 
     hostDisconnected() {
@@ -92,9 +117,16 @@ export class EdgeFade implements ReactiveController {
         for (const element of observed) this.#resize.observe(element);
     }
 
-    update() {
+    /** Updates this fade, with every other that is waiting, in the next animation frame. */
+    scheduleUpdate() {
+        EdgeFade.#pending.add(this);
+        EdgeFade.#frame ||= requestAnimationFrame(EdgeFade.#updatePending);
+    }
+
+    // Only reads the layout
+    #measure(): FadeEdges | null {
         const element = this.#element;
-        if (!element) return;
+        if (!element?.isConnected) return null;
         const style = getComputedStyle(element);
         const vertical = this.#axis === "y";
         const rtl = style.direction === "rtl";
@@ -111,21 +143,32 @@ export class EdgeFade implements ReactiveController {
         const shown = style.scrollbarWidth !== "none";
         const width = getScrollbarWidthOf(element);
         const height = Math.max(0, element.offsetHeight - element.clientHeight - borderY);
+        return {
+            scrollbarX: width ? `${width}px` : vertical && shown && (start || end) ? overlay : "0px",
+            scrollbarY: height ? `${height}px` : !vertical && shown && (start || end) ? overlay : "0px",
+            scrollbarSide: rtl ? "left" : "right",
+            to: vertical ? "to bottom" : rtl ? "to left" : "to right",
+            start,
+            end,
+        };
+    }
 
+    // Only changes the scroller
+    #apply(edges: FadeEdges) {
+        const element = this.#element;
+        if (!element) return;
         const target = element.style;
-        function set(name: string, value: string) {
-            return target.setProperty(name, value);
-        }
-        set("--_fade-scrollbar-x", width ? `${width}px` : vertical && shown && (start || end) ? overlay : "0px");
-        set("--_fade-scrollbar-y", height ? `${height}px` : !vertical && shown && (start || end) ? overlay : "0px");
-        set("--_fade-scrollbar-side", rtl ? "left" : "right");
-        set("--_fade-to", vertical ? "to bottom" : rtl ? "to left" : "to right");
-        set("--_fade-start", start ? "1" : "0");
-        set("--_fade-end", end ? "1" : "0");
-        element.toggleAttribute(FADING_ATTRIBUTE, start || end);
+        target.setProperty("--_fade-scrollbar-x", edges.scrollbarX);
+        target.setProperty("--_fade-scrollbar-y", edges.scrollbarY);
+        target.setProperty("--_fade-scrollbar-side", edges.scrollbarSide);
+        target.setProperty("--_fade-to", edges.to);
+        target.setProperty("--_fade-start", edges.start ? "1" : "0");
+        target.setProperty("--_fade-end", edges.end ? "1" : "0");
+        element.toggleAttribute(FADING_ATTRIBUTE, edges.start || edges.end);
     }
 
     #detach() {
+        EdgeFade.#pending.delete(this);
         this.#listeners.clear();
         this.#resize.disconnect();
         const element = this.#element;

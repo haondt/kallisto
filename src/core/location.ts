@@ -1,3 +1,5 @@
+import { createSharedListener } from "./shared-listener.ts";
+
 /** The element the URL's hash points at, or null. */
 export function findHashTarget() {
     const hash = location.hash.slice(1);
@@ -8,3 +10,12 @@ export function findHashTarget() {
         return null;
     }
 }
+
+/**
+ * Calls back when the URL's hash changes. Returns a function that stops it. Every listener shares one listener on
+ * `window`, because each one added to it makes the next one slower to add.
+ */
+export const listenForHashChange = createSharedListener((notify) => {
+    window.addEventListener("hashchange", notify);
+    return () => window.removeEventListener("hashchange", notify);
+}).listen;

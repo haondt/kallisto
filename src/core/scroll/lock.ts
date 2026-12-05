@@ -1,3 +1,4 @@
+import type { Teardown } from "../function.ts";
 import { getScrollbarWidthOf } from "./dom.ts";
 
 interface Lock {
@@ -13,7 +14,7 @@ const locks = new WeakMap<HTMLElement, Lock>();
  * Stops `target` from scrolling, until the returned function is called. A scrollbar it had stays as empty room, so
  * nothing shifts. It is released when every caller has released it.
  */
-export function lockScrolling(target: HTMLElement) {
+export function lockScrolling(target: HTMLElement): Teardown {
     const lock = locks.get(target);
     if (lock) lock.holders++;
     else {

@@ -44,3 +44,8 @@ export function roundToDecimals(n: number, decimals: number): number {
     const rounded = Number(`${shifted}e${-decimals}`);
     return Number.isNaN(rounded) ? n : rounded;
 }
+
+/** `count` whole numbers in a row, starting at `start`. */
+export function getRangeFrom(start: number, count: number) {
+    return Array.from({ length: count }, (_, i) => start + i);
+}

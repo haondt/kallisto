@@ -14,6 +14,12 @@ import {
 /** The events that ask something to turn on, turn off or toggle. */
 export const ON_OFF_TRIGGER_EVENTS = [KTriggerOnEvent, KTriggerOffEvent, KTriggerToggleEvent] as const;
 
+/** The events that ask whether something may turn on or off. */
+export const ON_OFF_BEFORE_EVENTS = [KBeforeOnEvent, KBeforeOffEvent] as const;
+
+/** The events that report something turned on or off. */
+export const ON_OFF_AFTER_EVENTS = [KAfterOnEvent, KAfterOffEvent] as const;
+
 export interface OnOffStateOptions {
     isOn: () => boolean;
     setOn: (isOn: boolean) => void;

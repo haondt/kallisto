@@ -1,4 +1,4 @@
-import { getFlatTreeParent } from "../dom.ts";
+import { getFlatTreeParent } from "../dom/flat-tree.ts";
 import type { Box } from "../math.ts";
 
 const SCROLLING_OVERFLOW = /auto|scroll/;
