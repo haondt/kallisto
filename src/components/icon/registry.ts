@@ -1,9 +1,10 @@
 import { getLogger } from "../../core/log.ts";
 import { toLucideName } from "./lucide.ts";
 import { cleanSvg } from "./svg.ts";
+import { K_ICON } from "./tag.ts";
 import { isValidIconName } from "./utils.ts";
 
-const logger = getLogger("k-icon");
+const logger = getLogger(K_ICON);
 
 const registeredIcons = new Map<string, string>();
 const lucideIcons = new Map<string, string>();

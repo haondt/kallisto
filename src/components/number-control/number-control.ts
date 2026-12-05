@@ -2,7 +2,6 @@ import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { property } from "../../core/base/property.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
-import { KallistoTextBackedControl } from "../../core/form/text-backed-control.ts";
 import { missingProblem, type Problem, problem } from "../../core/form/validity.ts";
 import { msg } from "../../core/i18n/index.ts";
 import { getLogger } from "../../core/log.ts";
@@ -16,11 +15,13 @@ import {
     readQuantity,
     type Unit,
 } from "../../core/quantity.ts";
+import { KallistoTextBackedControl } from "../text-control/text-backed-control.ts";
+import { K_NUMBER_CONTROL } from "./tag.ts";
 import "../text-control/text-control.ts";
 import { styles } from "./number-control.styles.ts";
 import "../status/status.ts";
 
-const logger = getLogger("k-number-control");
+const logger = getLogger(K_NUMBER_CONTROL);
 
 /**
  * A number, or a quantity in units, typed as text: `12G`, `1d2h3m4s`, `2 lb`. It takes part in its form (see
@@ -32,7 +33,7 @@ const logger = getLogger("k-number-control");
  * @csspart input - the text input
  * @csspart suffix - the resolved unit
  */
-@customElement("k-number-control")
+@customElement(K_NUMBER_CONTROL)
 export class KNumberControl extends KallistoTextBackedControl implements Htmx4FormElement {
     static override styles = styles;
 
@@ -154,6 +155,6 @@ export class KNumberControl extends KallistoTextBackedControl implements Htmx4Fo
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-number-control": KNumberControl;
+        [K_NUMBER_CONTROL]: KNumberControl;
     }
 }

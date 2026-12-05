@@ -5,6 +5,7 @@ import { property } from "../../core/base/property.ts";
 import { KAfterSelectEvent, KBeforeSelectEvent, type SelectState } from "../../core/events/common.ts";
 import "../icon/icon.ts";
 import { styles } from "./menu-item.styles.ts";
+import { K_MENU_ITEM } from "./tag.ts";
 
 /**
  * One entry in a `k-menu`. Choosing it fires `k:before:select` and `k:after:select`, or listen for `click` on it, and
@@ -14,7 +15,7 @@ import { styles } from "./menu-item.styles.ts";
  * @fires k:before:select - before choosing the item toggles it and closes the menu; cancelable
  * @fires k:after:select - after choosing the item toggled it
  */
-@customElement("k-menu-item")
+@customElement(K_MENU_ITEM)
 export class KMenuItem extends KallistoElement {
     static override styles = styles;
 
@@ -76,6 +77,6 @@ export class KMenuItem extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-menu-item": KMenuItem;
+        [K_MENU_ITEM]: KMenuItem;
     }
 }

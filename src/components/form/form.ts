@@ -4,6 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { KAfterValidateEvent } from "../../core/events/common.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { styles } from "./form.styles.ts";
+import { K_FORM } from "./tag.ts";
 
 const MULTIPART_FORM_DATA = "multipart/form-data";
 
@@ -15,7 +16,7 @@ const MULTIPART_FORM_DATA = "multipart/form-data";
  *
  * @slot - the form
  */
-@customElement("k-form")
+@customElement(K_FORM)
 export class KForm extends KallistoElement {
     static override styles = styles;
 
@@ -53,6 +54,6 @@ export class KForm extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-form": KForm;
+        [K_FORM]: KForm;
     }
 }

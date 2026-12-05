@@ -1,6 +1,7 @@
 import { getLogger } from "../../core/log.ts";
+import { K_ICON } from "./tag.ts";
 
-const logger = getLogger("k-icon");
+const logger = getLogger(K_ICON);
 
 let configuredBase: string | null = null;
 

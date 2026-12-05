@@ -5,6 +5,7 @@ import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { styles } from "./hr.styles.ts";
+import { K_HR } from "./tag.ts";
 
 export const HR_SPACINGS = {
     none: "none",
@@ -23,7 +24,7 @@ export type HrSpacing = (typeof HR_SPACINGS)[keyof typeof HR_SPACINGS];
  *
  * @slot - the label
  */
-@customElement("k-hr")
+@customElement(K_HR)
 export class KHr extends KallistoElement {
     static override styles = styles;
 
@@ -43,12 +44,12 @@ export class KHr extends KallistoElement {
 
     override reconnectedCallback() {
         super.reconnectedCallback();
-        if (!this.hasAttribute("role")) this.setAttribute("role", "separator");
+        this.setDefaultAttribute("role", "separator");
     }
 }
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-hr": KHr;
+        [K_HR]: KHr;
     }
 }

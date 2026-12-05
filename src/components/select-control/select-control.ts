@@ -12,11 +12,13 @@ import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
+import { K_POPOVER } from "../popover/tag.ts";
 import "../icon/icon.ts";
 import "../popover/popover.ts";
 import "../text-control/text-control.ts";
 import type { KTextControl } from "../text-control/text-control.ts";
 import { styles } from "./select-control.styles.ts";
+import { K_SELECT_CONTROL } from "./tag.ts";
 import "../status/status.ts";
 
 type Choice = { value: string; text: string };
@@ -43,7 +45,7 @@ function getOptionId(index: number) {
  * @csspart trigger - the button that opens the list
  * @csspart list - the list of options
  */
-@customElement("k-select-control")
+@customElement(K_SELECT_CONTROL)
 export class KSelectControl extends KallistoFormControl implements Htmx4FormElement {
     static override styles = styles;
 
@@ -264,7 +266,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
                 // The panel is at least as wide as the trigger.
                 if (panel && anchor) panel.style.minWidth = `calc(${anchor.offsetWidth}px - 2 * var(--k-border-width))`;
                 this.renderRoot
-                    .querySelector("k-popover")
+                    .querySelector(K_POPOVER)
                     ?.updateComplete.then(() => this.renderRoot.querySelector<KTextControl>(".search")?.focus());
             }
         }
@@ -356,6 +358,6 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-select-control": KSelectControl;
+        [K_SELECT_CONTROL]: KSelectControl;
     }
 }

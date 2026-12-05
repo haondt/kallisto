@@ -5,15 +5,17 @@ import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ProxyEvents } from "../../core/events/proxy.ts";
+import { K_BUTTON } from "../button/tag.ts";
 import "../button/button.ts";
 import type { ButtonVariant } from "../button/button.ts";
 import "../icon/icon.ts";
 import { styles } from "./icon-button.styles.ts";
+import { K_ICON_BUTTON } from "./tag.ts";
 
 /**
  * A `k-button` with only an icon, sized for the corner of a block. Listen for `click` on the element.
  */
-@customElement("k-icon-button")
+@customElement(K_ICON_BUTTON)
 export class KIconButton extends KallistoElement {
     static override styles = styles;
     static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
@@ -31,7 +33,7 @@ export class KIconButton extends KallistoElement {
     constructor() {
         super();
         new ProxyEvents(this, {
-            getSource: () => this.renderRoot.querySelector("k-button"),
+            getSource: () => this.renderRoot.querySelector(K_BUTTON),
             before: { events: [KBeforeToggleEvent] },
             after: {
                 events: [KAfterToggleEvent],
@@ -51,6 +53,6 @@ export class KIconButton extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-icon-button": KIconButton;
+        [K_ICON_BUTTON]: KIconButton;
     }
 }

@@ -20,6 +20,7 @@ import "../tooltip/tooltip.ts";
 import type { Teardown } from "../../core/function.ts";
 import { BLENDED_CLASS, PAGE_CLASSES, STICKY_BOTTOM, STICKY_TOP, styles } from "./page.styles.ts";
 import { PAGE_CONTEXT } from "./page-context.ts";
+import { K_PAGE } from "./tag.ts";
 
 export const PAGE_FLOWS = { document: "document", fill: "fill" } as const;
 export type PageFlow = (typeof PAGE_FLOWS)[keyof typeof PAGE_FLOWS];
@@ -66,7 +67,7 @@ const SCROLLING_PARTS = ["banner", "footer", "main-footer"] as const;
  * @csspart dock - the strip below the footer
  * @csspart main-dock - the region below the main footer
  */
-@customElement("k-page")
+@customElement(K_PAGE)
 export class KPage extends KallistoElement {
     static override styles = styles;
 
@@ -360,6 +361,6 @@ export class KPage extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-page": KPage;
+        [K_PAGE]: KPage;
     }
 }

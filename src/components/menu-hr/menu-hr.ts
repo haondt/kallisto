@@ -3,9 +3,10 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import "../hr/hr.ts";
 import { styles } from "./menu-hr.styles.ts";
+import { K_MENU_HR } from "./tag.ts";
 
 /** A divider for a `k-menu`: a `k-hr` inset from the menu's edges. */
-@customElement("k-menu-hr")
+@customElement(K_MENU_HR)
 export class KMenuHr extends KallistoElement {
     static override styles = styles;
 
@@ -16,6 +17,6 @@ export class KMenuHr extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-menu-hr": KMenuHr;
+        [K_MENU_HR]: KMenuHr;
     }
 }

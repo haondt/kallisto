@@ -10,9 +10,11 @@ import { OnOffStateController } from "../../core/on-off.ts";
 import type { AnchorPoint } from "../../core/placement/measure.ts";
 import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
+import { K_MENU_ITEM } from "../menu-item/tag.ts";
 import "../popover/popover.ts";
 import { KMenuItem } from "../menu-item/menu-item.ts";
 import { styles } from "./menu.styles.ts";
+import { K_MENU } from "./tag.ts";
 
 /** The reasons a menu closes that return focus to its anchor. */
 export const MENU_CLOSE_REASONS = { escape: "escape", select: "select" } as const;
@@ -32,7 +34,7 @@ export const MENU_CLOSE_REASONS = { escape: "escape", select: "select" } as cons
  * @fires k:before:off - before the menu closes; cancelable
  * @fires k:after:off - after the menu closed itself
  */
-@customElement("k-menu")
+@customElement(K_MENU)
 export class KMenu extends KallistoElement {
     static override styles = styles;
 
@@ -95,7 +97,7 @@ export class KMenu extends KallistoElement {
     get #items() {
         const slot = this.renderRoot.querySelector<HTMLSlotElement>("slot:not([name])");
         return (slot?.assignedElements({ flatten: true }) ?? []).flatMap((element) =>
-            element instanceof KMenuItem ? [element] : [...element.querySelectorAll<KMenuItem>("k-menu-item")],
+            element instanceof KMenuItem ? [element] : [...element.querySelectorAll<KMenuItem>(K_MENU_ITEM)],
         );
     }
 
@@ -197,6 +199,6 @@ export class KMenu extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-menu": KMenu;
+        [K_MENU]: KMenu;
     }
 }

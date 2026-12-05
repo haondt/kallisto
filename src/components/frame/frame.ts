@@ -4,6 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
 import { styles } from "./frame.styles.ts";
+import { K_FRAME } from "./tag.ts";
 
 export const FRAME_SPACINGS = {
     none: "none",
@@ -63,7 +64,7 @@ export type FrameRadius = (typeof FRAME_RADII)[keyof typeof FRAME_RADII];
  *
  * @slot - the content
  */
-@customElement("k-frame")
+@customElement(K_FRAME)
 export class KFrame extends KallistoElement {
     static override styles = styles;
 
@@ -93,6 +94,6 @@ export class KFrame extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-frame": KFrame;
+        [K_FRAME]: KFrame;
     }
 }

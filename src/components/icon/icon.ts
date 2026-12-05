@@ -5,6 +5,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { styles } from "./icon.styles.ts";
 import { tryGetIcon } from "./icons.ts";
+import { K_ICON } from "./tag.ts";
 
 export const ICON_SIZES = { s: "s", m: "m", l: "l", xl: "xl" } as const;
 export type IconSize = (typeof ICON_SIZES)[keyof typeof ICON_SIZES];
@@ -14,7 +15,7 @@ export type IconSize = (typeof ICON_SIZES)[keyof typeof ICON_SIZES];
  * (`<meta name="k-icon-base" content="…">` or `configureIcons`), which must be a trusted, same-owner location.
  * It is hidden from assistive technology, so the element it is in needs an accessible name of its own.
  */
-@customElement("k-icon")
+@customElement(K_ICON)
 export class KIcon extends KallistoElement {
     static override styles = styles;
 
@@ -38,6 +39,6 @@ export class KIcon extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-icon": KIcon;
+        [K_ICON]: KIcon;
     }
 }

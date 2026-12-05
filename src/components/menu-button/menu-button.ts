@@ -7,10 +7,12 @@ import { KAfterOnEvent } from "../../core/events/common.ts";
 import { ProxyEvents } from "../../core/events/proxy.ts";
 import { ON_OFF_AFTER_EVENTS, ON_OFF_BEFORE_EVENTS, ON_OFF_TRIGGER_EVENTS } from "../../core/on-off.ts";
 import type { Align, Placement } from "../../core/placement/place.ts";
+import { K_MENU } from "../menu/tag.ts";
 import "../button/button.ts";
 import type { ButtonVariant } from "../button/button.ts";
 import "../menu/menu.ts";
 import { styles } from "./menu-button.styles.ts";
+import { K_MENU_BUTTON } from "./tag.ts";
 
 /**
  * A `k-button` that opens a `k-menu` beside it when clicked.
@@ -22,7 +24,7 @@ import { styles } from "./menu-button.styles.ts";
  * @fires k:before:off - before the menu closes; cancelable
  * @fires k:after:off - after the menu closed itself
  */
-@customElement("k-menu-button")
+@customElement(K_MENU_BUTTON)
 export class KMenuButton extends KallistoElement {
     static override styles = styles;
     static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
@@ -41,7 +43,7 @@ export class KMenuButton extends KallistoElement {
     constructor() {
         super();
         new ProxyEvents(this, {
-            getSource: () => this.renderRoot.querySelector("k-menu"),
+            getSource: () => this.renderRoot.querySelector(K_MENU),
             trigger: { events: ON_OFF_TRIGGER_EVENTS },
             before: { events: ON_OFF_BEFORE_EVENTS },
             after: {
@@ -72,6 +74,6 @@ export class KMenuButton extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-menu-button": KMenuButton;
+        [K_MENU_BUTTON]: KMenuButton;
     }
 }

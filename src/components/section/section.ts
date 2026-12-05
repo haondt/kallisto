@@ -9,12 +9,14 @@ import { ForwardAttributes } from "../../core/form/forward.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
+import { K_LITE_FRAME } from "../frame/tag.ts";
 import "../icon/icon.ts";
 import { findHashTarget, listenForHashChange } from "../../core/location.ts";
 import { ObserveMutations } from "../../core/observe.ts";
 import { slugify } from "../../core/string.ts";
 import { styles } from "./section.styles.ts";
 import { SECTION_CONTEXT } from "./section-context.ts";
+import { K_SECTION } from "./tag.ts";
 
 export const SECTION_COLORS = { ...COLORS, warning: "warning" } as const;
 export type SectionColor = (typeof SECTION_COLORS)[keyof typeof SECTION_COLORS];
@@ -35,7 +37,7 @@ const HEADING_LEVELS: Partial<Record<SectionVariant, string>> = { title: "1", su
  * @fires k:before:toggle - before the section collapses or expands; cancelable
  * @fires k:after:toggle - after the section collapses or expands
  */
-@customElement("k-section")
+@customElement(K_SECTION)
 export class KSection extends KallistoElement {
     static override styles = styles;
 
@@ -67,7 +69,7 @@ export class KSection extends KallistoElement {
         this.#device = new DeviceController(this);
         new ObserveMutations(this, { attributes: true, attributeFilter: ["id"] });
         new ForwardAttributes(this, {
-            target: () => this.renderRoot.querySelector("k-lite-frame"),
+            target: () => this.renderRoot.querySelector(K_LITE_FRAME),
             names: SECTION_FRAME_ATTRIBUTES,
         });
     }
@@ -183,6 +185,6 @@ export class KSection extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-section": KSection;
+        [K_SECTION]: KSection;
     }
 }

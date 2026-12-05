@@ -8,6 +8,7 @@ import { KallistoFormControl } from "../../core/form/control.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { styles } from "./file-control.styles.ts";
+import { K_FILE_CONTROL } from "./tag.ts";
 import "../status/status.ts";
 
 /**
@@ -17,7 +18,7 @@ import "../status/status.ts";
  * @csspart picker - the box that shows the file's name
  * @csspart preview - the thumbnail of an image file, when `preview` is set
  */
-@customElement("k-file-control")
+@customElement(K_FILE_CONTROL)
 export class KFileControl extends KallistoFormControl implements Htmx4FileControl {
     static override styles = styles;
 
@@ -106,6 +107,6 @@ export class KFileControl extends KallistoFormControl implements Htmx4FileContro
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-file-control": KFileControl;
+        [K_FILE_CONTROL]: KFileControl;
     }
 }

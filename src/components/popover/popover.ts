@@ -9,6 +9,7 @@ import type { AnchorPoint } from "../../core/placement/measure.ts";
 import { type Align, FITS, type Fit, OVERFLOWS, type Overflow, type Placement } from "../../core/placement/place.ts";
 import { Positioner } from "../../core/placement/positioner.ts";
 import { styles } from "./popover.styles.ts";
+import { K_POPOVER } from "./tag.ts";
 
 /**
  * A floating surface next to an anchor, drawn above everything else so no ancestor clips it. It only shows while
@@ -22,7 +23,7 @@ import { styles } from "./popover.styles.ts";
  * @fires k:before:off - before a scroll, with `closeonscroll`, or a `k:trigger:off` or `k:trigger:toggle` closes it; cancelable
  * @fires k:after:off - after a scroll or a trigger closed it
  */
-@customElement("k-popover")
+@customElement(K_POPOVER)
 export class KPopover extends KallistoElement {
     static override styles = styles;
 
@@ -116,6 +117,6 @@ export class KPopover extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-popover": KPopover;
+        [K_POPOVER]: KPopover;
     }
 }

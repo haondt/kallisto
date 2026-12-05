@@ -23,9 +23,10 @@ import {
 import { getLogger } from "../../core/log.ts";
 import { registerIcon, registerLucideIcons, tryGetRegisteredIcon } from "./registry.ts";
 import { tryGetRemoteIcon } from "./remote.ts";
+import { K_ICON } from "./tag.ts";
 import { isValidIconName } from "./utils.ts";
 
-const logger = getLogger("k-icon");
+const logger = getLogger(K_ICON);
 
 registerLucideIcons({
     ArrowDownNarrowWide,
