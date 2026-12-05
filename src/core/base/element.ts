@@ -1,49 +1,62 @@
 import { type CSSResultGroup, LitElement, type ReactiveController } from "lit";
+import { syncAttribute } from "../dom/attribute.ts";
 import { listenForHtmxSwaps } from "../htmx.ts";
-import { DeviceScope } from "../responsive/device.ts";
+import { DEVICE_ATTRIBUTE, DEVICE_INHERITED_ATTRIBUTE, DeviceScope } from "../responsive/device.ts";
 import type { Device } from "../responsive/devices.ts";
+import { COMPONENT_STATES } from "./component-states.ts";
+import { type HtmxSwapListener, isHtmxSwapListener } from "./htmx.ts";
 import { getDeclaredDefault, property } from "./property.ts";
+import { ReadyReporter } from "./ready.ts";
 import { baseStyles } from "./styles.ts";
-
-/** A controller that also re-resolves what it found elsewhere in the document after an htmx swap. */
-export interface SwapAwareController extends ReactiveController {
-    hostSwapCompleted?(): void;
-}
 
 export class KallistoElement extends LitElement {
     static override styles: CSSResultGroup = baseStyles;
 
-    // Lit keeps its controllers to itself, so the ones to tell about a swap are kept here too.
-    #controllers = new Set<SwapAwareController>();
+    #htmxSwapListeners = new Set<HtmxSwapListener>();
 
-    /** If true, the element will fire cancelable `k:` events, but it wont manipulate its own DOM. Those changes are left to the consumer. */
     @property({ type: Boolean, reflect: true }) accessor passive = false;
-    /** `passive` for this element and its descendants. */
     @property({ type: Boolean, reflect: true, attribute: "passive:inherited" }) accessor passiveInherited = false;
-    /** The device the element acts as, whatever the viewport is. `auto` follows the viewport, and unset follows what is set around the element. */
-    @property({ reflect: true }) accessor device: Device | null = null;
 
+    #elementInternals?: ElementInternals;
     #deviceScope?: DeviceScope;
+    #readyReporter = new ReadyReporter(this);
 
-    /** Made on first use, so that only an element that gives a device to its descendants provides the context. */
+    get elementInternals() {
+        this.#elementInternals ??= this.attachInternals();
+        return this.#elementInternals;
+    }
+
     protected get deviceScope() {
         this.#deviceScope ??= new DeviceScope(this);
         return this.#deviceScope;
     }
 
-    /** `device` for this element and its descendants. */
-    @property({ reflect: true, attribute: "device:inherited" })
-    set deviceInherited(device: Device | null) {
-        if (device !== null || this.#deviceScope) this.deviceScope.device = device;
+    static override get observedAttributes() {
+        // biome-ignore lint/complexity/noThisInStatic: Lit's getter finalizes the class it is read on, so it must run with this subclass as `this`
+        return [...super.observedAttributes, DEVICE_ATTRIBUTE, DEVICE_INHERITED_ATTRIBUTE];
     }
-    get deviceInherited() {
-        return this.#deviceScope?.device ?? null;
+
+    protected override performUpdate() {
+        const isFirstUpdate = !this.hasUpdated;
+        super.performUpdate();
+        if (!isFirstUpdate || !this.hasUpdated) return;
+        this.elementInternals.states?.add(COMPONENT_STATES.ready);
+        this.#readyReporter.signalRendered();
     }
 
     // Lit sets a property to null when its attribute is removed. Removing a reflected default, as an htmx morph does when
     // it reuses an element, would leave the property null instead of back at its default.
     override attributeChangedCallback(name: string, old: string | null, value: string | null) {
         super.attributeChangedCallback(name, old, value);
+        if (name === DEVICE_ATTRIBUTE) {
+            this.requestUpdate();
+            return;
+        }
+        if (name === DEVICE_INHERITED_ATTRIBUTE) {
+            if (value !== null || this.#deviceScope) this.deviceScope.device = value as Device | null;
+            this.requestUpdate();
+            return;
+        }
         if (value !== null) return;
         const { elementProperties } = this.constructor as typeof KallistoElement;
         for (const [key, options] of elementProperties) {
@@ -59,30 +72,32 @@ export class KallistoElement extends LitElement {
         this.reconnectedCallback();
     }
 
-    /**
-     * Puts right what this element keeps on itself, such as attributes it sets for accessibility. It runs on connect, and
-     * again after an htmx swap that reused this element, which would have stripped what the markup doesn't have. It
-     * must be safe to run any number of times, and only touch this element.
-     */
+    /** Restores what this element keeps on itself. Runs on connect and after an htmx swap that reused it, so it must be safe to run any number of times, and only touch this element. */
     reconnectedCallback() {}
 
-    /**
-     * Re-resolves what this element found elsewhere in the document, such as its anchor. It runs after an htmx swap
-     * that changed the element or part of its page, once everything in the swap is in place. Its controllers'
-     * `hostSwapCompleted` run here too.
-     */
+    /** Runs after an htmx swap that changed this element or part of its page, once everything in the swap is in place. */
     swapCompletedCallback() {
-        for (const controller of this.#controllers) controller.hostSwapCompleted?.();
+        for (const listener of this.#htmxSwapListeners) listener.hostSwapCompleted();
     }
 
-    override addController(controller: SwapAwareController) {
+    override addController(controller: ReactiveController) {
         super.addController(controller);
-        this.#controllers.add(controller);
+        if (isHtmxSwapListener(controller)) this.#htmxSwapListeners.add(controller);
     }
 
-    override removeController(controller: SwapAwareController) {
+    override removeController(controller: ReactiveController) {
         super.removeController(controller);
-        this.#controllers.delete(controller);
+        if (isHtmxSwapListener(controller)) this.#htmxSwapListeners.delete(controller);
+    }
+
+    /** Sets the attribute unless the element already has it, such as from the page's markup. */
+    protected setDefaultAttribute(name: string, value: string) {
+        if (!this.hasAttribute(name)) this.setAttribute(name, value);
+    }
+
+    /** Sets the attribute to the value while the condition holds, and removes it otherwise. */
+    protected syncAttribute(name: string, value: string, condition: boolean) {
+        syncAttribute(this, name, value, condition);
     }
 
     /** The direct child that fills the named slot, or null. A nested element's slotted child doesn't count. */
@@ -106,29 +121,55 @@ export class KallistoElement extends LitElement {
         return this.passive || this.closest("[passive\\:inherited]") !== null;
     }
 
-    /** Listens for a `k:trigger:*` event sent to this element itself, not one that bubbled up from inside it. */
-    protected addTriggerListener<Type extends keyof HTMLElementEventMap>(
+    addDirectEventListener<Type extends keyof HTMLElementEventMap>(
         type: Type,
         handler: (e: HTMLElementEventMap[Type]) => void,
-    ) {
+    ): void;
+    addDirectEventListener(type: string, handler: (e: Event) => void): void;
+    addDirectEventListener(type: string, handler: (e: never) => void) {
         this.addEventListener(type, (e) => {
-            if (e.target === this) handler(e);
+            if (e.target === this) (handler as (e: Event) => void)(e);
+        });
+    }
+
+    /** Returns a function that stops an event from bubbling any further, and calls the `handler` with it. */
+    protected createEventConsumer<E extends Event>(handler: (e: E) => void): (e: E) => void {
+        return (e) => {
+            e.stopPropagation();
+            handler(e);
+        };
+    }
+
+    /**
+     * Returns a function that calls the `handler` if the target of the event and the element on which the listener is
+     * placed are the same.
+     */
+    protected createDirectEventHandler<E extends Event>(handler: (e: E) => void): (e: E) => void {
+        return (e) => {
+            if (e.target === e.currentTarget) handler(e);
+        };
+    }
+
+    /** Like `createDirectEventHandler`, and stops the event from bubbling any further. */
+    protected createDirectEventConsumer<E extends Event>(handler: (e: E) => void): (e: E) => void {
+        return this.createDirectEventHandler((e: E) => {
+            e.stopPropagation();
+            handler(e);
         });
     }
 
     /** Fires a cancelable event, and returns true if the component should perform the associated self-manipulation */
-    protected shouldProceed(event: Event) {
+    shouldProceed(event: Event) {
         const proceed = this.dispatchEvent(event);
         return proceed && !this.isPassive;
     }
 }
 
-function callOnKallistoElementsIn(root: Element, hook: "reconnectedCallback" | "swapCompletedCallback") {
-    for (const element of [root, ...root.querySelectorAll("*")])
-        if (element instanceof KallistoElement) element[hook]();
+function forEachComponentIn(root: Element, run: (element: KallistoElement) => void) {
+    for (const element of [root, ...root.querySelectorAll("*")]) if (element instanceof KallistoElement) run(element);
 }
 
 listenForHtmxSwaps({
-    settled: (root) => callOnKallistoElementsIn(root, "reconnectedCallback"),
-    completed: (root) => callOnKallistoElementsIn(root, "swapCompletedCallback"),
+    settled: (root) => forEachComponentIn(root, (element) => element.reconnectedCallback()),
+    completed: (root) => forEachComponentIn(root, (element) => element.swapCompletedCallback()),
 });

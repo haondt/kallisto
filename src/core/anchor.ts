@@ -1,4 +1,6 @@
-import type { KallistoElement, SwapAwareController } from "./base/element.ts";
+import type { ReactiveController } from "lit";
+import type { KallistoElement } from "./base/element.ts";
+import type { HtmxSwapListener } from "./base/htmx.ts";
 import { type ElementReference, tryResolveElementReference } from "./dom/element-reference.ts";
 import { EventListeners } from "./listeners.ts";
 
@@ -19,7 +21,7 @@ export type AnchorListener = { event: string; handler: EventListenerOrEventListe
  * different element than last time. The anchor is found again when the `anchor` slot changes, after an htmx swap and
  * after the host is moved.
  */
-export class AnchorBinding implements SwapAwareController {
+export class AnchorBinding implements ReactiveController, HtmxSwapListener {
     #host: KallistoElement;
     #getAnchor: () => ElementReference | null;
     #getAnchorListeners: () => AnchorListener[];
