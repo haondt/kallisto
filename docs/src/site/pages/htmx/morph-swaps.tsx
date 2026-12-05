@@ -1,4 +1,3 @@
-import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
 export default function MorphSwaps() {
@@ -10,7 +9,7 @@ export default function MorphSwaps() {
 
             <k-frame flex="column" gap="article">
                 <p>
-                    A morph swap (
+                    Morph swaps (
                     <a href="https://four.htmx.org/reference/attributes/hx-swap#outermorph">
                         <k-code>outerMorph</k-code>
                     </a>
@@ -18,42 +17,29 @@ export default function MorphSwaps() {
                     <a href="https://four.htmx.org/reference/attributes/hx-swap#innermorph">
                         <k-code>innerMorph</k-code>
                     </a>
-                    ) keeps the elements it can and changes them to match the response. A kept element is not created
-                    again, and any attribute that the response doesn't have is removed from it. Components restore what
-                    the morph disturbed at the points below, so a morphed page behaves like one that was loaded fresh.
+                    ) modify elements in-place where possible. This can un-do some of the setup behavior some components
+                    do when they are first upgraded, so Kallisto implements some safeguards. The behaviors below run on
+                    components that are already upgraded, after htmx morphs them.
                 </p>
                 <k-table maxwidth="full">
                     <k-thead>
                         <k-tr>
-                            <k-th>When</k-th>
-                            <k-th grow>The component will</k-th>
+                            <k-th>Trigger</k-th>
+                            <k-th grow>Behavior</k-th>
                         </k-tr>
                     </k-thead>
                     <k-tbody>
                         <k-tr>
-                            <k-td>an attribute is removed</k-td>
                             <k-td>
-                                restore that attribute's default value, such as <k-code>bottom</k-code> for the{" "}
-                                <k-code>[placement]</k-code> of a <ComponentTag component="menu" />
+                                <k-code>htmx:after:settle</k-code>
                             </k-td>
+                            <k-td>The component will restore any attributes it usually sets on itself initially</k-td>
                         </k-tr>
                         <k-tr>
                             <k-td>
-                                <k-code>htmx:after:settle</k-code>, once for each swapped target
+                                <k-code>htmx:finally:swap</k-code>
                             </k-td>
-                            <k-td>
-                                add back the attributes it sets on itself, such as <k-code>[role]</k-code>,{" "}
-                                <k-code>[tabindex]</k-code>, <k-code>[aria-sort]</k-code>
-                            </k-td>
-                        </k-tr>
-                        <k-tr>
-                            <k-td>
-                                <k-code>htmx:finally:swap</k-code>, once for each swap
-                            </k-td>
-                            <k-td>
-                                look up the elements it refers to by selector again, such as the anchor of a{" "}
-                                <ComponentTag component="menu" />
-                            </k-td>
+                            <k-td>The component will regenerate any stored references it has to other elements</k-td>
                         </k-tr>
                     </k-tbody>
                 </k-table>

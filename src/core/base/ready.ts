@@ -27,15 +27,18 @@ export class ReadyReporter implements ReactiveController {
         host.addController(this);
     }
 
-
-
     hostConnected() {
         const root = this.#host.getRootNode();
         const hostComponent = root instanceof ShadowRoot ? root.host : null;
         this.#shadowRootHost = hostComponent && readyReporters.has(hostComponent) ? hostComponent : null;
 
         const hostReporter = this.#hostReporter;
-        if (!hostReporter || this.#hasReportedReady || hostReporter.#hasReportedReady || this.#isAwaitedByShadowRootHost)
+        if (
+            !hostReporter ||
+            this.#hasReportedReady ||
+            hostReporter.#hasReportedReady ||
+            this.#isAwaitedByShadowRootHost
+        )
             return;
 
         this.#isAwaitedByShadowRootHost = true;
@@ -62,7 +65,12 @@ export class ReadyReporter implements ReactiveController {
     }
 
     #reportReadyIfShadowDescendantsAreReady() {
-        if (this.#hasReportedReady || !this.#hasRendered || !this.#host.isConnected || this.#pendingShadowDescendants > 0)
+        if (
+            this.#hasReportedReady ||
+            !this.#hasRendered ||
+            !this.#host.isConnected ||
+            this.#pendingShadowDescendants > 0
+        )
             return;
         this.#hasReportedReady = true;
         if (!this.#shadowRootHost) this.#host.dispatchEvent(new KAfterReadyEvent(this.#host));
