@@ -3,7 +3,6 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
-import "../frame/frame.ts";
 import { styles } from "./site-header.styles.ts";
 
 /**
@@ -31,12 +30,12 @@ export class KSiteHeader extends KallistoElement {
             <div part="brand" class="brand">
                 <slot name="brand">${this.brand ? html`<span class="brand-text">${this.brand}</span>` : nothing}</slot>
             </div>
-            <k-frame part="middle" class="middle" flex="row" justify="start" align="center" gap="line">
+            <k-lite-frame part="middle" class="middle" flex="row" justify="start" align="center" gap="line">
                 <slot name="middle"></slot>
-            </k-frame>
-            <k-frame part="end" class="end" flex="row" align="center" gap="line">
+            </k-lite-frame>
+            <k-lite-frame part="end" class="end" flex="row" align="center" gap="line">
                 <slot name="end"></slot>
-            </k-frame>`;
+            </k-lite-frame>`;
     }
 }
 

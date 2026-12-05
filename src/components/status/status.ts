@@ -42,7 +42,7 @@ export class KStatus extends KallistoElement {
         super();
         new LanguageController(this);
         new ObserveMutations(this, { childList: true });
-        this.addTriggerListener(KTriggerStatusEvent.type, this.#applyRequestedStatus);
+        this.addDirectEventListener(KTriggerStatusEvent.type, this.#applyRequestedStatus);
     }
 
     #applyRequestedStatus = (e: KTriggerStatusEvent) => {

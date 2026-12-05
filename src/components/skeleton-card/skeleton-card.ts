@@ -1,7 +1,6 @@
 import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
-import "../frame/frame.ts";
 import { styles } from "./skeleton-card.styles.ts";
 
 /**
@@ -14,7 +13,7 @@ export class KSkeletonCard extends KallistoElement {
     static override styles = styles;
 
     protected override render() {
-        return html`<k-frame part="frame" spacing="card" radius="card"><slot></slot></k-frame>`;
+        return html`<k-lite-frame part="frame" spacing="card" radius="card"><slot></slot></k-lite-frame>`;
     }
 }
 
