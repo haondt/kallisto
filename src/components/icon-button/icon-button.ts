@@ -36,7 +36,7 @@ export class KIconButton extends KallistoElement {
             after: {
                 events: [KAfterToggleEvent],
                 beforeSend: (copy) => {
-                    this.toggled = (copy as KAfterToggleEvent).detail.state === TOGGLE_STATES.on;
+                    this.toggled = copy.detail.state === TOGGLE_STATES.on;
                 },
             },
         });

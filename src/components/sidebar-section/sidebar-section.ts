@@ -37,7 +37,7 @@ export class KSidebarSection extends KallistoElement {
             after: {
                 events: [KAfterToggleEvent],
                 beforeSend: (copy) => {
-                    this.collapsed = (copy as KAfterToggleEvent).detail.state === TOGGLE_STATES.off;
+                    this.collapsed = copy.detail.state === TOGGLE_STATES.off;
                 },
             },
         });
