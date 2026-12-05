@@ -4,6 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
 import { styles } from "./site-header.styles.ts";
+import { K_SITE_HEADER } from "./tag.ts";
 
 /**
  * The bar across the top of a site: a brand, a growing middle, and an end. The `brand` text is styled as a brand
@@ -13,7 +14,7 @@ import { styles } from "./site-header.styles.ts";
  * @slot middle - fills the space between the brand and the end, laid out in a row from the start
  * @slot end - the end of the bar, laid out in a row
  */
-@customElement("k-site-header")
+@customElement(K_SITE_HEADER)
 export class KSiteHeader extends KallistoElement {
     static override styles = styles;
 
@@ -41,6 +42,6 @@ export class KSiteHeader extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-site-header": KSiteHeader;
+        [K_SITE_HEADER]: KSiteHeader;
     }
 }

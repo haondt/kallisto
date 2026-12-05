@@ -5,11 +5,13 @@ import { property } from "../../core/base/property.ts";
 import { ContextConsumer } from "../../core/context.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ProxyEvents } from "../../core/events/proxy.ts";
+import { K_SECTION } from "../section/tag.ts";
 import "../icon/icon.ts";
 import "../section/section.ts";
-import { SIDEBAR_CONTEXT } from "../sidebar/sidebar-context.ts";
+import { SIDEBAR_CONTEXT } from "../../core/sidebar.ts";
 import "../tooltip/tooltip.ts";
 import { styles } from "./sidebar-section.styles.ts";
+import { K_SIDEBAR_SECTION } from "./tag.ts";
 
 /**
  * A titled, indented group of `k-sidebar-item`s in a `k-sidebar`. In the sidebar's rail the title becomes a dot
@@ -19,7 +21,7 @@ import { styles } from "./sidebar-section.styles.ts";
  * @fires k:before:toggle - before the header click collapses or expands the section; cancelable
  * @fires k:after:toggle - after the header click collapsed or expanded the section
  */
-@customElement("k-sidebar-section")
+@customElement(K_SIDEBAR_SECTION)
 export class KSidebarSection extends KallistoElement {
     static override styles = styles;
 
@@ -32,7 +34,7 @@ export class KSidebarSection extends KallistoElement {
     constructor() {
         super();
         new ProxyEvents(this, {
-            getSource: () => this.renderRoot.querySelector("k-section"),
+            getSource: () => this.renderRoot.querySelector(K_SECTION),
             before: { events: [KBeforeToggleEvent] },
             after: {
                 events: [KAfterToggleEvent],
@@ -65,6 +67,6 @@ export class KSidebarSection extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-sidebar-section": KSidebarSection;
+        [K_SIDEBAR_SECTION]: KSidebarSection;
     }
 }

@@ -3,9 +3,10 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import "../hr/hr.ts";
 import { styles } from "./sidebar-hr.styles.ts";
+import { K_SIDEBAR_HR } from "./tag.ts";
 
 /** A divider for a `k-sidebar`. */
-@customElement("k-sidebar-hr")
+@customElement(K_SIDEBAR_HR)
 export class KSidebarHr extends KallistoElement {
     static override styles = styles;
 
@@ -16,6 +17,6 @@ export class KSidebarHr extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-sidebar-hr": KSidebarHr;
+        [K_SIDEBAR_HR]: KSidebarHr;
     }
 }

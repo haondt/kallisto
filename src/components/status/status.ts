@@ -17,6 +17,7 @@ import "../icon/icon.ts";
 import "../spinner/spinner.ts";
 import "../tooltip/tooltip.ts";
 import { styles } from "./status.styles.ts";
+import { K_STATUS } from "./tag.ts";
 
 const LOADING_COLOR = "text-weak";
 
@@ -27,7 +28,7 @@ const LOADING_COLOR = "text-weak";
  * @slot state - the symbol, in place of the `state` attribute's
  * @slot message - the tooltip's content, in place of `message`
  */
-@customElement("k-status")
+@customElement(K_STATUS)
 export class KStatus extends KallistoElement {
     static override styles = styles;
 
@@ -94,6 +95,6 @@ export class KStatus extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-status": KStatus;
+        [K_STATUS]: KStatus;
     }
 }

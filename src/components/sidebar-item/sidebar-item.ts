@@ -6,11 +6,12 @@ import { ContextConsumer } from "../../core/context.ts";
 import { createRandomId } from "../../core/crypto.ts";
 import { KAfterSelectEvent, KBeforeSelectEvent } from "../../core/events/common.ts";
 import { KSidebarActivatedEvent, KSidebarSelectEvent } from "../../core/events/sidebar.ts";
-import { SIDEBAR_CONTEXT } from "../sidebar/sidebar-context.ts";
+import { SIDEBAR_CONTEXT } from "../../core/sidebar.ts";
 import "../icon/icon.ts";
 import "../tooltip/tooltip.ts";
 import "../a/a.ts";
 import { styles } from "./sidebar-item.styles.ts";
+import { K_SIDEBAR_ITEM } from "./tag.ts";
 
 /**
  * One entry in a `k-sidebar`. In the sidebar's rail it shrinks to its icon, or the first letter of its label.
@@ -19,7 +20,7 @@ import { styles } from "./sidebar-item.styles.ts";
  * @fires k:before:select - before a click makes the item active; cancelable
  * @fires k:after:select - after a click made the item active
  */
-@customElement("k-sidebar-item")
+@customElement(K_SIDEBAR_ITEM)
 export class KSidebarItem extends KallistoElement {
     static override styles = styles;
     static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
@@ -117,6 +118,6 @@ export class KSidebarItem extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-sidebar-item": KSidebarItem;
+        [K_SIDEBAR_ITEM]: KSidebarItem;
     }
 }

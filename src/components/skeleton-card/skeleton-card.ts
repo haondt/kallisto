@@ -2,13 +2,14 @@ import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./skeleton-card.styles.ts";
+import { K_SKELETON_CARD } from "./tag.ts";
 
 /**
  * A card-shaped placeholder.
  *
  * @slot - the placeholder content
  */
-@customElement("k-skeleton-card")
+@customElement(K_SKELETON_CARD)
 export class KSkeletonCard extends KallistoElement {
     static override styles = styles;
 
@@ -19,6 +20,6 @@ export class KSkeletonCard extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-skeleton-card": KSkeletonCard;
+        [K_SKELETON_CARD]: KSkeletonCard;
     }
 }

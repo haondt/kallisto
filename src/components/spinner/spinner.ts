@@ -7,14 +7,16 @@ import { ForwardAttributes } from "../../core/form/forward.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { ICON_SIZES, type IconSize } from "../icon/icon.ts";
+import { K_ICON } from "../icon/tag.ts";
 import "../icon/icon.ts";
 import { styles } from "./spinner.styles.ts";
+import { K_SPINNER } from "./tag.ts";
 
 export const SPINNER_SIZES = ICON_SIZES;
 export type SpinnerSize = IconSize;
 
 /** A spinning indicator that work is in progress. It is announced as "Loading". */
-@customElement("k-spinner")
+@customElement(K_SPINNER)
 export class KSpinner extends KallistoElement {
     static override styles = styles;
 
@@ -25,7 +27,7 @@ export class KSpinner extends KallistoElement {
     constructor() {
         super();
         new LanguageController(this);
-        new ForwardAttributes(this, { target: () => this.renderRoot.querySelector("k-icon"), names: ["size"] });
+        new ForwardAttributes(this, { target: () => this.renderRoot.querySelector(K_ICON), names: ["size"] });
     }
 
     protected override render() {
@@ -37,6 +39,6 @@ export class KSpinner extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-spinner": KSpinner;
+        [K_SPINNER]: KSpinner;
     }
 }

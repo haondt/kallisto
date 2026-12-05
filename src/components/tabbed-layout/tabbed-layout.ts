@@ -10,8 +10,11 @@ import {
 import { ProxyEvents } from "../../core/events/proxy.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { ObserveMutations } from "../../core/observe.ts";
+import { K_TAB } from "../tab/tag.ts";
+import { K_TABS } from "../tabs/tag.ts";
 import "../tabs/tabs.ts";
 import { styles } from "./tabbed-layout.styles.ts";
+import { K_TABBED_LAYOUT } from "./tag.ts";
 
 /** The `k-tabs` attributes that the layout passes on to its bar. */
 const TABS_ATTRIBUTES = ["justify", "wrap", "sticky"] as const;
@@ -27,7 +30,7 @@ const TABS_ATTRIBUTES = ["justify", "wrap", "sticky"] as const;
  * @fires k:before:select - before a tab is chosen; cancelable
  * @fires k:after:select - after a tab was chosen
  */
-@customElement("k-tabbed-layout")
+@customElement(K_TABBED_LAYOUT)
 export class KTabbedLayout extends KallistoElement {
     static override styles = styles;
 
@@ -36,7 +39,7 @@ export class KTabbedLayout extends KallistoElement {
     constructor() {
         super();
         new ForwardAttributes(this, {
-            target: () => this.renderRoot.querySelector("k-tabs"),
+            target: () => this.renderRoot.querySelector(K_TABS),
             names: TABS_ATTRIBUTES,
         });
         new ObserveMutations(
@@ -57,7 +60,7 @@ export class KTabbedLayout extends KallistoElement {
     }
 
     get #tabs() {
-        return this.renderRoot.querySelector("k-tabs");
+        return this.renderRoot.querySelector(K_TABS);
     }
 
     override connectedCallback() {
@@ -67,7 +70,7 @@ export class KTabbedLayout extends KallistoElement {
 
     // Reads attributes, not properties: this can run before the tabs are upgraded.
     #sync() {
-        const tabs = [...this.querySelectorAll(":scope > k-tab")];
+        const tabs = [...this.querySelectorAll(`:scope > ${K_TAB}`)];
         const activeTab = tabs.find((tab) => tab.hasAttribute("active")) ?? tabs[0];
         for (const tab of tabs) tab.toggleAttribute("active", tab === activeTab);
         const name = activeTab?.getAttribute("name") ?? "";
@@ -88,6 +91,6 @@ export class KTabbedLayout extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-tabbed-layout": KTabbedLayout;
+        [K_TABBED_LAYOUT]: KTabbedLayout;
     }
 }

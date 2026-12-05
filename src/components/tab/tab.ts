@@ -3,8 +3,9 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { styles } from "./tab.styles.ts";
+import { K_TAB } from "./tag.ts";
 
-@customElement("k-tab")
+@customElement(K_TAB)
 export class KTab extends KallistoElement {
     static override styles = styles;
 
@@ -22,6 +23,6 @@ export class KTab extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-tab": KTab;
+        [K_TAB]: KTab;
     }
 }

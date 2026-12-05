@@ -6,9 +6,10 @@ import { property } from "../../core/base/property.ts";
 import "../chip/chip.ts";
 import type { ChipColor, ChipVariant } from "../chip/chip.ts";
 import { styles } from "./skeleton-chip.styles.ts";
+import { K_SKELETON_CHIP } from "./tag.ts";
 
 /** A chip-shaped placeholder of a given width. */
-@customElement("k-skeleton-chip")
+@customElement(K_SKELETON_CHIP)
 export class KSkeletonChip extends KallistoElement {
     static override styles = styles;
 
@@ -33,6 +34,6 @@ export class KSkeletonChip extends KallistoElement {
 
 declare global {
     interface HTMLElementTagNameMap {
-        "k-skeleton-chip": KSkeletonChip;
+        [K_SKELETON_CHIP]: KSkeletonChip;
     }
 }
