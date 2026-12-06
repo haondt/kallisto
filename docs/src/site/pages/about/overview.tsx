@@ -58,9 +58,13 @@ export default function Overview() {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>Kallisto</title>
-        <meta name="k-icon-base" content="https://cdn.haondt.dev/lucide-static/latest/icons/">
+        <meta name="k-icon-base" content="https://cdn.haondt.dev/npm/lucide-static/latest/icons/">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/inter/latest/index.css">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/source-code-pro/latest/index.css">
+
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.utils.min.css">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.elements.min.css">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
         <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>
     </head>
@@ -92,9 +96,13 @@ export default function Overview() {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>Kallisto</title>
-        <meta name="k-icon-base" content="https://cdn.haondt.dev/lucide-static/latest/icons/">
+        <meta name="k-icon-base" content="https://cdn.haondt.dev/npm/lucide-static/latest/icons/">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/inter/latest/index.css">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/source-code-pro/latest/index.css">
+
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.utils.min.css">
+        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.elements.min.css">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
         <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>
     </head>
