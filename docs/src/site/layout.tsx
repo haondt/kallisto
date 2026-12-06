@@ -5,7 +5,7 @@ import { Page } from "./page.tsx";
 function Item({ href, current, children }: PropsWithChildren<{ href: string; current: string }>) {
     return (
         <k-sidebar-item active={href === current}>
-            <a href={href}>{children}</a>
+            <a href={url(href)}>{children}</a>
         </k-sidebar-item>
     );
 }
@@ -86,6 +86,7 @@ const NAVIGATION: NavigationGroup[] = [
         label: "Styling",
         entries: [
             { href: "/styling/breakpoints", text: "Breakpoints" },
+            { href: "/styling/fonts", text: "Fonts" },
             { href: "/styling/stylesheets", text: "Stylesheets" },
         ],
     },
@@ -179,7 +180,7 @@ export function Layout({
             <k-content layout="document" maxwidth="l">
                 <k-page variant="seamless:sidebar">
                     <k-site-header slot="header">
-                        <a slot="brand" href="/" hx-boost>
+                        <a slot="brand" href={url("/")} hx-boost>
                             <img src={url("logo.svg")} alt="Kallisto" height="32" />
                         </a>
                     </k-site-header>

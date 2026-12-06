@@ -1,3 +1,4 @@
+import { url } from "../../../config.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function Stylesheets() {
@@ -40,7 +41,7 @@ export default function Stylesheets() {
                                 <k-code>kallisto.lite.css</k-code>
                             </k-td>
                             <k-td>
-                                The styles of every <a href="/concepts/lite-components">lite component</a>
+                                The styles of every <a href={url("concepts/lite-components")}>lite component</a>
                             </k-td>
                         </k-tr>
                         <k-tr>
@@ -62,7 +63,7 @@ export default function Stylesheets() {
                                 <k-code safe>kallisto.{"<theme>"}.css</k-code>
                             </k-td>
                             <k-td>
-                                A theme. See <a href="/css/themes">Themes</a>.
+                                A theme. See <a href={url("styling/themes")}>Themes</a>.
                             </k-td>
                         </k-tr>
                     </k-tbody>

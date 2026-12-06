@@ -5,7 +5,8 @@ export default function Internationalization() {
         <Layout title="Internationalization" path="/configuration/internationalization">
             <k-section variant="title" label="Internationalization">
                 <p>
-                    Validation messages and default component text are translatable, and default to english. A registration system is provided to add other languages.
+                    Validation messages and default component text are translatable, and default to english. A
+                    registration system is provided to add other languages.
                 </p>
             </k-section>
 

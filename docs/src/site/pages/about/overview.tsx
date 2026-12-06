@@ -33,7 +33,7 @@ export default function Overview() {
             </k-frame>
 
             <k-section label="Quick start" link indent:desktop flex="column" gap="card">
-                <k-section label="Install via cdn">
+                <k-section label="Install via CDN">
                     <k-code-block
                         language="html"
                         code={`<link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
