@@ -1,3 +1,4 @@
+import { url } from "../../../config.ts";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -120,6 +121,14 @@ export default function Overview() {
                         controls="copy"
                     />
                 </k-section>
+            </k-section>
+
+            <k-section label="Next steps" link indent:desktop flex="column" gap="card">
+                <ul class="list">
+                    <li><a href={url("about/installation")}>Installation</a>: detailed instructions.</li>
+                    <li><a href={url("styling/stylesheets")}>Stylesheets</a>: Styling features.</li>
+                    <li><a href={url("concepts/components")}>Components</a>: Start building.</li>
+                </ul>
             </k-section>
         </Layout>
     );
