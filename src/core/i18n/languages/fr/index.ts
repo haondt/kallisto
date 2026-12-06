@@ -184,7 +184,6 @@ const fr = {
     cardWarning: "Avertissement",
     cardDanger: "Danger",
     cardSecret: "Secret",
-    tocLabel: "Table des matières",
     sectionLink: "Lien vers cette section",
     pageOpenMenu: "Ouvrir le menu",
     pageMenu: "Menu",

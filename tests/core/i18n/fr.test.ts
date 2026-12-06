@@ -35,7 +35,6 @@ test("the default texts of the components are French", () => {
     expect(t(msg("chipRemove"))).toBe("Retirer");
     expect(t(msg("copyButtonLabel"))).toBe("Copier");
     expect(t(msg("copyButtonCopied"))).toBe("Copié");
-    expect(t(msg("tocLabel"))).toBe("Table des matières");
     expect(t(msg("selectCount", { count: 1 }))).toBe("1 sélectionné");
     expect(t(msg("selectCount", { count: 3 }))).toBe("3 sélectionnés");
 });

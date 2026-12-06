@@ -211,7 +211,6 @@ export const en = {
     cardWarning: "Warning",
     cardDanger: "Danger",
     cardSecret: "Secret",
-    tocLabel: "Table of contents",
     sectionLink: "Link to this section",
     pageOpenMenu: "Open menu",
     pageMenu: "Menu",
