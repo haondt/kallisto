@@ -12,10 +12,10 @@ export function findHashTarget() {
 }
 
 /**
- * Calls back when the URL's hash changes. Returns a function that stops it. Every listener shares one listener on
+ * Calls back when the URL's hash changes. Returns a handle that stops it. Every listener shares one listener on
  * `window`, because each one added to it makes the next one slower to add.
  */
 export const listenForHashChange = createSharedListener((notify) => {
     window.addEventListener("hashchange", notify);
-    return () => window.removeEventListener("hashchange", notify);
+    return { release: () => window.removeEventListener("hashchange", notify) };
 }).listen;

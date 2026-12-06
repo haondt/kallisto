@@ -3,6 +3,8 @@ import type { KallistoElement } from "./base/element.ts";
 import type { HtmxSwapListener } from "./base/htmx.ts";
 import { type ElementReference, tryResolveElementReference } from "./dom/element-reference.ts";
 import { EventListeners } from "./listeners.ts";
+import { ElementObservers } from "./observe.ts";
+import type { Releasable } from "./releasable.ts";
 
 /**
  * The element `host` sits next to. That is the first element `anchor` names. Without an `anchor`, it is the element in the
@@ -19,7 +21,7 @@ export type AnchorListener = { event: string; handler: EventListenerOrEventListe
 /**
  * Keeps a host bound to its anchor: finds it before each render, and puts the host's listeners on it whenever it is a
  * different element than last time. The anchor is found again when the `anchor` slot changes, after an htmx swap and
- * after the host is moved.
+ * after the host is moved. An `anchor` that names no element yet is looked for again as the document changes.
  */
 export class AnchorBinding implements ReactiveController, HtmxSwapListener {
     #host: KallistoElement;
@@ -27,6 +29,8 @@ export class AnchorBinding implements ReactiveController, HtmxSwapListener {
     #getAnchorListeners: () => AnchorListener[];
     #anchorListeners: EventListeners;
     #slotListeners: EventListeners;
+    #observers: ElementObservers;
+    #awaitingAnchor: Releasable | null = null;
     #element: Element | null = null;
     #isBound = false;
 
@@ -44,6 +48,7 @@ export class AnchorBinding implements ReactiveController, HtmxSwapListener {
         this.#getAnchorListeners = options.getAnchorListeners ?? (() => []);
         this.#anchorListeners = new EventListeners(host);
         this.#slotListeners = new EventListeners(host);
+        this.#observers = new ElementObservers(host);
         host.addController(this);
     }
 
@@ -68,10 +73,13 @@ export class AnchorBinding implements ReactiveController, HtmxSwapListener {
     // The listeners on the anchor are dropped when the host disconnects.
     hostDisconnected() {
         this.#isBound = false;
+        this.#awaitingAnchor = null;
     }
 
     hostUpdate() {
-        const anchor = findAnchor(this.#host, this.#getAnchor());
+        const reference = this.#getAnchor();
+        const anchor = findAnchor(this.#host, reference);
+        this.#awaitAnchorIfMissing(reference, anchor);
         if (anchor === this.#element && this.#isBound) return;
         this.#anchorListeners.clear();
         this.#element = anchor;
@@ -79,6 +87,22 @@ export class AnchorBinding implements ReactiveController, HtmxSwapListener {
         if (anchor)
             for (const { event, handler } of this.#getAnchorListeners())
                 this.#anchorListeners.add(anchor, event, handler);
+    }
+
+    #awaitAnchorIfMissing(reference: ElementReference | null, anchor: Element | null) {
+        if (anchor || !reference) {
+            this.#awaitingAnchor?.release();
+            this.#awaitingAnchor = null;
+        } else if (!this.#awaitingAnchor) {
+            this.#awaitingAnchor = this.#observers.observeMutationsUntilResolved(
+                this.#host.getRootNode(),
+                () => findAnchor(this.#host, this.#getAnchor()),
+                () => {
+                    this.#awaitingAnchor = null;
+                    this.#host.requestUpdate();
+                },
+            );
+        }
     }
 
     // The swap can have replaced the anchor without touching the host.

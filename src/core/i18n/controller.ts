@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
+import type { Releasable } from "../releasable.ts";
 import { listenForLanguageChange } from "./index.ts";
 
 /**
@@ -6,7 +7,7 @@ import { listenForLanguageChange } from "./index.ts";
  * re-render) when the language of the page changes, or a translation it uses is registered.
  */
 export class LanguageController implements ReactiveController {
-    #stop: (() => void) | undefined;
+    #languageChangeListener: Releasable | undefined;
 
     constructor(
         host: ReactiveControllerHost,
@@ -16,11 +17,11 @@ export class LanguageController implements ReactiveController {
     }
 
     hostConnected() {
-        this.#stop = listenForLanguageChange(this.refreshTranslatedText);
+        this.#languageChangeListener = listenForLanguageChange(this.refreshTranslatedText);
     }
 
     hostDisconnected() {
-        this.#stop?.();
-        this.#stop = undefined;
+        this.#languageChangeListener?.release();
+        this.#languageChangeListener = undefined;
     }
 }

@@ -3,7 +3,7 @@ import { customElement, state } from "lit/decorators.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import { ObserveMutations } from "../../core/observe.ts";
+import { ElementObservers } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
 import "./default-languages.ts";
 import { styles } from "./code.styles.ts";
@@ -26,7 +26,9 @@ export class KCode extends KallistoElement {
 
     constructor() {
         super();
-        new ObserveMutations(this, { childList: true, characterData: true, subtree: true }, () => this.#readContent());
+        new ElementObservers(this).observeHostMutations({ childList: true, characterData: true, subtree: true }, () =>
+            this.#readContent(),
+        );
     }
 
     override connectedCallback() {

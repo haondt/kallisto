@@ -10,7 +10,7 @@ import { KallistoFormControl } from "../../core/form/control.ts";
 import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
-import { ObserveMutations } from "../../core/observe.ts";
+import { ElementObservers } from "../../core/observe.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import { K_POPOVER } from "../popover/tag.ts";
 import "../icon/icon.ts";
@@ -82,8 +82,7 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
 
     constructor() {
         super();
-        new ObserveMutations(
-            this,
+        new ElementObservers(this).observeHostMutations(
             {
                 childList: true,
                 subtree: true,

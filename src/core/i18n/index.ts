@@ -58,12 +58,12 @@ function getLanguageCascades(first: string) {
 const languageChanges = createSharedListener((notify) => {
     const observer = new MutationObserver(notify);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    return () => observer.disconnect();
+    return { release: () => observer.disconnect() };
 });
 
 /**
  * Calls back when the text a page shows may have changed: the `lang` of the `<html>` element changed, or a translation
- * was registered for a language it uses. Returns a function that stops it.
+ * was registered for a language it uses. Returns a handle that stops it.
  */
 export const listenForLanguageChange = languageChanges.listen;
 

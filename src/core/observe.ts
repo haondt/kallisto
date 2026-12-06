@@ -1,5 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
-import type { Teardown } from "./function.ts";
+import type { Releasable } from "./releasable.ts";
 
 const OFF_SCREEN_RETRY_MS = 100;
 
@@ -60,104 +60,129 @@ function observeElementMovement(element: Element, reportMove: () => void) {
     return disconnect;
 }
 
-/**
- * Watchers on elements that tell a component when they change size, move on screen or scroll, dropped together. They are also
- * dropped when the component disconnects.
- */
-export class LayoutObservers implements ReactiveController {
-    #disconnectors: Teardown[] = [];
+const NOTHING_OBSERVED: Releasable = { release() {} };
 
-    constructor(host: ReactiveControllerHost) {
+/**
+ * Watchers on elements that tell a component when they change size, move on screen, scroll or have their DOM changed.
+ * Those on elements the component found are dropped together by `clear`, and when it disconnects. A watcher on the host
+ * itself outlives both, and watches again each time the host connects.
+ */
+export class ElementObservers implements ReactiveController {
+    #host: ReactiveControllerHost & Element;
+    #releasers: (() => void)[] = [];
+    #hostMutationWatches = new Set<{ observer: MutationObserver; options: MutationObserverInit }>();
+
+    constructor(host: ReactiveControllerHost & Element) {
+        this.#host = host;
         host.addController(this);
     }
 
     /** Calls `reportSizeChange` once now and again each time `element` changes size. */
-    observeSize(element: Element, reportSizeChange: () => void) {
-        if (typeof ResizeObserver === "undefined") return;
+    observeSize(element: Element, reportSizeChange: () => void): Releasable {
+        if (typeof ResizeObserver === "undefined") return NOTHING_OBSERVED;
         const observer = new ResizeObserver(reportSizeChange);
         observer.observe(element);
-        this.#disconnectors.push(() => observer.disconnect());
+        return this.#track(() => observer.disconnect());
     }
 
     /** Calls `reportMove` each time `element` moves on screen without a scroll or window resize. */
-    observeMovement(element: Element, reportMove: () => void) {
-        if (typeof IntersectionObserver === "undefined") return;
-        this.#disconnectors.push(observeElementMovement(element, reportMove));
+    observeMovement(element: Element, reportMove: () => void): Releasable {
+        if (typeof IntersectionObserver === "undefined") return NOTHING_OBSERVED;
+        return this.#track(observeElementMovement(element, reportMove));
     }
 
-    /** Calls `reportIntersection` with the last entry each time `element` crosses an edge of `root`, shrunk by `rootMargin`, and once now. Returns a function that stops it. */
+    /** Calls `reportIntersection` with the last entry each time `element` crosses an edge of `root`, shrunk by `rootMargin`, and once now. */
     observeIntersection(
         element: Element,
         reportIntersection: (entry: IntersectionObserverEntry) => void,
         options: IntersectionObserverInit = {},
-    ): Teardown {
-        if (typeof IntersectionObserver === "undefined") return () => {};
+    ): Releasable {
+        if (typeof IntersectionObserver === "undefined") return NOTHING_OBSERVED;
         const observer = new IntersectionObserver(
             (entries) => reportIntersection(entries[entries.length - 1]!),
             options,
         );
         observer.observe(element);
-        const stop = () => {
-            observer.disconnect();
-            this.#disconnectors = this.#disconnectors.filter((disconnect) => disconnect !== stop);
-        };
-        this.#disconnectors.push(stop);
-        return stop;
+        return this.#track(() => observer.disconnect());
     }
 
-    /** Calls `reportVisibility` with whether `element` is on screen, now and each time that changes. Returns a function that stops it. */
-    observeVisibility(element: Element, reportVisibility: (isVisible: boolean) => void): Teardown {
+    /** Calls `reportVisibility` with whether `element` is on screen, now and each time that changes. */
+    observeVisibility(element: Element, reportVisibility: (isVisible: boolean) => void): Releasable {
         return this.observeIntersection(element, (entry) => reportVisibility(entry.isIntersecting));
     }
 
-    /** Calls `reportScroll` each time `scroller` scrolls. Returns a function that stops it. */
-    observeScroll(scroller: EventTarget, reportScroll: () => void): Teardown {
+    /** Calls `reportScroll` each time `scroller` scrolls. */
+    observeScroll(scroller: EventTarget, reportScroll: () => void): Releasable {
         scroller.addEventListener("scroll", reportScroll, { passive: true });
-        const stop = () => {
-            scroller.removeEventListener("scroll", reportScroll);
-            this.#disconnectors = this.#disconnectors.filter((disconnect) => disconnect !== stop);
+        return this.#track(() => scroller.removeEventListener("scroll", reportScroll));
+    }
+
+    /** Calls `reportMutations` each time `target` changes in a way `options` names. `takeRecords` drops the changes not yet reported. */
+    observeMutations(target: Node, options: MutationObserverInit, reportMutations: () => void) {
+        const observer = new MutationObserver(reportMutations);
+        observer.observe(target, options);
+        return { ...this.#track(() => observer.disconnect()), takeRecords: () => observer.takeRecords() };
+    }
+
+    /**
+     * Calls `reportResolved` once with the element `tryResolve` returns, when a change under `root` makes it return
+     * one, and stops watching. For a target that may not exist yet.
+     */
+    observeMutationsUntilResolved(
+        root: Node,
+        tryResolve: () => Element | null,
+        reportResolved: (element: Element) => void,
+    ): Releasable {
+        const watch = this.observeMutations(root, { childList: true, subtree: true }, () => {
+            const element = tryResolve();
+            if (!element) return;
+            watch.release();
+            reportResolved(element);
+        });
+        return watch;
+    }
+
+    /**
+     * Like `observeMutations`, on the host, for as long as it is connected. `clear` leaves it be. Without a callback,
+     * the host updates.
+     */
+    observeHostMutations(
+        options: MutationObserverInit,
+        reportMutations: () => void = () => this.#host.requestUpdate(),
+    ) {
+        const watch = { observer: new MutationObserver(reportMutations), options };
+        this.#hostMutationWatches.add(watch);
+        if (this.#host.isConnected) watch.observer.observe(this.#host, options);
+        return {
+            release: () => {
+                watch.observer.disconnect();
+                this.#hostMutationWatches.delete(watch);
+            },
+            takeRecords: () => watch.observer.takeRecords(),
         };
-        this.#disconnectors.push(stop);
-        return stop;
+    }
+
+    #track(release: () => void): Releasable {
+        const releaseOnce = () => {
+            this.#releasers = this.#releasers.filter((releaser) => releaser !== releaseOnce);
+            release();
+        };
+        this.#releasers.push(releaseOnce);
+        return { release: releaseOnce };
     }
 
     clear() {
-        for (const disconnect of this.#disconnectors) disconnect();
-        this.#disconnectors = [];
+        const releasers = this.#releasers;
+        this.#releasers = [];
+        for (const release of releasers) release();
+    }
+
+    hostConnected() {
+        for (const { observer, options } of this.#hostMutationWatches) observer.observe(this.#host, options);
     }
 
     hostDisconnected() {
         this.clear();
-    }
-}
-
-/** Watches the host for DOM changes while it is connected. Without a callback, the host updates. */
-export class ObserveMutations implements ReactiveController {
-    #host: ReactiveControllerHost & Element;
-    #options: MutationObserverInit;
-    #observer: MutationObserver;
-
-    constructor(
-        host: ReactiveControllerHost & Element,
-        options: MutationObserverInit,
-        respondToMutations: () => void = () => host.requestUpdate(),
-    ) {
-        this.#host = host;
-        this.#options = options;
-        this.#observer = new MutationObserver(respondToMutations);
-        host.addController(this);
-    }
-
-    hostConnected() {
-        this.#observer.observe(this.#host, this.#options);
-    }
-
-    hostDisconnected() {
-        this.#observer.disconnect();
-    }
-
-    /* Drops DOM changes that have been detected but not yet processed by the callback */
-    takeRecords() {
-        return this.#observer.takeRecords();
+        for (const { observer } of this.#hostMutationWatches) observer.disconnect();
     }
 }

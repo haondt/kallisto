@@ -13,7 +13,7 @@ import {
 import { ProxyEvents } from "../events/proxy.ts";
 import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
-import { LayoutObservers, ObserveMutations } from "../observe.ts";
+import { ElementObservers } from "../observe.ts";
 import {
     CONTROL_STATUS_SLOTS,
     K_STATUS,
@@ -73,7 +73,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         return this.#error.message;
     }
 
-    #layoutObservers = new LayoutObservers(this);
+    #elementObservers = new ElementObservers(this);
     // Whether the control has had a status to show, and so has a `k-status`, which it keeps once it has one.
     #hasRenderedStatus = false;
     #observedStatus: HTMLElement | null = null;
@@ -141,7 +141,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
             this.requestUpdate();
             this.#syncValidity();
         });
-        new ObserveMutations(this, { childList: true });
+        this.#elementObservers.observeHostMutations({ childList: true });
         new ProxyEvents(this, {
             getSource: () => this.statusTarget,
             before: { events: [KBeforeStatusEvent] },
@@ -316,7 +316,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         const status = this.renderRoot.querySelector<HTMLElement>(`.${STATUS_CLASS}`);
         if (!status || status === this.#observedStatus) return;
         this.#observedStatus = status;
-        this.#layoutObservers.observeSize(status, () => this.#reserveRoomForStatus(status));
+        this.#elementObservers.observeSize(status, () => this.#reserveRoomForStatus(status));
     }
 
     // Leaves the end of the text clear of the status when it is overlaid on the control.

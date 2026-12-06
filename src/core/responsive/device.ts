@@ -1,7 +1,7 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
 import type { KallistoElement } from "../base/element.ts";
 import { ContextConsumer, ContextProvider, createContext } from "../context.ts";
-import type { Teardown } from "../function.ts";
+import type { Releasable } from "../releasable.ts";
 import { createSharedListener } from "../shared-listener.ts";
 import { BREAKPOINTS } from "./breakpoints.ts";
 import { DEVICES, type Device, type ResolvedDevice } from "./devices.ts";
@@ -54,7 +54,7 @@ function getMobileViewport() {
 const viewportChanges = createSharedListener((notify) => {
     const viewport = getMobileViewport();
     viewport.addEventListener("change", notify);
-    return () => viewport.removeEventListener("change", notify);
+    return { release: () => viewport.removeEventListener("change", notify) };
 });
 
 /**
@@ -66,7 +66,7 @@ export class DeviceController implements ReactiveController {
     #host: KallistoElement;
     #states: CustomStateSet | undefined;
     #surroundingDevice: ContextConsumer<Device | null>;
-    #stopListeningForViewportChange: Teardown | undefined;
+    #viewportChangeListener: Releasable | undefined;
 
     constructor(host: KallistoElement) {
         this.#host = host;
@@ -89,12 +89,12 @@ export class DeviceController implements ReactiveController {
     }
 
     hostConnected() {
-        this.#stopListeningForViewportChange = viewportChanges.listen(this.#requestHostUpdate);
+        this.#viewportChangeListener = viewportChanges.listen(this.#requestHostUpdate);
     }
 
     hostDisconnected() {
-        this.#stopListeningForViewportChange?.();
-        this.#stopListeningForViewportChange = undefined;
+        this.#viewportChangeListener?.release();
+        this.#viewportChangeListener = undefined;
     }
 
     hostUpdate() {

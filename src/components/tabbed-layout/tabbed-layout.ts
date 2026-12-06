@@ -9,7 +9,7 @@ import {
 } from "../../core/events/common.ts";
 import { ProxyEvents } from "../../core/events/proxy.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
-import { ObserveMutations } from "../../core/observe.ts";
+import { ElementObservers } from "../../core/observe.ts";
 import { K_TAB } from "../tab/tag.ts";
 import { K_TABS } from "../tabs/tag.ts";
 import "../tabs/tabs.ts";
@@ -42,8 +42,7 @@ export class KTabbedLayout extends KallistoElement {
             target: () => this.renderRoot.querySelector(K_TABS),
             names: TABS_ATTRIBUTES,
         });
-        new ObserveMutations(
-            this,
+        new ElementObservers(this).observeHostMutations(
             { subtree: true, childList: true, attributes: true, attributeFilter: ["active", "name"] },
             () => this.#sync(),
         );

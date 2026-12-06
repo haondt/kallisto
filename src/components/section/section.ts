@@ -12,7 +12,8 @@ import { DeviceController } from "../../core/responsive/device.ts";
 import { K_LITE_FRAME } from "../frame/tag.ts";
 import "../icon/icon.ts";
 import { findHashTarget, listenForHashChange } from "../../core/location.ts";
-import { ObserveMutations } from "../../core/observe.ts";
+import { ElementObservers } from "../../core/observe.ts";
+import type { Releasable } from "../../core/releasable.ts";
 import { slugify } from "../../core/string.ts";
 import { styles } from "./section.styles.ts";
 import { SECTION_CONTEXT } from "./section-context.ts";
@@ -67,24 +68,24 @@ export class KSection extends KallistoElement {
         super();
         new LanguageController(this);
         this.#device = new DeviceController(this);
-        new ObserveMutations(this, { attributes: true, attributeFilter: ["id"] });
+        new ElementObservers(this).observeHostMutations({ attributes: true, attributeFilter: ["id"] });
         new ForwardAttributes(this, {
             target: () => this.renderRoot.querySelector(K_LITE_FRAME),
             names: SECTION_FRAME_ATTRIBUTES,
         });
     }
 
-    #stopListeningForHashChange: (() => void) | null = null;
+    #hashChangeListener: Releasable | null = null;
 
     override connectedCallback() {
         super.connectedCallback();
-        this.#stopListeningForHashChange = listenForHashChange(this.#expandForHash);
+        this.#hashChangeListener = listenForHashChange(this.#expandForHash);
     }
 
     override disconnectedCallback() {
         super.disconnectedCallback();
-        this.#stopListeningForHashChange?.();
-        this.#stopListeningForHashChange = null;
+        this.#hashChangeListener?.release();
+        this.#hashChangeListener = null;
     }
 
     protected override firstUpdated(changed: PropertyValues) {

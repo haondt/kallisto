@@ -6,7 +6,7 @@ import { KAfterSortEvent, KBeforeSortEvent, SORT_DIRECTIONS, type SortDirection 
 import { matcher } from "../../core/form/validity.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { getRangeFrom } from "../../core/math.ts";
-import { ObserveMutations } from "../../core/observe.ts";
+import { ElementObservers } from "../../core/observe.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { K_TBODY } from "../tbody/tag.ts";
 import { CELL_PROPERTIES } from "../td/cell-properties.ts";
@@ -77,8 +77,7 @@ export class KTable extends KallistoElement {
     /** Turns off the sideways scroll and its fade. */
     @property({ type: Boolean, reflect: true }) accessor noscroll = false;
 
-    #observer = new ObserveMutations(
-        this,
+    #observer = new ElementObservers(this).observeHostMutations(
         {
             childList: true,
             subtree: true,

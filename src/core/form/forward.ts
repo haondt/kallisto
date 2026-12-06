@@ -1,5 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
-import { ObserveMutations } from "../observe.ts";
+import { ElementObservers } from "../observe.ts";
 
 export const TEXT_HINT_ATTRIBUTES = ["autocapitalize", "autocorrect", "spellcheck"] as const;
 /** What a text control's hints are while the host doesn't set them. */
@@ -26,7 +26,9 @@ export class ForwardAttributes implements ReactiveController {
     constructor(host: ReactiveControllerHost & HTMLElement, options: ForwardOptions) {
         this.#host = host;
         this.#options = options;
-        new ObserveMutations(host, { attributes: true, attributeFilter: [...options.names] }, () => this.update());
+        new ElementObservers(host).observeHostMutations({ attributes: true, attributeFilter: [...options.names] }, () =>
+            this.update(),
+        );
         host.addController(this);
     }
 

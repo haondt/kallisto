@@ -6,7 +6,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { COLORS } from "../../core/colors.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
-import { ObserveMutations } from "../../core/observe.ts";
+import { ElementObservers } from "../../core/observe.ts";
 import { STATUS_TEMPLATES } from "../../core/status.ts";
 import "../icon/icon.ts";
 import "../section/section.ts";
@@ -47,7 +47,7 @@ export class KCard extends KallistoElement {
     constructor() {
         super();
         new LanguageController(this);
-        new ObserveMutations(this, { childList: true });
+        new ElementObservers(this).observeHostMutations({ childList: true });
     }
 
     #renderLabelContent(template: (typeof STATUS_TEMPLATES)[CardTemplate] | undefined) {

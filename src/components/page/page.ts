@@ -7,7 +7,7 @@ import type { KBeforeOffEvent } from "../../core/events/common.ts";
 import { KPageCloseSidebarEvent, KPageRailSidebarEvent, KPageUnrailSidebarEvent } from "../../core/events/page.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
-import { LayoutObservers } from "../../core/observe.ts";
+import { ElementObservers } from "../../core/observe.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
 import { findScrollingAncestors, getVisibleBoxOf } from "../../core/scroll/dom.ts";
 import { STICKY_BARS_HEIGHT, STICKY_DOCKS_HEIGHT } from "../../core/scroll/offset.ts";
@@ -17,7 +17,7 @@ import "../dialog/dialog.ts";
 import "../icon/icon.ts";
 import "../icon-button/icon-button.ts";
 import "../tooltip/tooltip.ts";
-import type { Teardown } from "../../core/function.ts";
+import type { Releasable } from "../../core/releasable.ts";
 import { BLENDED_CLASS, PAGE_CLASSES, STICKY_BOTTOM, STICKY_TOP, styles } from "./page.styles.ts";
 import { PAGE_CONTEXT } from "./page-context.ts";
 import { K_PAGE } from "./tag.ts";
@@ -84,12 +84,12 @@ export class KPage extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor nofade = false;
 
     #pageInfoProvider = new ContextProvider(this, PAGE_CONTEXT);
-    #layoutObservers = new LayoutObservers(this);
-    // The stop function of each stuck region's watcher, with the margin and scroller it was made for.
-    #blendWatchers = new Map<string, { key: string; stop: Teardown }>();
+    #elementObservers = new ElementObservers(this);
+    // The watcher of each stuck region, with the margin and scroller it was made for.
+    #blendWatchers = new Map<string, { key: string; watch: Releasable }>();
     #blendScroller: Element | null = null;
     #visibleScrollingParts = new Set<string>();
-    #stopWatchingScroll: Teardown | null = null;
+    #scrollWatch: Releasable | null = null;
 
     #deviceController: DeviceController = new DeviceController(this);
 
@@ -137,15 +137,15 @@ export class KPage extends KallistoElement {
         super.firstUpdated(changed);
         for (const part of MEASURED_PARTS) {
             const region = this.renderRoot.querySelector(`[part="${part}"]`);
-            if (region) this.#layoutObservers.observeSize(region, this.#setStickyOffsets);
+            if (region) this.#elementObservers.observeSize(region, this.#setStickyOffsets);
         }
         for (const row of this.renderRoot.querySelectorAll(`.${PAGE_CLASSES.middle}, .${PAGE_CLASSES.mainRow}`)) {
-            this.#layoutObservers.observeSize(row, this.#setStickyOffsets);
+            this.#elementObservers.observeSize(row, this.#setStickyOffsets);
         }
         for (const part of SCROLLING_PARTS) {
             const region = this.renderRoot.querySelector(`[part="${part}"]`);
             if (region)
-                this.#layoutObservers.observeVisibility(region, (isVisible) =>
+                this.#elementObservers.observeVisibility(region, (isVisible) =>
                     this.#setScrollingPartVisible(part, isVisible),
                 );
         }
@@ -166,14 +166,14 @@ export class KPage extends KallistoElement {
         if (isVisible) this.#visibleScrollingParts.add(part);
         else this.#visibleScrollingParts.delete(part);
         const shouldWatchScroll = this.#visibleScrollingParts.size > 0;
-        if (shouldWatchScroll && !this.#stopWatchingScroll) {
-            this.#stopWatchingScroll = this.#layoutObservers.observeScroll(
+        if (shouldWatchScroll && !this.#scrollWatch) {
+            this.#scrollWatch = this.#elementObservers.observeScroll(
                 this.#getScroller() ?? this.ownerDocument,
                 this.#setStickyOffsets,
             );
-        } else if (!shouldWatchScroll && this.#stopWatchingScroll) {
-            this.#stopWatchingScroll();
-            this.#stopWatchingScroll = null;
+        } else if (!shouldWatchScroll && this.#scrollWatch) {
+            this.#scrollWatch.release();
+            this.#scrollWatch = null;
         }
         this.#setStickyOffsets();
     }
@@ -211,12 +211,12 @@ export class KPage extends KallistoElement {
             region && sentinel && height && !this.nofade && this.flow !== "fill" ? `${edge}:${stopsAt + height}` : "";
         const watcher = this.#blendWatchers.get(part);
         if (watcher?.key === key && this.#blendScroller === scroller) return;
-        watcher?.stop();
+        watcher?.watch.release();
         this.#blendWatchers.delete(part);
         region?.classList.remove(BLENDED_CLASS);
         if (!key || !region || !sentinel) return;
         const margin = `${-(stopsAt + height)}px`;
-        const stop = this.#layoutObservers.observeIntersection(
+        const watch = this.#elementObservers.observeIntersection(
             sentinel,
             (entry) => {
                 const root = entry.rootBounds;
@@ -228,7 +228,7 @@ export class KPage extends KallistoElement {
             },
             { root: scroller, rootMargin: edge === "top" ? `${margin} 0px 0px 0px` : `0px 0px ${margin} 0px` },
         );
-        this.#blendWatchers.set(part, { key, stop });
+        this.#blendWatchers.set(part, { key, watch });
     }
 
     #setStickyOffset(selector: string, top?: number, bottom?: number) {
@@ -252,7 +252,7 @@ export class KPage extends KallistoElement {
         const asideBottom = Math.max(mainDock + dock, asideRoom.below) + asideRoom.above;
         const scroller = this.#getScroller();
         if (this.#blendScroller !== scroller) {
-            for (const watcher of this.#blendWatchers.values()) watcher.stop();
+            for (const watcher of this.#blendWatchers.values()) watcher.watch.release();
             this.#blendWatchers.clear();
         }
         this.#setBlended("header", "top", 0, header, scroller);

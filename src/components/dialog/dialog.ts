@@ -2,9 +2,9 @@ import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import type { Teardown } from "../../core/function.ts";
 import { OnOffStateController } from "../../core/on-off.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
+import type { Releasable } from "../../core/releasable.ts";
 import { lockScrolling } from "../../core/scroll/lock.ts";
 import { styles } from "./dialog.styles.ts";
 import { K_DIALOG } from "./tag.ts";
@@ -22,7 +22,7 @@ export class KDialog extends KallistoElement {
         isOn: () => this.open,
         setOn: (isOn) => (this.open = isOn),
     });
-    #releaseScrollLock: Teardown | null = null;
+    #scrollLock: Releasable | null = null;
 
     constructor() {
         super();
@@ -56,14 +56,14 @@ export class KDialog extends KallistoElement {
     #showDialog() {
         const dialog = this.#dialog;
         if (!dialog.open) dialog.showModal();
-        this.#releaseScrollLock ??= lockScrolling(this.ownerDocument.documentElement);
+        this.#scrollLock ??= lockScrolling(this.ownerDocument.documentElement);
     }
 
     #hideDialog() {
         const dialog = this.renderRoot.querySelector("dialog");
         if (dialog?.open) dialog.close();
-        this.#releaseScrollLock?.();
-        this.#releaseScrollLock = null;
+        this.#scrollLock?.release();
+        this.#scrollLock = null;
     }
 
     #turnOffFromCancel = (e: Event) => {

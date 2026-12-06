@@ -4,7 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { KAfterStatusEvent, KBeforeStatusEvent, KTriggerStatusEvent } from "../../core/events/common.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
-import { ObserveMutations } from "../../core/observe.ts";
+import { ElementObservers } from "../../core/observe.ts";
 import type { Align, Placement } from "../../core/placement/place.ts";
 import {
     STATUS_SLOTS,
@@ -42,7 +42,7 @@ export class KStatus extends KallistoElement {
     constructor() {
         super();
         new LanguageController(this);
-        new ObserveMutations(this, { childList: true });
+        new ElementObservers(this).observeHostMutations({ childList: true });
         this.addDirectEventListener(KTriggerStatusEvent.type, this.#applyRequestedStatus);
     }
 

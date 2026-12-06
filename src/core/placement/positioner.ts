@@ -1,7 +1,7 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
 import { EventListeners } from "../listeners.ts";
 import { boxesOverlap } from "../math.ts";
-import { LayoutObservers } from "../observe.ts";
+import { ElementObservers } from "../observe.ts";
 import { type AnchorPoint, isAnchorPoint, type Measure, type Measurement, measureInDom } from "./measure.ts";
 import { type Align, type Fit, type Overflow, type Placement, place, resolveFit } from "./place.ts";
 
@@ -69,7 +69,7 @@ export class Positioner implements ReactiveController {
     #reportScroll: () => void;
     #measure: Measure;
     #listeners: EventListeners;
-    #observers: LayoutObservers;
+    #observers: ElementObservers;
     #isTracking = false;
     #anchor: Element | AnchorPoint | null = null;
 
@@ -89,7 +89,7 @@ export class Positioner implements ReactiveController {
         this.#reportScroll = options.reportScroll;
         this.#measure = options.measure ?? measureInDom;
         this.#listeners = new EventListeners(host);
-        this.#observers = new LayoutObservers(host);
+        this.#observers = new ElementObservers(host);
         host.addController(this);
     }
 
