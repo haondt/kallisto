@@ -221,6 +221,7 @@ export function Layout({
                             {children}
                         </k-frame>
                     </k-content>
+                    <k-toc slot="aside" for="#content" headings:nested="k-section[link], k-section[link\:path]" />
                 </k-page>
             </k-content>
         </Page>

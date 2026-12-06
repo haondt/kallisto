@@ -142,6 +142,16 @@ export class ElementObservers implements ReactiveController {
         return watch;
     }
 
+    /** Calls `reportRemoved` once, when `element` is no longer in the tree it was in, and stops watching. */
+    observeRemoval(element: Element, reportRemoved: () => void): Releasable {
+        const watch = this.observeMutations(element.getRootNode(), { childList: true, subtree: true }, () => {
+            if (element.isConnected) return;
+            watch.release();
+            reportRemoved();
+        });
+        return watch;
+    }
+
     /**
      * Like `observeMutations`, on the host, for as long as it is connected. `clear` leaves it be. Without a callback,
      * the host updates.

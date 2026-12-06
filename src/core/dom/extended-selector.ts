@@ -45,12 +45,15 @@ function findSiblings(origin: Element, selector: string, which: "all" | "before"
  * A keyword without a selector uses `*`, so `ancestor` is the parent, `descendant` the first child and `senior` the
  * sibling right before `origin`.
  *
+ * A plain CSS selector searches the whole tree `origin` is in, or only inside `origin` when `fromRoot` is false.
+ *
  * Throws a `SyntaxError` when the CSS isn't valid.
  */
-export function findElementsByExtendedSelector(origin: Element, selector: string): Element[] {
+export function findElementsByExtendedSelector(origin: Element, selector: string, fromRoot = true): Element[] {
     const trimmedSelector = selector.trim();
     const [, keyword, cssSelector = "*"] = KEYWORD_SELECTOR.exec(trimmedSelector) ?? [];
-    if (!keyword) return [...(origin.getRootNode() as ParentNode).querySelectorAll(trimmedSelector)];
+    if (!keyword)
+        return [...(fromRoot ? (origin.getRootNode() as ParentNode) : origin).querySelectorAll(trimmedSelector)];
     switch (keyword) {
         case "parent":
             return origin.parentElement?.matches(cssSelector) ? [origin.parentElement] : [];

@@ -7,12 +7,15 @@ const logger = getLogger("core");
 /** An element, an extended selector that finds it from some origin, or a list of either. */
 export type ElementReference = Element | string | readonly (Element | string)[];
 
-/** Every element `reference` names, with no repeats. A selector that isn't valid warns once and adds nothing. */
-export function resolveElementReferences(origin: Element, reference: ElementReference): Element[] {
+/**
+ * Every element `reference` names, with no repeats. A selector that isn't valid warns once and adds nothing. A plain CSS
+ * selector searches the whole tree `origin` is in, or only inside `origin` when `fromRoot` is false.
+ */
+export function resolveElementReferences(origin: Element, reference: ElementReference, fromRoot = true): Element[] {
     const found = [reference].flat().flatMap((entry) => {
         if (typeof entry !== "string") return entry;
         try {
-            return findElementsByExtendedSelector(origin, entry);
+            return findElementsByExtendedSelector(origin, entry, fromRoot);
         } catch {
             logger.warnOnce(`"${entry}" is not a valid selector`, [origin.localName]);
             return [];
