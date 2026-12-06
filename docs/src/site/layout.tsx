@@ -88,6 +88,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/styling/breakpoints", text: "Breakpoints" },
             { href: "/styling/fonts", text: "Fonts" },
             { href: "/styling/stylesheets", text: "Stylesheets" },
+            { href: "/styling/themes", text: "Themes" },
         ],
     },
     {
