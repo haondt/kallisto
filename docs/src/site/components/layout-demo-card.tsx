@@ -11,7 +11,7 @@ export function LayoutDemoCard({
     striped,
     fill,
 }: PropsWithChildren<{ color?: string; slot?: string; padding?: string; striped?: boolean; fill?: boolean }>) {
-    let innerClassStr = "radius";
+    let innerClassStr = "border-radius";
     if (fill) {
         innerClassStr += " flex-grow-1 height-full";
     }

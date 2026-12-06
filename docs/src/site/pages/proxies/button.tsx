@@ -462,7 +462,7 @@ export default function Button() {
                         <k-frame gap="card" flex="column">
                             <form
                                 id="button-demo-form"
-                                class="border radius p-card flex flex-col align-items-center gap-line"
+                                class="border border-radius p-card flex flex-col align-items-center gap-line"
                                 onsubmit="event.preventDefault(); this.querySelector('output').value = 'submitted'"
                                 onreset="this.querySelector('output').value = 'reset'"
                             >

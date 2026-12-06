@@ -191,7 +191,7 @@ export default function Popover() {
                             <k-button slot="anchor" variant="border" onclick={TOGGLE_POPOVER}>
                                 Toggle
                             </k-button>
-                            <k-frame class="fg-primary border radius p-line">Open</k-frame>
+                            <k-frame class="fg-primary border border-radius p-line">Open</k-frame>
                         </k-popover>
                     </Demo>
                 </k-section>
@@ -262,7 +262,7 @@ export default function Popover() {
                                         <k-td>{effect}</k-td>
                                         <k-td class="py-2xl">
                                             <div
-                                                class="border radius overflow-auto"
+                                                class="border border-radius overflow-auto"
                                                 style="box-sizing: border-box; height: 8rem; width: 9rem; display: flex; align-items: flex-start; justify-content: flex-end; padding-top: 1rem"
                                             >
                                                 <k-popover
@@ -275,7 +275,7 @@ export default function Popover() {
                                                     <k-button slot="anchor" variant="border">
                                                         Anchor
                                                     </k-button>
-                                                    <k-frame class="fg-primary border radius px-xl py-line">
+                                                    <k-frame class="fg-primary border border-radius px-xl py-line">
                                                         Popover
                                                     </k-frame>
                                                 </k-popover>
@@ -283,7 +283,7 @@ export default function Popover() {
                                         </k-td>
                                         <k-td class="py-2xl">
                                             <div
-                                                class="border radius overflow-auto"
+                                                class="border border-radius overflow-auto"
                                                 style="box-sizing: border-box; height: 8rem; width: 9rem; display: flex; align-items: flex-start; justify-content: flex-end; padding-top: 1rem"
                                             >
                                                 <k-popover
@@ -296,7 +296,9 @@ export default function Popover() {
                                                     <k-button slot="anchor" variant="border">
                                                         <p class="px-card">Anchor</p>
                                                     </k-button>
-                                                    <k-frame class="fg-primary border radius p-line">Popover</k-frame>
+                                                    <k-frame class="fg-primary border border-radius p-line">
+                                                        Popover
+                                                    </k-frame>
                                                 </k-popover>
                                             </div>
                                         </k-td>
@@ -329,7 +331,7 @@ export default function Popover() {
                                         <k-td>{effect}</k-td>
                                         <k-td class="py-2xl">
                                             <div
-                                                class="border radius overflow-auto"
+                                                class="border border-radius overflow-auto"
                                                 style="box-sizing: border-box; height: 8rem; padding-top: 1rem; width: 9rem"
                                             >
                                                 <k-popover
@@ -342,7 +344,7 @@ export default function Popover() {
                                                     <k-button slot="anchor" variant="border">
                                                         Anchor
                                                     </k-button>
-                                                    <k-frame class="fg-primary border radius px-xl py-line">
+                                                    <k-frame class="fg-primary border border-radius px-xl py-line">
                                                         Popover
                                                     </k-frame>
                                                 </k-popover>
@@ -369,18 +371,20 @@ export default function Popover() {
                                         </k-td>
                                         <k-td class="py-card">
                                             <div
-                                                class="border radius overflow-auto"
+                                                class="border border-radius overflow-auto"
                                                 style="box-sizing: border-box; height: 8rem; padding-top: 1rem; width: 9rem"
                                             >
                                                 <k-popover open placement="top" {...{ [attribute]: "flip" }}>
                                                     <div
-                                                        class="radius border p-line"
+                                                        class="border-radius border p-line"
                                                         slot="anchor"
                                                         style="height:5rem;width:fit-content;"
                                                     >
                                                         Anchor
                                                     </div>
-                                                    <k-frame class="fg-primary border radius p-line">Popover</k-frame>
+                                                    <k-frame class="fg-primary border border-radius p-line">
+                                                        Popover
+                                                    </k-frame>
                                                 </k-popover>
                                             </div>
                                         </k-td>

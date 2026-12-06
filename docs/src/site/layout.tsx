@@ -107,7 +107,10 @@ const NAVIGATION: NavigationGroup[] = [
         entries: [
             { href: "/helpers/loader", text: "Loader" },
             { href: "/helpers/utilities", text: "Utilities" },
-            [{ href: "/helpers/prose", text: "Prose" }],
+            [
+                { href: "/helpers/prose", text: "Prose" },
+                { href: "/helpers/blend", text: "Blend" },
+            ],
         ],
     },
     {

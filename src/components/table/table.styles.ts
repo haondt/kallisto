@@ -7,6 +7,7 @@ export const TABLE_TRACKS_PROPERTY = "--_table-tracks";
 
 const { borderWidth, columnBorderWidth, outerBorderWidth, outerRadius } = cellPropertyCss;
 const tracksProperty = unsafeCSS(TABLE_TRACKS_PROPERTY);
+const fadingAttribute = unsafeCSS(FADING_ATTRIBUTE);
 
 export const styles = [
     KallistoElement.styles,
@@ -79,6 +80,11 @@ export const styles = [
                 overflow-y: hidden;
             }
             ${fade(`.scroller[${FADING_ATTRIBUTE}]`, "x")}
+            @media (pointer: fine) {
+                .scroller[${fadingAttribute}] {
+                    padding-bottom: var(--k-card-spacing);
+                }
+            }
             :host([noscroll]) .scroller {
                 overflow: visible;
             }

@@ -20,14 +20,11 @@
     white-space: nowrap !important;
 }
 
-.font-semibold {
-    font-weight: 500 !important;
-}
 .font-bold {
-    font-weight: 600 !important;
+    font-weight: var(--k-strong-font-weight) !important;
 }
 .font-normal {
-    font-weight: 300 !important;
+    font-weight: var(--k-text-font-weight) !important;
 }
 
 .font-xs {
@@ -282,10 +279,10 @@
     border-color: var(--k-color-background-strong) !important;
 }
 
-.radius {
+.border-radius {
     border-radius: var(--k-border-radius);
 }
-.radiusless {
+.border-radius-initial {
     border-radius: initial !important;
 }
 
