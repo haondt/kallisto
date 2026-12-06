@@ -16,7 +16,10 @@ export default function Icon() {
         <Layout title="k-icon" path="/components/icon">
             <ComponentTitle component="icon">
                 <p>
-                    An SVG icon shown by name. See <a href={url("configuration/providing-icons")}>Providing icons</a>{" "}
+                    An SVG icon shown by name. See{" "}
+                    <a hx-boost="true" href={url("configuration/providing-icons")}>
+                        Providing icons
+                    </a>{" "}
                     for how to wire up a library of icons.
                 </p>
             </ComponentTitle>

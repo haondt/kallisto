@@ -31,7 +31,7 @@ export default function Events() {
                             <k-th>Description</k-th>
                             <k-th>Cancelable</k-th>
                             <k-th>
-                                <a href={url("concepts/passive-components")}>
+                                <a hx-boost="true" href={url("concepts/passive-components")}>
                                     <k-code>[passive]</k-code>
                                 </a>{" "}
                                 behavior
@@ -173,8 +173,10 @@ export default function Events() {
                 <p>
                     All of the above events have a <k-code>detail.item</k-code>, which is the item being selected. In{" "}
                     <k-code>k:trigger:select</k-code>, it can also be an{" "}
-                    <a href={url("concepts/selecting-elements")}>extended selector</a> evaluated from the list, or an
-                    array of either.
+                    <a hx-boost="true" href={url("concepts/selecting-elements")}>
+                        extended selector
+                    </a>{" "}
+                    evaluated from the list, or an array of either.
                 </p>
             </k-section>
         </Layout>

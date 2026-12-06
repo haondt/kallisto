@@ -18,7 +18,10 @@ export default function Device() {
             <ComponentTitle component="device">
                 <p>
                     Override device-specific behavior, ignoring the viewport width. See{" "}
-                    <a href={url("styling/breakpoints")}>Breakpoints</a>.
+                    <a hx-boost="true" href={url("styling/breakpoints")}>
+                        Breakpoints
+                    </a>
+                    .
                 </p>
             </ComponentTitle>
 

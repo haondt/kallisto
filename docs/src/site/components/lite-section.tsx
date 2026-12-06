@@ -21,7 +21,10 @@ export function LiteSection({
             <p>
                 <ComponentTag component={`lite-${component}`} /> is the CSS-only version of{" "}
                 <ComponentTag component={component} />. See{" "}
-                <a href={url("concepts/lite-components")}>Lite components</a>.
+                <a hx-boost="true" href={url("concepts/lite-components")}>
+                    Lite components
+                </a>
+                .
             </p>
             <k-code-block
                 language="javascript"

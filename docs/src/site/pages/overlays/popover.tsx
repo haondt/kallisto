@@ -73,8 +73,10 @@ export default function Popover() {
                         name: "anchor",
                         description: (
                             <>
-                                <a href={url("concepts/selecting-elements")}>Extended CSS selector</a> for the element
-                                it opens beside.
+                                <a hx-boost="true" href={url("concepts/selecting-elements")}>
+                                    Extended CSS selector
+                                </a>{" "}
+                                for the element it opens beside.
                             </>
                         ),
                     },
@@ -398,8 +400,10 @@ export default function Popover() {
                     <p>
                         A popover sits next to the element in its <k-code>anchor</k-code> slot, as in the demos above.
                         Set <k-code>[anchor]</k-code> to an{" "}
-                        <a href={url("concepts/selecting-elements#extended-selectors")}>extended selector</a>, or the{" "}
-                        <k-code>anchor</k-code> property to an element, to target an element from elsewhere.
+                        <a hx-boost="true" href={url("concepts/selecting-elements#extended-selectors")}>
+                            extended selector
+                        </a>
+                        , or the <k-code>anchor</k-code> property to an element, to target an element from elsewhere.
                     </p>
                     <Demo>
                         <k-button

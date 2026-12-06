@@ -13,5 +13,11 @@ function findPagePath(component: string) {
 export function ComponentTag({ component }: { component: string }) {
     const pagePath = findPagePath(component);
     const tag = <k-code safe>{`<k-${component}>`}</k-code>;
-    return pagePath ? <a href={url(pagePath)}>{tag}</a> : tag;
+    return pagePath ? (
+        <a hx-boost="true" href={url(pagePath)}>
+            {tag}
+        </a>
+    ) : (
+        tag
+    );
 }

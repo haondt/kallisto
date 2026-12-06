@@ -40,21 +40,33 @@ export default function Installation() {
                 <p>
                     Only <k-code>kallisto[.min].css</k-code> is required. There are, however, several other optional
                     stylesheets for themeing, utilities, and{" "}
-                    <a href={url("concepts/lite-components")}>lite components</a>. See{" "}
-                    <a href={url("styling/stylesheets")}>Stylesheets</a> for more info.
+                    <a hx-boost="true" href={url("concepts/lite-components")}>
+                        lite components
+                    </a>
+                    . See{" "}
+                    <a hx-boost="true" href={url("styling/stylesheets")}>
+                        Stylesheets
+                    </a>{" "}
+                    for more info.
                 </p>
             </k-section>
             <k-section label="Fonts">
                 <p>
                     Kallisto looks best with Inter and Source Code Pro, but it does not ship them itself. See{" "}
-                    <a href={url("styling/fonts")}>Fonts</a>.
+                    <a hx-boost="true" href={url("styling/fonts")}>
+                        Fonts
+                    </a>
+                    .
                 </p>
             </k-section>
             <k-section label="Icons">
                 <p>
                     Kallisto ships a handful of icons itself, but in the general case (<ComponentTag component="icon" />
                     ), you will need to supply an icon source. See{" "}
-                    <a href={url("configuration/providing-icons")}>Providing Icons</a>.
+                    <a hx-boost="true" href={url("configuration/providing-icons")}>
+                        Providing Icons
+                    </a>
+                    .
                 </p>
             </k-section>
         </Layout>

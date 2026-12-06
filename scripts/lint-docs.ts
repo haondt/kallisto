@@ -22,6 +22,9 @@ const OPTIONAL_SECTION_LABELS = ["Usage", "Lite component"];
 const MAX_SENTENCES = { Attributes: 1, Slots: 1, Parts: 1, Events: 2 } as const;
 const CLOSING_TAG_BEFORE_OPENING_TAG = /<\/[\w-]+>[ \t]*<[A-Za-z]/;
 const HTMX_ATTRIBUTE = /\bhx-[a-z]/;
+// A demo, or a code block, whether it is self-closing or has children. The tag may hold template strings with `>` in them.
+const EXAMPLE =
+    /<Demo\b[\s\S]*?<\/Demo>|<k-code-block\b(?:[^>`]|`[^`]*`)*\/>|<k-code-block\b(?:[^>`]|`[^`]*`)*>[\s\S]*?<\/k-code-block>/g;
 
 const problems: string[] = [];
 function report(file: string, message: string, { line, text }: { line?: number; text?: string } = {}) {
@@ -34,6 +37,14 @@ function findLine(source: string, pattern: string, after = "") {
     const start = after ? source.indexOf(after) : 0;
     const index = source.indexOf(pattern, Math.max(start, 0));
     return index === -1 ? undefined : source.slice(0, index).split("\n").length;
+}
+
+function findHtmxInExamples(source: string) {
+    for (const example of source.matchAll(EXAMPLE)) {
+        const lineInExample = example[0].split("\n").findIndex((line) => HTMX_ATTRIBUTE.test(line));
+        if (lineInExample !== -1) return source.slice(0, example.index).split("\n").length + lineInExample;
+    }
+    return undefined;
 }
 
 function countSentences(text: string) {
@@ -120,10 +131,8 @@ for (const path of new Glob("**/*.tsx").scanSync({ cwd: PAGES_DIR })) {
     lintSectionStructure(file, source, document);
     lintUsageSubsections(file, source, document);
     lintDescriptionLengths(file, source, document);
-    if (HTMX_ATTRIBUTE.test(source))
-        report(file, "a component page uses htmx", {
-            line: source.split("\n").findIndex((l) => HTMX_ATTRIBUTE.test(l)) + 1,
-        });
+    const htmxLine = findHtmxInExamples(source);
+    if (htmxLine) report(file, "a component page example uses htmx", { line: htmxLine });
 }
 
 for await (const path of new Glob("**/*.tsx").scan({ cwd: SITE_DIR })) {

@@ -19,14 +19,10 @@ export default function Home() {
                                 </a>
                             </k-a>
                             <k-a variant="button:border" color="text">
-                                <a hx-boost="true" href="https://gitlab.com/haondt/kallisto">
-                                    GitLab
-                                </a>
+                                <a href="https://gitlab.com/haondt/kallisto">GitLab</a>
                             </k-a>
                             <k-a variant="button:border" color="text">
-                                <a hx-boost="true" href="https://github.com/haondt/kallisto">
-                                    GitHub
-                                </a>
+                                <a href="https://github.com/haondt/kallisto">GitHub</a>
                             </k-a>
                         </k-buttons>
                     </k-frame>

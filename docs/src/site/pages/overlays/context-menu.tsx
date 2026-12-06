@@ -40,8 +40,10 @@ export default function ContextMenu() {
                         required: true,
                         description: (
                             <>
-                                <a href={url("concepts/selecting-elements")}>Extended CSS selector</a> for the element
-                                it opens beside.
+                                <a hx-boost="true" href={url("concepts/selecting-elements")}>
+                                    Extended CSS selector
+                                </a>{" "}
+                                for the element it opens beside.
                             </>
                         ),
                     },
@@ -60,14 +62,17 @@ export default function ContextMenu() {
                 <k-section label="Where it opens" link:path gap="card" flex="column">
                     <p>
                         The menu opens at the pointer, and a right-click while it is open moves it. It is a{" "}
-                        <a href={url("overlays/menu")}>Menu</a> that always opens on <k-code>contextmenu</k-code>
+                        <a hx-boost="true" href={url("overlays/menu")}>
+                            Menu
+                        </a>{" "}
+                        that always opens on <k-code>contextmenu</k-code>
                         at the pointer, and the browser's own menu doesn't show.
                     </p>
                 </k-section>
                 <k-section label="Anchoring" link:path gap="card" flex="column">
                     <p>
                         The <k-code>[anchor]</k-code> attribute points to the element the menu is bound to. See{" "}
-                        <a href={url("overlays/popover#usage_anchoring")}>
+                        <a hx-boost="true" href={url("overlays/popover#usage_anchoring")}>
                             <ComponentTag component="popover" /> Anchoring
                         </a>
                         .

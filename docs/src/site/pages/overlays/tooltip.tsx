@@ -52,8 +52,10 @@ export default function Tooltip() {
                         name: "anchor",
                         description: (
                             <>
-                                <a href={url("concepts/selecting-elements")}>Extended CSS selector</a> for the element
-                                it opens beside.
+                                <a hx-boost="true" href={url("concepts/selecting-elements")}>
+                                    Extended CSS selector
+                                </a>{" "}
+                                for the element it opens beside.
                             </>
                         ),
                     },
@@ -176,7 +178,7 @@ export default function Tooltip() {
                     <p>
                         The <k-code>anchor</k-code> slot and <k-code>[anchor]</k-code> attribute point to the element
                         the tooltip is bound to. See{" "}
-                        <a href={url("overlays/popover#usage_anchoring")}>
+                        <a hx-boost="true" href={url("overlays/popover#usage_anchoring")}>
                             <ComponentTag component="popover" /> Anchoring
                         </a>
                         .

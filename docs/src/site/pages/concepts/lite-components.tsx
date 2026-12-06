@@ -24,13 +24,17 @@ export default function LiteComponents() {
             <k-section label="Usage">
                 <p>
                     To use a lite component, include its stylesheet, or <k-code>kallisto.lite.css</k-code> for all of
-                    them. See <a href={url("styling/stylesheets")}>Stylesheets</a>.
+                    them. See{" "}
+                    <a hx-boost="true" href={url("styling/stylesheets")}>
+                        Stylesheets
+                    </a>
+                    .
                 </p>
             </k-section>
             <k-section label="Limitations">
                 <p>
                     Since lite components have no JavaScript, they cannot make full use of Kallisto's{" "}
-                    <a href={url("styling/breakpoints")}>
+                    <a hx-boost="true" href={url("styling/breakpoints")}>
                         <k-code>[device]</k-code> machinery
                     </a>
                     . Namely, lite components cannot follow <k-code>[device:inherited]</k-code> or{" "}

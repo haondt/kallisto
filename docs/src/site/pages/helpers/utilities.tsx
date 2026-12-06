@@ -408,7 +408,10 @@ export default function Utilities() {
             <k-section label="Text" link indent:desktop flex="column" gap="card">
                 <PropertyTable entries={TEXT_ENTRIES} />
                 <p>
-                    <k-code>.prose</k-code> styles the bare HTML inside it. See <a href={url("helpers/prose")}>Prose</a>
+                    <k-code>.prose</k-code> styles the bare HTML inside it. See{" "}
+                    <a hx-boost="true" href={url("helpers/prose")}>
+                        Prose
+                    </a>
                     .
                 </p>
             </k-section>
@@ -425,7 +428,11 @@ export default function Utilities() {
                 <PropertyTable entries={OTHER_ENTRIES} />
                 <p>
                     <k-code>.blend-shadow-top</k-code> and <k-code>.blend-shadow-bottom</k-code> fade content that
-                    scrolls under an element. See <a href={url("helpers/blend")}>Blend</a>.
+                    scrolls under an element. See{" "}
+                    <a hx-boost="true" href={url("helpers/blend")}>
+                        Blend
+                    </a>
+                    .
                 </p>
             </k-section>
         </Layout>

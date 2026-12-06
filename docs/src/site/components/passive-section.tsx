@@ -32,7 +32,10 @@ export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) 
         <k-section label="Passive behavior" link indent:desktop flex="column" gap="card">
             <p>
                 <k-code>[passive]</k-code> turns off the behavior in the Active column. See{" "}
-                <a href={url("concepts/passive-components")}>Passive components</a>.
+                <a hx-boost="true" href={url("concepts/passive-components")}>
+                    Passive components
+                </a>
+                .
             </p>
             <k-table maxwidth="full">
                 <k-thead>

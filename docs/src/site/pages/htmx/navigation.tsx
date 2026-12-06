@@ -53,7 +53,10 @@ export default function Navigation() {
                         If you prefer to have htmx handle the sidebar state, with <k-code>[passive:inherited]</k-code> a
                         click fires <k-code>k:before:select</k-code> and leaves <k-code>[active]</k-code> alone, so the
                         swap alone decides which item is active. See{" "}
-                        <a href={url("concepts/passive-components")}>Passive components</a>.
+                        <a hx-boost="true" href={url("concepts/passive-components")}>
+                            Passive components
+                        </a>
+                        .
                     </p>
                     <k-code-block
                         language="html"

@@ -58,8 +58,10 @@ export default function Menu() {
                         name: "anchor",
                         description: (
                             <>
-                                <a href={url("concepts/selecting-elements")}>Extended CSS selector</a> for the element
-                                it opens beside.
+                                <a hx-boost="true" href={url("concepts/selecting-elements")}>
+                                    Extended CSS selector
+                                </a>{" "}
+                                for the element it opens beside.
                             </>
                         ),
                     },
@@ -119,7 +121,11 @@ export default function Menu() {
                     <p>
                         With <k-code>[atpointer]</k-code>, an event that has a pointer position opens the menu there,
                         and a later event moves it. An event without one, such as a keyboard click, opens it beside the
-                        anchor. For a context menu, see <a href={url("overlays/context-menu")}>Context menu</a>.
+                        anchor. For a context menu, see{" "}
+                        <a hx-boost="true" href={url("overlays/context-menu")}>
+                            Context menu
+                        </a>
+                        .
                     </p>
                     <Demo>
                         <k-menu show="click" atpointer anchor="#menu-demo-region">
@@ -179,7 +185,7 @@ export default function Menu() {
                     <p>
                         The <k-code>anchor</k-code> slot and <k-code>[anchor]</k-code> attribute point to the element
                         the menu is bound to. See{" "}
-                        <a href={url("overlays/popover#usage_anchoring")}>
+                        <a hx-boost="true" href={url("overlays/popover#usage_anchoring")}>
                             <ComponentTag component="popover" /> Anchoring
                         </a>
                         .

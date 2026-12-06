@@ -186,7 +186,7 @@ export default function Section() {
                     <p>
                         The layout attributes (<k-code>[flex]</k-code>, <k-code>[gap]</k-code>, etc) can be used to lay
                         out the content. The attributes are a subset of those in{" "}
-                        <a href={url("layout/frame")}>
+                        <a hx-boost="true" href={url("layout/frame")}>
                             <ComponentTag component="frame" />
                         </a>
                         , and for more bespoke layouts, a <ComponentTag component="frame" /> or a plain{" "}
