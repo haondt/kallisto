@@ -1,5 +1,5 @@
 {
-  "name": "kallisto",
+  "name": "@haondt/kallisto",
   "scripts": {
     "build": "bun scripts/build.ts",
     "docs:install": "bun ci --cwd docs",
