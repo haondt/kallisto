@@ -1,8 +1,10 @@
-import { test, expect } from "bun:test";
+import { expect, test } from "bun:test";
 import { withBreakpoints } from "../../scripts/css/breakpoints.ts";
 
 test("replaces a named breakpoint inside @media", () => {
-    expect(withBreakpoints("@media screen and (-k-breakpoint: lte-s) { .a {} }")).toBe("@media screen and (max-width: 768px) { .a {} }");
+    expect(withBreakpoints("@media screen and (-k-breakpoint: lte-s) { .a {} }")).toBe(
+        "@media screen and (max-width: 768px) { .a {} }",
+    );
 });
 
 test("composes with other conditions", () => {
@@ -12,7 +14,8 @@ test("composes with other conditions", () => {
 });
 
 test("leaves everything else alone", () => {
-    const css = ".a { width: var(--k-breakpoint); } @media (breakpoint: lte-s) { .b {} } @media (prefers-color-scheme: dark) { .c {} }";
+    const css =
+        ".a { width: var(--k-breakpoint); } @media (breakpoint: lte-s) { .b {} } @media (prefers-color-scheme: dark) { .c {} }";
     expect(withBreakpoints(css)).toBe(css);
 });
 

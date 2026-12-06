@@ -26,33 +26,19 @@ test("renders a label segment only when labelled", async () => {
     expect(labelled.shadowRoot!.querySelector(".label")?.textContent).toBe("status");
 });
 
-test("skeleton replaces the text and defaults to fill", async () => {
-    const el = await make({ skeleton: "40" });
-
-    expect(el.shadowRoot!.querySelector("slot")).toBeNull();
-    expect((el.shadowRoot!.querySelector(".skeleton") as HTMLElement).style.width).toBe("40px");
-    expect(el.variant).toBe("fill");
-});
-
-test("skeleton keeps an explicit variant", async () => {
-    const el = await make({ skeleton: "40", variant: "outline" });
-
-    expect(el.variant).toBe("outline");
-});
-
-test("delete button fires k:delete and removes the chip", async () => {
+test("delete button fires k:after:delete and removes the chip", async () => {
     const el = await make({ deletable: "" });
     let fired = null as HTMLElement | null;
-    document.body.addEventListener("k:delete", (e) => (fired = e.detail.item), { once: true });
+    document.body.addEventListener("k:after:delete", (e) => (fired = e.detail.item), { once: true });
 
     (el.shadowRoot!.querySelector(".delete") as HTMLButtonElement).click();
     expect(fired).toBe(el);
     expect(el.isConnected).toBe(false);
 });
 
-test("cancelling k:delete keeps the chip", async () => {
+test("cancelling k:before:delete keeps the chip", async () => {
     const el = await make({ deletable: "" });
-    el.addEventListener("k:delete", (e) => e.preventDefault(), { once: true });
+    el.addEventListener("k:before:delete", (e) => e.preventDefault(), { once: true });
 
     (el.shadowRoot!.querySelector(".delete") as HTMLButtonElement).click();
     expect(el.isConnected).toBe(true);

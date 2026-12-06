@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import "../../src/components/chips/chips.ts";
 import type { KChips } from "../../src/components/chips/chips.ts";
-import { frameJustifies } from "../../src/components/frame/frame.ts";
+import { FRAME_JUSTIFIES } from "../../src/components/frame/frame.ts";
 
 async function make(attrs: Record<string, string> = {}) {
     const el = document.createElement("k-chips") as KChips;
@@ -12,7 +12,9 @@ async function make(attrs: Record<string, string> = {}) {
     return el;
 }
 
-const frame = (el: KChips) => el.shadowRoot!.querySelector("k-frame")!;
+function frame(el: KChips) {
+    return el.shadowRoot!.querySelector("k-lite-frame")!;
+}
 
 test("renders a k-frame with the chip-container template", async () => {
     const el = await make();
@@ -31,7 +33,7 @@ test("defaults to justify start and wrapping, and reflects them", async () => {
 });
 
 test("justify is passed to the frame, for every value the frame has", async () => {
-    for (const value of frameJustifies) {
+    for (const value of Object.values(FRAME_JUSTIFIES)) {
         const el = await make({ justify: value });
 
         expect(frame(el).getAttribute("justify")).toBe(value);
