@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { getAssetUrl, url } from "../../../config.ts";
+import { getAssetUrl } from "../../../config.ts";
 import { getPlaygroundThemeFileName, PLAYGROUND_THEMES } from "../../../playground.ts";
 import { Layout } from "../../layout.tsx";
 
@@ -49,8 +49,8 @@ export default function Themes() {
         <Layout title="Themes" path="/styling/themes">
             <k-section variant="title" label="Themes">
                 <p>
-                    Each theme is a single css document, <k-code safe>{"kallisto.<theme>.css"}</k-code>.
-                    Load one after <k-code>kallisto.css</k-code>.
+                    Each theme is a single css document, <k-code safe>{"kallisto.<theme>.css"}</k-code>. Load one after{" "}
+                    <k-code>kallisto.css</k-code>.
                 </p>
             </k-section>
 

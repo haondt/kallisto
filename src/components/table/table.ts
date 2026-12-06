@@ -5,6 +5,7 @@ import { property } from "../../core/base/property.ts";
 import { KAfterSortEvent, KBeforeSortEvent, SORT_DIRECTIONS, type SortDirection } from "../../core/events/common.ts";
 import { matcher } from "../../core/form/validity.ts";
 import type { MaxWidth } from "../../core/layout.ts";
+import { WRAPS } from "../../core/layout.ts";
 import { getRangeFrom } from "../../core/math.ts";
 import { ElementObservers } from "../../core/observe.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
@@ -23,7 +24,7 @@ import { readCellValue } from "./value.ts";
 const TABLE_ATTRIBUTES = {
     colspan: "colspan",
     rowspan: "rowspan",
-    nowrap: "nowrap",
+    wrap: "wrap",
     grow: "grow",
     sort: "sort",
     value: "value",
@@ -60,6 +61,8 @@ export const TABLE_VARIANTS = {
     gridBorderless: "grid:borderless",
 } as const;
 export type TableVariant = (typeof TABLE_VARIANTS)[keyof typeof TABLE_VARIANTS];
+export const TABLE_ALIGNS = { start: "start", end: "end", center: "center", stretch: "stretch" } as const;
+export type TableAlign = (typeof TABLE_ALIGNS)[keyof typeof TABLE_ALIGNS];
 
 /**
  * A table. Its rows are `k-thead` and `k-tbody` groups of `k-tr`s of `k-th` and `k-td` cells, laid out on a grid so
@@ -74,6 +77,8 @@ export class KTable extends KallistoElement {
 
     @property({ reflect: true }) accessor variant: TableVariant = "table";
     @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
+    /** Where the content of every cell sits across the cell. */
+    @property({ reflect: true }) accessor align: TableAlign | null = null;
     /** Turns off the sideways scroll and its fade. */
     @property({ type: Boolean, reflect: true }) accessor noscroll = false;
 
@@ -159,12 +164,10 @@ export class KTable extends KallistoElement {
             ),
         );
         this.#gridLayout = layout;
-        function getHeaderColumns(attribute: string) {
+        function getHeaderColumns(isMarked: (header: Element) => boolean) {
             return new Set(
                 layout.cells.flatMap(({ cell, column, columnSpan }) =>
-                    cell.element.localName === K_TH && cell.element.hasAttribute(attribute)
-                        ? getRangeFrom(column, columnSpan)
-                        : [],
+                    cell.element.localName === K_TH && isMarked(cell.element) ? getRangeFrom(column, columnSpan) : [],
                 ),
             );
         }
@@ -175,8 +178,8 @@ export class KTable extends KallistoElement {
                     : [],
             ),
         );
-        const nowrapColumns = getHeaderColumns(TABLE_ATTRIBUTES.nowrap);
-        const growColumns = getHeaderColumns(TABLE_ATTRIBUTES.grow);
+        const nowrapColumns = getHeaderColumns((header) => header.getAttribute(TABLE_ATTRIBUTES.wrap) === WRAPS.nowrap);
+        const growColumns = getHeaderColumns((header) => header.hasAttribute(TABLE_ATTRIBUTES.grow));
         const columnTracks = getRangeFrom(1, layout.columnCount).map((column) =>
             growColumns.has(column) ? "minmax(min-content, 1fr)" : "auto",
         );

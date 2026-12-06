@@ -3,6 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { SORT_DIRECTIONS, type SortDirection } from "../../core/events/common.ts";
+import type { Wrap } from "../../core/layout.ts";
 import { K_TH } from "./tag.ts";
 import { styles } from "./th.styles.ts";
 import "../icon/icon.ts";
@@ -29,8 +30,8 @@ export class KTh extends KallistoElement {
     @property({ type: Number, reflect: true }) accessor colspan = 1;
     /** How many rows the cell spans, within its `k-thead` or `k-tbody`. */
     @property({ type: Number, reflect: true }) accessor rowspan = 1;
-    /** Keeps the text in this column's cells on one line, so the table scrolls instead of wrapping it. */
-    @property({ type: Boolean, reflect: true }) accessor nowrap = false;
+    /** `nowrap` keeps the text in this column's cells on one line, so the table scrolls instead of wrapping it. */
+    @property({ reflect: true }) accessor wrap: Wrap = "wrap";
     /** Gives this column the space the table has left over, instead of sharing it between the columns. */
     @property({ type: Boolean, reflect: true }) accessor grow = false;
     /** Shows the sort icon, and sorts the table when it is clicked. */

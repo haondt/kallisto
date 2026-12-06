@@ -9,7 +9,7 @@ import {
     KTriggerSelectEvent,
     type SelectState,
 } from "../../core/events/common.ts";
-import type { RowWrap } from "../../core/layout.ts";
+import type { Wrap } from "../../core/layout.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { KTab } from "../tab/tab.ts";
 import { styles } from "./tabs.styles.ts";
@@ -29,7 +29,7 @@ export class KTabs extends KallistoElement {
         this.addDirectEventListener(KTriggerSelectEvent.type, this.#selectRequestedTabs);
     }
 
-    @property({ reflect: true }) accessor wrap: RowWrap = "nowrap";
+    @property({ reflect: true }) accessor wrap: Wrap = "nowrap";
     @property({ type: Boolean, reflect: true }) accessor multi = false;
     @property({ reflect: true }) accessor justify: TabsJustify = "start";
     @property({ type: Boolean, reflect: true }) accessor sticky = false;

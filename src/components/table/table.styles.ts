@@ -15,6 +15,7 @@ export const styles = [
             :host {
                 ${borderWidth}: initial;
                 ${columnBorderWidth}: initial;
+                --_cell-align-items: initial;
                 --_cell-justify-content: initial;
                 ${outerBorderWidth}: initial;
                 ${outerRadius}: initial;
@@ -38,6 +39,21 @@ export const styles = [
                 ${borderWidth}: 0;
                 --_cell-justify-content: center;
                 --_cell-text-align: center;
+            }
+            :host([align="start"]) {
+                --_cell-align-items: flex-start;
+                --_cell-text-align: start;
+            }
+            :host([align="end"]) {
+                --_cell-align-items: flex-end;
+                --_cell-text-align: end;
+            }
+            :host([align="center"]) {
+                --_cell-align-items: center;
+                --_cell-text-align: center;
+            }
+            :host([align="stretch"]) {
+                --_cell-align-items: stretch;
             }
             :host([maxwidth="shrink"]) {
                 width: fit-content;

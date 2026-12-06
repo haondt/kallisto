@@ -2,7 +2,7 @@ import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import type { RowWrap } from "../../core/layout.ts";
+import type { Wrap } from "../../core/layout.ts";
 import type { FrameJustify } from "../frame/frame.ts";
 import { styles } from "./buttons.styles.ts";
 import { K_BUTTONS } from "./tag.ts";
@@ -20,7 +20,7 @@ export class KButtons extends KallistoElement {
     /** Where the buttons sit along the row. */
     @property({ reflect: true }) accessor justify: FrameJustify = "end";
     /** `nowrap` keeps them on one line. */
-    @property({ reflect: true }) accessor wrap: RowWrap = "wrap";
+    @property({ reflect: true }) accessor wrap: Wrap = "wrap";
 
     protected override render() {
         return html`<k-lite-frame

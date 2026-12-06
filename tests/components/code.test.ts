@@ -49,3 +49,12 @@ test("the code attribute is shown instead of the element's content", async () =>
     expect(code(el).querySelector(".token.tag")).not.toBeNull();
     expect(code(el).querySelector("b")).toBeNull();
 });
+
+test("wrap is nowrap by default, and follows its attribute", async () => {
+    const el = await make({}, "a b");
+    expect(el.wrap).toBe("nowrap");
+    el.setAttribute("wrap", "wrap");
+    expect(el.wrap).toBe("wrap");
+    el.removeAttribute("wrap");
+    expect(el.wrap).toBe("nowrap");
+});

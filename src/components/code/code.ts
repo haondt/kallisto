@@ -3,6 +3,7 @@ import { customElement, state } from "lit/decorators.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import type { Wrap } from "../../core/layout.ts";
 import { ElementObservers } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
 import "./default-languages.ts";
@@ -19,6 +20,8 @@ export class KCode extends KallistoElement {
     static override styles = styles;
 
     @property({ reflect: true }) accessor language = "";
+    /** `nowrap` keeps the code on one line. */
+    @property({ reflect: true }) accessor wrap: Wrap = "nowrap";
     /** The code, instead of the element's content. */
     @property() accessor code: string | null = null;
 

@@ -156,3 +156,14 @@ test("a cell's value attribute follows its property", async () => {
 
     expect(cell.getAttribute("value")).toBe("key");
 });
+
+test("align is unset by default, and follows its attribute", async () => {
+    const table = await mount("<k-tbody><k-tr><k-td>x</k-td></k-tr></k-tbody>");
+    expect(table.align).toBeNull();
+
+    table.setAttribute("align", "end");
+    expect(table.align).toBe("end");
+
+    table.removeAttribute("align");
+    expect(table.align).toBeNull();
+});

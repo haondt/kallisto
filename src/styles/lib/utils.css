@@ -139,17 +139,14 @@
 .fg-inherit {
     color: inherit !important;
 }
+.fg-transparent {
+    color: transparent !important;
+}
 .fg-primary {
     color: var(--k-color-primary) !important;
 }
 .fg-accent {
     color: var(--k-color-accent) !important;
-}
-.fg-text-weak {
-    color: var(--k-color-text-weak) !important;
-}
-.fg-text {
-    color: var(--k-color-text) !important;
 }
 .fg-danger {
     color: var(--k-color-danger) !important;
@@ -160,27 +157,33 @@
 .fg-secret {
     color: var(--k-color-secret) !important;
 }
+.fg-text {
+    color: var(--k-color-text) !important;
+}
+.fg-text-weak {
+    color: var(--k-color-text-weak) !important;
+}
+.fg-text-strong {
+    color: var(--k-color-text-strong) !important;
+}
 .fg-border {
     color: var(--k-color-border) !important;
+}
+.fg-border-strong {
+    color: var(--k-color-border-strong) !important;
 }
 .fg-background {
     color: var(--k-color-background) !important;
 }
+.fg-background-strong {
+    color: var(--k-color-background-strong) !important;
+}
 
+.bg-inherit {
+    background-color: inherit !important;
+}
 .bg-transparent {
     background-color: transparent !important;
-}
-.bg-background {
-    background-color: var(--k-color-background) !important;
-}
-.bg-background-strong {
-    background-color: var(--k-color-background-strong) !important;
-}
-.bg-secret {
-    background-color: var(--k-color-secret) !important;
-}
-.bg-danger {
-    background-color: var(--k-color-danger) !important;
 }
 .bg-primary {
     background-color: var(--k-color-primary) !important;
@@ -188,8 +191,14 @@
 .bg-accent {
     background-color: var(--k-color-accent) !important;
 }
+.bg-danger {
+    background-color: var(--k-color-danger) !important;
+}
 .bg-success {
     background-color: var(--k-color-success) !important;
+}
+.bg-secret {
+    background-color: var(--k-color-secret) !important;
 }
 .bg-text {
     background-color: var(--k-color-text) !important;
@@ -205,6 +214,12 @@
 }
 .bg-border-strong {
     background-color: var(--k-color-border-strong) !important;
+}
+.bg-background {
+    background-color: var(--k-color-background) !important;
+}
+.bg-background-strong {
+    background-color: var(--k-color-background-strong) !important;
 }
 
 /* border */
@@ -224,11 +239,47 @@
     border-left: var(--k-border-width) solid var(--k-color-border);
 }
 
+.border-color-inherit {
+    border-color: inherit !important;
+}
+.border-color-transparent {
+    border-color: transparent !important;
+}
 .border-color-primary {
     border-color: var(--k-color-primary) !important;
 }
+.border-color-accent {
+    border-color: var(--k-color-accent) !important;
+}
+.border-color-danger {
+    border-color: var(--k-color-danger) !important;
+}
+.border-color-success {
+    border-color: var(--k-color-success) !important;
+}
+.border-color-secret {
+    border-color: var(--k-color-secret) !important;
+}
+.border-color-text {
+    border-color: var(--k-color-text) !important;
+}
+.border-color-text-weak {
+    border-color: var(--k-color-text-weak) !important;
+}
+.border-color-text-strong {
+    border-color: var(--k-color-text-strong) !important;
+}
+.border-color-border {
+    border-color: var(--k-color-border) !important;
+}
 .border-color-border-strong {
     border-color: var(--k-color-border-strong) !important;
+}
+.border-color-background {
+    border-color: var(--k-color-background) !important;
+}
+.border-color-background-strong {
+    border-color: var(--k-color-background-strong) !important;
 }
 
 .radius {
@@ -253,13 +304,16 @@
     gap: var(--k-line-spacing) !important;
 }
 
-.pos-relative {
+.pos-relative,
+.position-relative {
     position: relative !important;
 }
-.pos-absolute {
+.pos-absolute,
+.position-absolute {
     position: absolute !important;
 }
-.pos-sticky {
+.pos-sticky,
+.position-sticky {
     position: sticky !important;
 }
 

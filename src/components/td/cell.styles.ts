@@ -38,6 +38,7 @@ export const cellStyles = css`
             ${wrap}: initial;
             display: flex;
             flex-direction: column;
+            align-items: var(--_cell-align-items, normal);
             justify-content: var(--_cell-justify-content, normal);
             --_cell-padding: var(--k-line-spacing);
             ${border}: var(--k-color-border);

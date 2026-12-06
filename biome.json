@@ -47,7 +47,7 @@
     },
     "overrides": [
         {
-            "includes": ["docs/src/site/pages/proxies/a.tsx"],
+            "includes": ["docs/src/site/pages/proxies/a.tsx", "docs/src/site/pages/helpers/prose.tsx"],
             "linter": {
                 "rules": {
                     "a11y": { "useValidAnchor": "off" }

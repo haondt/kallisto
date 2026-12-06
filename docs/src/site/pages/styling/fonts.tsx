@@ -11,7 +11,7 @@ export default function Fonts() {
                 <k-table>
                     <k-thead>
                         <k-tr>
-                            <k-th nowrap>Variable</k-th>
+                            <k-th wrap="nowrap">Variable</k-th>
                             <k-th grow>Default</k-th>
                         </k-tr>
                     </k-thead>

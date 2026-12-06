@@ -28,7 +28,9 @@ export default function Stylesheets() {
                             <k-td>
                                 <k-code>kallisto.utils.css</k-code>
                             </k-td>
-                            <k-td>Global reset + utility classes</k-td>
+                            <k-td>
+                                Global reset + <a href={url("helpers/utilities")}>utility classes</a>
+                            </k-td>
                         </k-tr>
                         <k-tr>
                             <k-td>
