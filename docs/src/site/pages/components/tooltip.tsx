@@ -16,7 +16,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function Tooltip() {
     return (
-        <Layout title="k-tooltip" path="/overlays/tooltip">
+        <Layout title="k-tooltip" path="/components/tooltip">
             <ComponentTitle component="tooltip">
                 <p>
                     A label that shows when the mouse rests on, a touch lands on, or the keyboard focuses, its anchor.
@@ -178,7 +178,7 @@ export default function Tooltip() {
                     <p>
                         The <k-code>anchor</k-code> slot and <k-code>[anchor]</k-code> attribute point to the element
                         the tooltip is bound to. See{" "}
-                        <a hx-boost="true" href={url("overlays/popover#usage_anchoring")}>
+                        <a hx-boost="true" href={url("components/popover#usage_anchoring")}>
                             <ComponentTag component="popover" /> Anchoring
                         </a>
                         .

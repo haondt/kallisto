@@ -23,7 +23,7 @@ function PageDemoBox({ height, children }: PropsWithChildren<{ height: string }>
 
 export default function Page() {
     return (
-        <Layout title="k-page" path="/layout/page">
+        <Layout title="k-page" path="/components/page">
             <ComponentTitle component="page">
                 <p>An opinionated, general-purpose page layout.</p>
             </ComponentTitle>

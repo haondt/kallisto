@@ -30,7 +30,7 @@ scripts/
   css/                     Bun plugin: expands `(-k-breakpoint: name)` and provides the virtual `until-ready.css`, `scoped.css` and `lite-<name>.css`
 tests/                     mirrors src; setup.ts registers happy-dom and stubs `attachInternals`
 docs/                      own package, imports the built library from ../dist
-  src/site/                layout.tsx (`NAVIGATION` is the sidebar), pages/<section>/<name>.tsx (one per URL), components/ (page building blocks)
+  src/site/                layout.tsx (`NAVIGATION` is the sidebar), pages/<section>/<name>.tsx (one per URL; component pages are pages/components/<name>.tsx), components/ (page building blocks)
   src/client/              browser entry; src/playground.ts holds constants the playground's build, page and client share
   scripts/                 build.ts (static site into docs/dist), serve.ts (serves it under the base path in src/config.ts)
 perf/                      own package, see perf/vision.md; perf.ts is generated

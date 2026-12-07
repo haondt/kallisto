@@ -11,7 +11,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function MenuHr() {
     return (
-        <Layout title="k-menu-hr" path="/overlays/menu-hr">
+        <Layout title="k-menu-hr" path="/components/menu-hr">
             <ComponentTitle component="menu-hr">
                 <p>A divider between groups of items in a menu.</p>
             </ComponentTitle>

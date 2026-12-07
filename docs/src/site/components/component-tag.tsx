@@ -1,12 +1,12 @@
 import { Glob } from "bun";
 import { url } from "../../config.ts";
 
-const PAGES_DIR = `${import.meta.dir}/../pages`;
+const PAGES_DIR = `${import.meta.dir}/../pages/components`;
 
-/** The path of a component's page, whichever section it is in, or undefined if it has none. */
+/** The path of a component's page, or undefined if it has none. */
 function findPagePath(component: string) {
-    const [file] = new Glob(`*/${component}.tsx`).scanSync({ cwd: PAGES_DIR });
-    return file?.replace(/\.tsx$/, "");
+    const [file] = new Glob(`${component}.tsx`).scanSync({ cwd: PAGES_DIR });
+    return file && `components/${file.replace(/\.tsx$/, "")}`;
 }
 
 /** The tag of a component, linked to the component's page when it has one. */

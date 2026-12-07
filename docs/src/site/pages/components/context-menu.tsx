@@ -15,7 +15,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function ContextMenu() {
     return (
-        <Layout title="k-context-menu" path="/overlays/context-menu">
+        <Layout title="k-context-menu" path="/components/context-menu">
             <ComponentTitle component="context-menu">
                 <p>A menu that opens at the pointer when an element is right-clicked.</p>
             </ComponentTitle>
@@ -62,7 +62,7 @@ export default function ContextMenu() {
                 <k-section label="Where it opens" link:path gap="card" flex="column">
                     <p>
                         The menu opens at the pointer, and a right-click while it is open moves it. It is a{" "}
-                        <a hx-boost="true" href={url("overlays/menu")}>
+                        <a hx-boost="true" href={url("components/menu")}>
                             Menu
                         </a>{" "}
                         that always opens on <k-code>contextmenu</k-code>
@@ -72,7 +72,7 @@ export default function ContextMenu() {
                 <k-section label="Anchoring" link:path gap="card" flex="column">
                     <p>
                         The <k-code>[anchor]</k-code> attribute points to the element the menu is bound to. See{" "}
-                        <a hx-boost="true" href={url("overlays/popover#usage_anchoring")}>
+                        <a hx-boost="true" href={url("components/popover#usage_anchoring")}>
                             <ComponentTag component="popover" /> Anchoring
                         </a>
                         .

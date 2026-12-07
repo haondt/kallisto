@@ -18,7 +18,7 @@ const SET_STATUS_ONCLICK = `this.previousElementSibling.dispatchEvent(new Custom
 
 export default function TextControl() {
     return (
-        <Layout title="k-text-control" path="/forms/text-control">
+        <Layout title="k-text-control" path="/components/text-control">
             <ComponentTitle component="text-control">
                 <p>A basic text input.</p>
             </ComponentTitle>

@@ -13,7 +13,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function Button() {
     return (
-        <Layout title="k-button" path="/proxies/button">
+        <Layout title="k-button" path="/components/button">
             <ComponentTitle component="button">
                 <p>A button with a few looks, colors, a loading spinner and form support.</p>
             </ComponentTitle>

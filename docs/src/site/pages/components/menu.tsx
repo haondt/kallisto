@@ -16,7 +16,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function Menu() {
     return (
-        <Layout title="k-menu" path="/overlays/menu">
+        <Layout title="k-menu" path="/components/menu">
             <ComponentTitle component="menu">
                 <p>
                     A list of items that opens beside an element, or at the pointer, when events on that element say so.
@@ -122,7 +122,7 @@ export default function Menu() {
                         With <k-code>[atpointer]</k-code>, an event that has a pointer position opens the menu there,
                         and a later event moves it. An event without one, such as a keyboard click, opens it beside the
                         anchor. For a context menu, see{" "}
-                        <a hx-boost="true" href={url("overlays/context-menu")}>
+                        <a hx-boost="true" href={url("components/context-menu")}>
                             Context menu
                         </a>
                         .
@@ -185,7 +185,7 @@ export default function Menu() {
                     <p>
                         The <k-code>anchor</k-code> slot and <k-code>[anchor]</k-code> attribute point to the element
                         the menu is bound to. See{" "}
-                        <a hx-boost="true" href={url("overlays/popover#usage_anchoring")}>
+                        <a hx-boost="true" href={url("components/popover#usage_anchoring")}>
                             <ComponentTag component="popover" /> Anchoring
                         </a>
                         .

@@ -12,7 +12,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function Dialog() {
     return (
-        <Layout title="k-dialog" path="/overlays/dialog">
+        <Layout title="k-dialog" path="/components/dialog">
             <ComponentTitle component="dialog">
                 <p>
                     A modal dialog shown over the page while <k-code>[open]</k-code>. The page behind it can't be

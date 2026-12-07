@@ -14,7 +14,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function MenuItem() {
     return (
-        <Layout title="k-menu-item" path="/overlays/menu-item">
+        <Layout title="k-menu-item" path="/components/menu-item">
             <ComponentTitle component="menu-item">
                 <p>One entry in a menu, which can also act as a checkable option.</p>
             </ComponentTitle>

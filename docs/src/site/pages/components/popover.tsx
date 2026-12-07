@@ -28,7 +28,7 @@ const OVERFLOWS = [
 
 export default function Popover() {
     return (
-        <Layout title="k-popover" path="/overlays/popover">
+        <Layout title="k-popover" path="/components/popover">
             <ComponentTitle component="popover">
                 <p>
                     A floating surface shown next to an element and drawn above everything else, so no ancestor clips

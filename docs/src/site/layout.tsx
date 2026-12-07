@@ -23,6 +23,8 @@ interface NavigationSubsection {
 
 interface NavigationGroup {
     label: string;
+    /** The group stays open and can't be collapsed. */
+    alwaysOpen?: boolean;
     dividerBefore?: boolean;
     entries: (NavigationItem | NavigationItem[] | NavigationSubsection)[];
 }
@@ -61,6 +63,7 @@ const NAVIGATION: NavigationGroup[] = [
         entries: [
             { href: "/about/overview", text: "Overview" },
             { href: "/about/installation", text: "Installation" },
+            { href: "/about/components", text: "Components" },
             { href: "/about/playground", text: "Playground" },
             { href: "/about/performance", text: "Performance" },
             { href: "/about/release-notes", text: "Release notes" },
@@ -99,8 +102,16 @@ const NAVIGATION: NavigationGroup[] = [
         label: "Kallisto × htmx",
         entries: [
             { href: "/htmx/overview", text: "Overview" },
-            { href: "/htmx/navigation", text: "Navigation" },
             { href: "/htmx/morph-swaps", text: "Morph swaps" },
+            {
+                label: "Components",
+                items: [
+                    { href: "/htmx/button", text: "Button" },
+                    { href: "/htmx/chip", text: "Chip" },
+                    { href: "/htmx/forms", text: "Forms" },
+                    { href: "/htmx/sidebar", text: "Sidebar" },
+                ],
+            },
         ],
     },
     {
@@ -115,65 +126,33 @@ const NAVIGATION: NavigationGroup[] = [
         ],
     },
     {
-        label: "Proxies",
+        label: "Components",
+        alwaysOpen: true,
         dividerBefore: true,
         entries: [
-            { href: "/proxies/a", text: "A" },
-            { href: "/proxies/button", text: "Button" },
-        ],
-    },
-    {
-        label: "Overlays",
-        entries: [
-            {
-                label: "Menus",
-                items: [
-                    { href: "/overlays/context-menu", text: "Context menu" },
-                    { href: "/overlays/menu", text: "Menu" },
-                    [
-                        { href: "/overlays/menu-hr", text: "Menu hr" },
-                        { href: "/overlays/menu-item", text: "Menu item" },
-                    ],
-                    { href: "/overlays/popover", text: "Popover" },
-                    { href: "/overlays/tooltip", text: "Tooltip" },
-                ],
-            },
-            {
-                label: "Modals",
-                items: [{ href: "/overlays/dialog", text: "Dialog" }],
-            },
-        ],
-    },
-    {
-        label: "Forms",
-        entries: [
-            {
-                label: "Controls",
-                items: [{ href: "/forms/text-control", text: "Text control" }],
-            },
-        ],
-    },
-    {
-        label: "Layout",
-        entries: [
-            { href: "/layout/device", text: "Device" },
-            { href: "/layout/frame", text: "Frame" },
-            { href: "/layout/page", text: "Page" },
-            { href: "/layout/section", text: "Section" },
-            { href: "/layout/tabbed-layout", text: "Tabbed layout" },
-        ],
-    },
-    {
-        label: "Components",
-        entries: [
+            { href: "/components/a", text: "A" },
+            { href: "/components/button", text: "Button" },
             { href: "/components/card", text: "Card" },
+            { href: "/components/context-menu", text: "Context menu" },
+            { href: "/components/device", text: "Device" },
+            { href: "/components/dialog", text: "Dialog" },
+            { href: "/components/frame", text: "Frame" },
             { href: "/components/icon", text: "Icon" },
+            { href: "/components/menu", text: "Menu" },
             { href: "/components/menu-button", text: "Menu button" },
+            { href: "/components/menu-hr", text: "Menu hr" },
+            { href: "/components/menu-item", text: "Menu item" },
+            { href: "/components/page", text: "Page" },
+            { href: "/components/popover", text: "Popover" },
+            { href: "/components/section", text: "Section" },
             { href: "/components/skeleton-card", text: "Skeleton card" },
             { href: "/components/spinner", text: "Spinner" },
             { href: "/components/status", text: "Status" },
+            { href: "/components/tab", text: "Tab" },
+            { href: "/components/tabbed-layout", text: "Tabbed layout" },
             { href: "/components/tabs", text: "Tabs" },
-            [{ href: "/components/tab", text: "Tab" }],
+            { href: "/components/text-control", text: "Text control" },
+            { href: "/components/tooltip", text: "Tooltip" },
         ],
     },
 ];
@@ -192,6 +171,16 @@ export function Layout({
                         <a slot="brand" href={url("/")} hx-boost>
                             <img src={url("logo.svg")} alt="Kallisto" height="32" />
                         </a>
+                        <k-a slot="middle" variant="button:ghost">
+                            <a hx-boost="true" href={url("about/overview")}>
+                                Overview
+                            </a>
+                        </k-a>
+                        <k-a slot="middle" variant="button:ghost">
+                            <a hx-boost="true" href={url("about/components")}>
+                                Components
+                            </a>
+                        </k-a>
                     </k-site-header>
                     <k-sidebar
                         slot="sidebar"
@@ -201,26 +190,32 @@ export function Layout({
                         hx-target:inherited="#content"
                         gap="card"
                     >
-                        {NAVIGATION.map((group) => (
-                            <>
-                                {group.dividerBefore ? <k-sidebar-hr /> : null}
-                                <k-sidebar-section
-                                    label={group.label}
-                                    collapsible
-                                    collapsed={!group.entries.some((entry) => hrefsOf(entry).includes(path))}
-                                >
-                                    {group.entries.map((entry) =>
-                                        isSubsection(entry) ? (
-                                            <k-sidebar-section label={entry.label}>
-                                                {entry.items.map((item) => renderEntry(item, path))}
-                                            </k-sidebar-section>
-                                        ) : (
-                                            renderEntry(entry, path)
-                                        ),
-                                    )}
-                                </k-sidebar-section>
-                            </>
-                        ))}
+                        {NAVIGATION.map((group) => {
+                            const entries = group.entries.map((entry) =>
+                                isSubsection(entry) ? (
+                                    <k-sidebar-section label={entry.label}>
+                                        {entry.items.map((item) => renderEntry(item, path))}
+                                    </k-sidebar-section>
+                                ) : (
+                                    renderEntry(entry, path)
+                                ),
+                            );
+                            return (
+                                <>
+                                    {group.dividerBefore ? <k-sidebar-hr /> : null}
+                                    <k-sidebar-section
+                                        label={group.label}
+                                        collapsible={!group.alwaysOpen}
+                                        collapsed={
+                                            !group.alwaysOpen &&
+                                            !group.entries.some((entry) => hrefsOf(entry).includes(path))
+                                        }
+                                    >
+                                        {entries}
+                                    </k-sidebar-section>
+                                </>
+                            );
+                        })}
                     </k-sidebar>
                     <k-content id="content" maxwidth="full" layout={fill ? "stretch" : "document"}>
                         <k-frame

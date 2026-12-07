@@ -13,7 +13,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function TabbedLayout() {
     return (
-        <Layout title="k-tabbed-layout" path="/layout/tabbed-layout">
+        <Layout title="k-tabbed-layout" path="/components/tabbed-layout">
             <ComponentTitle component="tabbed-layout">
                 <p>A bar of tabs over a panel, which shows the content slotted under the active tab.</p>
             </ComponentTitle>

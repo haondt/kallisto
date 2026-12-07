@@ -17,7 +17,7 @@ const VARIANTS = ["title", "subtitle", "label"] as const;
 
 export default function Section() {
     return (
-        <Layout title="k-section" path="/layout/section">
+        <Layout title="k-section" path="/components/section">
             <ComponentTitle component="section">
                 <p>A titled block of content.</p>
             </ComponentTitle>
@@ -186,7 +186,7 @@ export default function Section() {
                     <p>
                         The layout attributes (<k-code>[flex]</k-code>, <k-code>[gap]</k-code>, etc) can be used to lay
                         out the content. The attributes are a subset of those in{" "}
-                        <a hx-boost="true" href={url("layout/frame")}>
+                        <a hx-boost="true" href={url("components/frame")}>
                             <ComponentTag component="frame" />
                         </a>
                         , and for more bespoke layouts, a <ComponentTag component="frame" /> or a plain{" "}

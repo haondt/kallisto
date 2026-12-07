@@ -13,7 +13,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function A() {
     return (
-        <Layout title="k-a" path="/proxies/a">
+        <Layout title="k-a" path="/components/a">
             <ComponentTitle component="a">
                 <p>
                     Applies additional styling to an <k-code safe>{"<a>"}</k-code>. The <k-code safe>{"<a>"}</k-code> is

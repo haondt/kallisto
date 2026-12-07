@@ -14,7 +14,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function Device() {
     return (
-        <Layout title="k-device" path="/layout/device">
+        <Layout title="k-device" path="/components/device">
             <ComponentTitle component="device">
                 <p>
                     Override device-specific behavior, ignoring the viewport width. See{" "}
