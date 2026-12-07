@@ -59,7 +59,7 @@ async function build() {
         await Bun.write(path.replace("dist/styles/", "dist/").replace(/\.css$/, ".min.css"), Bun.file(path));
     }
 
-    if (!watching) await Bun.$`bunx tsc -p tsconfig.build.json`;
+    if (!watching) await Bun.$`bun tsc -p tsconfig.build.json`;
     return true;
 }
 

@@ -98,6 +98,7 @@ const NAVIGATION: NavigationGroup[] = [
     {
         label: "Kallisto × htmx",
         entries: [
+            { href: "/htmx/overview", text: "Overview" },
             { href: "/htmx/navigation", text: "Navigation" },
             { href: "/htmx/morph-swaps", text: "Morph swaps" },
         ],
