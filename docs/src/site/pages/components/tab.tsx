@@ -13,9 +13,7 @@ import { Layout } from "../../layout.tsx";
 export default function Tab() {
     return (
         <Layout title="k-tab" path="/components/tab">
-            <ComponentTitle component="tab">
-                <p>A selectable header element that can be visibly marked as active or inactive.</p>
-            </ComponentTitle>
+            <ComponentTitle component="tab" />
 
             <Demo>
                 <k-tab active>Overview</k-tab>

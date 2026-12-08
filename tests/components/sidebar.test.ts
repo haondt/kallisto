@@ -40,6 +40,18 @@ test("renders a default slot", async () => {
     expect(sidebar.shadowRoot?.querySelector("slot:not([name])")).not.toBeNull();
 });
 
+test("a seamless sidebar has no spacing around its entries", async () => {
+    const { sidebar } = await mount(0);
+    const frame = () => sidebar.shadowRoot?.querySelector("k-lite-frame");
+    expect(frame()?.getAttribute("spacing")).toBe("article");
+    sidebar.variant = "seamless";
+    await sidebar.updateComplete;
+    expect(frame()?.hasAttribute("spacing")).toBe(false);
+    sidebar.variant = "default";
+    await sidebar.updateComplete;
+    expect(frame()?.getAttribute("spacing")).toBe("article");
+});
+
 test("choosing an item makes only it active", async () => {
     const { items } = await mount(3);
     items[0]!.active = true;

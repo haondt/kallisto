@@ -15,9 +15,7 @@ import { Layout } from "../../layout.tsx";
 export default function Status() {
     return (
         <Layout title="k-status" path="/components/status">
-            <ComponentTitle component="status">
-                <p>A general-purpose status indicator, with optional pop-up message.</p>
-            </ComponentTitle>
+            <ComponentTitle component="status" />
 
             <Demo>
                 <k-status state="warning" message="Some status message"></k-status>

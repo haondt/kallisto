@@ -16,9 +16,7 @@ const COLORS = ["text-strong", "text", "text-weak", "primary", "accent", "danger
 export default function Spinner() {
     return (
         <Layout title="k-spinner" path="/components/spinner">
-            <ComponentTitle component="spinner">
-                <p>A spinning indicator.</p>
-            </ComponentTitle>
+            <ComponentTitle component="spinner" />
 
             <Demo>
                 <k-spinner></k-spinner>

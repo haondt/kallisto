@@ -1,4 +1,3 @@
-import { url } from "../../../config.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -14,15 +13,7 @@ import { Layout } from "../../layout.tsx";
 export default function Icon() {
     return (
         <Layout title="k-icon" path="/components/icon">
-            <ComponentTitle component="icon">
-                <p>
-                    An SVG icon shown by name. See{" "}
-                    <a hx-boost="true" href={url("configuration/providing-icons")}>
-                        Providing icons
-                    </a>{" "}
-                    for how to wire up a library of icons.
-                </p>
-            </ComponentTitle>
+            <ComponentTitle component="icon" />
 
             <Demo>
                 <k-icon name="sparkle"></k-icon>

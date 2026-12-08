@@ -29,11 +29,11 @@ export const styles = [
             :host([maxwidth="full"]) {
                 --_field-max-width: none;
             }
-            :host([seamless]),
-            :host([seamless]) .field {
+            :host([variant="seamless"]),
+            :host([variant="seamless"]) .field {
                 display: contents;
             }
-            :host([seamless]) {
+            :host([variant="seamless"]) {
                 font: inherit;
                 color: inherit;
             }

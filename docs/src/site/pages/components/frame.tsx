@@ -32,9 +32,7 @@ const RADII = ["none", "default", "card", "panel"];
 export default function Frame() {
     return (
         <Layout title="k-frame" path="/components/frame">
-            <ComponentTitle component="frame">
-                <p>A general-purpose layout container.</p>
-            </ComponentTitle>
+            <ComponentTitle component="frame" />
 
             <Demo>
                 <k-frame template="card" flex="column">

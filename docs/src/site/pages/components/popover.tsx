@@ -29,12 +29,7 @@ const OVERFLOWS = [
 export default function Popover() {
     return (
         <Layout title="k-popover" path="/components/popover">
-            <ComponentTitle component="popover">
-                <p>
-                    A floating surface shown next to an element and drawn above everything else, so no ancestor clips
-                    it. It is shown while <k-code>[open]</k-code>, and the default slot provides the content.
-                </p>
-            </ComponentTitle>
+            <ComponentTitle component="popover" />
 
             <Demo>
                 <k-popover placement="top">

@@ -466,7 +466,7 @@ function seamless(c: Element) {
 }
 
 test("a seamless field shows no label, description or messages, and its controls look like text", async () => {
-    const el = await make({ label: "Title", description: "Shown above", seamless: "", error: "Taken" });
+    const el = await make({ label: "Title", description: "Shown above", variant: "seamless", error: "Taken" });
 
     expect(el.shadowRoot!.querySelector('[part="label"]')).toBeNull();
     expect(part(el, "description").hidden).toBe(true);
@@ -475,7 +475,7 @@ test("a seamless field shows no label, description or messages, and its controls
 });
 
 test("a seamless field still names and describes its controls", async () => {
-    const el = await make({ label: "Title", description: "Shown above", seamless: "" });
+    const el = await make({ label: "Title", description: "Shown above", variant: "seamless" });
 
     expect(inner(control(el)).getAttribute("aria-label")).toBe("Title");
     expect(inner(control(el)).getAttribute("aria-description")).toBe("Shown above");
@@ -486,20 +486,20 @@ test("a control is seamless while its field is, and a textarea too", async () =>
     const [text, area] = [el.querySelector("k-text-control")!, el.querySelector("k-textarea-control")!];
     expect(seamless(text)).toBe(false);
 
-    el.seamless = true;
+    el.variant = "seamless";
     await el.updateComplete;
     await Bun.sleep(0);
     expect(seamless(text)).toBe(true);
     expect(seamless(area)).toBe(true);
 
-    el.seamless = false;
+    el.variant = "default";
     await el.updateComplete;
     await Bun.sleep(0);
     expect(seamless(text)).toBe(false);
 });
 
 test("the text input inside a composite is seamless with the field around the composite", async () => {
-    const el = await make({ seamless: "" }, "<k-number-control></k-number-control>");
+    const el = await make({ variant: "seamless" }, "<k-number-control></k-number-control>");
     const text = el.querySelector("k-number-control")!.shadowRoot!.querySelector("k-text-control")!;
     await text.updateComplete;
     await Bun.sleep(0);
@@ -509,7 +509,7 @@ test("the text input inside a composite is seamless with the field around the co
 
 test("a select's search box isn't seamless inside a seamless field", async () => {
     const el = await make(
-        { seamless: "" },
+        { variant: "seamless" },
         '<k-select-control searchable name="r"><option value="eu">Europe</option></k-select-control>',
     );
     const select = el.querySelector("k-select-control")!;
@@ -732,7 +732,7 @@ test("the note goes with the control that said it", async () => {
 });
 
 test("a seamless field shows no note", async () => {
-    const el = await make({ seamless: "" }, '<k-note-probe name="a"></k-note-probe>');
+    const el = await make({ variant: "seamless" }, '<k-note-probe name="a"></k-note-probe>');
     await probes(el)[0]!.say("hidden");
     await el.updateComplete;
 

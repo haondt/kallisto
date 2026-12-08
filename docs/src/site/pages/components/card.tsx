@@ -29,9 +29,7 @@ const TEMPLATES = ["info", "attention", "important", "success", "warning", "dang
 export default function Card() {
     return (
         <Layout title="k-card" path="/components/card">
-            <ComponentTitle component="card">
-                <p>A bordered or filled box for a group of related content, with an optional label.</p>
-            </ComponentTitle>
+            <ComponentTitle component="card" />
 
             <Demo>
                 <k-card label="Backups">

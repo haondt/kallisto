@@ -15,9 +15,7 @@ import { Layout } from "../../layout.tsx";
 export default function MenuButton() {
     return (
         <Layout title="k-menu-button" path="/components/menu-button">
-            <ComponentTitle component="menu-button">
-                <p>A button that opens a menu beside it when clicked.</p>
-            </ComponentTitle>
+            <ComponentTitle component="menu-button" />
 
             <Demo>
                 <k-menu-button label="Actions" variant="border">

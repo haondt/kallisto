@@ -7,7 +7,6 @@ import "kallisto/kallisto.extras.css";
 import { registerLucideIcons } from "kallisto/icon";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Inbox, Info, Send, Sparkle, Star } from "lucide-static";
 import "kallisto/code/languages/bash";
-import "./component-search.ts";
 import "./playground.ts";
 
 registerLucideIcons({ Inbox, Send, Sparkle, Info, Star, ArrowRight, ArrowLeft, ArrowUp, ArrowDown });

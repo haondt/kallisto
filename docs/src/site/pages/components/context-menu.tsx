@@ -16,9 +16,7 @@ import { Layout } from "../../layout.tsx";
 export default function ContextMenu() {
     return (
         <Layout title="k-context-menu" path="/components/context-menu">
-            <ComponentTitle component="context-menu">
-                <p>A menu that opens at the pointer when an element is right-clicked.</p>
-            </ComponentTitle>
+            <ComponentTitle component="context-menu" />
 
             <Demo>
                 <k-frame id="context-menu-demo-region" template="card">

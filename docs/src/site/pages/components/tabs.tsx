@@ -15,11 +15,7 @@ import { Layout } from "../../layout.tsx";
 export default function Tabs() {
     return (
         <Layout title="k-tabs" path="/components/tabs">
-            <ComponentTitle component="tabs">
-                <p>
-                    A row of <ComponentTag component="tab" /> components.
-                </p>
-            </ComponentTitle>
+            <ComponentTitle component="tabs" />
 
             <Demo block>
                 <k-tabs>

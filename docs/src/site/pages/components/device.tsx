@@ -1,4 +1,3 @@
-import { url } from "../../../config.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
@@ -15,15 +14,7 @@ import { Layout } from "../../layout.tsx";
 export default function Device() {
     return (
         <Layout title="k-device" path="/components/device">
-            <ComponentTitle component="device">
-                <p>
-                    Override device-specific behavior, ignoring the viewport width. See{" "}
-                    <a hx-boost="true" href={url("styling/breakpoints")}>
-                        Breakpoints
-                    </a>
-                    .
-                </p>
-            </ComponentTitle>
+            <ComponentTitle component="device" />
 
             <Demo block>
                 <k-device value="mobile">

@@ -17,11 +17,7 @@ import { Layout } from "../../layout.tsx";
 export default function Menu() {
     return (
         <Layout title="k-menu" path="/components/menu">
-            <ComponentTitle component="menu">
-                <p>
-                    A list of items that opens beside an element, or at the pointer, when events on that element say so.
-                </p>
-            </ComponentTitle>
+            <ComponentTitle component="menu" />
 
             <Demo>
                 <k-menu toggle="click">

@@ -1,4 +1,4 @@
-import { html, type PropertyValues } from "lit";
+import { html, nothing, type PropertyValues } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
@@ -26,6 +26,9 @@ import { K_SIDEBAR } from "./tag.ts";
 export const SIDEBAR_GAPS = { line: "line", card: "card", panel: "panel" } as const;
 export type SidebarGap = (typeof SIDEBAR_GAPS)[keyof typeof SIDEBAR_GAPS];
 
+export const SIDEBAR_VARIANTS = { default: "default", seamless: "seamless" } as const;
+export type SidebarVariant = (typeof SIDEBAR_VARIANTS)[keyof typeof SIDEBAR_VARIANTS];
+
 /**
  * A column of `k-sidebar-item`s, optionally in `k-sidebar-section`s. It grows with its items and doesn't scroll: wrap it
  * in a `k-content` to scroll it, which a `k-page` does for its sidebar slot. With `rail` it narrows to icons; on small
@@ -45,6 +48,9 @@ export class KSidebar extends KallistoElement {
 
     /** Narrows the sidebar to a rail of icons. Ignored on small screens. */
     @property({ type: Boolean, reflect: true }) accessor rail = false;
+
+    /** `seamless` removes the space around the entries. */
+    @property({ reflect: true }) accessor variant: SidebarVariant = "default";
 
     /** The space between the entries. */
     @property({ reflect: true }) accessor gap: SidebarGap = "line";
@@ -123,7 +129,8 @@ export class KSidebar extends KallistoElement {
     }
 
     protected override render() {
-        return html`<k-lite-frame flex="column" spacing="article" gap=${this.gap}><slot></slot></k-lite-frame>`;
+        const spacing = this.variant === SIDEBAR_VARIANTS.seamless ? nothing : "article";
+        return html`<k-lite-frame flex="column" spacing=${spacing} gap=${this.gap}><slot></slot></k-lite-frame>`;
     }
 }
 

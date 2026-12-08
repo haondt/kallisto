@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from "@kitajs/html";
+import { COMPONENT_ENTRIES } from "./component-manifest.tsx";
 
 /** The name of a component as its page and the component list show it: `menu-hr` is "Menu hr". */
 export function getComponentName(component: string) {
@@ -7,7 +7,7 @@ export function getComponentName(component: string) {
 }
 
 /** The title section of a component page: the component's name and tag, then its description. */
-export function ComponentTitle({ component, children }: PropsWithChildren<{ component: string }>) {
+export function ComponentTitle({ component }: { component: string }) {
     const name = getComponentName(component);
     return (
         <k-section variant="title">
@@ -15,7 +15,7 @@ export function ComponentTitle({ component, children }: PropsWithChildren<{ comp
                 <span>{name}</span>
                 <k-code class="fg-text" safe>{`<k-${component}>`}</k-code>
             </k-frame>
-            {children}
+            <p>{COMPONENT_ENTRIES.find((entry) => entry.component === component)!.description}</p>
         </k-section>
     );
 }

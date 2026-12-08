@@ -4,117 +4,9 @@ import {
     COMPONENT_SEARCH_ROW_ATTRIBUTE,
 } from "../../../component-search.ts";
 import { url } from "../../../config.ts";
+import { COMPONENT_ENTRIES } from "../../components/component-manifest.tsx";
 import { getComponentName } from "../../components/component-title.tsx";
 import { Layout } from "../../layout.tsx";
-
-interface ComponentEntry {
-    component: string;
-    description: string;
-    /** Words a reader might search for that the name and description don't contain. */
-    keywords: string[];
-}
-
-const COMPONENTS: ComponentEntry[] = [
-    {
-        component: "a",
-        description: "Styles a link you provide, as plain text or as a button.",
-        keywords: ["link", "anchor", "hyperlink"],
-    },
-    {
-        component: "button",
-        description: "A button with a few looks, colors, a loading spinner and form support.",
-        keywords: ["click", "submit", "action"],
-    },
-    {
-        component: "card",
-        description: "A bordered or filled box for a group of related content, with an optional label.",
-        keywords: ["box", "panel", "container"],
-    },
-    {
-        component: "context-menu",
-        description: "A menu that opens at the pointer when an element is right-clicked.",
-        keywords: ["right-click", "popup", "menu"],
-    },
-    {
-        component: "device",
-        description: "Overrides device-specific behavior, ignoring the viewport width.",
-        keywords: ["breakpoint", "responsive", "mobile", "desktop"],
-    },
-    {
-        component: "dialog",
-        description: "A modal dialog shown over the page while open.",
-        keywords: ["modal", "popup", "overlay"],
-    },
-    {
-        component: "frame",
-        description: "A general-purpose layout container.",
-        keywords: ["layout", "flex", "grid", "stack"],
-    },
-    { component: "icon", description: "An SVG icon shown by name.", keywords: ["svg", "lucide", "glyph"] },
-    {
-        component: "menu",
-        description: "A list of items that opens beside an element, or at the pointer.",
-        keywords: ["dropdown", "popup", "actions"],
-    },
-    {
-        component: "menu-button",
-        description: "A button that opens a menu beside it when clicked.",
-        keywords: ["dropdown", "actions", "popup"],
-    },
-    {
-        component: "menu-hr",
-        description: "A divider between groups of items in a menu.",
-        keywords: ["divider", "separator", "rule"],
-    },
-    {
-        component: "menu-item",
-        description: "One entry in a menu, which can also act as a checkable option.",
-        keywords: ["option", "entry", "action"],
-    },
-    {
-        component: "page",
-        description: "An opinionated, general-purpose page layout.",
-        keywords: ["layout", "sidebar", "header"],
-    },
-    {
-        component: "popover",
-        description: "A floating surface shown next to an element and drawn above everything else.",
-        keywords: ["floating", "popup", "overlay"],
-    },
-    { component: "section", description: "A titled block of content.", keywords: ["heading", "title", "block"] },
-    {
-        component: "skeleton-card",
-        description: "A card-shaped placeholder to show while the content of a card loads.",
-        keywords: ["placeholder", "loading"],
-    },
-    { component: "spinner", description: "A spinning indicator.", keywords: ["loading", "progress", "busy"] },
-    {
-        component: "status",
-        description: "A general-purpose status indicator, with optional pop-up message.",
-        keywords: ["indicator", "state"],
-    },
-    {
-        component: "tab",
-        description: "A selectable header element that can be marked as active or inactive.",
-        keywords: ["header", "selectable"],
-    },
-    {
-        component: "tabbed-layout",
-        description: "A bar of tabs over a panel, which shows the content slotted under the active tab.",
-        keywords: ["tabs", "panel", "switch"],
-    },
-    { component: "tabs", description: "A row of tabs.", keywords: ["navigation", "tab bar"] },
-    {
-        component: "text-control",
-        description: "A basic text input.",
-        keywords: ["input", "field", "form", "textbox"],
-    },
-    {
-        component: "tooltip",
-        description: "A label that shows when its anchor is hovered, touched or focused.",
-        keywords: ["hint", "hover", "help"],
-    },
-];
 
 export default function BrowseComponents() {
     return (
@@ -127,7 +19,7 @@ export default function BrowseComponents() {
                 <k-field>
                     <k-text-control
                         type="search"
-                        placeholder="Search terms"
+                        placeholder="Search"
                         {...{ [COMPONENT_SEARCH_INPUT_ATTRIBUTE]: "" }}
                     ></k-text-control>
                 </k-field>
@@ -139,7 +31,7 @@ export default function BrowseComponents() {
                         </k-tr>
                     </k-thead>
                     <k-tbody>
-                        {COMPONENTS.map(({ component, description, keywords }) => (
+                        {COMPONENT_ENTRIES.map(({ component, description, keywords }) => (
                             <k-tr {...{ [COMPONENT_SEARCH_ROW_ATTRIBUTE]: keywords.join(" ") }}>
                                 <k-td>
                                     <k-frame flex="row-wrap" gap="line" align="center">
@@ -154,9 +46,23 @@ export default function BrowseComponents() {
                         ))}
                     </k-tbody>
                 </k-table>
-                <p hidden {...{ [COMPONENT_SEARCH_EMPTY_ATTRIBUTE]: "" }}>
-                    No components match.
-                </p>
+                <k-skeleton-card hidden {...{ [COMPONENT_SEARCH_EMPTY_ATTRIBUTE]: "" }}>
+                    No matching components found.
+                </k-skeleton-card>
+                <script>{`
+                    const frame = document.currentScript.parentElement;
+                    frame.addEventListener("input", (event) => {
+                        if (!event.target.hasAttribute("${COMPONENT_SEARCH_INPUT_ATTRIBUTE}")) return;
+                        const words = event.target.value.toLowerCase().split(/\\s+/).filter(Boolean);
+                        let shown = 0;
+                        for (const row of frame.querySelectorAll("[${COMPONENT_SEARCH_ROW_ATTRIBUTE}]")) {
+                            const haystack = (row.textContent + " " + row.getAttribute("${COMPONENT_SEARCH_ROW_ATTRIBUTE}")).toLowerCase();
+                            row.hidden = !words.every((word) => haystack.includes(word));
+                            if (!row.hidden) shown++;
+                        }
+                        frame.querySelector("[${COMPONENT_SEARCH_EMPTY_ATTRIBUTE}]").hidden = shown > 0;
+                    });
+                `}</script>
             </k-lite-frame>
         </Layout>
     );

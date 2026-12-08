@@ -17,11 +17,7 @@ import { Layout } from "../../layout.tsx";
 export default function Tooltip() {
     return (
         <Layout title="k-tooltip" path="/components/tooltip">
-            <ComponentTitle component="tooltip">
-                <p>
-                    A label that shows when the mouse rests on, a touch lands on, or the keyboard focuses, its anchor.
-                </p>
-            </ComponentTitle>
+            <ComponentTitle component="tooltip" />
 
             <Demo>
                 <k-tooltip noflip text="Tooltip full of helpful info">

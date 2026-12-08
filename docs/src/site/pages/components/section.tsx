@@ -18,9 +18,7 @@ const VARIANTS = ["title", "subtitle", "label"] as const;
 export default function Section() {
     return (
         <Layout title="k-section" path="/components/section">
-            <ComponentTitle component="section">
-                <p>A titled block of content.</p>
-            </ComponentTitle>
+            <ComponentTitle component="section" />
 
             <Demo>
                 <k-section label="Section title" flex="column" gap="card">

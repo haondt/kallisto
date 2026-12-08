@@ -13,6 +13,9 @@ import { K_FIELD } from "./tag.ts";
 
 type Control = KallistoFormControl;
 
+export const FIELD_VARIANTS = { default: "default", seamless: "seamless" } as const;
+export type FieldVariant = (typeof FIELD_VARIANTS)[keyof typeof FIELD_VARIANTS];
+
 /**
  * A container with a label, a description and an error message. Integrates deeply with k-* controls:
  * - shows error messages of inner controls
@@ -36,10 +39,10 @@ export class KField extends KallistoElement {
      */
     @property() accessor error = "";
     /**
-     * Shows no label, description or messages, and tells the controls inside to look like the text around them. The
-     * controls are still named and described.
+     * `seamless` shows no label, description or messages, and tells the controls inside to look like the text around
+     * them. The controls are still named and described.
      */
-    @property({ type: Boolean, reflect: true }) accessor seamless = false;
+    @property({ reflect: true }) accessor variant: FieldVariant = "default";
     @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
 
     // What the field says about itself to the controls inside it, which decide what to do with it.
@@ -119,6 +122,10 @@ export class KField extends KallistoElement {
         );
     }
 
+    get #seamless() {
+        return this.variant === FIELD_VARIANTS.seamless;
+    }
+
     get #slottedDescription() {
         return this.getSlotted("description");
     }
@@ -136,7 +143,7 @@ export class KField extends KallistoElement {
         const next = {
             label: this.label,
             description: this.description || this.#slottedDescription?.textContent?.trim() || "",
-            seamless: this.seamless,
+            seamless: this.#seamless,
         };
         if (next.label !== label || next.description !== description || next.seamless !== seamless)
             this.#provider.publish(next);
@@ -153,15 +160,16 @@ export class KField extends KallistoElement {
 
     protected override render() {
         const errorMessages = this.#errorMessages;
+        const seamless = this.#seamless;
         const note = this.#note?.content;
         return html`<div part="field" class="field">
-            ${this.label && !this.seamless ? html`<label part="label" @click=${this.#focus}>${this.label}</label>` : nothing}
-            <p part="description" ?hidden=${(!this.description && !this.#slottedDescription) || this.seamless}>
+            ${this.label && !seamless ? html`<label part="label" @click=${this.#focus}>${this.label}</label>` : nothing}
+            <p part="description" ?hidden=${(!this.description && !this.#slottedDescription) || seamless}>
                 <slot name="description" @slotchange=${() => this.requestUpdate()}>${this.description}</slot>
             </p>
             <slot @slotchange=${() => this.#sync()}></slot>
-            <div part="note" ?hidden=${!note || this.seamless}>${note}</div>
-            <p part="error" role="alert" ?hidden=${!errorMessages.length || this.seamless}>${errorMessages.map((message, i) => html`${i ? html`<br />` : nothing}${message}`)}</p>
+            <div part="note" ?hidden=${!note || seamless}>${note}</div>
+            <p part="error" role="alert" ?hidden=${!errorMessages.length || seamless}>${errorMessages.map((message, i) => html`${i ? html`<br />` : nothing}${message}`)}</p>
         </div>`;
     }
 }

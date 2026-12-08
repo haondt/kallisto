@@ -12,9 +12,7 @@ import { Layout } from "../../layout.tsx";
 export default function SkeletonCard() {
     return (
         <Layout title="k-skeleton-card" path="/components/skeleton-card">
-            <ComponentTitle component="skeleton-card">
-                <p>A card-shaped placeholder to show while the content of a card loads.</p>
-            </ComponentTitle>
+            <ComponentTitle component="skeleton-card" />
 
             <Demo block>
                 <k-skeleton-card>Loading...</k-skeleton-card>
