@@ -83,11 +83,25 @@ test("a trigger selects a tab by extended selector", async () => {
     expect(three.active).toBe(true);
 });
 
-test("a trigger fires the events for a tab that is already active", async () => {
+test("a trigger fires no events for a tab that is already active", async () => {
     const { tabs, one } = await mount();
     const log = record(tabs);
     tabs.dispatchEvent(new KTriggerSelectEvent(null, one));
-    expect(log).toEqual(["k:before:select one active", "k:after:select one active"]);
+    expect(log).toEqual([]);
+});
+
+test("a trigger fires no events for a tab in a multi group that is already inactive", async () => {
+    const { tabs, two } = await mount("multi");
+    const log = record(tabs);
+    tabs.dispatchEvent(new KTriggerSelectEvent(null, two, "inactive"));
+    expect(log).toEqual([]);
+});
+
+test("clicking the active tab of a single group fires no events", async () => {
+    const { tabs, one } = await mount();
+    const log = record(tabs);
+    one.click();
+    expect(log).toEqual([]);
 });
 
 test("a single group selects only the first match, and ignores inactive", async () => {

@@ -150,6 +150,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/components/status", text: "Status" },
             { href: "/components/tab", text: "Tab" },
             { href: "/components/tabbed-layout", text: "Tabbed layout" },
+            { href: "/components/table", text: "Table" },
             { href: "/components/tabs", text: "Tabs" },
             { href: "/components/text-control", text: "Text control" },
             { href: "/components/tooltip", text: "Tooltip" },

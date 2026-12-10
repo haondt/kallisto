@@ -10,6 +10,7 @@ export const styles = [
                 /* Read by the code: how long a show event waits before the spinner appears. */
                 --_button-loading-delay: var(--k-loading-delay);
                 --_button-disabled-opacity: var(--k-disabled-opacity);
+                --_button-color-override: initial;
             }
             :host([disabled]),
             :host([loading]) {
@@ -30,28 +31,28 @@ export const styles = [
             }
 
             :host([color="text-strong"]) button {
-                --_button-color: var(--k-color-text-strong);
+                --_button-color: var(--_button-color-override, var(--k-color-text-strong));
             }
             :host([color="text"]) button {
-                --_button-color: var(--k-color-text);
+                --_button-color: var(--_button-color-override, var(--k-color-text));
             }
             :host([color="text-weak"]) button {
-                --_button-color: var(--k-color-text-weak);
+                --_button-color: var(--_button-color-override, var(--k-color-text-weak));
             }
             :host([color="primary"]) button {
-                --_button-color: var(--k-color-primary);
+                --_button-color: var(--_button-color-override, var(--k-color-primary));
             }
             :host([color="accent"]) button {
-                --_button-color: var(--k-color-accent);
+                --_button-color: var(--_button-color-override, var(--k-color-accent));
             }
             :host([color="danger"]) button {
-                --_button-color: var(--k-color-danger);
+                --_button-color: var(--_button-color-override, var(--k-color-danger));
             }
             :host([color="success"]) button {
-                --_button-color: var(--k-color-success);
+                --_button-color: var(--_button-color-override, var(--k-color-success));
             }
             :host([color="secret"]) button {
-                --_button-color: var(--k-color-secret);
+                --_button-color: var(--_button-color-override, var(--k-color-secret));
             }
 
             :host([variant="fill"]) button {

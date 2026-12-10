@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import type { Children } from "@kitajs/html";
 import type { CSSResult, CSSResultGroup } from "lit";
@@ -28,7 +28,13 @@ const DEFAULTS = readDefaults();
 async function getTokens(component: string) {
     const dir = `${SRC_DIR}/components/${component}`;
     const { styles }: { styles: CSSResultGroup[] } = await import(`${dir}/${component}.styles.ts`);
-    const css = [styles]
+    const otherStyleFiles = readdirSync(dir).filter(
+        (file) => file.endsWith(".styles.ts") && file !== `${component}.styles.ts`,
+    );
+    const otherStyles = (await Promise.all(otherStyleFiles.map((file) => import(`${dir}/${file}`)))).flatMap((module) =>
+        Object.values(module).filter((value): value is CSSResult => typeof (value as CSSResult)?.cssText === "string"),
+    );
+    const css = [styles, otherStyles]
         .flat(Infinity as 1)
         .map((style) => (style as CSSResult).cssText)
         .join("\n");

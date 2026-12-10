@@ -43,15 +43,10 @@ export * from "./components/tab/index.ts";
 export * from "./components/tabbed-layout/index.ts";
 export * from "./components/table/index.ts";
 export * from "./components/tabs/index.ts";
-export * from "./components/tbody/index.ts";
-export * from "./components/td/index.ts";
 export * from "./components/text-control/index.ts";
 export * from "./components/textarea-control/index.ts";
-export * from "./components/th/index.ts";
-export * from "./components/thead/index.ts";
 export * from "./components/toc/index.ts";
 export * from "./components/tooltip/index.ts";
-export * from "./components/tr/index.ts";
 
 export {
     type CompleteTranslation,

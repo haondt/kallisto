@@ -177,6 +177,19 @@ export class KAfterSortEvent<Item extends HTMLElement = HTMLElement> extends Kal
     }
 }
 
+// Asks a table to sort by the header `item`, through the same `k:before:sort` and `k:after:sort` as any other input. `item`
+// is an element, an extended selector evaluated from the table, or an array of either, of which the first header is used.
+// `direction` is `"ascending"` when left out and `null` for unsorted. Nothing happens when the header already has it.
+export class KTriggerSortEvent extends KallistoTriggerEvent<{
+    item: ElementReference;
+    direction?: SortDirection | null;
+}> {
+    static readonly type = "k:trigger:sort";
+    constructor(source: Element | null, item: ElementReference, direction?: SortDirection | null, bubbles = false) {
+        super(KTriggerSortEvent.type, source, { item, direction }, bubbles);
+    }
+}
+
 // The user typed in a searchable thing, or opened it. `query` is what is typed, so the page can supply matching options.
 // Cancel it to supply them.
 export class KBeforeSearchEvent extends KallistoEvent<{ query: string }> {
@@ -277,6 +290,7 @@ declare global {
         [KAfterDeleteEvent.type]: KAfterDeleteEvent;
         [KBeforeSortEvent.type]: KBeforeSortEvent;
         [KAfterSortEvent.type]: KAfterSortEvent;
+        [KTriggerSortEvent.type]: KTriggerSortEvent;
         [KBeforeSearchEvent.type]: KBeforeSearchEvent;
         [KAfterValidateEvent.type]: KAfterValidateEvent;
         [KControlNoteEvent.type]: KControlNoteEvent;

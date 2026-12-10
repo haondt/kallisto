@@ -17,12 +17,15 @@ const TEMPLATES = ["panel", "card", "button-container", "chip-container"];
 const FLEXES = ["column", "row", "column-wrap", "row-wrap", "responsive"];
 const GRIDS = [
     "2",
+    "2-collapsible",
     "fill-2",
     "fill-2-collapsible",
     "3",
+    "3-collapsible",
     "fill-3",
     "fill-3-collapsible",
     "4",
+    "4-collapsible",
     "fill-4",
     "fill-4-collapsible",
 ];

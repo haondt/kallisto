@@ -62,6 +62,7 @@ export class KTabs extends KallistoElement {
     };
 
     #selectTab(tab: KTab, desiredState: SelectState) {
+        if (tab.active === (desiredState === "active")) return;
         if (!this.shouldProceed(new KBeforeSelectEvent(this, tab, desiredState))) return;
         if (this.multi) {
             tab.active = desiredState === "active";

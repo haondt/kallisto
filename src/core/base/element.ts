@@ -1,5 +1,5 @@
 import { type CSSResultGroup, LitElement, type ReactiveController } from "lit";
-import { syncAttribute } from "../dom/attribute.ts";
+import { setDefaultAttribute, syncAttribute } from "../dom/attribute.ts";
 import { listenForHtmxSwaps } from "../htmx.ts";
 import { DEVICE_ATTRIBUTE, DEVICE_INHERITED_ATTRIBUTE, DeviceScope } from "../responsive/device.ts";
 import type { Device } from "../responsive/devices.ts";
@@ -92,7 +92,7 @@ export class KallistoElement extends LitElement {
 
     /** Sets the attribute unless the element already has it, such as from the page's markup. */
     protected setDefaultAttribute(name: string, value: string) {
-        if (!this.hasAttribute(name)) this.setAttribute(name, value);
+        setDefaultAttribute(this, name, value);
     }
 
     /** Sets the attribute to the value while the condition holds, and removes it otherwise. */

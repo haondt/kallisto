@@ -36,6 +36,12 @@ export const FRAME_FLEXES = {
 } as const;
 export type FrameFlex = (typeof FRAME_FLEXES)[keyof typeof FRAME_FLEXES];
 export const FRAME_GRIDS = {
+    two: "2",
+    twoCollapsible: "2-collapsible",
+    three: "3",
+    threeCollapsible: "3-collapsible",
+    four: "4",
+    fourCollapsible: "4-collapsible",
     fillTwo: "fill-2",
     fillTwoCollapsible: "fill-2-collapsible",
     fillThree: "fill-3",

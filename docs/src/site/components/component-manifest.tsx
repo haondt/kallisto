@@ -136,6 +136,11 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
         keywords: ["tabs", "panel", "switch"],
     },
     {
+        component: "table",
+        description: <>A table whose rows can be sorted and filtered, and whose cells can span columns and rows.</>,
+        keywords: ["rows", "columns", "grid", "data", "sort", "filter"],
+    },
+    {
         component: "tabs",
         description: (
             <>

@@ -61,6 +61,17 @@ test("text is the label, else the element's own text", () => {
     expect(resolveTableTextFor(source.querySelector("k-section")!)).toBe("Usage");
 });
 
+test("a section's text is its slotted label, not its content", () => {
+    const source = mount(
+        `<k-section link><k-code slot="label">&lt;k-thead&gt;</k-code><p>A group of rows.</p></k-section>
+        <k-section label="Attribute" link><k-code slot="label">Slot</k-code>body</k-section>`,
+    );
+    const [slotted, both] = [...source.querySelectorAll("k-section")];
+
+    expect(resolveTableTextFor(slotted!)).toBe("<k-thead>");
+    expect(resolveTableTextFor(both!)).toBe("Slot");
+});
+
 test("flat entries are as deep as their rank among the distinct levels", () => {
     const source = mount("<h3>A</h3><h5>B</h5><h3>C</h3>");
 

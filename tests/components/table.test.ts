@@ -1,13 +1,8 @@
 import { beforeEach, expect, test } from "bun:test";
 import "../../src/components/table/table.ts";
-import "../../src/components/tbody/tbody.ts";
-import "../../src/components/td/td.ts";
-import "../../src/components/th/th.ts";
-import "../../src/components/thead/thead.ts";
-import "../../src/components/tr/tr.ts";
+import { tableCellStyles } from "../../src/components/table/cell.styles.ts";
+import { SORT_BUTTON_ATTRIBUTE } from "../../src/components/table/sort-button.ts";
 import type { KTable } from "../../src/components/table/table.ts";
-import type { KTd } from "../../src/components/td/td.ts";
-import type { KTh } from "../../src/components/th/th.ts";
 
 beforeEach(() => {
     document.body.innerHTML = "";
@@ -32,8 +27,11 @@ function bodyRows(table: Element) {
 }
 
 function clickSortButton(header: Element) {
-    const click = new MouseEvent("click", { bubbles: true, composed: true, cancelable: true });
-    header.shadowRoot?.querySelector("button")?.dispatchEvent(click);
+    header.querySelector<HTMLElement>(`[${SORT_BUTTON_ATTRIBUTE}]`)?.click();
+}
+
+function readSort(header: Element) {
+    return header.getAttribute("sort");
 }
 
 test("each cell gets its row, column and spans, and a header that grows gets the leftover space", async () => {
@@ -58,7 +56,7 @@ test("a header's sort attribute sorts the rows, and removing it puts them back",
     const table = await mount(`
         <k-thead><k-tr><k-th sortable>N</k-th></k-tr></k-thead>
         <k-tbody><k-tr><k-td>b</k-td></k-tr><k-tr><k-td>c</k-td></k-tr><k-tr><k-td>a</k-td></k-tr></k-tbody>`);
-    const header = table.querySelector("k-th") as KTh;
+    const header = table.querySelector("k-th") as HTMLElement;
 
     header.setAttribute("sort", "descending");
     await settle();
@@ -77,7 +75,7 @@ test("a header's filter hides the rows that don't match, and removing it shows t
     const table = await mount(`
         <k-thead><k-tr><k-th>N</k-th></k-tr></k-thead>
         <k-tbody><k-tr><k-td>apple</k-td></k-tr><k-tr><k-td>berry</k-td></k-tr></k-tbody>`);
-    const header = table.querySelector("k-th") as KTh;
+    const header = table.querySelector("k-th") as HTMLElement;
 
     header.setAttribute("filter", "ap");
     await settle();
@@ -105,7 +103,7 @@ test("clicking a sortable header cycles its sort, clears the other headers, and 
     const table = await mount(`
         <k-thead><k-tr><k-th sortable>A</k-th><k-th sortable sort="ascending">B</k-th></k-tr></k-thead>
         <k-tbody><k-tr><k-td>2</k-td><k-td>x</k-td></k-tr><k-tr><k-td>1</k-td><k-td>y</k-td></k-tr></k-tbody>`);
-    const [first, second] = [...table.querySelectorAll<KTh>("k-th")] as [KTh, KTh];
+    const [first, second] = [...table.querySelectorAll<HTMLElement>("k-th")] as [HTMLElement, HTMLElement];
     const heard: string[] = [];
     for (const type of ["k:before:sort", "k:after:sort"])
         table.addEventListener(type, (e) => {
@@ -115,15 +113,15 @@ test("clicking a sortable header cycles its sort, clears the other headers, and 
 
     clickSortButton(first);
     await settle();
-    expect([first.sort, second.sort, bodyRows(table)]).toEqual(["ascending", null, ["1y", "2x"]]);
+    expect([readSort(first), readSort(second), bodyRows(table)]).toEqual(["ascending", null, ["1y", "2x"]]);
 
     clickSortButton(first);
     await settle();
-    expect([first.sort, bodyRows(table)]).toEqual(["descending", ["2x", "1y"]]);
+    expect([readSort(first), bodyRows(table)]).toEqual(["descending", ["2x", "1y"]]);
 
     clickSortButton(first);
     await settle();
-    expect(first.sort).toBeNull();
+    expect(readSort(first)).toBeNull();
     expect(heard).toHaveLength(6);
     expect(heard[0]).toBe("k:before:sort true ascending true");
 });
@@ -134,27 +132,17 @@ test("cancelling k:before:sort leaves sort alone, and clicking a header never ch
         <k-tbody><k-tr><k-td>
             <k-table><k-thead><k-tr><k-th sortable sort="descending">N</k-th></k-tr></k-thead></k-table>
         </k-td></k-tr></k-tbody>`);
-    const outer = table.querySelector("k-th") as KTh;
-    const inner = table.querySelector("k-td k-th") as KTh;
+    const outer = table.querySelector("k-th") as HTMLElement;
+    const inner = table.querySelector("k-td k-th") as HTMLElement;
     table.addEventListener("k:before:sort", (e) => e.preventDefault(), { once: true });
 
     clickSortButton(outer);
     await settle();
-    expect([outer.sort, inner.sort]).toEqual([null, "descending"]);
+    expect([readSort(outer), readSort(inner)]).toEqual([null, "descending"]);
 
     clickSortButton(outer);
     await settle();
-    expect([outer.sort, inner.sort]).toEqual(["ascending", "descending"]);
-});
-
-test("a cell's value attribute follows its property", async () => {
-    const table = await mount("<k-tbody><k-tr><k-td>x</k-td></k-tr></k-tbody>");
-    const cell = table.querySelector("k-td") as KTd;
-
-    cell.value = "key";
-    await cell.updateComplete;
-
-    expect(cell.getAttribute("value")).toBe("key");
+    expect([readSort(outer), readSort(inner)]).toEqual(["ascending", "descending"]);
 });
 
 test("align is unset by default, and follows its attribute", async () => {
@@ -166,4 +154,53 @@ test("align is unset by default, and follows its attribute", async () => {
 
     table.removeAttribute("align");
     expect(table.align).toBeNull();
+});
+
+test("a header gets a sort button while it is sortable, and loses it when it stops being", async () => {
+    const table = await mount("<k-thead><k-tr><k-th>Name</k-th></k-tr></k-thead>");
+    const header = table.querySelector("k-th") as HTMLElement;
+    expect(header.querySelector(`[${SORT_BUTTON_ATTRIBUTE}]`)).toBeNull();
+
+    header.setAttribute("sortable", "");
+    await settle();
+    expect(header.querySelectorAll(`[${SORT_BUTTON_ATTRIBUTE}]`)).toHaveLength(1);
+    expect(header.querySelector(`[${SORT_BUTTON_ATTRIBUTE}]`)?.parentElement).toBe(header);
+
+    header.removeAttribute("sortable");
+    await settle();
+    expect(header.querySelector(`[${SORT_BUTTON_ATTRIBUTE}]`)).toBeNull();
+    expect(header.hasAttribute("aria-sort")).toBe(false);
+});
+
+test("the sort button comes back when a morph removes it", async () => {
+    const table = await mount("<k-thead><k-tr><k-th sortable>Name</k-th></k-tr></k-thead>");
+    const header = table.querySelector("k-th") as HTMLElement;
+
+    header.querySelector(`[${SORT_BUTTON_ATTRIBUTE}]`)?.remove();
+    await settle();
+
+    expect(header.querySelectorAll(`[${SORT_BUTTON_ATTRIBUTE}]`)).toHaveLength(1);
+});
+
+test("the cell styles are adopted once by each root that has a table", async () => {
+    await mount("<k-tbody><k-tr><k-td>x</k-td></k-tr></k-tbody>");
+    await mount("<k-tbody><k-tr><k-td>y</k-td></k-tr></k-tbody>");
+    const adoptedByDocument = document.adoptedStyleSheets.length;
+    expect(adoptedByDocument).toBeGreaterThan(0);
+
+    const host = document.createElement("div");
+    const root = host.attachShadow({ mode: "open" });
+    root.innerHTML = "<k-table></k-table>";
+    document.body.append(host);
+
+    expect(root.adoptedStyleSheets).toHaveLength(1);
+    expect(root.adoptedStyleSheets[0]).toBe(document.adoptedStyleSheets.at(-1));
+    expect(document.adoptedStyleSheets).toHaveLength(adoptedByDocument);
+});
+
+test("the cells stay clear of the sticky bars when scrolled to", () => {
+    const css = tableCellStyles.cssText;
+
+    expect(css).toContain("scroll-margin-top: var(--_sticky-bars-height, 0px)");
+    expect(css).toContain("scroll-margin-bottom: var(--_sticky-docks-height, 0px)");
 });

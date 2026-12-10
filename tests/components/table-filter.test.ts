@@ -1,12 +1,6 @@
 import { beforeEach, expect, test } from "bun:test";
 import "../../src/components/table/table.ts";
 import type { KTable } from "../../src/components/table/table.ts";
-import "../../src/components/tbody/tbody.ts";
-import "../../src/components/td/td.ts";
-import "../../src/components/th/th.ts";
-import type { KTh } from "../../src/components/th/th.ts";
-import "../../src/components/thead/thead.ts";
-import "../../src/components/tr/tr.ts";
 
 beforeEach(() => {
     document.body.innerHTML = "";
@@ -21,7 +15,6 @@ async function make(content: string) {
     el.innerHTML = content;
     document.body.append(el);
     await el.updateComplete;
-    await Promise.all([...el.querySelectorAll<KTh>("k-th")].map((th) => th.updateComplete));
     await tick();
     return el;
 }
@@ -41,8 +34,10 @@ function shown(el: KTable) {
         .filter((row) => !row.hidden)
         .map((row) => row.querySelector("k-td")?.textContent);
 }
-async function set(el: KTable, id: string, name: keyof KTh, value: string | null) {
-    (el.querySelector(`#${id}`) as KTh)[name as "filter"] = value;
+async function set(el: KTable, id: string, name: string, value: string | null) {
+    const header = el.querySelector(`#${id}`) as HTMLElement;
+    if (value === null) header.removeAttribute(name);
+    else header.setAttribute(name, value);
     await tick();
     await tick();
 }
@@ -71,20 +66,20 @@ test("filter:strict respects case", async () => {
     expect(shown(el)).toEqual(["Ada"]);
 });
 
-test("filter:regex matches the whole value, ignoring case", async () => {
-    const el = await make(people('filter:regex="a.a"'));
+test("filter:regex matches part of a value, ignoring case", async () => {
+    const el = await make(people('filter:regex="gra"'));
+
+    expect(shown(el)).toEqual(["Grace"]);
+});
+
+test("filter:regex matches the whole value when anchored", async () => {
+    const el = await make(people('filter:regex="^a.a$"'));
 
     expect(shown(el)).toEqual(["Ada", "ada"]);
 });
 
-test("filter:regex does not match part of a value", async () => {
-    const el = await make(people('filter:regex="gra"'));
-
-    expect(shown(el)).toEqual([]);
-});
-
 test("filter:regex:strict respects case", async () => {
-    const el = await make(people('filter:regex:strict="a.a"'));
+    const el = await make(people('filter:regex:strict="^a.a$"'));
 
     expect(shown(el)).toEqual(["ada"]);
 });
@@ -202,4 +197,19 @@ test("filters apply to sorted rows", async () => {
     const el = await make(people('sortable sort="descending" filter="ada"'));
 
     expect(shown(el)).toEqual(["Ada", "ada"]);
+});
+
+test("filter:strict, filter:regex and filter:regex:strict apply when set after the table has loaded", async () => {
+    const el = await make(people());
+
+    await set(el, "name", "filter:strict", "Ada");
+    expect(shown(el)).toEqual(["Ada"]);
+
+    await set(el, "name", "filter:strict", null);
+    await set(el, "name", "filter:regex", "a.a");
+    expect(shown(el)).toEqual(["Ada", "ada"]);
+
+    await set(el, "name", "filter:regex", null);
+    await set(el, "name", "filter:regex:strict", "a.a");
+    expect(shown(el)).toEqual(["ada"]);
 });

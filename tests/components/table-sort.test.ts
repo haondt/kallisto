@@ -1,13 +1,8 @@
 import { beforeEach, expect, test } from "bun:test";
 import "../../src/components/table/table.ts";
+import { SORT_BUTTON_ATTRIBUTE } from "../../src/components/table/sort-button.ts";
 import type { KTable } from "../../src/components/table/table.ts";
-import "../../src/components/tbody/tbody.ts";
-import "../../src/components/td/td.ts";
-import "../../src/components/th/th.ts";
-import type { KTh } from "../../src/components/th/th.ts";
-import type { KBeforeSortEvent } from "../../src/core/events/common.ts";
-import "../../src/components/thead/thead.ts";
-import "../../src/components/tr/tr.ts";
+import { type KBeforeSortEvent, KTriggerSortEvent } from "../../src/core/events/common.ts";
 
 beforeEach(() => {
     document.body.innerHTML = "";
@@ -23,7 +18,6 @@ async function make(content: string, attributes = "") {
     el.innerHTML = content;
     document.body.append(el);
     await el.updateComplete;
-    await Promise.all([...el.querySelectorAll<KTh>("k-th")].map((th) => th.updateComplete));
     await tick();
     return el;
 }
@@ -40,11 +34,13 @@ function column(el: KTable, index: number) {
     return [...el.querySelectorAll("k-tbody k-tr")].map((row) => row.querySelectorAll("k-td")[index]?.textContent);
 }
 function th(el: KTable, id: string) {
-    return el.querySelector<KTh>(`#${id}`)!;
+    return el.querySelector<HTMLElement>(`#${id}`)!;
 }
-async function click(header: KTh) {
-    header.shadowRoot?.querySelector("button")?.click();
-    await header.updateComplete;
+function sortButton(header: HTMLElement) {
+    return header.querySelector<HTMLElement>(`[${SORT_BUTTON_ATTRIBUTE}]`);
+}
+async function click(header: HTMLElement) {
+    sortButton(header)?.click();
     await tick();
 }
 
@@ -52,14 +48,15 @@ test("a sortable header has a button, an icon and aria-sort", async () => {
     const el = await make(simple);
     const header = th(el, "name");
 
-    expect(header.shadowRoot?.querySelector("button k-icon")?.getAttribute("name")).toBe("arrow-down-narrow-wide");
+    expect(sortButton(header)?.getAttribute("icon")).toBe("arrow-down-narrow-wide");
+    expect(sortButton(header)?.getAttribute("label")).toBe("Name");
     expect(header.getAttribute("aria-sort")).toBe("none");
 });
 
 test("a header that is not sortable has no button", async () => {
     const el = await make(`<k-thead><k-tr><k-th>Name</k-th></k-tr></k-thead>`);
 
-    expect(el.querySelector("k-th")?.shadowRoot?.querySelector("button")).toBeNull();
+    expect(sortButton(el.querySelector("k-th")!)).toBeNull();
     expect(el.querySelector("k-th")?.hasAttribute("aria-sort")).toBe(false);
 });
 
@@ -73,7 +70,7 @@ test("clicking sorts ascending, then descending, then restores the order", async
 
     await click(name);
     expect(column(el, 0)).toEqual(["Cleo", "Bob", "Ada"]);
-    expect(name.shadowRoot?.querySelector("k-icon")?.getAttribute("name")).toBe("arrow-down-wide-narrow");
+    expect(sortButton(name)?.getAttribute("icon")).toBe("arrow-down-wide-narrow");
 
     await click(name);
     expect(column(el, 0)).toEqual(["Cleo", "Ada", "Bob"]);
@@ -225,12 +222,12 @@ test("a passive table fires k:before:sort and changes nothing", async () => {
     expect(column(el, 0)).toEqual(["Cleo", "Ada", "Bob"]);
 });
 
-test("a passive table does not reorder when the page sets a sort", async () => {
+test("a passive table still sorts when the page sets a sort", async () => {
     const el = await make(simple, "passive");
-    th(el, "name").sort = "ascending";
+    th(el, "name").setAttribute("sort", "ascending");
     await tick();
 
-    expect(column(el, 0)).toEqual(["Cleo", "Ada", "Bob"]);
+    expect(column(el, 0)).toEqual(["Ada", "Bob", "Cleo"]);
     expect(th(el, "name").getAttribute("aria-sort")).toBe("ascending");
 });
 
@@ -238,7 +235,7 @@ test("k:after:sort fires once the header has its new sort, and not when cancelle
     const el = await make(simple);
     const seen: unknown[] = [];
     el.addEventListener("k:after:sort", (event) =>
-        seen.push([(event.detail.item as KTh).sort, event.detail.direction]),
+        seen.push([(event.detail.item as HTMLElement).getAttribute("sort"), event.detail.direction]),
     );
 
     await click(th(el, "name"));
@@ -256,4 +253,86 @@ test("a passive table fires no k:after:sort", async () => {
     await click(th(el, "name"));
 
     expect(fired).toBe(0);
+});
+
+function logSortEvents(el: KTable) {
+    const log: string[] = [];
+    for (const type of ["k:before:sort", "k:after:sort"] as const)
+        el.addEventListener(type, (e) => log.push(`${type} ${e.detail.item.id} ${e.detail.direction}`));
+    return log;
+}
+
+test("k:trigger:sort sorts by a header, and unsorts the others", async () => {
+    const el = await make(simple);
+    const log = logSortEvents(el);
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name")));
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "age"), "descending"));
+    await tick();
+
+    expect(th(el, "name").hasAttribute("sort")).toBe(false);
+    expect(th(el, "age").getAttribute("sort")).toBe("descending");
+    expect(column(el, 1)).toEqual(["100", "10", "9"]);
+    expect(log).toEqual([
+        "k:before:sort name ascending",
+        "k:after:sort name ascending",
+        "k:before:sort age descending",
+        "k:after:sort age descending",
+    ]);
+});
+
+test("k:trigger:sort takes a selector, and sorts a header that is not sortable", async () => {
+    const el = await make(
+        `<k-thead><k-tr><k-th id="name">Name</k-th></k-tr></k-thead><k-tbody><k-tr><k-td>B</k-td></k-tr><k-tr><k-td>A</k-td></k-tr></k-tbody>`,
+    );
+    el.dispatchEvent(new KTriggerSortEvent(null, "#name"));
+    await tick();
+
+    expect(th(el, "name").getAttribute("sort")).toBe("ascending");
+    expect(column(el, 0)).toEqual(["A", "B"]);
+});
+
+test("k:trigger:sort with null unsorts the header", async () => {
+    const el = await make(simple);
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name")));
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name"), null));
+    await tick();
+
+    expect(th(el, "name").hasAttribute("sort")).toBe(false);
+    expect(column(el, 0)).toEqual(["Cleo", "Ada", "Bob"]);
+});
+
+test("k:trigger:sort fires nothing when the header already has that sort", async () => {
+    const el = await make(simple);
+    const log = logSortEvents(el);
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name"), null));
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name")));
+    log.length = 0;
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name")));
+
+    expect(log).toEqual([]);
+});
+
+test("k:trigger:sort ignores anything that is not a header of the table", async () => {
+    const el = await make(simple);
+    const log = logSortEvents(el);
+    el.dispatchEvent(new KTriggerSortEvent(null, el.querySelector("k-td")!));
+
+    expect(log).toEqual([]);
+});
+
+test("cancelling k:before:sort stops k:trigger:sort", async () => {
+    const el = await make(simple);
+    el.addEventListener("k:before:sort", (e) => e.preventDefault());
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name")));
+
+    expect(th(el, "name").hasAttribute("sort")).toBe(false);
+});
+
+test("a passive table fires k:before:sort for k:trigger:sort and changes nothing", async () => {
+    const el = await make(simple, "passive");
+    const log = logSortEvents(el);
+    el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name")));
+
+    expect(log).toEqual(["k:before:sort name ascending"]);
+    expect(th(el, "name").hasAttribute("sort")).toBe(false);
 });

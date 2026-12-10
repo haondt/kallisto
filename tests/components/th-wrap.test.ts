@@ -1,12 +1,7 @@
 import { beforeEach, expect, test } from "bun:test";
 import "../../src/components/table/table.ts";
+import { CELL_PROPERTIES } from "../../src/components/table/cell-properties.ts";
 import type { KTable } from "../../src/components/table/table.ts";
-import "../../src/components/tbody/tbody.ts";
-import "../../src/components/td/td.ts";
-import "../../src/components/th/th.ts";
-import "../../src/components/thead/thead.ts";
-import "../../src/components/tr/tr.ts";
-import { CELL_PROPERTIES } from "../../src/components/td/cell-properties.ts";
 
 beforeEach(() => {
     document.body.innerHTML = "";

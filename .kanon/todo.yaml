@@ -284,3 +284,7 @@ sections:
       Header rows that stay in view, stuck below the page's bars. The table reads `--_sticky-bars-height` through an alias on its host (`--_sticky-bars-inherited`) for its sticky `top`, and publishes `calc(var(--_sticky-bars-inherited) + <header height>)` as `--_sticky-bars-height` on the element its slot sits in (`.grid`), with a `ResizeObserver` on the header; see `core/scroll/offset.ts`. The header row sets its own `scroll-margin-top` from the alias, so it doesn't offset itself.
 
       - Open: `.scroller` (`overflow-x: auto`) is the nearest scrollport, so sticky inside it never reaches the page. Choose between sticky only with `[noscroll]`, making the table its own vertical scroller (it publishes `0px`), or lifting the header out of the scroller and syncing it in JS.
+    - |-
+      ## Infinite scroll trigger
+
+      Hermes and Odyssey have an `infinite_scroll_trigger` / `InfiniteScrollTrigger`: a list item at the end of a list that loads the next page when scrolled into view, showing a skeleton while it loads. It is htmx only (`hx-get`, `hx-trigger="intersect once"`, `hx-swap="outerHTML"`, `hx-select="#<list id> > *"`), so it may belong in `docs/htmx` as a pattern using `k-skeleton-card`, not as a component. Open: is there anything for a component to do?

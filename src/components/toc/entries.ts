@@ -39,7 +39,8 @@ export function getLevelOf(element: Element) {
 }
 
 export function resolveTableTextFor(element: Element) {
-    return (element.getAttribute("label") ?? element.textContent ?? "").trim();
+    const slottedLabel = element.localName === K_SECTION ? element.querySelector(':scope > [slot="label"]') : null;
+    return (slottedLabel?.textContent ?? element.getAttribute("label") ?? element.textContent ?? "").trim();
 }
 
 function compareByDocumentOrder(first: Element, second: Element) {
