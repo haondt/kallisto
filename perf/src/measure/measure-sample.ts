@@ -10,7 +10,7 @@ const SETTLE_MS = 1000;
 const STATE_POLL_MS = 10;
 const LONG_TASK_BLOCKING_THRESHOLD_MS = 50;
 // Elements that components render only for their CSS, so they are never registered
-const UNREGISTERED_BY_DESIGN = ["k-lite-frame"];
+const UNREGISTERED_BY_DESIGN = ["k-lite-frame", "k-thead", "k-tbody", "k-tr", "k-th", "k-td"];
 // Kallisto elements say when they have rendered with the `ready` custom state, which other components don't have
 const READY_STATE_PREFIX = "k-";
 const SECONDS_TO_MS = 1000;

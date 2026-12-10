@@ -12,8 +12,3 @@ import "kallisto/sidebar-item";
 import "kallisto/sidebar-section";
 import "kallisto/site-header";
 import "kallisto/table";
-import "kallisto/tbody";
-import "kallisto/td";
-import "kallisto/th";
-import "kallisto/thead";
-import "kallisto/tr";

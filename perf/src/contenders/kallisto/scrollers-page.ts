@@ -19,10 +19,10 @@ function renderScroller(scroller: Scroller): string {
         return `<k-code-block language="javascript" code="${escapeHtml(scroller.code)}" data-perf-item></k-code-block>`;
     }
     return [
-        `<k-content maxwidth="m" data-perf-item><table>`,
-        `<thead><tr>${scroller.headers.map((header) => `<th>${header}</th>`).join("")}</tr></thead>`,
-        `<tbody>${scroller.rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody>`,
-        `</table></k-content>`,
+        `<k-table maxwidth="m" data-perf-item>`,
+        `<k-thead><k-tr>${scroller.headers.map((header) => `<k-th>${header}</k-th>`).join("")}</k-tr></k-thead>`,
+        `<k-tbody>${scroller.rows.map((row) => `<k-tr>${row.map((cell) => `<k-td>${cell}</k-td>`).join("")}</k-tr>`).join("")}</k-tbody>`,
+        `</k-table>`,
     ].join("");
 }
 

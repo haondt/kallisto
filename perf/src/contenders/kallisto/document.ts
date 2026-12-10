@@ -3,6 +3,8 @@ import { PERF_READY_EVENT } from "../../ready";
 // `KAfterReadyEvent.type` in the library, which is not importable from here without type-checking all of src/
 const AFTER_READY_EVENT = "k:after:ready";
 const KALLISTO_TAG_PREFIX = "k-";
+// Tags that `k-table` styles and never registers, so they never dispatch the event
+const UNREGISTERED_TAGS = ["k-thead", "k-tbody", "k-tr", "k-th", "k-td"];
 
 export interface KallistoPageOptions {
     // Where the loader gets the library, from the page. Without it the loader loads kallisto.min.js beside itself
@@ -23,7 +25,7 @@ document.addEventListener("${AFTER_READY_EVENT}", () => {
 });
 document.addEventListener("DOMContentLoaded", () => {
     expectedElementCount = [...document.body.getElementsByTagName("*")].filter((element) =>
-        element.localName.startsWith("${KALLISTO_TAG_PREFIX}"),
+        element.localName.startsWith("${KALLISTO_TAG_PREFIX}") && !${JSON.stringify(UNREGISTERED_TAGS)}.includes(element.localName),
     ).length;
     dispatchWhenAllReady();
 });

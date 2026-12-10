@@ -35,12 +35,12 @@ function renderCodeBlock(index: number): string {
 
 function renderTable(headers: string[], rows: string[][]): string {
     return [
-        `<k-content maxwidth="xl"><table>`,
-        `<thead><tr>${headers.map((header) => `<th>${header}</th>`).join("")}</tr></thead>`,
-        `<tbody>`,
-        ...rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`),
-        `</tbody>`,
-        `</table></k-content>`,
+        `<k-table maxwidth="xl">`,
+        `<k-thead><k-tr>${headers.map((header) => `<k-th>${header}</k-th>`).join("")}</k-tr></k-thead>`,
+        `<k-tbody>`,
+        ...rows.map((row) => `<k-tr>${row.map((cell) => `<k-td>${cell}</k-td>`).join("")}</k-tr>`),
+        `</k-tbody>`,
+        `</k-table>`,
     ].join("\n");
 }
 
