@@ -288,3 +288,7 @@ sections:
       ## Infinite scroll trigger
 
       Hermes and Odyssey have an `infinite_scroll_trigger` / `InfiniteScrollTrigger`: a list item at the end of a list that loads the next page when scrolled into view, showing a skeleton while it loads. It is htmx only (`hx-get`, `hx-trigger="intersect once"`, `hx-swap="outerHTML"`, `hx-select="#<list id> > *"`), so it may belong in `docs/htmx` as a pattern using `k-skeleton-card`, not as a component. Open: is there anything for a component to do?
+    - |-
+      ## `k-page` header: stack the middle section on mobile
+
+      On `mobile`, move the header's middle section onto its own row under the start and end sections. Verify that the sticky behaviour still works with the taller header (the bars' height offsets, such as `--_sticky-bars-height` and anchor scroll margins).

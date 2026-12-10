@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { matcher, type TextRules, textProblems } from "../../src/core/form/validity.ts";
+import { type TextRules, textProblems } from "../../src/core/form/validity.ts";
 import { t } from "../../src/core/i18n/index.ts";
 
 function rules(more: Partial<TextRules> = {}): TextRules {
@@ -73,11 +73,4 @@ test("every problem is reported, most important first", () => {
         "patternMismatch",
         "tooShort",
     ]);
-});
-
-test("matcher matches the whole value, respecting case unless asked not to", () => {
-    expect(matcher("a.c")?.test("abc")).toBe(true);
-    expect(matcher("a.c")?.test("xabcx")).toBe(false);
-    expect(matcher("a.c")?.test("ABC")).toBe(false);
-    expect(matcher("a.c", true)?.test("ABC")).toBe(true);
 });

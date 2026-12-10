@@ -336,3 +336,18 @@ test("a passive table fires k:before:sort for k:trigger:sort and changes nothing
     expect(log).toEqual(["k:before:sort name ascending"]);
     expect(th(el, "name").hasAttribute("sort")).toBe(false);
 });
+
+test("a sorted nested table does not stop its parent from sorting", async () => {
+    const el = await make(`
+        <k-thead><k-tr><k-th>
+            <k-table><k-thead><k-tr><k-th sortable sort="ascending">Inner</k-th></k-tr></k-thead></k-table>
+        </k-th><k-th sortable id="outer">Name</k-th></k-tr></k-thead>
+        <k-tbody>
+            <k-tr><k-td>1</k-td><k-td>Cleo</k-td></k-tr>
+            <k-tr><k-td>2</k-td><k-td>Ada</k-td></k-tr>
+        </k-tbody>`);
+
+    await click(th(el, "outer"));
+
+    expect(column(el, 1)).toEqual(["Ada", "Cleo"]);
+});

@@ -2,34 +2,39 @@ import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
-import { KAfterSortEvent, KBeforeSortEvent, SORT_DIRECTIONS, type SortDirection } from "../../core/events/common.ts";
-import { matcher } from "../../core/form/validity.ts";
+import { COLORS } from "../../core/colors.ts";
+import { setDefaultAttribute, syncAttribute } from "../../core/dom/attribute.ts";
+import { resolveElementReferences } from "../../core/dom/element-reference.ts";
+import {
+    KAfterSortEvent,
+    KBeforeSortEvent,
+    KTriggerSortEvent,
+    SORT_DIRECTIONS,
+    type SortDirection,
+} from "../../core/events/common.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { WRAPS } from "../../core/layout.ts";
 import { getRangeFrom } from "../../core/math.ts";
 import { ElementObservers } from "../../core/observe.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
-import { K_TBODY } from "../tbody/tag.ts";
-import { CELL_PROPERTIES } from "../td/cell-properties.ts";
-import { K_TD } from "../td/tag.ts";
-import { K_TH } from "../th/tag.ts";
-import { KTh, TH_FILTER_ATTRIBUTES, TH_PARTS } from "../th/th.ts";
-import { K_THEAD } from "../thead/tag.ts";
-import { K_TR } from "../tr/tag.ts";
+import { compilePattern } from "../../core/string.ts";
+import "../icon-button/icon-button.ts";
+import { K_ICON_BUTTON } from "../icon-button/tag.ts";
+import { TABLE_ATTRIBUTES } from "./attributes.ts";
+import { tableCellStyles } from "./cell.styles.ts";
+import { CELL_PROPERTIES } from "./cell-properties.ts";
 import { type GridLayout, placeCells } from "./layout.ts";
+import { SORT_BUTTON_ATTRIBUTE } from "./sort-button.ts";
 import { styles, TABLE_TRACKS_PROPERTY } from "./table.styles.ts";
-import { K_TABLE } from "./tag.ts";
+import { K_TABLE, K_TBODY, K_TD, K_TH, K_THEAD, K_TR } from "./tag.ts";
 import { readCellValue } from "./value.ts";
 
-const TABLE_ATTRIBUTES = {
-    colspan: "colspan",
-    rowspan: "rowspan",
-    wrap: "wrap",
-    grow: "grow",
-    sort: "sort",
-    value: "value",
-    filter: "filter",
+const FILTER_ATTRIBUTES = {
+    filterStrict: "filter:strict",
+    filterRegex: "filter:regex",
+    filterRegexStrict: "filter:regex:strict",
 } as const;
+const SORT_ICONS = { ascending: "arrow-down-narrow-wide", descending: "arrow-down-wide-narrow" } as const;
 
 function readSpan(element: Element, name: string) {
     return Math.max(1, Number.parseInt(element.getAttribute(name) ?? "", 10) || 1);
@@ -40,10 +45,6 @@ type RowspanMatch = "all" | "any";
 type ColumnFilter = { columns: number[]; test: (value: string) => boolean; rowspanMatch: RowspanMatch };
 
 const collator = new Intl.Collator(undefined, { numeric: true });
-function getChildrenNamed(element: Element, ...names: string[]) {
-    return [...element.children].filter((child) => names.includes(child.localName));
-}
-
 function getNextSortDirection(direction: SortDirection | null) {
     if (direction === null) return SORT_DIRECTIONS.ascending;
     return direction === SORT_DIRECTIONS.ascending ? SORT_DIRECTIONS.descending : null;
@@ -88,7 +89,7 @@ export class KTable extends KallistoElement {
             subtree: true,
             attributes: true,
             characterData: true,
-            attributeFilter: ["hidden", ...Object.values(TABLE_ATTRIBUTES)],
+            attributeFilter: ["hidden", ...Object.values(TABLE_ATTRIBUTES), ...Object.values(FILTER_ATTRIBUTES)],
         },
         () => this.#update(),
     );
@@ -105,29 +106,49 @@ export class KTable extends KallistoElement {
             "x",
             () => !this.noscroll,
         );
-        this.addEventListener("click", this.#cycleSortOfClickedHeader);
+        this.addEventListener("click", ({ target }) => {
+            const sortButton = target instanceof Element ? target.closest(`[${SORT_BUTTON_ATTRIBUTE}]`) : null;
+            const header = sortButton?.parentElement;
+            if (!header || !this.#headers.includes(header)) return;
+            const direction = header.getAttribute(TABLE_ATTRIBUTES.sort) as SortDirection | null;
+            this.#setHeaderSort(header, getNextSortDirection(direction));
+        });
+        this.addDirectEventListener(
+            KTriggerSortEvent.type,
+            ({ detail: { item, direction = SORT_DIRECTIONS.ascending } }) => {
+                const references = resolveElementReferences(this, item);
+                const header = this.#headers.find((cell) => references.includes(cell));
+                if (header) this.#setHeaderSort(header, direction);
+            },
+        );
     }
 
     get #headers() {
         return (this.#gridLayout?.cells ?? [])
             .map(({ cell }) => cell.element)
-            .filter((element): element is KTh => element instanceof KTh);
+            .filter((cell) => cell.localName === K_TH);
     }
 
-    #cycleSortOfClickedHeader = (e: MouseEvent) => {
-        const path = e.composedPath();
-        if (!path.some((node) => node instanceof Element && node.getAttribute("part") === TH_PARTS.sortButton)) return;
-        const header = path.find((node): node is KTh => node instanceof KTh);
-        if (!header || !this.#headers.includes(header)) return;
-        const direction = getNextSortDirection(header.sort);
+    #setHeaderSort(header: HTMLElement, direction: SortDirection | null) {
+        if (header.getAttribute(TABLE_ATTRIBUTES.sort) === direction) return;
         if (!this.shouldProceed(new KBeforeSortEvent(this, header, direction))) return;
-        for (const other of this.#headers) other.sort = other === header ? direction : null;
+        for (const other of this.#headers)
+            syncAttribute(other, TABLE_ATTRIBUTES.sort, direction ?? "", other === header && direction !== null);
         this.dispatchEvent(new KAfterSortEvent(this, header, direction));
-    };
+    }
 
     override reconnectedCallback() {
         super.reconnectedCallback();
         this.setDefaultAttribute("role", "table");
+        this.#adoptCellStyles();
+        this.#setAriaAttributes();
+    }
+
+    #adoptCellStyles() {
+        const root = this.getRootNode() as Document | ShadowRoot;
+        if (!root.adoptedStyleSheets) return;
+        const sheet = tableCellStyles.styleSheet!;
+        if (!root.adoptedStyleSheets.includes(sheet)) root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
     }
 
     protected override firstUpdated() {
@@ -135,28 +156,70 @@ export class KTable extends KallistoElement {
     }
 
     #update() {
-        this.#applyLayout();
-        this.#applySort();
-        this.#applyFilter();
-        this.#applyBorders();
+        this.#layOutCells();
+        this.#orderRows();
+        this.#filterRows();
+        this.#drawOuterBorders();
+        this.#setAriaAttributes();
+        this.#updateSortButtons();
         this.#observer.takeRecords();
     }
 
-    #applyLayout() {
+    #setAriaAttributes() {
+        for (const { element, rows } of this.#rowGroups) {
+            setDefaultAttribute(element, "role", "rowgroup");
+            for (const row of rows) setDefaultAttribute(row, "role", "row");
+        }
+        for (const { cell } of this.#gridLayout?.cells ?? []) {
+            const isHeader = cell.element.localName === K_TH;
+            setDefaultAttribute(cell.element, "role", isHeader ? "columnheader" : "cell");
+            if (!isHeader) continue;
+            syncAttribute(
+                cell.element,
+                "aria-sort",
+                cell.element.getAttribute(TABLE_ATTRIBUTES.sort) ?? "none",
+                cell.element.hasAttribute(TABLE_ATTRIBUTES.sortable),
+            );
+        }
+    }
+
+    #updateSortButtons() {
+        for (const header of this.#headers) {
+            const isSortable = header.hasAttribute(TABLE_ATTRIBUTES.sortable);
+            const direction = header.getAttribute(TABLE_ATTRIBUTES.sort) as SortDirection | null;
+            let button = header.querySelector(`:scope > [${SORT_BUTTON_ATTRIBUTE}]`);
+            if (!isSortable) {
+                button?.remove();
+                continue;
+            }
+            if (!button) {
+                button = document.createElement(K_ICON_BUTTON);
+                button.setAttribute(SORT_BUTTON_ATTRIBUTE, "");
+                button.setAttribute("variant", "plain");
+                header.append(button);
+            }
+            button.setAttribute("icon", SORT_ICONS[direction ?? SORT_DIRECTIONS.ascending]);
+            button.setAttribute("color", direction ? COLORS.accent : COLORS.text);
+            button.setAttribute("label", header.textContent?.trim() ?? "");
+        }
+    }
+
+    #layOutCells() {
         const grid = this.renderRoot.querySelector<HTMLElement>(".grid");
         if (!grid) return;
         let rowsBefore = 0;
-        this.#rowGroups = getChildrenNamed(this, K_THEAD, K_TBODY).map((element) => {
-            const rows = getChildrenNamed(element, K_TR) as HTMLElement[];
-            const rowGroup = { element: element as HTMLElement, rows, firstRowNumber: rowsBefore + 1 };
+        const rowGroups = this.querySelectorAll<HTMLElement>(`:scope > :is(${K_THEAD}, ${K_TBODY})`);
+        this.#rowGroups = [...rowGroups].map((element) => {
+            const rows = [...element.querySelectorAll<HTMLElement>(`:scope > ${K_TR}`)];
+            const rowGroup = { element, rows, firstRowNumber: rowsBefore + 1 };
             rowsBefore += rows.length;
             return rowGroup;
         });
         const layout = placeCells(
             this.#rowGroups.map(({ rows }) =>
                 rows.map((row) =>
-                    getChildrenNamed(row, K_TH, K_TD).map((element) => ({
-                        element: element as HTMLElement,
+                    [...row.querySelectorAll<HTMLElement>(`:scope > :is(${K_TH}, ${K_TD})`)].map((element) => ({
+                        element,
                         colspan: readSpan(element, TABLE_ATTRIBUTES.colspan),
                         rowspan: readSpan(element, TABLE_ATTRIBUTES.rowspan),
                     })),
@@ -196,19 +259,21 @@ export class KTable extends KallistoElement {
         }
     }
 
-    #applySort() {
-        if (this.isPassive) return;
+    #orderRows() {
         const { ascending, descending } = SORT_DIRECTIONS;
         const sort = TABLE_ATTRIBUTES.sort;
-        const header = this.querySelector(`${K_TH}[${sort}=${ascending}], ${K_TH}[${sort}=${descending}]`);
+        const header = this.#headers.find((cell) => {
+            const direction = cell.getAttribute(sort);
+            return direction === ascending || direction === descending;
+        });
         if (!header && !this.#unsortedRows.size) return;
         this.#restoreUnsortedRows();
-        if (header) this.#sortBy(header);
+        if (header) this.#reorderRowsBy(header);
         this.#observer.takeRecords();
-        this.#applyLayout();
+        this.#layOutCells();
     }
 
-    #applyBorders() {
+    #drawOuterBorders() {
         const layout = this.#gridLayout;
         if (!layout) return;
         let firstVisibleRow = 0;
@@ -238,7 +303,7 @@ export class KTable extends KallistoElement {
         }
     }
 
-    #applyFilter() {
+    #filterRows() {
         const layout = this.#gridLayout;
         if (!layout) return;
         const filters = layout.cells.flatMap(({ cell, column, columnSpan }) => {
@@ -262,15 +327,15 @@ export class KTable extends KallistoElement {
                 },
                 "any",
             );
-            addFilter(TH_FILTER_ATTRIBUTES.filterStrict, (text) => (value) => value.includes(text), "all");
+            addFilter(FILTER_ATTRIBUTES.filterStrict, (text) => (value) => value.includes(text), "all");
             function makeRegexTest(ignoreCase: boolean) {
                 return (text: string) => {
-                    const pattern = matcher(text, ignoreCase);
+                    const pattern = compilePattern(text, { ignoreCase });
                     return pattern && ((value: string) => pattern.test(value));
                 };
             }
-            addFilter(TH_FILTER_ATTRIBUTES.filterRegex, makeRegexTest(true), "any");
-            addFilter(TH_FILTER_ATTRIBUTES.filterRegexStrict, makeRegexTest(false), "all");
+            addFilter(FILTER_ATTRIBUTES.filterRegex, makeRegexTest(true), "any");
+            addFilter(FILTER_ATTRIBUTES.filterRegexStrict, makeRegexTest(false), "all");
             return cellFilters;
         });
         for (const rowGroup of this.#rowGroups) {
@@ -299,18 +364,18 @@ export class KTable extends KallistoElement {
 
     #restoreUnsortedRows() {
         for (const [body, unsortedRows] of this.#unsortedRows) {
-            const rows = getChildrenNamed(body, K_TR);
+            const rows = [...body.querySelectorAll<HTMLElement>(`:scope > ${K_TR}`)];
             body.append(
                 ...unsortedRows.filter((row) => row.parentElement === body),
-                ...rows.filter((row) => !unsortedRows.includes(row as HTMLElement)),
+                ...rows.filter((row) => !unsortedRows.includes(row)),
             );
         }
         this.#unsortedRows.clear();
         this.#observer.takeRecords();
-        this.#applyLayout();
+        this.#layOutCells();
     }
 
-    #sortBy(header: Element) {
+    #reorderRowsBy(header: Element) {
         const layout = this.#gridLayout;
         const headerPlacement = layout?.cells.find(({ cell }) => cell.element === header);
         if (!layout || !headerPlacement) return;
@@ -341,7 +406,7 @@ export class KTable extends KallistoElement {
     }
 
     protected override render() {
-        return html`<div class="scroller"><div class="grid"><slot @slotchange=${() => this.#applyLayout()}></slot></div></div>`;
+        return html`<div class="scroller"><div class="grid"><slot @slotchange=${() => this.#layOutCells()}></slot></div></div>`;
     }
 }
 

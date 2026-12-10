@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { trimEnds, trimMargin } from "../../src/core/string.ts";
+import { compilePattern, trimEnds, trimMargin } from "../../src/core/string.ts";
 
 test("trimEnds with an empty set trims whitespace, including newlines", () => {
     expect(trimEnds("\n  a b \n", "", "")).toBe("a b");
@@ -41,4 +41,16 @@ test("trimMargin counts mixed characters by length and removes the leftmost", ()
 test("trimMargin with no shared margin changes nothing", () => {
     expect(trimMargin("a\n  b", "")).toBe("a\n  b");
     expect(trimMargin("   ", "")).toBe("   ");
+});
+
+test("compilePattern matches part of a value unless asked for the whole, respecting case unless asked not to", () => {
+    expect(compilePattern("a.c")?.test("xabcx")).toBe(true);
+    expect(compilePattern("a.c", { matchWhole: true })?.test("xabcx")).toBe(false);
+    expect(compilePattern("a.c", { matchWhole: true })?.test("abc")).toBe(true);
+    expect(compilePattern("a.c")?.test("ABC")).toBe(false);
+    expect(compilePattern("a.c", { ignoreCase: true })?.test("ABC")).toBe(true);
+});
+
+test("compilePattern gives null for an invalid pattern", () => {
+    expect(compilePattern("[")).toBeNull();
 });

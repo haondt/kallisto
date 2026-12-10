@@ -1,3 +1,7 @@
+import { getLogger } from "./log.ts";
+
+const logger = getLogger("Kallisto");
+
 const PRISM_HTML_TOKEN = /<span[^>]*>|<\/span>|\n|[^<\n]+/g;
 
 /** Splits Prism's HTML (spans and escaped text) into one string per line, closing and reopening spans at each break. */
@@ -66,4 +70,21 @@ export function slugify(text: string) {
         .toLowerCase()
         .replace(/[^\p{L}\p{N}]+/gu, "-")
         .replace(/^-+|-+$/g, "");
+}
+
+const compiledPatterns = new Map<string, RegExp | null>();
+
+/** The regular expression a pattern means, or null if it isn't one, which is said once. */
+export function compilePattern(pattern: string, { ignoreCase = false, matchWhole = false } = {}) {
+    const key = `${ignoreCase}:${matchWhole}:${pattern}`;
+    if (!compiledPatterns.has(key)) {
+        try {
+            const source = matchWhole ? `^(?:${pattern})$` : pattern;
+            compiledPatterns.set(key, new RegExp(source, ignoreCase ? "iu" : "u"));
+        } catch {
+            logger.warnOnce(`"${pattern}" is not a valid pattern`);
+            compiledPatterns.set(key, null);
+        }
+    }
+    return compiledPatterns.get(key);
 }

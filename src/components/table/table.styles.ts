@@ -1,7 +1,7 @@
 import { css, unsafeCSS } from "lit";
 import { KallistoElement } from "../../core/base/element.ts";
 import { FADING_ATTRIBUTE, fade } from "../../core/scroll/edge-fade.ts";
-import { cellPropertyCss } from "../td/cell.styles.ts";
+import { cellPropertyCss } from "./cell.styles.ts";
 
 export const TABLE_TRACKS_PROPERTY = "--_table-tracks";
 

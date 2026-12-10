@@ -1,7 +1,5 @@
 import { type Message, msg } from "../i18n/index.ts";
-import { getLogger } from "../log.ts";
-
-const logger = getLogger("Kallisto");
+import { compilePattern } from "../string.ts";
 
 /** One thing wrong with a control's value: the validity flag it sets, and the message for it. */
 export interface Problem {
@@ -38,21 +36,6 @@ function isUrl(text: string) {
     }
 }
 
-// A pattern must match the whole value. An invalid one is ignored, and said so once.
-const patterns = new Map<string, RegExp | null>();
-export function matcher(pattern: string, ignoreCase = false) {
-    const key = `${ignoreCase ? "i" : "-"}${pattern}`;
-    if (!patterns.has(key)) {
-        try {
-            patterns.set(key, new RegExp(`^(?:${pattern})$`, ignoreCase ? "iu" : "u"));
-        } catch {
-            logger.warnOnce(`"${pattern}" is not a valid pattern`);
-            patterns.set(key, null);
-        }
-    }
-    return patterns.get(key);
-}
-
 export const TEXT_TYPES = {
     text: "text",
     email: "email",
@@ -77,7 +60,7 @@ export function textProblems(value: string, { required, type, pattern, minlength
     const found: Problem[] = [];
     if (type === "email" && !EMAIL_PATTERN.test(value)) found.push(problem("typeMismatch", msg("typeMismatchEmail")));
     if (type === "url" && !isUrl(value)) found.push(problem("typeMismatch", msg("typeMismatchUrl")));
-    if (pattern && matcher(pattern)?.test(value) === false)
+    if (pattern && compilePattern(pattern, { matchWhole: true })?.test(value) === false)
         found.push(problem("patternMismatch", msg("patternMismatch")));
     if (minlength !== undefined && value.length < minlength) {
         found.push(problem("tooShort", msg("tooShort", { min: minlength })));

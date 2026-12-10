@@ -393,13 +393,14 @@ export default function Table() {
                                 name: "direction",
                                 description: (
                                     <>
-                                        <k-code>"ascending"</k-code>, <k-code>"descending"</k-code>, or <k-code>null</k-code> (unsorted): the desired sort direction
+                                        <k-code>"ascending"</k-code>, <k-code>"descending"</k-code>, or{" "}
+                                        <k-code>null</k-code> (unsorted): the desired sort direction
                                     </>
                                 ),
                             },
                         ],
                         cancelEffect: "No header changes its sort",
-                        description: "Fires when an item is sorted, before it's state changes"
+                        description: "Fires when an item is sorted, before it's state changes",
                     },
                     {
                         name: "k:after:sort",
@@ -416,7 +417,8 @@ export default function Table() {
                                 name: "direction",
                                 description: (
                                     <>
-                                        <k-code>"ascending"</k-code>, <k-code>"descending"</k-code>, or <k-code>null</k-code> (unsorted): the new sort direction
+                                        <k-code>"ascending"</k-code>, <k-code>"descending"</k-code>, or{" "}
+                                        <k-code>null</k-code> (unsorted): the new sort direction
                                     </>
                                 ),
                             },
@@ -440,7 +442,8 @@ export default function Table() {
                                 name: "direction",
                                 description: (
                                     <>
-                                        <k-code>"ascending"</k-code>, <k-code>"descending"</k-code>, or <k-code>null</k-code> (unsorted): the desired sort direction
+                                        <k-code>"ascending"</k-code>, <k-code>"descending"</k-code>, or{" "}
+                                        <k-code>null</k-code> (unsorted): the desired sort direction
                                     </>
                                 ),
                             },
