@@ -568,14 +568,8 @@
 ol.list {
     padding-left: var(--k-list-indent);
     list-style: decimal;
-    li + li {
-        margin-top: var(--k-line-spacing);
-    }
 }
 ul.list {
     padding-left: var(--k-list-indent);
     list-style: disc;
-    li + li {
-        margin-top: var(--k-line-spacing);
-    }
 }
