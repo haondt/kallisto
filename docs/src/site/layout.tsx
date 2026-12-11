@@ -72,7 +72,9 @@ const NAVIGATION: NavigationGroup[] = [
     {
         label: "Configuration",
         entries: [
+            { href: "/configuration/options", text: "Options" },
             { href: "/configuration/providing-icons", text: "Providing icons" },
+            { href: "/configuration/progressive-loading", text: "Progressive loading" },
             { href: "/configuration/internationalization", text: "Internationalization" },
         ],
     },
@@ -83,6 +85,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/concepts/lite-components", text: "Lite components" },
             { href: "/concepts/passive-components", text: "Passive components" },
             { href: "/concepts/selecting-elements", text: "Selecting elements" },
+            { href: "/concepts/timespans", text: "Timespans" },
         ],
     },
     {

@@ -1,13 +1,24 @@
 import { PERF_RESULTS } from "../../../../../perf/perf.ts";
-import { type Contender, type Metric, type Result, SCENARIOS, type Scenario } from "../../../../../perf/src/types.ts";
+import {
+    type Contender,
+    CPU_THROTTLE_RATE,
+    type Metric,
+    type Result,
+    SCENARIOS,
+    type Scenario,
+} from "../../../../../perf/src/types.ts";
+import { url } from "../../../config.ts";
 import { Layout } from "../../layout.tsx";
 
 const CONTENDER_NAMES: Record<Contender, { name: string }> = {
     "kallisto-bundled": {
-        name: "Kallisto (bundler)",
+        name: "Kallisto",
+    },
+    "kallisto-progressive": {
+        name: "Kallisto (Progressive)",
     },
     "webawesome-bundled": {
-        name: "Web Awesome (bundler)",
+        name: "Web Awesome",
     },
     vue: { name: "Vue" },
     next: { name: "Next.js" },
@@ -112,7 +123,14 @@ const METRIC_DESCRIPTIONS: MetricColumn[] = [
     },
 ];
 
-const PERFORMANCE_PAGE_CONTENDERS: Contender[] = ["kallisto-bundled", "webawesome-bundled", "vue", "next", "html"];
+const PERFORMANCE_PAGE_CONTENDERS: Contender[] = [
+    "kallisto-bundled",
+    "kallisto-progressive",
+    "webawesome-bundled",
+    "vue",
+    "next",
+    "html",
+];
 const RELATIVE_BASELINE: Contender = "kallisto-bundled";
 
 function formatTime(milliseconds: number) {
@@ -173,12 +191,20 @@ export default function Performance() {
                         ))}
                     </ul>
                 </p>
+                <p>Each number is the median of 5 runs, with the CPU slowed down {CPU_THROTTLE_RATE}x.</p>
+                <p>
+                    Kallisto (Progressive) is Kallisto with{" "}
+                    <a hx-boost="true" href={url("configuration/progressive-loading")}>
+                        progressive loading
+                    </a>{" "}
+                    turned on.
+                </p>
                 <k-table>
                     <k-thead>
                         <k-tr>
-                            <k-th>Painted</k-th>
+                            <k-th wrap="nowrap">Painted</k-th>
                             {SCENARIOS.map((scenario) => (
-                                <k-th>{SCENARIO_DESCRIPTIONS[scenario].label}</k-th>
+                                <k-th wrap="nowrap">{SCENARIO_DESCRIPTIONS[scenario].label}</k-th>
                             ))}
                         </k-tr>
                     </k-thead>
@@ -208,9 +234,9 @@ export default function Performance() {
                             <k-table>
                                 <k-thead>
                                     <k-tr>
-                                        <k-th>Page</k-th>
+                                        <k-th wrap="nowrap">Page</k-th>
                                         {METRIC_DESCRIPTIONS.map((metric) => (
-                                            <k-th>
+                                            <k-th wrap="nowrap">
                                                 <k-tooltip noflip align="start">
                                                     <p class="subtitle" slot="anchor">
                                                         {metric.name}
@@ -242,9 +268,9 @@ export default function Performance() {
                             <k-table>
                                 <k-thead>
                                     <k-tr>
-                                        <k-th>Relative to {CONTENDER_NAMES[RELATIVE_BASELINE].name}</k-th>
+                                        <k-th wrap="nowrap">Relative to {CONTENDER_NAMES[RELATIVE_BASELINE].name}</k-th>
                                         {METRIC_DESCRIPTIONS.map((metric) => (
-                                            <k-th>
+                                            <k-th wrap="nowrap">
                                                 <k-tooltip noflip align="start">
                                                     <p class="subtitle" slot="anchor">
                                                         {metric.name}

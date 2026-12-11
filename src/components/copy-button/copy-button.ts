@@ -54,8 +54,8 @@ export class KCopyButton extends KallistoElement {
         new LanguageController(this);
     }
 
-    override disconnectedCallback() {
-        super.disconnectedCallback();
+    override deactivatedCallback() {
+        super.deactivatedCallback();
         clearTimeout(this.#timer);
     }
 

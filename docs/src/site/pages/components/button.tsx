@@ -1,3 +1,4 @@
+import { url } from "../../../config.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -126,8 +127,11 @@ export default function Button() {
                         default: "--k-loading-delay",
                         description: (
                             <>
-                                How long a show event waits before the spinner appears: <k-code>200ms</k-code>,{" "}
-                                <k-code>0.2s</k-code> or <k-code>200</k-code>
+                                How long a <k-code>show</k-code> event waits before the spinner appears, as a{" "}
+                                <a hx-boost="true" href={url("concepts/timespans")}>
+                                    timespan
+                                </a>
+                                .
                             </>
                         ),
                     },

@@ -67,8 +67,8 @@ export class KButton extends KallistoElement {
         return form instanceof HTMLFormElement ? form : null;
     }
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override activatedCallback() {
+        super.activatedCallback();
         this.#listen();
     }
 
