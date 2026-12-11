@@ -1,3 +1,4 @@
+import { url } from "../../../config.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function ProvidingIcons() {
@@ -5,63 +6,73 @@ export default function ProvidingIcons() {
         <Layout title="Providing icons" path="/configuration/providing-icons">
             <k-section variant="title" label="Providing icons">
                 <p>
-                    <k-code>k-icon</k-code> looks an icon up by name: first among the icons registered in script, then
-                    among the built-in and Lucide icons, and last in the icon base.
+                    Icons are looked up by name. Kallisto is primarily designed to use{" "}
+                    <a href="https://lucide.dev/">Lucide</a> icons, but can be configured to use any source that can
+                    provide raw SVGs. Listed below are the different ways to supply icons, in order of highest to lowest
+                    priority.
                 </p>
             </k-section>
 
-            <k-section label="1. Built in" link indent:desktop flex="column" gap="card">
+            <k-section label="1. SVGs registered from script" link indent:desktop flex="column" gap="card">
+                <p>
+                    Register an SVG by name, using the <k-code>defineIcons</k-code> helper.
+                </p>
+                <k-code-block
+                    language="javascript"
+                    controls="copy"
+                    code={`
+                        import { defineIcons } from "kallisto/icon";
+
+                        defineIcons({ logo: "<svg viewBox='0 0 24 24'>…</svg>" });
+                    `}
+                />
+            </k-section>
+
+            <k-section label="2. Built in" link indent:desktop flex="column" gap="card">
                 <p>
                     A few icons, such as <k-code>check</k-code>, <k-code>copy</k-code>, <k-code>menu</k-code> and{" "}
-                    <k-code>x</k-code>, work with nothing set up.
+                    <k-code>x</k-code>, work with nothing set up. This is a side-effect of being used by Kallisto's own
+                    components, and you should generally not rely on this method.
                 </p>
             </k-section>
-            <k-section label="2. Lucide icons, bundled" link indent:desktop flex="column" gap="card">
+
+            <k-section label="3. Bundling Lucide icons" link indent:desktop flex="column" gap="card">
                 <p>
-                    Register icons from <k-code>lucide-static</k-code> by their exported names, and they go into your
-                    bundle. The icon <k-code>star</k-code> maps to <k-code>Star</k-code>.
+                    Install <a href="https://www.npmjs.com/package/lucide-static">lucide-static</a> and use the{" "}
+                    <k-code>registerLucideIcons</k-code> helper to grab specific icons from Lucide, in a tree-shakeable
+                    manner.
                 </p>
                 <k-code-block
                     language="javascript"
                     controls="copy"
-                    code={`import { registerLucideIcons } from "kallisto/icon";
-import { Star } from "lucide-static";
+                    code={`
+                        import { registerLucideIcons } from "kallisto/icon";
+                        import { Star } from "lucide-static";
 
-registerLucideIcons({ Star });`}
+                        registerLucideIcons({ Star }); // referenced as <k-icon name="star"></k-icon>
+                    `}
                 />
-            </k-section>
-            <k-section label="3. Any SVG, in script" link indent:desktop flex="column" gap="card">
                 <p>
-                    Register an SVG under any name. It takes precedence over a built-in or Lucide icon of the same name.
+                    The Lucide import will be the "component name", and the lookup key will be the "icon name", as
+                    defined by Lucide. In most cases the former is a pascal-cased name and the latter is the kebab-cased
+                    equivalent, though you can check on <a href="https://lucide.dev/icons/">Lucide's icon browser</a> to
+                    be sure.
                 </p>
-                <k-code-block
-                    language="javascript"
-                    controls="copy"
-                    code={`import { defineIcons } from "kallisto/icon";
-
-defineIcons({ logo: "<svg viewBox='0 0 24 24'>…</svg>" });`}
-                />
             </k-section>
-            <k-section label="4. An icon base, from a tag" link indent:desktop flex="column" gap="card">
+            <k-section label="4. Icon base" link indent:desktop flex="column" gap="card">
                 <p>
-                    An icon that isn't registered is fetched as <k-code safe>{"<name>.svg"}</k-code> from the icon base,
-                    which must be a trusted location. Set the base with a tag. This one loads any Lucide icon from a
-                    CDN.
+                    As described in the{" "}
+                    <a hx-boost="true" href={url("configuration/options")}>
+                        configuration options
+                    </a>
+                    , the <k-code>Icon</k-code> group can be configured with a <k-code>base</k-code> option. This
+                    specifies a URL base to which icon names will be appended to, to resolve the SVGs for the icon body.
+                    The net effect is allowing you to dynamically pull icons from a CDN.
                 </p>
                 <k-code-block
                     language="html"
                     controls="copy"
-                    code={`<meta name="k-icon-base" content="https://unpkg.com/lucide-static@1.70.0/icons/">`}
-                />
-            </k-section>
-            <k-section label="5. An icon base, from script" link indent:desktop flex="column" gap="card">
-                <p>Set the icon base in script instead. It takes precedence over the tag.</p>
-                <k-code-block
-                    language="javascript"
-                    controls="copy"
-                    code={`import { configureIcons } from "kallisto/icon";
-
-configureIcons({ base: "https://example.com/icons/" });`}
+                    code={`<meta name="kallisto-config" data-k-icon="base:https://cdn.haondt.dev/npm/lucide-static/latest/icons/">`}
                 />
             </k-section>
         </Layout>

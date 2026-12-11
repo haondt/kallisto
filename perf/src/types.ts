@@ -1,7 +1,7 @@
 // Slows the CPU so differences between contenders are larger than the noise
 export const CPU_THROTTLE_RATE = 4;
 
-export const CONTENDERS = ["kallisto-bundled", "webawesome-bundled", "vue", "next", "html"] as const;
+export const CONTENDERS = ["kallisto-bundled", "kallisto-progressive", "webawesome-bundled", "vue", "next", "html"] as const;
 export type Contender = (typeof CONTENDERS)[number];
 
 export const SCENARIOS = ["cards-1000", "cards-nested", "docs-button", "scrollers"] as const;

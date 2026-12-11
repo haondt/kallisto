@@ -40,13 +40,14 @@ async function writePagesAndLibraryFiles(
 }
 
 // The loader loads a bundle of only the components each page uses, which it imports as a module
-export async function buildKallistoBundledContender(): Promise<void> {
-    await writePagesAndLibraryFiles("kallisto-bundled", (scenario) => ({
+async function buildContender(contender: Contender, pageOptions: KallistoPageOptions = {}): Promise<void> {
+    await writePagesAndLibraryFiles(contender, (scenario) => ({
+        ...pageOptions,
         librarySource: `../assets/entry-${getBundleName(scenario)}.js`,
     }));
     const bundle = await Bun.build({
         entrypoints: Object.values(BUNDLE_ENTRIES).map((entry) => join(import.meta.dir, entry)),
-        outdir: join(DIST_DIR, "kallisto-bundled", "assets"),
+        outdir: join(DIST_DIR, contender, "assets"),
         naming: "[name].[ext]",
         format: "esm",
         target: "browser",
@@ -54,4 +55,12 @@ export async function buildKallistoBundledContender(): Promise<void> {
         define: { "process.env.NODE_ENV": '"production"' },
     });
     if (!bundle.success) throw new Error(`kallisto bundle failed:\n${bundle.logs.join("\n")}`);
+}
+
+export async function buildKallistoBundledContender(): Promise<void> {
+    await buildContender("kallisto-bundled");
+}
+
+export async function buildKallistoProgressiveContender(): Promise<void> {
+    await buildContender("kallisto-progressive", { isProgressive: true });
 }
