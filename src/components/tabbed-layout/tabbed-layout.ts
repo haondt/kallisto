@@ -62,8 +62,8 @@ export class KTabbedLayout extends KallistoElement {
         return this.renderRoot.querySelector(K_TABS);
     }
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override activatedCallback() {
+        super.activatedCallback();
         this.#sync();
     }
 

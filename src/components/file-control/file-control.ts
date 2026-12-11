@@ -35,8 +35,8 @@ export class KFileControl extends KallistoFormControl implements Htmx4FileContro
 
     @state() private accessor previewUrl: string | null = null;
 
-    override disconnectedCallback() {
-        super.disconnectedCallback();
+    override deactivatedCallback() {
+        super.deactivatedCallback();
         this.setPreviewUrl(null);
     }
 

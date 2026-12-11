@@ -1,14 +1,8 @@
+import { getIconBase } from "../../core/config.ts";
 import { getLogger } from "../../core/log.ts";
 import { K_ICON } from "./tag.ts";
 
 const logger = getLogger(K_ICON);
-
-let configuredBase: string | null = null;
-
-/** Where to fetch icons that aren't built in, as `<name>.svg`. Overrides `<meta name="k-icon-base">`. */
-export function configureIconBase(base: string) {
-    configuredBase = base;
-}
 
 const fetched = new Map<string, Promise<string | null>>();
 
@@ -23,9 +17,11 @@ async function tryFetchText(url: string) {
 }
 
 export async function tryGetRemoteIcon(name: string): Promise<string | null> {
-    const configured = configuredBase ?? document.querySelector<HTMLMetaElement>('meta[name="k-icon-base"]')?.content;
+    const configured = getIconBase();
     if (!configured) {
-        logger.warnOnce(`"${name}" is not built in and no icon base is set (<meta name="k-icon-base" content="…">)`);
+        logger.warnOnce(
+            `"${name}" is not built in and no icon base is set (<meta name="kallisto-config" data-k-icon="base:…">)`,
+        );
         return null;
     }
     const base = new URL(configured.endsWith("/") ? configured : `${configured}/`, document.baseURI).href;

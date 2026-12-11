@@ -68,10 +68,10 @@ export class KTooltip extends KallistoElement {
         );
     }
 
-    override disconnectedCallback() {
+    override deactivatedCallback() {
+        super.deactivatedCallback();
         clearTimeout(this.#turnOnTimer);
         this.#turnOnTimer = undefined;
-        super.disconnectedCallback();
     }
 
     #turnOnAfterDelay = () => {

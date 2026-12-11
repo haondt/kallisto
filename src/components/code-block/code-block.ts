@@ -60,8 +60,8 @@ export class KCodeBlock extends KallistoElement {
         );
     }
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override activatedCallback() {
+        super.activatedCallback();
         this.#readContent();
     }
 

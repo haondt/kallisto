@@ -99,8 +99,8 @@ export class KSidebar extends KallistoElement {
     }
 
     // A sidebar moved to another page takes that page's value as its first.
-    override disconnectedCallback() {
-        super.disconnectedCallback();
+    override deactivatedCallback() {
+        super.deactivatedCallback();
         this.#hasAdoptedPageRail = false;
     }
 

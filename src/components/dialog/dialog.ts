@@ -39,9 +39,9 @@ export class KDialog extends KallistoElement {
         return this.renderRoot.querySelector("dialog")!;
     }
 
-    override disconnectedCallback() {
+    override deactivatedCallback() {
+        super.deactivatedCallback();
         this.#hideDialog();
-        super.disconnectedCallback();
     }
 
     protected override updated() {

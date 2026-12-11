@@ -51,13 +51,13 @@ export class KToc extends KallistoElement {
     #isStale = true;
     #frame = 0;
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override activatedCallback() {
+        super.activatedCallback();
         this.requestUpdate();
     }
 
-    override disconnectedCallback() {
-        super.disconnectedCallback();
+    override deactivatedCallback() {
+        super.deactivatedCallback();
         cancelAnimationFrame(this.#frame);
         this.#frame = 0;
         this.#source = undefined;

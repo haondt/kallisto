@@ -7,6 +7,7 @@ import { COMPONENT_STATES } from "./component-states.ts";
 import { type HtmxSwapListener, isHtmxSwapListener } from "./htmx.ts";
 import { getDeclaredDefault, property } from "./property.ts";
 import { ReadyReporter } from "./ready.ts";
+import { renderQueue } from "./render-queue.ts";
 import { baseStyles } from "./styles.ts";
 
 export class KallistoElement extends LitElement {
@@ -67,13 +68,50 @@ export class KallistoElement extends LitElement {
         }
     }
 
-    override connectedCallback() {
-        super.connectedCallback();
-        this.reconnectedCallback();
+    #hasActivated = false;
+    #isActivationQueued = false;
+
+    get hasActivated() {
+        return this.#hasActivated;
     }
 
+    override connectedCallback() {
+        if (!this.#hasActivated) {
+            if (this.#isActivationQueued) return;
+            if (!(this.getRootNode() instanceof ShadowRoot)) {
+                this.#isActivationQueued = renderQueue.tryEnqueue(this, () => {
+                    this.#isActivationQueued = false;
+                    if (!this.isConnected || this.#hasActivated) return;
+                    this.#activate();
+                    return this.updateComplete;
+                });
+                if (this.#isActivationQueued) return;
+            }
+        }
+        this.#activate();
+    }
+
+    override disconnectedCallback() {
+        super.disconnectedCallback();
+        if (!this.#hasActivated) return;
+        this.deactivatedCallback();
+    }
+
+    #activate() {
+        this.#hasActivated = true;
+        super.connectedCallback();
+        this.reconnectedCallback();
+        this.activatedCallback();
+    }
+
+    /** Runs after LitElement.connectedCallback. */
+    activatedCallback() { }
+
+    /** Runs after LitElement.disconnectedCallback. */
+    deactivatedCallback() { }
+
     /** Restores what this element keeps on itself. Runs on connect and after an htmx swap that reused it, so it must be safe to run any number of times, and only touch this element. */
-    reconnectedCallback() {}
+    reconnectedCallback() { }
 
     /** Runs after an htmx swap that changed this element or part of its page, once everything in the swap is in place. */
     swapCompletedCallback() {
@@ -165,11 +203,12 @@ export class KallistoElement extends LitElement {
     }
 }
 
-function forEachComponentIn(root: Element, run: (element: KallistoElement) => void) {
-    for (const element of [root, ...root.querySelectorAll("*")]) if (element instanceof KallistoElement) run(element);
+function forEachActivatedComponentIn(root: Element, run: (element: KallistoElement) => void) {
+    for (const element of [root, ...root.querySelectorAll("*")])
+        if (element instanceof KallistoElement && element.hasActivated) run(element);
 }
 
 listenForHtmxSwaps({
-    settled: (root) => forEachComponentIn(root, (element) => element.reconnectedCallback()),
-    completed: (root) => forEachComponentIn(root, (element) => element.swapCompletedCallback()),
+    settled: (root) => forEachActivatedComponentIn(root, (element) => element.reconnectedCallback()),
+    completed: (root) => forEachActivatedComponentIn(root, (element) => element.swapCompletedCallback()),
 });

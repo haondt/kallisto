@@ -79,9 +79,9 @@ export class KPopover extends KallistoElement {
         return this.renderRoot.querySelector<HTMLElement>(".surface")!;
     }
 
-    override disconnectedCallback() {
+    override deactivatedCallback() {
+        super.deactivatedCallback();
         this.#hideSurface();
-        super.disconnectedCallback();
     }
 
     protected override updated() {

@@ -77,13 +77,13 @@ export class KSection extends KallistoElement {
 
     #hashChangeListener: Releasable | null = null;
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override activatedCallback() {
+        super.activatedCallback();
         this.#hashChangeListener = listenForHashChange(this.#expandForHash);
     }
 
-    override disconnectedCallback() {
-        super.disconnectedCallback();
+    override deactivatedCallback() {
+        super.deactivatedCallback();
         this.#hashChangeListener?.release();
         this.#hashChangeListener = null;
     }

@@ -34,8 +34,8 @@ export class KCode extends KallistoElement {
         );
     }
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override activatedCallback() {
+        super.activatedCallback();
         this.#readContent();
     }
 

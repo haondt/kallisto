@@ -123,8 +123,8 @@ export class KSelectControl extends KallistoFormControl implements Htmx4FormElem
         return data;
     }
 
-    override connectedCallback() {
-        super.connectedCallback();
+    override activatedCallback() {
+        super.activatedCallback();
         this.#readOptions();
     }
 
