@@ -5,15 +5,15 @@ export const PERF_RESULTS: Results = {
     "kallisto-bundled": {
         "cards-1000": {
             "bundle": {
-                "rawBytes": 193629,
-                "gzipBytes": 48640,
-                "brotliBytes": 40776
+                "rawBytes": 197099,
+                "gzipBytes": 49224,
+                "brotliBytes": 41346
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 2908,
-                    "min": 2904,
-                    "max": 2916
+                    "median": 3056,
+                    "min": 2924,
+                    "max": 3280
                 },
                 "cls": {
                     "median": 0,
@@ -21,19 +21,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 2908,
-                    "min": 2904,
-                    "max": 2916
+                    "median": 3056,
+                    "min": 2924,
+                    "max": 3280
                 },
                 "timeUntilReadyMs": {
-                    "median": 1925.7,
-                    "min": 1916.6,
-                    "max": 1942.9
+                    "median": 2039.2,
+                    "min": 1941.3,
+                    "max": 2085.5
                 },
                 "timeUntilPaintedMs": {
-                    "median": 2971.6,
-                    "min": 2968.9,
-                    "max": 2980.7
+                    "median": 3124.9,
+                    "min": 2990.4,
+                    "max": 3362.4
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -41,24 +41,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 791.77,
-                    "min": 778.67,
-                    "max": 792.68
+                    "median": 838.21,
+                    "min": 802.19,
+                    "max": 866.06
                 },
                 "layoutMs": {
-                    "median": 413.78,
-                    "min": 407.34,
-                    "max": 418.45
+                    "median": 427.5,
+                    "min": 411.59,
+                    "max": 501.58
                 },
                 "styleRecalcMs": {
-                    "median": 573.09,
-                    "min": 571.26,
-                    "max": 579.62
+                    "median": 592.85,
+                    "min": 577.83,
+                    "max": 697.15
                 },
                 "heapUsedBytes": {
-                    "median": 16903360,
-                    "min": 16902720,
-                    "max": 16904184
+                    "median": 16898788,
+                    "min": 16897476,
+                    "max": 16901656
                 },
                 "domNodes": {
                     "median": 25012,
@@ -71,23 +71,23 @@ export const PERF_RESULTS: Results = {
                     "max": 6001
                 },
                 "interactionLatencyMs": {
-                    "median": 37.7,
-                    "min": 35.7,
-                    "max": 40.2
+                    "median": 41.7,
+                    "min": 35.1,
+                    "max": 43.9
                 }
             }
         },
         "cards-nested": {
             "bundle": {
-                "rawBytes": 193629,
-                "gzipBytes": 48640,
-                "brotliBytes": 40776
+                "rawBytes": 197099,
+                "gzipBytes": 49224,
+                "brotliBytes": 41346
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 548,
-                    "min": 544,
-                    "max": 560
+                    "median": 584,
+                    "min": 576,
+                    "max": 600
                 },
                 "cls": {
                     "median": 0,
@@ -95,19 +95,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 548,
-                    "min": 544,
-                    "max": 560
+                    "median": 584,
+                    "min": 576,
+                    "max": 600
                 },
                 "timeUntilReadyMs": {
-                    "median": 402.9,
-                    "min": 396.1,
-                    "max": 416.6
+                    "median": 424.8,
+                    "min": 419.8,
+                    "max": 441.7
                 },
                 "timeUntilPaintedMs": {
-                    "median": 551.1,
-                    "min": 545.9,
-                    "max": 561.3
+                    "median": 590.5,
+                    "min": 581.5,
+                    "max": 603.3
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -115,24 +115,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 153.45,
-                    "min": 150.17,
-                    "max": 158.52
+                    "median": 166.02,
+                    "min": 160.72,
+                    "max": 170.28
                 },
                 "layoutMs": {
-                    "median": 55.79,
-                    "min": 54.92,
-                    "max": 57.09
+                    "median": 60.25,
+                    "min": 57.97,
+                    "max": 62.68
                 },
                 "styleRecalcMs": {
-                    "median": 83.97,
-                    "min": 80.72,
-                    "max": 84.3
+                    "median": 86.96,
+                    "min": 85.52,
+                    "max": 90.05
                 },
                 "heapUsedBytes": {
-                    "median": 3274012,
-                    "min": 3273848,
-                    "max": 3274076
+                    "median": 3291492,
+                    "min": 3291280,
+                    "max": 3291516
                 },
                 "domNodes": {
                     "median": 2512,
@@ -145,23 +145,23 @@ export const PERF_RESULTS: Results = {
                     "max": 601
                 },
                 "interactionLatencyMs": {
-                    "median": 50.3,
-                    "min": 46.7,
-                    "max": 52.1
+                    "median": 51.6,
+                    "min": 48,
+                    "max": 53.4
                 }
             }
         },
         "docs-button": {
             "bundle": {
-                "rawBytes": 254177,
-                "gzipBytes": 65441,
-                "brotliBytes": 54336
+                "rawBytes": 257647,
+                "gzipBytes": 66065,
+                "brotliBytes": 54847
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 972,
-                    "min": 960,
-                    "max": 980
+                    "median": 1004,
+                    "min": 996,
+                    "max": 1032
                 },
                 "cls": {
                     "median": 0,
@@ -170,43 +170,43 @@ export const PERF_RESULTS: Results = {
                 },
                 "firstContentfulPaintMs": {
                     "median": 120,
-                    "min": 116,
-                    "max": 124
+                    "min": 120,
+                    "max": 128
                 },
                 "timeUntilReadyMs": {
-                    "median": 477.3,
-                    "min": 472.6,
-                    "max": 484.2
+                    "median": 499.8,
+                    "min": 493.4,
+                    "max": 519.4
                 },
                 "timeUntilPaintedMs": {
-                    "median": 969.8,
-                    "min": 959.2,
-                    "max": 981.5
+                    "median": 1005,
+                    "min": 990.6,
+                    "max": 1041.2
                 },
                 "totalBlockingTimeMs": {
-                    "median": 729,
-                    "min": 717,
-                    "max": 735
+                    "median": 754,
+                    "min": 748,
+                    "max": 779
                 },
                 "scriptMs": {
-                    "median": 201.58,
-                    "min": 200.74,
-                    "max": 207.21
+                    "median": 215.39,
+                    "min": 208.08,
+                    "max": 223.6
                 },
                 "layoutMs": {
-                    "median": 69.56,
+                    "median": 72.33,
                     "min": 67.68,
-                    "max": 70.49
+                    "max": 73.44
                 },
                 "styleRecalcMs": {
-                    "median": 425.28,
-                    "min": 417.92,
-                    "max": 426.27
+                    "median": 432.01,
+                    "min": 420.9,
+                    "max": 442.66
                 },
                 "heapUsedBytes": {
-                    "median": 3376572,
-                    "min": 3376224,
-                    "max": 3388956
+                    "median": 3393648,
+                    "min": 3393524,
+                    "max": 3405004
                 },
                 "domNodes": {
                     "median": 2468,
@@ -219,23 +219,23 @@ export const PERF_RESULTS: Results = {
                     "max": 485
                 },
                 "interactionLatencyMs": {
-                    "median": 33.9,
-                    "min": 28.7,
-                    "max": 45.2
+                    "median": 44,
+                    "min": 28.3,
+                    "max": 58.6
                 }
             }
         },
         "scrollers": {
             "bundle": {
-                "rawBytes": 180063,
-                "gzipBytes": 48555,
-                "brotliBytes": 41271
+                "rawBytes": 183533,
+                "gzipBytes": 49140,
+                "brotliBytes": 41825
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 5996,
-                    "min": 5924,
-                    "max": 6100
+                    "median": 6304,
+                    "min": 6240,
+                    "max": 6324
                 },
                 "cls": {
                     "median": 0,
@@ -243,19 +243,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 5996,
-                    "min": 5924,
-                    "max": 6100
+                    "median": 6304,
+                    "min": 6240,
+                    "max": 6324
                 },
                 "timeUntilReadyMs": {
-                    "median": 3516.8,
-                    "min": 3471,
-                    "max": 3603.4
+                    "median": 3675.8,
+                    "min": 3663.8,
+                    "max": 3745.8
                 },
                 "timeUntilPaintedMs": {
-                    "median": 6022.3,
-                    "min": 5949.2,
-                    "max": 6127.5
+                    "median": 6332.6,
+                    "min": 6266.5,
+                    "max": 6351.9
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -263,24 +263,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 1454.98,
-                    "min": 1399.4,
-                    "max": 1548.31
+                    "median": 1542.46,
+                    "min": 1508.07,
+                    "max": 1570.62
                 },
                 "layoutMs": {
-                    "median": 637.72,
-                    "min": 618.01,
-                    "max": 644.31
+                    "median": 663.64,
+                    "min": 650.75,
+                    "max": 679.86
                 },
                 "styleRecalcMs": {
-                    "median": 2248.92,
-                    "min": 2233.04,
-                    "max": 2256.34
+                    "median": 2286.62,
+                    "min": 2277.04,
+                    "max": 2335.4
                 },
                 "heapUsedBytes": {
-                    "median": 22960584,
-                    "min": 22925644,
-                    "max": 22965916
+                    "median": 22985600,
+                    "min": 22961944,
+                    "max": 23003736
                 },
                 "domNodes": {
                     "median": 34072,
@@ -293,9 +293,9 @@ export const PERF_RESULTS: Results = {
                     "max": 11241
                 },
                 "interactionLatencyMs": {
-                    "median": 36.5,
-                    "min": 29.3,
-                    "max": 39.8
+                    "median": 45.9,
+                    "min": 42.6,
+                    "max": 55.8
                 }
             }
         }
@@ -303,15 +303,15 @@ export const PERF_RESULTS: Results = {
     "kallisto-progressive": {
         "cards-1000": {
             "bundle": {
-                "rawBytes": 193629,
-                "gzipBytes": 48640,
-                "brotliBytes": 40776
+                "rawBytes": 197099,
+                "gzipBytes": 49224,
+                "brotliBytes": 41346
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 1104,
-                    "min": 1088,
-                    "max": 1116
+                    "median": 1220,
+                    "min": 1212,
+                    "max": 1292
                 },
                 "cls": {
                     "median": 0,
@@ -319,44 +319,44 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 1104,
-                    "min": 1088,
-                    "max": 1116
+                    "median": 1220,
+                    "min": 1212,
+                    "max": 1292
                 },
                 "timeUntilReadyMs": {
-                    "median": 5223.8,
-                    "min": 5066.9,
-                    "max": 5259.1
+                    "median": 10284.2,
+                    "min": 9970,
+                    "max": 10473.7
                 },
                 "timeUntilPaintedMs": {
-                    "median": 5547.5,
-                    "min": 5405.9,
-                    "max": 5583.8
+                    "median": 10616.9,
+                    "min": 10300.9,
+                    "max": 10810.3
                 },
                 "totalBlockingTimeMs": {
-                    "median": 2603,
-                    "min": 2536,
-                    "max": 2652
+                    "median": 5108,
+                    "min": 4877,
+                    "max": 5239
                 },
                 "scriptMs": {
-                    "median": 863.31,
-                    "min": 842.88,
-                    "max": 872.09
+                    "median": 1008.79,
+                    "min": 986.08,
+                    "max": 1091.46
                 },
                 "layoutMs": {
-                    "median": 447.02,
-                    "min": 444.71,
-                    "max": 466.14
+                    "median": 575.73,
+                    "min": 549.25,
+                    "max": 598.57
                 },
                 "styleRecalcMs": {
-                    "median": 1898.56,
-                    "min": 1798.35,
-                    "max": 1919.94
+                    "median": 3633.18,
+                    "min": 3537.64,
+                    "max": 3691.79
                 },
                 "heapUsedBytes": {
-                    "median": 16974992,
-                    "min": 16974660,
-                    "max": 17028888
+                    "median": 16959972,
+                    "min": 16955260,
+                    "max": 17069312
                 },
                 "domNodes": {
                     "median": 25013,
@@ -369,23 +369,23 @@ export const PERF_RESULTS: Results = {
                     "max": 6001
                 },
                 "interactionLatencyMs": {
-                    "median": 38,
-                    "min": 37.3,
-                    "max": 39.1
+                    "median": 44.7,
+                    "min": 41.5,
+                    "max": 51.5
                 }
             }
         },
         "cards-nested": {
             "bundle": {
-                "rawBytes": 193629,
-                "gzipBytes": 48640,
-                "brotliBytes": 40776
+                "rawBytes": 197099,
+                "gzipBytes": 49224,
+                "brotliBytes": 41346
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 236,
-                    "min": 228,
-                    "max": 256
+                    "median": 244,
+                    "min": 236,
+                    "max": 264
                 },
                 "cls": {
                     "median": 0,
@@ -393,19 +393,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 204,
-                    "min": 196,
-                    "max": 220
+                    "median": 212,
+                    "min": 204,
+                    "max": 228
                 },
                 "timeUntilReadyMs": {
-                    "median": 919.9,
-                    "min": 908.8,
-                    "max": 959.9
+                    "median": 1033.4,
+                    "min": 990.9,
+                    "max": 1144.6
                 },
                 "timeUntilPaintedMs": {
-                    "median": 961.5,
-                    "min": 935.9,
-                    "max": 992.2
+                    "median": 1077,
+                    "min": 1027,
+                    "max": 1181.4
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -413,24 +413,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 148.87,
-                    "min": 147.59,
-                    "max": 166.63
+                    "median": 160.73,
+                    "min": 154.73,
+                    "max": 173.61
                 },
                 "layoutMs": {
-                    "median": 123.81,
-                    "min": 121.09,
-                    "max": 127.48
+                    "median": 135.44,
+                    "min": 131.29,
+                    "max": 152.23
                 },
                 "styleRecalcMs": {
-                    "median": 171.76,
-                    "min": 163.94,
-                    "max": 175.41
+                    "median": 185.73,
+                    "min": 185.4,
+                    "max": 206.09
                 },
                 "heapUsedBytes": {
-                    "median": 3360800,
-                    "min": 3360708,
-                    "max": 3360872
+                    "median": 3403204,
+                    "min": 3403160,
+                    "max": 3403264
                 },
                 "domNodes": {
                     "median": 2513,
@@ -443,23 +443,23 @@ export const PERF_RESULTS: Results = {
                     "max": 601
                 },
                 "interactionLatencyMs": {
-                    "median": 50.3,
-                    "min": 46.8,
-                    "max": 56
+                    "median": 48.4,
+                    "min": 44.5,
+                    "max": 52.6
                 }
             }
         },
         "docs-button": {
             "bundle": {
-                "rawBytes": 254177,
-                "gzipBytes": 65441,
-                "brotliBytes": 54336
+                "rawBytes": 257647,
+                "gzipBytes": 66065,
+                "brotliBytes": 54847
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 476,
-                    "min": 456,
-                    "max": 480
+                    "median": 508,
+                    "min": 476,
+                    "max": 508
                 },
                 "cls": {
                     "median": 0,
@@ -468,43 +468,43 @@ export const PERF_RESULTS: Results = {
                 },
                 "firstContentfulPaintMs": {
                     "median": 68,
-                    "min": 64,
-                    "max": 72
+                    "min": 68,
+                    "max": 76
                 },
                 "timeUntilReadyMs": {
-                    "median": 875.3,
-                    "min": 714.4,
-                    "max": 930.1
+                    "median": 910.9,
+                    "min": 764.5,
+                    "max": 990.8
                 },
                 "timeUntilPaintedMs": {
-                    "median": 961.6,
-                    "min": 889.2,
-                    "max": 971.3
+                    "median": 1029.5,
+                    "min": 990.3,
+                    "max": 1079.2
                 },
                 "totalBlockingTimeMs": {
-                    "median": 355,
-                    "min": 296,
-                    "max": 371
+                    "median": 384,
+                    "min": 346,
+                    "max": 390
                 },
                 "scriptMs": {
-                    "median": 203.72,
-                    "min": 200.97,
-                    "max": 212.95
+                    "median": 221.41,
+                    "min": 212.67,
+                    "max": 224.13
                 },
                 "layoutMs": {
-                    "median": 67.72,
-                    "min": 65.29,
-                    "max": 71.54
+                    "median": 70.3,
+                    "min": 66.42,
+                    "max": 76.59
                 },
                 "styleRecalcMs": {
-                    "median": 318.21,
-                    "min": 268.67,
-                    "max": 325.56
+                    "median": 340.77,
+                    "min": 332.48,
+                    "max": 343.19
                 },
                 "heapUsedBytes": {
-                    "median": 3425572,
-                    "min": 3422920,
-                    "max": 3436888
+                    "median": 3469916,
+                    "min": 3467296,
+                    "max": 3474672
                 },
                 "domNodes": {
                     "median": 2469,
@@ -517,23 +517,23 @@ export const PERF_RESULTS: Results = {
                     "max": 485
                 },
                 "interactionLatencyMs": {
-                    "median": 33,
-                    "min": 27.3,
-                    "max": 35.9
+                    "median": 37.2,
+                    "min": 29,
+                    "max": 63.1
                 }
             }
         },
         "scrollers": {
             "bundle": {
-                "rawBytes": 180063,
-                "gzipBytes": 48555,
-                "brotliBytes": 41271
+                "rawBytes": 183533,
+                "gzipBytes": 49140,
+                "brotliBytes": 41825
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 1800,
-                    "min": 1740,
-                    "max": 1860
+                    "median": 2076,
+                    "min": 2036,
+                    "max": 2120
                 },
                 "cls": {
                     "median": 0.17,
@@ -541,44 +541,44 @@ export const PERF_RESULTS: Results = {
                     "max": 0.17
                 },
                 "firstContentfulPaintMs": {
-                    "median": 1228,
-                    "min": 1172,
-                    "max": 1260
+                    "median": 1316,
+                    "min": 1304,
+                    "max": 1376
                 },
                 "timeUntilReadyMs": {
-                    "median": 6868.8,
-                    "min": 6707.4,
-                    "max": 6935.2
+                    "median": 8130.6,
+                    "min": 7799.3,
+                    "max": 8545.6
                 },
                 "timeUntilPaintedMs": {
-                    "median": 7195.3,
-                    "min": 7009.9,
-                    "max": 7264.6
+                    "median": 8562.2,
+                    "min": 8266.3,
+                    "max": 8903.3
                 },
                 "totalBlockingTimeMs": {
-                    "median": 3644,
-                    "min": 3474,
-                    "max": 3657
+                    "median": 4054,
+                    "min": 3971,
+                    "max": 4269
                 },
                 "scriptMs": {
-                    "median": 1183.89,
-                    "min": 1161.57,
-                    "max": 1224.49
+                    "median": 1380.76,
+                    "min": 1341.24,
+                    "max": 1437.71
                 },
                 "layoutMs": {
-                    "median": 559.94,
-                    "min": 537.11,
-                    "max": 608.4
+                    "median": 618.5,
+                    "min": 590.92,
+                    "max": 680.36
                 },
                 "styleRecalcMs": {
-                    "median": 2123.61,
-                    "min": 2105.63,
-                    "max": 2204.03
+                    "median": 2373.09,
+                    "min": 2318.46,
+                    "max": 2455.72
                 },
                 "heapUsedBytes": {
-                    "median": 23028364,
-                    "min": 23001620,
-                    "max": 23040448
+                    "median": 23132152,
+                    "min": 23126444,
+                    "max": 23139028
                 },
                 "domNodes": {
                     "median": 34073,
@@ -591,9 +591,9 @@ export const PERF_RESULTS: Results = {
                     "max": 11241
                 },
                 "interactionLatencyMs": {
-                    "median": 45.9,
-                    "min": 34,
-                    "max": 69.4
+                    "median": 55.4,
+                    "min": 51.2,
+                    "max": 59.3
                 }
             }
         }
@@ -607,9 +607,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 2604,
-                    "min": 2560,
-                    "max": 2628
+                    "median": 2660,
+                    "min": 2628,
+                    "max": 2840
                 },
                 "cls": {
                     "median": 0.67,
@@ -617,44 +617,44 @@ export const PERF_RESULTS: Results = {
                     "max": 0.67
                 },
                 "firstContentfulPaintMs": {
-                    "median": 208,
-                    "min": 200,
-                    "max": 220
+                    "median": 200,
+                    "min": 180,
+                    "max": 216
                 },
                 "timeUntilReadyMs": {
-                    "median": 2638.7,
-                    "min": 2596.7,
-                    "max": 2664.4
+                    "median": 2698.1,
+                    "min": 2664.5,
+                    "max": 2880.9
                 },
                 "timeUntilPaintedMs": {
-                    "median": 2662.3,
-                    "min": 2621.9,
-                    "max": 2688.6
+                    "median": 2722.5,
+                    "min": 2689.8,
+                    "max": 2904
                 },
                 "totalBlockingTimeMs": {
-                    "median": 2217,
-                    "min": 2187,
-                    "max": 2251
+                    "median": 2292,
+                    "min": 2247,
+                    "max": 2436
                 },
                 "scriptMs": {
-                    "median": 555.37,
-                    "min": 547.24,
-                    "max": 566.95
+                    "median": 577,
+                    "min": 553.56,
+                    "max": 622.46
                 },
                 "layoutMs": {
-                    "median": 429.38,
-                    "min": 423.46,
-                    "max": 443.24
+                    "median": 449.32,
+                    "min": 422.6,
+                    "max": 469.54
                 },
                 "styleRecalcMs": {
-                    "median": 527.13,
-                    "min": 514.21,
-                    "max": 534.99
+                    "median": 541.53,
+                    "min": 523.36,
+                    "max": 582.84
                 },
                 "heapUsedBytes": {
-                    "median": 10569848,
-                    "min": 10566788,
-                    "max": 10571896
+                    "median": 10569592,
+                    "min": 10567076,
+                    "max": 10571792
                 },
                 "domNodes": {
                     "median": 27011,
@@ -667,9 +667,9 @@ export const PERF_RESULTS: Results = {
                     "max": 4000
                 },
                 "interactionLatencyMs": {
-                    "median": 38.1,
-                    "min": 36.8,
-                    "max": 42.3
+                    "median": 40.9,
+                    "min": 40.5,
+                    "max": 42.7
                 }
             }
         },
@@ -681,9 +681,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 456,
-                    "min": 440,
-                    "max": 464
+                    "median": 476,
+                    "min": 472,
+                    "max": 480
                 },
                 "cls": {
                     "median": 0,
@@ -691,19 +691,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 456,
-                    "min": 440,
-                    "max": 464
+                    "median": 476,
+                    "min": 472,
+                    "max": 480
                 },
                 "timeUntilReadyMs": {
-                    "median": 461.2,
-                    "min": 442.7,
-                    "max": 466.2
+                    "median": 481.7,
+                    "min": 474.5,
+                    "max": 486.8
                 },
                 "timeUntilPaintedMs": {
-                    "median": 460.5,
-                    "min": 442,
-                    "max": 465.1
+                    "median": 480.6,
+                    "min": 473.5,
+                    "max": 485.8
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -711,24 +711,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 101.52,
-                    "min": 96.76,
-                    "max": 102.7
+                    "median": 103.51,
+                    "min": 102.36,
+                    "max": 106.8
                 },
                 "layoutMs": {
-                    "median": 57.13,
-                    "min": 55.26,
-                    "max": 60.83
+                    "median": 61.68,
+                    "min": 58.49,
+                    "max": 61.86
                 },
                 "styleRecalcMs": {
-                    "median": 70.92,
-                    "min": 67.48,
-                    "max": 74.88
+                    "median": 74.81,
+                    "min": 72.93,
+                    "max": 76.5
                 },
                 "heapUsedBytes": {
-                    "median": 2415228,
-                    "min": 2414100,
-                    "max": 2434568
+                    "median": 2433988,
+                    "min": 2414516,
+                    "max": 2435540
                 },
                 "domNodes": {
                     "median": 2711,
@@ -741,9 +741,9 @@ export const PERF_RESULTS: Results = {
                     "max": 400
                 },
                 "interactionLatencyMs": {
-                    "median": 47,
-                    "min": 42.9,
-                    "max": 48.8
+                    "median": 48,
+                    "min": 43.9,
+                    "max": 48.6
                 }
             }
         },
@@ -755,9 +755,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 632,
-                    "min": 624,
-                    "max": 664
+                    "median": 664,
+                    "min": 632,
+                    "max": 676
                 },
                 "cls": {
                     "median": 0,
@@ -765,19 +765,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 632,
-                    "min": 624,
-                    "max": 664
+                    "median": 664,
+                    "min": 632,
+                    "max": 676
                 },
                 "timeUntilReadyMs": {
-                    "median": 749.1,
-                    "min": 738.7,
-                    "max": 793.9
+                    "median": 779.1,
+                    "min": 756,
+                    "max": 797.6
                 },
                 "timeUntilPaintedMs": {
-                    "median": 748.1,
-                    "min": 737.6,
-                    "max": 792.5
+                    "median": 777.8,
+                    "min": 754.6,
+                    "max": 796.6
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -785,24 +785,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 113.15,
-                    "min": 106.8,
-                    "max": 117.92
+                    "median": 118.19,
+                    "min": 109.13,
+                    "max": 126.44
                 },
                 "layoutMs": {
-                    "median": 64.95,
-                    "min": 59.39,
-                    "max": 69.06
+                    "median": 66.14,
+                    "min": 63.73,
+                    "max": 69.11
                 },
                 "styleRecalcMs": {
-                    "median": 349.1,
-                    "min": 342.8,
-                    "max": 417
+                    "median": 373.74,
+                    "min": 360.09,
+                    "max": 415.82
                 },
                 "heapUsedBytes": {
-                    "median": 2463480,
-                    "min": 2463408,
-                    "max": 2489772
+                    "median": 2463608,
+                    "min": 2463464,
+                    "max": 2489640
                 },
                 "domNodes": {
                     "median": 2250,
@@ -815,9 +815,9 @@ export const PERF_RESULTS: Results = {
                     "max": 322
                 },
                 "interactionLatencyMs": {
-                    "median": 112.3,
-                    "min": 88.6,
-                    "max": 127.5
+                    "median": 119.5,
+                    "min": 97.3,
+                    "max": 125.2
                 }
             }
         },
@@ -829,9 +829,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 268,
-                    "min": 256,
-                    "max": 272
+                    "median": 280,
+                    "min": 272,
+                    "max": 284
                 },
                 "cls": {
                     "median": 0,
@@ -839,44 +839,44 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 268,
-                    "min": 256,
-                    "max": 272
+                    "median": 280,
+                    "min": 272,
+                    "max": 284
                 },
                 "timeUntilReadyMs": {
-                    "median": 5242.7,
-                    "min": 5178.2,
-                    "max": 5572.3
+                    "median": 5455.4,
+                    "min": 5346.4,
+                    "max": 5603.8
                 },
                 "timeUntilPaintedMs": {
-                    "median": 5254.9,
-                    "min": 5190.5,
-                    "max": 5583.5
+                    "median": 5468.1,
+                    "min": 5359,
+                    "max": 5617.2
                 },
                 "totalBlockingTimeMs": {
-                    "median": 4524,
-                    "min": 4394,
-                    "max": 4832
+                    "median": 4714,
+                    "min": 4525,
+                    "max": 4853
                 },
                 "scriptMs": {
-                    "median": 687.99,
-                    "min": 675.85,
-                    "max": 857.14
+                    "median": 702.56,
+                    "min": 694.16,
+                    "max": 753.72
                 },
                 "layoutMs": {
-                    "median": 833.56,
-                    "min": 827.17,
-                    "max": 856.77
+                    "median": 877.43,
+                    "min": 859.97,
+                    "max": 889.1
                 },
                 "styleRecalcMs": {
-                    "median": 2121.93,
-                    "min": 2107.74,
-                    "max": 2142.71
+                    "median": 2231,
+                    "min": 2192.21,
+                    "max": 2247.7
                 },
                 "heapUsedBytes": {
-                    "median": 11405724,
-                    "min": 11210792,
-                    "max": 13594920
+                    "median": 11222372,
+                    "min": 11211132,
+                    "max": 11419132
                 },
                 "domNodes": {
                     "median": 32252,
@@ -889,9 +889,9 @@ export const PERF_RESULTS: Results = {
                     "max": 3950
                 },
                 "interactionLatencyMs": {
-                    "median": 46.9,
-                    "min": 45.6,
-                    "max": 64.7
+                    "median": 51.9,
+                    "min": 49.8,
+                    "max": 54.7
                 }
             }
         }
@@ -905,9 +905,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 528,
-                    "min": 520,
-                    "max": 616
+                    "median": 536,
+                    "min": 516,
+                    "max": 632
                 },
                 "cls": {
                     "median": 0,
@@ -915,19 +915,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 528,
-                    "min": 520,
-                    "max": 616
+                    "median": 536,
+                    "min": 516,
+                    "max": 632
                 },
                 "timeUntilReadyMs": {
-                    "median": 171.2,
-                    "min": 168.2,
-                    "max": 181.6
+                    "median": 176.6,
+                    "min": 164.3,
+                    "max": 185.5
                 },
                 "timeUntilPaintedMs": {
-                    "median": 531.6,
-                    "min": 520,
-                    "max": 626.5
+                    "median": 539.5,
+                    "min": 515.5,
+                    "max": 633.6
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -935,24 +935,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 156.17,
-                    "min": 146.2,
-                    "max": 161.39
+                    "median": 160.5,
+                    "min": 146.71,
+                    "max": 164.39
                 },
                 "layoutMs": {
-                    "median": 189.81,
-                    "min": 188.97,
-                    "max": 282.61
+                    "median": 197.7,
+                    "min": 189.69,
+                    "max": 287.74
                 },
                 "styleRecalcMs": {
-                    "median": 69.45,
-                    "min": 67.83,
-                    "max": 70.69
+                    "median": 71.45,
+                    "min": 69.95,
+                    "max": 74.09
                 },
                 "heapUsedBytes": {
-                    "median": 4284360,
-                    "min": 4284292,
-                    "max": 4285308
+                    "median": 4284240,
+                    "min": 4284068,
+                    "max": 4284380
                 },
                 "domNodes": {
                     "median": 7011,
@@ -965,9 +965,9 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "interactionLatencyMs": {
-                    "median": 53.6,
-                    "min": 26.1,
-                    "max": 54.3
+                    "median": 27.3,
+                    "min": 26,
+                    "max": 58
                 }
             }
         },
@@ -980,7 +980,7 @@ export const PERF_RESULTS: Results = {
             "metrics": {
                 "lcpMs": {
                     "median": 164,
-                    "min": 156,
+                    "min": 160,
                     "max": 172
                 },
                 "cls": {
@@ -990,18 +990,18 @@ export const PERF_RESULTS: Results = {
                 },
                 "firstContentfulPaintMs": {
                     "median": 164,
-                    "min": 156,
+                    "min": 160,
                     "max": 172
                 },
                 "timeUntilReadyMs": {
-                    "median": 95.4,
-                    "min": 93.8,
-                    "max": 101.6
+                    "median": 96.1,
+                    "min": 94,
+                    "max": 100.8
                 },
                 "timeUntilPaintedMs": {
-                    "median": 170.5,
-                    "min": 162.1,
-                    "max": 178.2
+                    "median": 170.8,
+                    "min": 164.2,
+                    "max": 176.9
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -1009,24 +1009,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 67.87,
-                    "min": 64.45,
-                    "max": 72.19
+                    "median": 68.83,
+                    "min": 66.08,
+                    "max": 71.77
                 },
                 "layoutMs": {
-                    "median": 29.67,
-                    "min": 26.72,
-                    "max": 34.46
+                    "median": 29.93,
+                    "min": 27.31,
+                    "max": 32.03
                 },
                 "styleRecalcMs": {
-                    "median": 13.68,
-                    "min": 12.95,
-                    "max": 14.36
+                    "median": 14.02,
+                    "min": 13.55,
+                    "max": 15.88
                 },
                 "heapUsedBytes": {
                     "median": 1660412,
                     "min": 1660400,
-                    "max": 1660436
+                    "max": 1660460
                 },
                 "domNodes": {
                     "median": 711,
@@ -1039,9 +1039,9 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "interactionLatencyMs": {
-                    "median": 42.6,
-                    "min": 41.4,
-                    "max": 44.2
+                    "median": 43.2,
+                    "min": 42.5,
+                    "max": 48.1
                 }
             }
         },
@@ -1053,9 +1053,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 180,
-                    "min": 176,
-                    "max": 188
+                    "median": 192,
+                    "min": 180,
+                    "max": 196
                 },
                 "cls": {
                     "median": 0,
@@ -1063,19 +1063,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 180,
-                    "min": 176,
-                    "max": 188
+                    "median": 192,
+                    "min": 180,
+                    "max": 196
                 },
                 "timeUntilReadyMs": {
-                    "median": 78.5,
-                    "min": 76,
-                    "max": 81.7
+                    "median": 79.6,
+                    "min": 78.8,
+                    "max": 83.5
                 },
                 "timeUntilPaintedMs": {
-                    "median": 187.6,
-                    "min": 182.9,
-                    "max": 191.4
+                    "median": 196,
+                    "min": 179.6,
+                    "max": 199.2
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -1083,24 +1083,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 51.98,
-                    "min": 50.51,
-                    "max": 55.34
+                    "median": 55.49,
+                    "min": 53.19,
+                    "max": 57.37
                 },
                 "layoutMs": {
-                    "median": 48.69,
-                    "min": 46.59,
-                    "max": 57.52
+                    "median": 55.66,
+                    "min": 47.32,
+                    "max": 61.36
                 },
                 "styleRecalcMs": {
-                    "median": 18.54,
-                    "min": 17.48,
-                    "max": 19.28
+                    "median": 19.42,
+                    "min": 18.06,
+                    "max": 20.88
                 },
                 "heapUsedBytes": {
-                    "median": 1469624,
-                    "min": 1469124,
-                    "max": 1471132
+                    "median": 1469924,
+                    "min": 1469136,
+                    "max": 1470400
                 },
                 "domNodes": {
                     "median": 946,
@@ -1113,9 +1113,9 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "interactionLatencyMs": {
-                    "median": 51.5,
-                    "min": 49.6,
-                    "max": 53.3
+                    "median": 51.2,
+                    "min": 21.6,
+                    "max": 56.3
                 }
             }
         },
@@ -1127,9 +1127,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 856,
-                    "min": 852,
-                    "max": 928
+                    "median": 944,
+                    "min": 892,
+                    "max": 956
                 },
                 "cls": {
                     "median": 0,
@@ -1137,19 +1137,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 856,
-                    "min": 852,
-                    "max": 928
+                    "median": 944,
+                    "min": 892,
+                    "max": 956
                 },
                 "timeUntilReadyMs": {
-                    "median": 208.5,
-                    "min": 204.3,
-                    "max": 210.9
+                    "median": 214.4,
+                    "min": 213.5,
+                    "max": 222.7
                 },
                 "timeUntilPaintedMs": {
-                    "median": 855.6,
-                    "min": 852.3,
-                    "max": 925.4
+                    "median": 945.5,
+                    "min": 901.2,
+                    "max": 951.7
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -1157,24 +1157,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 200.29,
-                    "min": 197.23,
-                    "max": 201.01
+                    "median": 208.05,
+                    "min": 204.82,
+                    "max": 216.82
                 },
                 "layoutMs": {
-                    "median": 280.82,
-                    "min": 272.06,
-                    "max": 349.08
+                    "median": 346.73,
+                    "min": 290.61,
+                    "max": 355.64
                 },
                 "styleRecalcMs": {
-                    "median": 95.73,
-                    "min": 95.27,
-                    "max": 97.73
+                    "median": 100.58,
+                    "min": 98.93,
+                    "max": 102.2
                 },
                 "heapUsedBytes": {
-                    "median": 5543684,
-                    "min": 5543408,
-                    "max": 5544620
+                    "median": 5543596,
+                    "min": 5543404,
+                    "max": 5544132
                 },
                 "domNodes": {
                     "median": 16071,
@@ -1187,9 +1187,9 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "interactionLatencyMs": {
-                    "median": 29.9,
-                    "min": 29,
-                    "max": 31
+                    "median": 30.6,
+                    "min": 30.2,
+                    "max": 31.2
                 }
             }
         }
@@ -1203,9 +1203,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 328,
-                    "min": 324,
-                    "max": 340
+                    "median": 336,
+                    "min": 328,
+                    "max": 344
                 },
                 "cls": {
                     "median": 0,
@@ -1213,44 +1213,44 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 328,
-                    "min": 324,
-                    "max": 340
+                    "median": 336,
+                    "min": 328,
+                    "max": 344
                 },
                 "timeUntilReadyMs": {
-                    "median": 850.6,
-                    "min": 837,
-                    "max": 867.2
+                    "median": 894.3,
+                    "min": 891.7,
+                    "max": 915.6
                 },
                 "timeUntilPaintedMs": {
-                    "median": 678.2,
-                    "min": 671.2,
-                    "max": 682.7
+                    "median": 708,
+                    "min": 693.1,
+                    "max": 721.3
                 },
                 "totalBlockingTimeMs": {
-                    "median": 153,
-                    "min": 140,
-                    "max": 166
+                    "median": 177,
+                    "min": 153,
+                    "max": 192
                 },
                 "scriptMs": {
-                    "median": 180.52,
-                    "min": 176.52,
-                    "max": 192.15
+                    "median": 195.97,
+                    "min": 187.92,
+                    "max": 197.06
                 },
                 "layoutMs": {
-                    "median": 242.75,
-                    "min": 239.62,
-                    "max": 247.2
+                    "median": 251.96,
+                    "min": 250.5,
+                    "max": 256.42
                 },
                 "styleRecalcMs": {
-                    "median": 68.37,
-                    "min": 67.24,
-                    "max": 69.45
+                    "median": 70.58,
+                    "min": 69.96,
+                    "max": 72.41
                 },
                 "heapUsedBytes": {
-                    "median": 4448504,
-                    "min": 4430812,
-                    "max": 4481308
+                    "median": 4477000,
+                    "min": 4448648,
+                    "max": 4481448
                 },
                 "domNodes": {
                     "median": 7030,
@@ -1263,9 +1263,9 @@ export const PERF_RESULTS: Results = {
                     "max": 1
                 },
                 "interactionLatencyMs": {
-                    "median": 24.4,
-                    "min": 23.8,
-                    "max": 25.8
+                    "median": 25.9,
+                    "min": 25.2,
+                    "max": 28.4
                 }
             }
         },
@@ -1277,9 +1277,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 120,
-                    "min": 112,
-                    "max": 120
+                    "median": 128,
+                    "min": 116,
+                    "max": 128
                 },
                 "cls": {
                     "median": 0,
@@ -1287,44 +1287,44 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 120,
-                    "min": 112,
-                    "max": 120
+                    "median": 128,
+                    "min": 116,
+                    "max": 128
                 },
                 "timeUntilReadyMs": {
-                    "median": 325.1,
-                    "min": 318.3,
-                    "max": 328.8
+                    "median": 352.4,
+                    "min": 326.5,
+                    "max": 361.1
                 },
                 "timeUntilPaintedMs": {
-                    "median": 262,
-                    "min": 260.2,
-                    "max": 265.3
+                    "median": 283.6,
+                    "min": 264.8,
+                    "max": 292.3
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
                     "min": 0,
-                    "max": 0
+                    "max": 97
                 },
                 "scriptMs": {
-                    "median": 87,
-                    "min": 84.33,
-                    "max": 91.21
+                    "median": 93.44,
+                    "min": 85.93,
+                    "max": 96.56
                 },
                 "layoutMs": {
-                    "median": 32.59,
-                    "min": 31.66,
-                    "max": 34.98
+                    "median": 35.2,
+                    "min": 31.87,
+                    "max": 37.36
                 },
                 "styleRecalcMs": {
-                    "median": 13.27,
-                    "min": 12.29,
-                    "max": 13.35
+                    "median": 13.76,
+                    "min": 12.86,
+                    "max": 14.14
                 },
                 "heapUsedBytes": {
-                    "median": 2427380,
-                    "min": 2427356,
-                    "max": 2427380
+                    "median": 2427372,
+                    "min": 2379024,
+                    "max": 2427412
                 },
                 "domNodes": {
                     "median": 722,
@@ -1337,9 +1337,9 @@ export const PERF_RESULTS: Results = {
                     "max": 1
                 },
                 "interactionLatencyMs": {
-                    "median": 47,
-                    "min": 45.5,
-                    "max": 52.8
+                    "median": 48.3,
+                    "min": 44,
+                    "max": 50.9
                 }
             }
         },
@@ -1351,9 +1351,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 160,
-                    "min": 152,
-                    "max": 164
+                    "median": 168,
+                    "min": 164,
+                    "max": 168
                 },
                 "cls": {
                     "median": 0,
@@ -1361,19 +1361,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 160,
-                    "min": 152,
-                    "max": 164
+                    "median": 168,
+                    "min": 164,
+                    "max": 168
                 },
                 "timeUntilReadyMs": {
-                    "median": 378.5,
-                    "min": 368.2,
-                    "max": 385.7
+                    "median": 398.2,
+                    "min": 387.7,
+                    "max": 406.8
                 },
                 "timeUntilPaintedMs": {
-                    "median": 305.9,
-                    "min": 302.3,
-                    "max": 315.1
+                    "median": 325.1,
+                    "min": 318.4,
+                    "max": 336.9
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -1381,24 +1381,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 90.08,
-                    "min": 87.96,
-                    "max": 91.56
+                    "median": 93.38,
+                    "min": 90.26,
+                    "max": 96.02
                 },
                 "layoutMs": {
-                    "median": 56.47,
-                    "min": 55.24,
-                    "max": 60.21
+                    "median": 60.27,
+                    "min": 57.92,
+                    "max": 61.83
                 },
                 "styleRecalcMs": {
-                    "median": 20.8,
-                    "min": 19.69,
-                    "max": 21.47
+                    "median": 21.34,
+                    "min": 21.17,
+                    "max": 23.23
                 },
                 "heapUsedBytes": {
-                    "median": 2479712,
+                    "median": 2479696,
                     "min": 2477624,
-                    "max": 2479788
+                    "max": 2479768
                 },
                 "domNodes": {
                     "median": 957,
@@ -1411,9 +1411,9 @@ export const PERF_RESULTS: Results = {
                     "max": 1
                 },
                 "interactionLatencyMs": {
-                    "median": 24.5,
-                    "min": 23.9,
-                    "max": 55.2
+                    "median": 23.5,
+                    "min": 22.8,
+                    "max": 52.4
                 }
             }
         },
@@ -1425,9 +1425,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 212,
-                    "min": 212,
-                    "max": 220
+                    "median": 224,
+                    "min": 208,
+                    "max": 336
                 },
                 "cls": {
                     "median": 0,
@@ -1435,44 +1435,44 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 212,
-                    "min": 212,
-                    "max": 220
+                    "median": 220,
+                    "min": 184,
+                    "max": 228
                 },
                 "timeUntilReadyMs": {
-                    "median": 1451.6,
-                    "min": 1439.6,
-                    "max": 1479.5
+                    "median": 1549.6,
+                    "min": 1488.7,
+                    "max": 1603.6
                 },
                 "timeUntilPaintedMs": {
-                    "median": 1176.5,
-                    "min": 1174.5,
-                    "max": 1204.4
+                    "median": 1292.6,
+                    "min": 1212.4,
+                    "max": 1331.8
                 },
                 "totalBlockingTimeMs": {
-                    "median": 595,
-                    "min": 586,
-                    "max": 614
+                    "median": 652,
+                    "min": 614,
+                    "max": 676
                 },
                 "scriptMs": {
-                    "median": 252.91,
-                    "min": 248.58,
-                    "max": 257.06
+                    "median": 258.55,
+                    "min": 257.87,
+                    "max": 268.39
                 },
                 "layoutMs": {
-                    "median": 287.73,
-                    "min": 286.67,
-                    "max": 293.44
+                    "median": 301.01,
+                    "min": 295.76,
+                    "max": 304.19
                 },
                 "styleRecalcMs": {
-                    "median": 96.29,
-                    "min": 96.06,
-                    "max": 96.73
+                    "median": 99.59,
+                    "min": 98.78,
+                    "max": 105.16
                 },
                 "heapUsedBytes": {
-                    "median": 5902252,
-                    "min": 5902116,
-                    "max": 5904708
+                    "median": 5906288,
+                    "min": 5902104,
+                    "max": 5910000
                 },
                 "domNodes": {
                     "median": 16097,
@@ -1485,9 +1485,9 @@ export const PERF_RESULTS: Results = {
                     "max": 1
                 },
                 "interactionLatencyMs": {
-                    "median": 34.6,
-                    "min": 33.2,
-                    "max": 35
+                    "median": 35.1,
+                    "min": 34.1,
+                    "max": 38
                 }
             }
         }
@@ -1501,9 +1501,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 324,
-                    "min": 320,
-                    "max": 332
+                    "median": 332,
+                    "min": 324,
+                    "max": 336
                 },
                 "cls": {
                     "median": 0,
@@ -1511,44 +1511,44 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 324,
-                    "min": 320,
-                    "max": 332
+                    "median": 332,
+                    "min": 324,
+                    "max": 336
                 },
                 "timeUntilReadyMs": {
-                    "median": 431.9,
-                    "min": 420.1,
-                    "max": 433
+                    "median": 440.2,
+                    "min": 429,
+                    "max": 448.6
                 },
                 "timeUntilPaintedMs": {
-                    "median": 506,
-                    "min": 504.1,
-                    "max": 510.5
+                    "median": 522.1,
+                    "min": 518,
+                    "max": 529.7
                 },
                 "totalBlockingTimeMs": {
-                    "median": 44,
+                    "median": 49,
                     "min": 0,
-                    "max": 52
+                    "max": 60
                 },
                 "scriptMs": {
-                    "median": 19.19,
-                    "min": 17.63,
-                    "max": 20.93
+                    "median": 19.64,
+                    "min": 18.83,
+                    "max": 20.99
                 },
                 "layoutMs": {
-                    "median": 250.83,
-                    "min": 243.8,
-                    "max": 252.9
+                    "median": 261.51,
+                    "min": 252.32,
+                    "max": 265.04
                 },
                 "styleRecalcMs": {
-                    "median": 70.37,
-                    "min": 69.79,
-                    "max": 71.04
+                    "median": 71.78,
+                    "min": 70.31,
+                    "max": 72.92
                 },
                 "heapUsedBytes": {
                     "median": 851340,
                     "min": 851328,
-                    "max": 851388
+                    "max": 851448
                 },
                 "domNodes": {
                     "median": 7009,
@@ -1561,8 +1561,8 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "interactionLatencyMs": {
-                    "median": 56.8,
-                    "min": 53.7,
+                    "median": 26.3,
+                    "min": 25.4,
                     "max": 58.8
                 }
             }
@@ -1575,9 +1575,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 108,
-                    "min": 104,
-                    "max": 112
+                    "median": 112,
+                    "min": 112,
+                    "max": 116
                 },
                 "cls": {
                     "median": 0,
@@ -1585,19 +1585,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 108,
-                    "min": 104,
-                    "max": 112
+                    "median": 112,
+                    "min": 112,
+                    "max": 116
                 },
                 "timeUntilReadyMs": {
-                    "median": 28.7,
-                    "min": 28.4,
-                    "max": 31.4
+                    "median": 30.6,
+                    "min": 29.6,
+                    "max": 33.1
                 },
                 "timeUntilPaintedMs": {
-                    "median": 107.1,
-                    "min": 105.5,
-                    "max": 110.4
+                    "median": 111.4,
+                    "min": 109.6,
+                    "max": 118.9
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -1605,24 +1605,24 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 6.34,
-                    "min": 5.83,
-                    "max": 6.67
+                    "median": 6.99,
+                    "min": 6.82,
+                    "max": 9.65
                 },
                 "layoutMs": {
-                    "median": 32.64,
-                    "min": 31.81,
-                    "max": 32.85
+                    "median": 34.53,
+                    "min": 33.28,
+                    "max": 35.51
                 },
                 "styleRecalcMs": {
-                    "median": 13.6,
-                    "min": 12.9,
-                    "max": 13.76
+                    "median": 13.44,
+                    "min": 12.93,
+                    "max": 14.3
                 },
                 "heapUsedBytes": {
-                    "median": 748832,
+                    "median": 750380,
                     "min": 748832,
-                    "max": 748832
+                    "max": 750380
                 },
                 "domNodes": {
                     "median": 709,
@@ -1635,9 +1635,9 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "interactionLatencyMs": {
-                    "median": 43.9,
-                    "min": 40.2,
-                    "max": 45.1
+                    "median": 45.8,
+                    "min": 43.3,
+                    "max": 49.1
                 }
             }
         },
@@ -1649,9 +1649,9 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 144,
-                    "min": 140,
-                    "max": 144
+                    "median": 152,
+                    "min": 144,
+                    "max": 156
                 },
                 "cls": {
                     "median": 0,
@@ -1659,19 +1659,19 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 144,
-                    "min": 140,
-                    "max": 144
+                    "median": 152,
+                    "min": 144,
+                    "max": 156
                 },
                 "timeUntilReadyMs": {
-                    "median": 29.6,
-                    "min": 28.9,
-                    "max": 29.7
+                    "median": 32.1,
+                    "min": 31.2,
+                    "max": 33.4
                 },
                 "timeUntilPaintedMs": {
-                    "median": 149,
-                    "min": 147.9,
-                    "max": 152.1
+                    "median": 153.4,
+                    "min": 144.3,
+                    "max": 164.3
                 },
                 "totalBlockingTimeMs": {
                     "median": 0,
@@ -1679,23 +1679,23 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "scriptMs": {
-                    "median": 7.2,
-                    "min": 6.99,
-                    "max": 8.57
+                    "median": 7.85,
+                    "min": 7.26,
+                    "max": 9.2
                 },
                 "layoutMs": {
-                    "median": 56.29,
-                    "min": 54.73,
-                    "max": 57.89
+                    "median": 59.43,
+                    "min": 55.57,
+                    "max": 61.43
                 },
                 "styleRecalcMs": {
-                    "median": 18.99,
-                    "min": 18.12,
-                    "max": 19.5
+                    "median": 19.25,
+                    "min": 18.65,
+                    "max": 20.49
                 },
                 "heapUsedBytes": {
                     "median": 767368,
-                    "min": 767344,
+                    "min": 767368,
                     "max": 768144
                 },
                 "domNodes": {
@@ -1709,9 +1709,9 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "interactionLatencyMs": {
-                    "median": 48.7,
-                    "min": 20.9,
-                    "max": 56.1
+                    "median": 51.6,
+                    "min": 19.9,
+                    "max": 54.2
                 }
             }
         },
@@ -1723,8 +1723,8 @@ export const PERF_RESULTS: Results = {
             },
             "metrics": {
                 "lcpMs": {
-                    "median": 312,
-                    "min": 300,
+                    "median": 316,
+                    "min": 304,
                     "max": 324
                 },
                 "cls": {
@@ -1733,43 +1733,43 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "firstContentfulPaintMs": {
-                    "median": 312,
-                    "min": 300,
+                    "median": 316,
+                    "min": 304,
                     "max": 324
                 },
                 "timeUntilReadyMs": {
-                    "median": 787.9,
-                    "min": 757.7,
-                    "max": 803.6
+                    "median": 816.1,
+                    "min": 799.6,
+                    "max": 950.1
                 },
                 "timeUntilPaintedMs": {
-                    "median": 982.7,
-                    "min": 980.4,
-                    "max": 998.1
+                    "median": 1035.4,
+                    "min": 1008.5,
+                    "max": 1106.7
                 },
                 "totalBlockingTimeMs": {
-                    "median": 308,
-                    "min": 295,
-                    "max": 429
+                    "median": 387,
+                    "min": 318,
+                    "max": 474
                 },
                 "scriptMs": {
-                    "median": 34.03,
-                    "min": 32.35,
-                    "max": 35.59
+                    "median": 35.55,
+                    "min": 34.28,
+                    "max": 39.52
                 },
                 "layoutMs": {
-                    "median": 300.03,
-                    "min": 294.73,
-                    "max": 304.67
+                    "median": 314.12,
+                    "min": 310.31,
+                    "max": 317.44
                 },
                 "styleRecalcMs": {
-                    "median": 96.26,
-                    "min": 94.88,
-                    "max": 97.67
+                    "median": 98.11,
+                    "min": 96.06,
+                    "max": 101.21
                 },
                 "heapUsedBytes": {
-                    "median": 996112,
-                    "min": 721812,
+                    "median": 996160,
+                    "min": 721800,
                     "max": 996160
                 },
                 "domNodes": {
@@ -1783,9 +1783,9 @@ export const PERF_RESULTS: Results = {
                     "max": 0
                 },
                 "interactionLatencyMs": {
-                    "median": 30.6,
-                    "min": 29.9,
-                    "max": 31.8
+                    "median": 32.1,
+                    "min": 31,
+                    "max": 34.3
                 }
             }
         }

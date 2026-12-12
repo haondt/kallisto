@@ -69,26 +69,21 @@ export class KallistoElement extends LitElement {
     }
 
     #hasActivated = false;
-    #isActivationQueued = false;
 
     get hasActivated() {
         return this.#hasActivated;
     }
 
     override connectedCallback() {
-        if (!this.#hasActivated) {
-            if (this.#isActivationQueued) return;
-            if (!(this.getRootNode() instanceof ShadowRoot)) {
-                this.#isActivationQueued = renderQueue.tryEnqueue(this, () => {
-                    this.#isActivationQueued = false;
-                    if (!this.isConnected || this.#hasActivated) return;
-                    this.#activate();
-                    return this.updateComplete;
-                });
-                if (this.#isActivationQueued) return;
-            }
+        if (this.#hasActivated || this.getRootNode() instanceof ShadowRoot) {
+            this.#activate();
+            return;
         }
-        this.#activate();
+        renderQueue.enqueue(this, () => {
+            if (!this.isConnected) return Promise.resolve();
+            this.#activate();
+            return this.updateComplete;
+        });
     }
 
     override disconnectedCallback() {

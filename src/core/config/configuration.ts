@@ -33,8 +33,10 @@ class Configuration implements Config {
     }
 
     resolve(): Config {
-        for (const group of this.#configGroups) group.resolve();
-        this.#hasBeenResolved = true;
+        if (!this.#hasBeenResolved) {
+            for (const group of this.#configGroups) group.resolve();
+            this.#hasBeenResolved = true;
+        }
         return this;
     }
 

@@ -50,7 +50,18 @@ test("renders in document order, and resolves updateComplete after the element's
 });
 
 test("renders shallower elements first with order:breadth", async () => {
-    expect(await recordRenderOrder("order:breadth")).toEqual(["first", "second", "deep"]);
+    turnOnProgressive("order:breadth");
+    document.body.innerHTML = '<div id="first"><div id="deep"></div></div><div id="second"></div>';
+    const order: string[] = [];
+    const queue = new RenderQueue();
+    for (const id of ["first", "deep", "second"]) {
+        queue.enqueue(document.getElementById(id)!, async () => {
+            order.push(id);
+        });
+    }
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(order).toEqual(["first", "second", "deep"]);
 });
 
 test("an element added mid-load takes its place in document order", async () => {
@@ -117,12 +128,13 @@ test("during:load stops queueing once the loaded page has rendered", async () =>
         activations++;
     }
 
-    expect(queue.tryEnqueue(document.body, activate)).toBe(true);
+    queue.enqueue(document.body, activate);
     await new Promise((resolve) => setTimeout(resolve, 20));
     window.dispatchEvent(new Event("load"));
 
     expect(activations).toBe(1);
-    expect(queue.tryEnqueue(document.body, activate)).toBe(false);
+    queue.enqueue(document.createElement("div"), activate);
+    expect(activations).toBe(2);
 });
 
 // Counts the frames the queue waits for while it activates eight items that each take 10ms, with frames of 40ms
@@ -140,7 +152,7 @@ async function countFrames(tokens: string) {
         activations++;
     }
 
-    for (let item = 0; item < 8; item++) queue.tryEnqueue(document.body, activate);
+    for (let item = 0; item < 8; item++) queue.enqueue(document.createElement("div"), activate);
     while (activations < 8) await new Promise((resolve) => setTimeout(resolve, 10));
     await new Promise((resolve) => setTimeout(resolve, 60));
 
