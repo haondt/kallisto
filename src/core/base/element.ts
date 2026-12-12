@@ -105,13 +105,13 @@ export class KallistoElement extends LitElement {
     }
 
     /** Runs after LitElement.connectedCallback. */
-    activatedCallback() { }
+    activatedCallback() {}
 
     /** Runs after LitElement.disconnectedCallback. */
-    deactivatedCallback() { }
+    deactivatedCallback() {}
 
     /** Restores what this element keeps on itself. Runs on connect and after an htmx swap that reused it, so it must be safe to run any number of times, and only touch this element. */
-    reconnectedCallback() { }
+    reconnectedCallback() {}
 
     /** Runs after an htmx swap that changed this element or part of its page, once everything in the swap is in place. */
     swapCompletedCallback() {

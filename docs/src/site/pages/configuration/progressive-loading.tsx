@@ -63,7 +63,7 @@ export default function ProgressiveLoading() {
 
             <k-section label="Waiting for progressive loading to finish" link indent:desktop flex="column" gap="card">
                 <p>
-                    Once an element is upgraded, it will gain <k-code>:state(ready)</k-code> and fire
+                    Once an element is upgraded, it will gain <k-code>:state(ready)</k-code> and fire{" "}
                     <a hx-boost="true" href={url("concepts/events/#readiness")}>
                         <k-code>k:after:ready</k-code>
                     </a>

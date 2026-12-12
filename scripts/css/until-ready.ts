@@ -1,7 +1,13 @@
 // virtual:until-ready.css: styles a k-* tag until it is ready (`:state(ready)`), so it doesn't flash unstyled before its
 // own styles apply. Every rule stops at ready, because a rule on the element itself would beat the component's `:host`
 // rules.
-import { CONFIG_META_NAME, PROGRESSIVE_ATTRIBUTE, PROGRESSIVE_TOKENS, UNREADY_STYLES } from "../../src/core/config.ts";
+import { CONFIG_META_NAME } from "../../src/core/config/config-group.ts";
+import {
+    PROGRESSIVE_ATTRIBUTE,
+    SCRIPT_PROGRESSIVE_ATTRIBUTE,
+    UNREADY_STYLE_TOKEN,
+    UNREADY_STYLES,
+} from "../../src/core/config/progressive-settings.ts";
 import { BREAKPOINTS } from "../../src/core/responsive/breakpoints.ts";
 import { componentTags } from "./tags.ts";
 
@@ -134,8 +140,11 @@ const HIDDEN = "visibility: hidden;";
 // A page with progressive rendering leaves elements unready for longer, so it also skips laying out their contents.
 // `visibility` stays, since `content-visibility` does nothing on an inline box.
 const SKIPPED_CONTENT = "content-visibility: hidden;\n    contain-intrinsic-size: auto none;";
-const VISIBILITY_ONLY_TOKEN = `${PROGRESSIVE_TOKENS.unreadystyle}:${UNREADY_STYLES.visibility}`;
-const PROGRESSIVE_PAGE = `:root:has(> head > meta[name="${CONFIG_META_NAME}"][${PROGRESSIVE_ATTRIBUTE}]:not([${PROGRESSIVE_ATTRIBUTE}~="${VISIBILITY_ONLY_TOKEN}"]))`;
+const VISIBILITY_ONLY_TOKEN = `${UNREADY_STYLE_TOKEN}:${UNREADY_STYLES.visibility}`;
+const PROGRESSIVE_PAGES = [
+    `:root:not([${SCRIPT_PROGRESSIVE_ATTRIBUTE}]):has(> head > meta[name="${CONFIG_META_NAME}"][${PROGRESSIVE_ATTRIBUTE}]:not([${PROGRESSIVE_ATTRIBUTE}~="${VISIBILITY_ONLY_TOKEN}"]))`,
+    `:root[${SCRIPT_PROGRESSIVE_ATTRIBUTE}="${UNREADY_STYLES.contentVisibility}"]`,
+];
 
 export async function untilReadyCss(): Promise<string> {
     const plain = (await componentTags())
@@ -157,7 +166,7 @@ export async function untilReadyCss(): Promise<string> {
 ${plain.join(",\n")} {
     ${HIDDEN}
 }
-${PROGRESSIVE_PAGE} :is(${plain.join(", ")}) {
+${PROGRESSIVE_PAGES.map((page) => `${page} :is(${plain.join(", ")})`).join(",\n")} {
     ${SKIPPED_CONTENT}
 }
 ${entries.join("")}`;

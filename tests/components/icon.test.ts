@@ -1,7 +1,8 @@
 import { afterEach, expect, test } from "bun:test";
-import { configureIcons, defineIcons } from "../../src/components/icon/api.ts";
+import { defineIcons } from "../../src/components/icon/api.ts";
 import "../../src/components/icon/icon.ts";
 import type { KIcon } from "../../src/components/icon/icon.ts";
+import { configure, resetConfiguration } from "../../src/core/config/configuration.ts";
 
 // happy-dom starts at about:blank, which cannot resolve a relative icon base.
 (window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM.setURL("http://localhost/");
@@ -10,6 +11,7 @@ const realFetch = globalThis.fetch;
 afterEach(() => {
     globalThis.fetch = realFetch;
     document.head.innerHTML = "";
+    resetConfiguration();
 });
 
 async function make(attrs: Record<string, string> = {}) {
@@ -41,7 +43,7 @@ test("is hidden from assistive technology", async () => {
 });
 
 test("fetches other icons from the meta base once and caches them", async () => {
-    document.head.innerHTML = '<meta name="k-icon-base" content="/icons">';
+    document.head.innerHTML = '<meta name="kallisto-config" data-k-icon="base:/icons">';
     const urls: string[] = [];
     globalThis.fetch = (async (url: string) => {
         urls.push(url);
@@ -58,9 +60,9 @@ test("fetches other icons from the meta base once and caches them", async () => 
     expect(svgOf(b)).not.toBeNull();
 });
 
-test("configureIcons overrides the meta base", async () => {
-    document.head.innerHTML = '<meta name="k-icon-base" content="/meta/">';
-    configureIcons({ base: "https://cdn.example/icons/" });
+test("configure overrides the meta base", async () => {
+    document.head.innerHTML = '<meta name="kallisto-config" data-k-icon="base:/meta/">';
+    configure({ icon: { base: "https://cdn.example/icons/" } });
     const urls: string[] = [];
     globalThis.fetch = (async (url: string) => {
         urls.push(url);
@@ -72,7 +74,7 @@ test("configureIcons overrides the meta base", async () => {
 });
 
 test("renders nothing for a failed fetch, invalid name or non-svg response", async () => {
-    configureIcons({ base: "/icons/" });
+    configure({ icon: { base: "/icons/" } });
     globalThis.fetch = (async (url: string) =>
         url.includes("html")
             ? new Response("<div></div>")
@@ -97,7 +99,7 @@ test("defineIcons registers icons that render without fetching", async () => {
         urls.push(url);
         return new Response("no", { status: 404 });
     }) as unknown as typeof fetch;
-    configureIcons({ base: "/icons/" });
+    configure({ icon: { base: "/icons/" } });
     defineIcons({
         logo: '<!-- c --><svg viewBox="0 0 1 1"><path d="M0 0"/></svg>',
         "Bad Name": "<svg></svg>",

@@ -1,3 +1,4 @@
+import { compareByDocumentOrder } from "../../core/dom/document-order.ts";
 import { resolveElementReferences } from "../../core/dom/element-reference.ts";
 import { slugify } from "../../core/string.ts";
 import { K_SECTION } from "../section/tag.ts";
@@ -41,10 +42,6 @@ export function getLevelOf(element: Element) {
 export function resolveTableTextFor(element: Element) {
     const slottedLabel = element.localName === K_SECTION ? element.querySelector(':scope > [slot="label"]') : null;
     return (slottedLabel?.textContent ?? element.getAttribute("label") ?? element.textContent ?? "").trim();
-}
-
-function compareByDocumentOrder(first: Element, second: Element) {
-    return first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 }
 
 /**

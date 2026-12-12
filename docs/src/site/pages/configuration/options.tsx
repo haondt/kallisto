@@ -36,25 +36,28 @@ export default function Options() {
                 />
 
                 <p>
-                    For scripts, each group corresponds to a helper supplied by <k-code>kallisto/config</k-code>. The
-                    keys are camel cased, and script-supplied settings override markup-supplied settings.
+                    For scripts, call <k-code>configure</k-code> from <k-code>kallisto/config</k-code> with an object
+                    that has a key for each group. The option keys are camel cased. A call replaces the markup
+                    configuration and any earlier call, so a group left out is not configured.
                 </p>
                 <k-code-block
                     language="javascript"
                     controls="copy"
                     code={`
-                        import { configureIcon, configureProgressive } from "kallisto/config";
+                        import { configure } from "kallisto/config";
 
-                        configureProgressive({
-                            minBlockLimit: "16ms",
-                            unreadyStyle: "content-visibility",
-                            order: "document",
+                        configure({
+                            progressive: {
+                                minBlockLimit: "16ms",
+                                unreadyStyle: "content-visibility",
+                                order: "document",
+                            },
+                            icon: { base: "https://example.com/icons/" },
                         });
-                        configureIcon({ base: "https://example.com/icons/" });
                     `}
                 />
                 <p>
-                    Imports run before the rest of a file, so put the calls in their own module and import it before the
+                    Imports run before the rest of a file, so put the call in its own module and import it before the
                     main module.
                 </p>
                 <k-code-block

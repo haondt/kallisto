@@ -38,7 +38,13 @@ async function build() {
         Bun.build({
             ...common,
             root: "./src",
-            entrypoints: ["./src/index.ts", "./src/core/config.ts", ...components, ...translations, ...languages],
+            entrypoints: [
+                "./src/index.ts",
+                "./src/core/config/configuration.ts",
+                ...components,
+                ...translations,
+                ...languages,
+            ],
             format: "esm",
             splitting: true,
             external: ["lit", "lit/*", "@lit/*"],

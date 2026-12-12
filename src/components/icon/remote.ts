@@ -1,4 +1,4 @@
-import { getIconBase } from "../../core/config.ts";
+import { getConfig } from "../../core/config/configuration.ts";
 import { getLogger } from "../../core/log.ts";
 import { K_ICON } from "./tag.ts";
 
@@ -17,7 +17,7 @@ async function tryFetchText(url: string) {
 }
 
 export async function tryGetRemoteIcon(name: string): Promise<string | null> {
-    const configured = getIconBase();
+    const configured = getConfig().icon?.base;
     if (!configured) {
         logger.warnOnce(
             `"${name}" is not built in and no icon base is set (<meta name="kallisto-config" data-k-icon="base:…">)`,

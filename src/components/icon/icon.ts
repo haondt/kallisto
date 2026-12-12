@@ -12,7 +12,7 @@ export type IconSize = (typeof ICON_SIZES)[keyof typeof ICON_SIZES];
 
 /**
  * An SVG icon, by name. A few icons are built in; the rest are fetched from the icon base
- * (`<meta name="kallisto-config" data-k-icon="base:…">` or `configureIcon`), which must be a trusted, same-owner location.
+ * (`<meta name="kallisto-config" data-k-icon="base:…">` or `configure`), which must be a trusted, same-owner location.
  * It is hidden from assistive technology, so the element it is in needs an accessible name of its own.
  */
 @customElement(K_ICON)

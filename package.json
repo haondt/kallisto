@@ -42,8 +42,8 @@
     "./kallisto.lite-frame.css": "./dist/styles/kallisto.lite-frame.css",
     "./kallisto.extras.css": "./dist/styles/kallisto.extras.css",
     "./config": {
-      "types": "./dist/core/config.d.ts",
-      "default": "./dist/core/config.js"
+      "types": "./dist/core/config/configuration.d.ts",
+      "default": "./dist/core/config/configuration.js"
     },
     "./i18n/languages/*": {
       "types": "./dist/core/i18n/languages/*/index.d.ts",
