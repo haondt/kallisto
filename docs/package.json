@@ -6,7 +6,8 @@
         "@fontsource-variable/inter": "latest",
         "@fontsource-variable/source-code-pro": "latest",
         "@kitajs/html": "^4.2.13",
-        "js-beautify": "^2.0.3"
+        "js-beautify": "^2.0.3",
+        "simple-icons": "^16.41.0"
     },
     "devDependencies": {
         "@types/js-beautify": "^1.14.3"
