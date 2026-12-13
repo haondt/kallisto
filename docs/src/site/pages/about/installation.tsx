@@ -1,4 +1,4 @@
-import { url } from "../../../config.ts";
+import { kallistoCdn, url } from "../../../config.ts";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -12,10 +12,10 @@ export default function Installation() {
                     language="html"
                     controls="copy"
                     code={`
-                        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
+                        <link rel="stylesheet" href="${kallistoCdn}/kallisto.min.css">
                         <!-- Theme (optional) -->
-                        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
-                        <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>
+                        <link rel="stylesheet" href="${kallistoCdn}/kallisto.ichor.min.css">
+                        <script src="${kallistoCdn}/kallisto.min.js" defer></script>
                     `}
                 />
             </k-section>

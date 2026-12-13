@@ -1,4 +1,4 @@
-import { url } from "../../../config.ts";
+import { kallistoCdn, url } from "../../../config.ts";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -36,13 +36,13 @@ export default function Overview() {
                 <k-section label="Install via CDN">
                     <k-code-block
                         language="html"
-                        code={`<link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
+                        code={`<link rel="stylesheet" href="${kallistoCdn}/kallisto.min.css">
 <!-- Optional, applies a global reset and brings in Kallisto's utility classes -->
-<link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.utils.min.css">
+<link rel="stylesheet" href="${kallistoCdn}/kallisto.utils.min.css">
 <!-- Optional theme -->
-<link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
+<link rel="stylesheet" href="${kallistoCdn}/kallisto.ichor.min.css">
 
-<script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>`}
+<script src="${kallistoCdn}/kallisto.min.js" defer></script>`}
                         controls="copy"
                     />
                 </k-section>
@@ -63,11 +63,11 @@ export default function Overview() {
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/inter/latest/index.css">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/source-code-pro/latest/index.css">
 
-        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
-        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.utils.min.css">
-        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.elements.min.css">
-        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
-        <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>
+        <link rel="stylesheet" href="${kallistoCdn}/kallisto.min.css">
+        <link rel="stylesheet" href="${kallistoCdn}/kallisto.utils.min.css">
+        <link rel="stylesheet" href="${kallistoCdn}/kallisto.elements.min.css">
+        <link rel="stylesheet" href="${kallistoCdn}/kallisto.ichor.min.css">
+        <script src="${kallistoCdn}/kallisto.min.js" defer></script>
     </head>
     <body>
         <k-page>
@@ -101,11 +101,11 @@ export default function Overview() {
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/inter/latest/index.css">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/source-code-pro/latest/index.css">
 
-        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
-        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.utils.min.css">
-        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.elements.min.css">
-        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.ichor.min.css">
-        <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js" defer></script>
+        <link rel="stylesheet" href="${kallistoCdn}/kallisto.min.css">
+        <link rel="stylesheet" href="${kallistoCdn}/kallisto.utils.min.css">
+        <link rel="stylesheet" href="${kallistoCdn}/kallisto.elements.min.css">
+        <link rel="stylesheet" href="${kallistoCdn}/kallisto.ichor.min.css">
+        <script src="${kallistoCdn}/kallisto.min.js" defer></script>
     </head>
     <body>
         <k-page flow="fill">

@@ -1,3 +1,4 @@
+import { kallistoCdn } from "../../../config.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function Loader() {
@@ -20,10 +21,10 @@ export default function Loader() {
                     language="html"
                     controls="copy"
                     code={`
-                        <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.css">
-                        <link rel="preload" as="script" href="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.min.js">
+                        <link rel="stylesheet" href="${kallistoCdn}/kallisto.min.css">
+                        <link rel="preload" as="script" href="${kallistoCdn}/kallisto.min.js">
 
-                        <script src="https://cdn.haondt.dev/npm/@haondt/kallisto/latest/dist/kallisto.loader.min.js" defer></script>
+                        <script src="${kallistoCdn}/kallisto.loader.min.js" defer></script>
                     `}
                 />
                 <p>

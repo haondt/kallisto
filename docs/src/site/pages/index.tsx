@@ -1,4 +1,4 @@
-import { url } from "../../config.ts";
+import { kallistoVersion, url } from "../../config.ts";
 import { Page } from "../page.tsx";
 
 export default function Home() {
@@ -12,6 +12,7 @@ export default function Home() {
                     <k-frame align="stretch" flex="column" spacing="article">
                         <img src={url("logo.svg")} alt="Kallisto" height="96" />
                         <p class="font-xl text-align-center">Web components for server-rendered apps.</p>
+                        <p class="text-align-center fg-text-strong">{kallistoVersion}</p>
                         <k-buttons justify="center">
                             <k-a variant="button:border" color="accent">
                                 <a hx-boost="true" href={url("about/overview")}>
