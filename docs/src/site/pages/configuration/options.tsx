@@ -83,7 +83,7 @@ export default function Options() {
                     </k-thead>
                     <k-tbody>
                         <k-tr>
-                            <k-td>
+                            <k-td rowspan="2">
                                 <a hx-boost="true" href={url("components/icon")}>
                                     Icon
                                 </a>
@@ -95,6 +95,21 @@ export default function Options() {
                             <k-td>A URL</k-td>
                             <k-td>
                                 Where to fetch icons from for <ComponentTag component="icon" />. See{" "}
+                                <a hx-boost="true" href={url("configuration/providing-icons")}>
+                                    Providing icons
+                                </a>
+                                .
+                            </k-td>
+                        </k-tr>
+                        <k-tr>
+                            <k-td>
+                                <k-code>namedBases</k-code>
+                            </k-td>
+                            <k-td></k-td>
+                            <k-td>A map of names to URLs</k-td>
+                            <k-td>
+                                Where to fetch icons named <k-code>prefix:name</k-code> from. In markup, each
+                                one is a <k-code>namedbases:prefix=url</k-code> pair. See{" "}
                                 <a hx-boost="true" href={url("configuration/providing-icons")}>
                                     Providing icons
                                 </a>

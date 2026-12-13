@@ -31,7 +31,8 @@ kanon:
 ## Other pages
 
 - Use labelled sections where they break a page up naturally. They are rare, and a section holds subsections at most one level deep
-- A top-level section has `link`, so it can be linked to. Subsections and the page's title section don't
+- A top-level section has `link`. The page's title section doesn't
+- A subsection has `link` only when a reader would want to link straight to it
 
 ## Component pages
 

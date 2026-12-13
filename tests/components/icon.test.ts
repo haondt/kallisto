@@ -73,6 +73,49 @@ test("configure overrides the meta base", async () => {
     expect(urls).toEqual(["https://cdn.example/icons/configured.svg"]);
 });
 
+test("fetches a prefixed name from the named base, and an unprefixed one from the base", async () => {
+    document.head.innerHTML =
+        '<meta name="kallisto-config" data-k-icon="base=/icons/ namedbases:simple=https://cdn.example/simple/">';
+    const urls: string[] = [];
+    globalThis.fetch = (async (url: string) => {
+        urls.push(url);
+        return new Response('<svg viewBox="0 0 24 24"><path d="M1 1"/></svg>');
+    }) as unknown as typeof fetch;
+    const prefixed = await make({ name: "simple:github" });
+    const plain = await make({ name: "github" });
+    await new Promise((r) => setTimeout(r, 0));
+
+    expect(urls).toEqual(["https://cdn.example/simple/github.svg", "http://localhost/icons/github.svg"]);
+    expect(svgOf(prefixed)).not.toBeNull();
+    expect(svgOf(plain)).not.toBeNull();
+});
+
+test("configure supplies the named bases", async () => {
+    configure({ icon: { namedBases: { simple: "https://cdn.example/simple/" } } });
+    const urls: string[] = [];
+    globalThis.fetch = (async (url: string) => {
+        urls.push(url);
+        return new Response("<svg></svg>");
+    }) as unknown as typeof fetch;
+    await make({ name: "simple:docker" });
+
+    expect(urls).toEqual(["https://cdn.example/simple/docker.svg"]);
+});
+
+test("renders nothing for a prefix with no named base", async () => {
+    configure({ icon: { base: "/icons/" } });
+    let fetched = false;
+    globalThis.fetch = (async () => {
+        fetched = true;
+        return new Response("<svg></svg>");
+    }) as unknown as typeof fetch;
+    const el = await make({ name: "unknown:github" });
+    await new Promise((r) => setTimeout(r, 0));
+
+    expect(fetched).toBe(false);
+    expect(svgOf(el)).toBeNull();
+});
+
 test("renders nothing for a failed fetch, invalid name or non-svg response", async () => {
     configure({ icon: { base: "/icons/" } });
     globalThis.fetch = (async (url: string) =>

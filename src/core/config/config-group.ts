@@ -4,8 +4,10 @@ export const CONFIG_META_NAME = "kallisto-config";
 
 const logger = getLogger("kallisto-config");
 
-/** The string fields of a settings class, all optional: what a script may pass to `configure`. */
-export type OptionsOf<T> = Partial<{ [K in keyof T as T[K] extends string | undefined ? K : never]: T[K] }>;
+/** The string and string-map fields of a settings class, all optional: what a script may pass to `configure`. */
+export type OptionsOf<T> = Partial<{
+    [K in keyof T as T[K] extends string | Record<string, string> | undefined ? K : never]: T[K];
+}>;
 
 type ConfigValue = string | { [key: string]: ConfigValue };
 
