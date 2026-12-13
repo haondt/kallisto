@@ -38,7 +38,7 @@ test("a bare attribute turns it on with the defaults", () => {
 });
 
 test("reads the block limits as timespans", () => {
-    setTag("minblocklimit:8ms during:load");
+    setTag("minblocklimit=8ms during=load");
     expect(getConfig().progressive).toMatchObject({
         ...DEFAULT_PROGRESSIVE,
         minBlockLimit: "8ms",
@@ -46,13 +46,13 @@ test("reads the block limits as timespans", () => {
         during: "load",
     });
     resetConfiguration();
-    setTag("minblocklimit:32 maxblocklimit:0.5s order:breadth");
+    setTag("minblocklimit=32 maxblocklimit=0.5s order=breadth");
     expect(getConfig().progressive).toMatchObject({ minBlockLimitMs: 32, maxBlockLimitMs: 500, order: "breadth" });
 });
 
 test("warns about values it can't use, and keeps the defaults", () => {
     const warn = spyOn(console, "warn").mockImplementation(() => {});
-    setTag("minblocklimt:8ms minblocklimit:2min during:sometimes unreadystyle:none order:random");
+    setTag("minblocklimt=8ms minblocklimit=2min during=sometimes unreadystyle=none order=random");
     expect(getConfig().progressive).toMatchObject(DEFAULT_PROGRESSIVE);
     expect(warn).toHaveBeenCalledTimes(5);
     warn.mockRestore();
@@ -61,13 +61,13 @@ test("warns about values it can't use, and keeps the defaults", () => {
 test("reads the icon base from the tag", () => {
     expect(getConfig().icon).toBeNull();
     resetConfiguration();
-    document.head.innerHTML = '<meta name="kallisto-config" data-k-icon="base:https://example.com/icons/">';
+    document.head.innerHTML = '<meta name="kallisto-config" data-k-icon="base=https://example.com/icons/">';
     expect(getConfig().icon).toMatchObject({ base: "https://example.com/icons/" });
 });
 
 test("configure replaces the tag for every group", () => {
     document.head.innerHTML =
-        '<meta name="kallisto-config" data-k-progressive="order:breadth" data-k-icon="base:/from-tag/">';
+        '<meta name="kallisto-config" data-k-progressive="order=breadth" data-k-icon="base=/from-tag/">';
     configure({ progressive: { minBlockLimit: "8ms", maxBlockLimit: "50ms", unreadyStyle: "visibility" } });
 
     expect(getConfig().progressive).toMatchObject({
@@ -90,7 +90,7 @@ test("a second configure call replaces the first", () => {
 });
 
 test("configure with nothing turns every group off", () => {
-    document.head.innerHTML = '<meta name="kallisto-config" data-k-progressive data-k-icon="base:/from-tag/">';
+    document.head.innerHTML = '<meta name="kallisto-config" data-k-progressive data-k-icon="base=/from-tag/">';
     configure();
 
     expect(getConfig().progressive).toBeNull();
@@ -128,9 +128,9 @@ test("configure marks the page for the stylesheet", () => {
 });
 
 test("the tag is read once", () => {
-    setTag("order:breadth");
+    setTag("order=breadth");
     expect(getConfig().progressive?.order).toBe("breadth");
-    setTag("order:document");
+    setTag("order=document");
     expect(getConfig().progressive?.order).toBe("breadth");
 });
 

@@ -20,7 +20,7 @@ export async function tryGetRemoteIcon(name: string): Promise<string | null> {
     const configured = getConfig().icon?.base;
     if (!configured) {
         logger.warnOnce(
-            `"${name}" is not built in and no icon base is set (<meta name="kallisto-config" data-k-icon="base:…">)`,
+            `"${name}" is not built in and no icon base is set (<meta name="kallisto-config" data-k-icon="base=…">)`,
         );
         return null;
     }

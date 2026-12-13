@@ -49,8 +49,8 @@ test("renders in document order, and resolves updateComplete after the element's
     expect(await recordRenderOrder("")).toEqual(["first", "deep", "second"]);
 });
 
-test("renders shallower elements first with order:breadth", async () => {
-    turnOnProgressive("order:breadth");
+test("renders shallower elements first with order=breadth", async () => {
+    turnOnProgressive("order=breadth");
     document.body.innerHTML = '<div id="first"><div id="deep"></div></div><div id="second"></div>';
     const order: string[] = [];
     const queue = new RenderQueue();
@@ -65,7 +65,7 @@ test("renders shallower elements first with order:breadth", async () => {
 });
 
 test("an element added mid-load takes its place in document order", async () => {
-    turnOnProgressive("minblocklimit:0.001 maxblocklimit:0.001");
+    turnOnProgressive("minblocklimit=0.001 maxblocklimit=0.001");
     const order: string[] = [];
     document.addEventListener("k:after:ready", (e) => order.push((e.target as Element).id), { capture: true });
     document.body.innerHTML = '<k-card id="first"></k-card><k-card id="last"></k-card>';
@@ -77,7 +77,7 @@ test("an element added mid-load takes its place in document order", async () => 
 });
 
 test("gives the browser a frame once the block limit has passed", async () => {
-    turnOnProgressive("minblocklimit:0.001 maxblocklimit:0.001");
+    turnOnProgressive("minblocklimit=0.001 maxblocklimit=0.001");
     document.body.innerHTML = '<k-card id="first"></k-card><k-card id="last"></k-card>';
     await find("#first").updateComplete;
     await Promise.resolve();
@@ -120,8 +120,8 @@ test("every component survives being removed before its turn, and renders on its
     expect(elements.filter((element) => !isReady(element)).map((element) => element.localName)).toEqual([]);
 });
 
-test("during:load stops queueing once the loaded page has rendered", async () => {
-    turnOnProgressive("during:load");
+test("during=load stops queueing once the loaded page has rendered", async () => {
+    turnOnProgressive("during=load");
     const queue = new RenderQueue();
     let activations = 0;
     async function activate() {
@@ -162,7 +162,7 @@ async function countFrames(tokens: string) {
 }
 
 test("runs as long as the last frame took, between the two block limits", async () => {
-    expect(await countFrames("minblocklimit:5 maxblocklimit:5")).toBe(8);
-    expect(await countFrames("minblocklimit:5 maxblocklimit:20")).toBe(4);
-    expect(await countFrames("minblocklimit:5 maxblocklimit:100")).toBe(2);
+    expect(await countFrames("minblocklimit=5 maxblocklimit=5")).toBe(8);
+    expect(await countFrames("minblocklimit=5 maxblocklimit=20")).toBe(4);
+    expect(await countFrames("minblocklimit=5 maxblocklimit=100")).toBe(2);
 });

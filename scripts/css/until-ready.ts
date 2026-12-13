@@ -140,7 +140,7 @@ const HIDDEN = "visibility: hidden;";
 // A page with progressive rendering leaves elements unready for longer, so it also skips laying out their contents.
 // `visibility` stays, since `content-visibility` does nothing on an inline box.
 const SKIPPED_CONTENT = "content-visibility: hidden;\n    contain-intrinsic-size: auto none;";
-const VISIBILITY_ONLY_TOKEN = `${UNREADY_STYLE_TOKEN}:${UNREADY_STYLES.visibility}`;
+const VISIBILITY_ONLY_TOKEN = `${UNREADY_STYLE_TOKEN}=${UNREADY_STYLES.visibility}`;
 const PROGRESSIVE_PAGES = [
     `:root:not([${SCRIPT_PROGRESSIVE_ATTRIBUTE}]):has(> head > meta[name="${CONFIG_META_NAME}"][${PROGRESSIVE_ATTRIBUTE}]:not([${PROGRESSIVE_ATTRIBUTE}~="${VISIBILITY_ONLY_TOKEN}"]))`,
     `:root[${SCRIPT_PROGRESSIVE_ATTRIBUTE}="${UNREADY_STYLES.contentVisibility}"]`,

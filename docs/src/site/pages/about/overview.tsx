@@ -59,7 +59,7 @@ export default function Overview() {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>Kallisto</title>
-        <meta name="kallisto-config" data-k-icon="base:https://cdn.haondt.dev/npm/lucide-static/latest/icons/">
+        <meta name="kallisto-config" data-k-icon="base=https://cdn.haondt.dev/npm/lucide-static/latest/icons/">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/inter/latest/index.css">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/source-code-pro/latest/index.css">
 
@@ -97,7 +97,7 @@ export default function Overview() {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>Kallisto</title>
-        <meta name="kallisto-config" data-k-icon="base:https://cdn.haondt.dev/npm/lucide-static/latest/icons/">
+        <meta name="kallisto-config" data-k-icon="base=https://cdn.haondt.dev/npm/lucide-static/latest/icons/">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/inter/latest/index.css">
         <link rel="stylesheet" href="https://cdn.haondt.dev/npm/@fontsource-variable/source-code-pro/latest/index.css">
 

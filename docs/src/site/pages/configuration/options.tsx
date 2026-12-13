@@ -17,8 +17,8 @@ export default function Options() {
                 <p>
                     For markup, configuration is done through a <k-code safe>{'<meta name="kallisto-config">'}</k-code>{" "}
                     element in the <k-code safe>{"<head>"}</k-code>, with an attribute for each configuration group. The
-                    attribute's value is a whitespace-delimited list of list of <k-code>key:value</k-code> pairs for
-                    each option. The keys are all lowercase.
+                    attribute's value is a whitespace-delimited list of <k-code>key=value</k-code> pairs for each
+                    option. The keys are all lowercase.
                 </p>
                 <k-code-block
                     language="html"
@@ -26,11 +26,11 @@ export default function Options() {
                     code={`
                         <meta name="kallisto-config"
                             data-k-progressive="
-                                minblocklimit:16ms
-                                unreadystyle:content-visibility
-                                order:document
+                                minblocklimit=16ms
+                                unreadystyle=content-visibility
+                                order=document
                             "
-                            data-k-icon="base:https://example.com/icons/"
+                            data-k-icon="base=https://example.com/icons/"
                         >
                     `}
                 />

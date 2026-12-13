@@ -43,7 +43,7 @@ test("is hidden from assistive technology", async () => {
 });
 
 test("fetches other icons from the meta base once and caches them", async () => {
-    document.head.innerHTML = '<meta name="kallisto-config" data-k-icon="base:/icons">';
+    document.head.innerHTML = '<meta name="kallisto-config" data-k-icon="base=/icons">';
     const urls: string[] = [];
     globalThis.fetch = (async (url: string) => {
         urls.push(url);
@@ -61,7 +61,7 @@ test("fetches other icons from the meta base once and caches them", async () => 
 });
 
 test("configure overrides the meta base", async () => {
-    document.head.innerHTML = '<meta name="kallisto-config" data-k-icon="base:/meta/">';
+    document.head.innerHTML = '<meta name="kallisto-config" data-k-icon="base=/meta/">';
     configure({ icon: { base: "https://cdn.example/icons/" } });
     const urls: string[] = [];
     globalThis.fetch = (async (url: string) => {

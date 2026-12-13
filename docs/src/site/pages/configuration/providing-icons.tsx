@@ -72,7 +72,7 @@ export default function ProvidingIcons() {
                 <k-code-block
                     language="html"
                     controls="copy"
-                    code={`<meta name="kallisto-config" data-k-icon="base:https://cdn.haondt.dev/npm/lucide-static/latest/icons/">`}
+                    code={`<meta name="kallisto-config" data-k-icon="base=https://cdn.haondt.dev/npm/lucide-static/latest/icons/">`}
                 />
             </k-section>
         </Layout>
