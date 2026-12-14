@@ -5,7 +5,7 @@ export default function Layering() {
     return (
         <Layout title="Layering" path="/composition/layering">
             <k-section variant="title" label="Layering">
-                <p>How the page's regions stack, and where to put elements that float.</p>
+                <p>How components are positioned at different z-indices.</p>
             </k-section>
 
             <k-section label="Page layers" link indent:desktop flex="column" gap="card">
@@ -44,8 +44,8 @@ export default function Layering() {
                     </k-tbody>
                 </k-table>
                 <p>
-                    The main area (default slot) is isolated as well, so anything inside it, stays under the regions
-                    above.
+                    The main area (default slot) is isolated as well, so anything inside it stays below the
+                    aforementioned regions.
                 </p>
             </k-section>
 

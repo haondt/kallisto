@@ -9,7 +9,10 @@ export default function Breakpoints() {
             </k-section>
 
             <k-section label="Devices" link indent:desktop flex="column" gap="card">
-                <p>A component that changes with the width of the viewport acts as one of two devices.</p>
+                <p>
+                    Some components will act differently based on which device they think they are on. There are two
+                    possible devices, which are detected based on the viewport width.
+                </p>
                 <k-table maxwidth="shrink">
                     <k-thead>
                         <k-tr>

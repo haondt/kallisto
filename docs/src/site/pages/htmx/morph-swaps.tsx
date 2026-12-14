@@ -17,8 +17,8 @@ export default function MorphSwaps() {
                     <a href="https://four.htmx.org/reference/attributes/hx-swap#innermorph">
                         <k-code>innerMorph</k-code>
                     </a>
-                    ) modify elements in-place where possible. This can un-do some of the setup behavior some components
-                    do when they are first upgraded, so Kallisto implements some safeguards. The behaviors below run on
+                    ) modify elements in-place where possible. This can un-do some of the setup behavior components do
+                    when they are first upgraded, so Kallisto implements some safeguards. The behaviors below run on
                     components that are already upgraded, after htmx morphs them.
                 </p>
                 <k-table maxwidth="full">
@@ -43,18 +43,24 @@ export default function MorphSwaps() {
                         </k-tr>
                     </k-tbody>
                 </k-table>
-                <p>
-                    As a last resort, htmx offers a number of escape hatches, namely{" "}
-                    <a href="https://four.htmx.org/reference/attributes/hx-morph-skip">
-                        <k-code>[hx-morph-skip]</k-code>
-                    </a>{" "}
-                    and{" "}
-                    <a href="https://four.htmx.org/reference/attributes/hx-preserve">
-                        <k-code>[hx-preserve]</k-code>
-                    </a>{" "}
-                    if you want to skip the swap completely, or resorting to a simple <k-code>innerHTML</k-code> or{" "}
-                    <k-code>outerHTML</k-code> swap.
-                </p>
+                <div>
+                    <p>As a last resort, htmx offers a number of escape hatches:</p>
+                    <ul class="list">
+                        <li>
+                            <a href="https://four.htmx.org/reference/attributes/hx-morph-skip">
+                                <k-code>[hx-morph-skip]</k-code>
+                            </a>
+                            ,
+                            <a href="https://four.htmx.org/reference/attributes/hx-preserve">
+                                <k-code>[hx-preserve]</k-code>
+                            </a>
+                            : skip the swap completely
+                        </li>
+                        <li>
+                            <k-code>innerHtml</k-code>, <k-code>outerHtml</k-code>: non-morphing swaps
+                        </li>
+                    </ul>
+                </div>
             </k-frame>
         </Layout>
     );

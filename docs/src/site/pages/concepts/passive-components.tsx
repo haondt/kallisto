@@ -1,3 +1,4 @@
+import { url } from "../../../config.ts";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -10,12 +11,16 @@ export default function PassiveComponents() {
 
             <k-section flex="column" gap="line">
                 <p>
-                    <k-code>[passive]</k-code> disables mutating behavior, such as a{" "}
-                    <ComponentTag component="section" /> collapsing when its header is clicked, or a{" "}
-                    <ComponentTag component="table" /> sorting its rows. Use <k-code>[passive]</k-code> when you want to
-                    handle operating the component, but still want Kallisto to handle the internals. For example, a
-                    passive <ComponentTag component="menu" /> won't close when you click out of it, but it will
-                    reposition the menu according to its <k-code>[noflip]</k-code> attribute.
+                    When <k-code>[passive]</k-code>, a components stops responding to interactions, but continues to
+                    reflect its attributes. For example, a <k-code>[passive]</k-code>{" "}
+                    <ComponentTag component="section" /> won't collapse when its header is clicked, but it will if you
+                    add the <k-code>[collapsed]</k-code> attribute.
+                    <k-code>[passive]</k-code> components do not respond to{" "}
+                    <a hx-boost="true" href={url("concepts/events/#before-after-and-trigger-events")}>
+                        trigger events
+                    </a>
+                    . Use <k-code>[passive]</k-code> when you want to handle triggering the action yourself, but want
+                    Kallisto to reconcile the state.
                 </p>
                 <p>
                     Most passive components still emit events that signal when they would have done some mutation. A

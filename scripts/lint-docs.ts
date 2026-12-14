@@ -22,6 +22,7 @@ const OPTIONAL_SECTION_LABELS = ["Usage", "Lite component"];
 const MAX_SENTENCES = { Attributes: 1, Slots: 1, Parts: 1, Events: 2 } as const;
 const CLOSING_TAG_BEFORE_OPENING_TAG = /<\/[\w-]+>[ \t]*<[A-Za-z]/;
 const HTMX_ATTRIBUTE = /\bhx-[a-z]/;
+const INTERNAL_LINK = /<a\b[^>]*\bhref=\{url\([^>]*>/g;
 // A demo, or a code block, whether it is self-closing or has children. The tag may hold template strings with `>` in them.
 const EXAMPLE =
     /<Demo\b[\s\S]*?<\/Demo>|<k-code-block\b(?:[^>`]|`[^`]*`)*\/>|<k-code-block\b(?:[^>`]|`[^`]*`)*>[\s\S]*?<\/k-code-block>/g;
@@ -122,12 +123,11 @@ const window = new Window();
 for (const path of new Glob("**/*.tsx").scanSync({ cwd: PAGES_DIR })) {
     const file = `${PAGES_DIR}/${path}`;
     const source = await Bun.file(file).text();
+    if (!source.includes("<ComponentTitle")) continue;
     // The playground's iframe can't load in happy-dom.
     const html = String(await (await import(file)).default()).replace(/<iframe[\s\S]*?<\/iframe>/g, "");
     window.document.body.innerHTML = html;
     const document = window.document as unknown as Document;
-    const titleTag = document.querySelector('k-section[variant="title"] k-code')?.textContent;
-    if (!titleTag?.startsWith("<k-")) continue;
     lintSectionStructure(file, source, document);
     lintUsageSubsections(file, source, document);
     lintDescriptionLengths(file, source, document);
@@ -136,7 +136,15 @@ for (const path of new Glob("**/*.tsx").scanSync({ cwd: PAGES_DIR })) {
 }
 
 for await (const path of new Glob("**/*.tsx").scan({ cwd: SITE_DIR })) {
-    const lines = (await Bun.file(`${SITE_DIR}/${path}`).text()).split("\n");
+    const source = await Bun.file(`${SITE_DIR}/${path}`).text();
+    // Links outside pages may inherit boosting, like the sidebar's.
+    for (const link of path.startsWith("pages/") ? source.matchAll(INTERNAL_LINK) : []) {
+        if (/\bhx-boost\b/.test(link[0])) continue;
+        report(`${SITE_DIR}/${path}`, "a link to a page in the site is not boosted", {
+            line: source.slice(0, link.index).split("\n").length,
+        });
+    }
+    const lines = source.split("\n");
     lines.forEach((text, index) => {
         if (CLOSING_TAG_BEFORE_OPENING_TAG.test(text)) {
             report(`${SITE_DIR}/${path}`, "a closing tag precedes an opening tag", {

@@ -6,8 +6,7 @@ export default function Button() {
         <Layout title="Button" path="/htmx/button">
             <k-section variant="title" label="Button">
                 <p>
-                    Put <k-code>hx-*</k-code> attributes on the <ComponentTag component="button" /> itself: clicks on
-                    the inner button reach it.
+                    Recipes for using <ComponentTag component="button" /> with htmx.
                 </p>
             </k-section>
 
@@ -21,8 +20,8 @@ export default function Button() {
                     code={`<k-button hx-post="/save" showloading="htmx:before:request" hideloading="htmx:finally:request">Save</k-button>`}
                 />
                 <p>
-                    Use <k-code>htmx:finally:request</k-code>: <k-code>htmx:after:request</k-code> doesn't fire when the
-                    connection fails, so the spinner would never stop.
+                    <k-code>htmx:finally:request</k-code> is used instead of <k-code>htmx:after:request</k-code>, as the
+                    latter doesn't fire when the connection fails.
                 </p>
                 <p>
                     The events fire on the element that makes the request. For a submit button, that's the form, so

@@ -29,13 +29,17 @@ export default function Timespans() {
 
             <k-lite-frame flex="column" gap="card">
                 <p>
-                    There are many places Kallisto accepts timespans as configuration values, such as attributes and{" "}
+                    There are many places timespans are accepted as configuration values, such as attributes and{" "}
                     <a hx-boost="true" href={url("configuration/options")}>
                         configuration options
                     </a>
                     . They all use the same format: a series of whole or decimal numbers and units, optionally delimited
                     by whitespace.
                 </p>
+                <k-code-block
+                    language="html"
+                    code={`<meta name="kallisto-config" data-k-progressive="minblocklimit=16ms">`}
+                />
                 <k-table maxwidth="m">
                     <k-thead>
                         <k-tr>

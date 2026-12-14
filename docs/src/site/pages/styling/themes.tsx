@@ -49,8 +49,8 @@ export default function Themes() {
         <Layout title="Themes" path="/styling/themes">
             <k-section variant="title" label="Themes">
                 <p>
-                    Each theme is a single css document, <k-code safe>{"kallisto.<theme>.css"}</k-code>. Load one after{" "}
-                    <k-code>kallisto.css</k-code>.
+                    Each theme is a single css document, <k-code safe>{"kallisto.<theme>.css"}</k-code>. Must be loaded
+                    after <k-code>kallisto.css</k-code>.
                 </p>
             </k-section>
 

@@ -21,10 +21,15 @@ export default function LiteComponents() {
                     code={`<k-lite-frame flex="responsive" device="mobile" gap="card">...</k-lite-frame>`}
                 />
             </k-section>
-            <k-section label="Usage">
+            <k-section label="Usage" flex="column" gap="card">
+                <p>To use a lite component, include its stylesheet</p>
+                <k-code-block
+                    language="javascript"
+                    controls="copy"
+                    code={`import "@haondt/kallisto/kallisto.lite-frame.css";`}
+                />
                 <p>
-                    To use a lite component, include its stylesheet, or <k-code>kallisto.lite.css</k-code> for all of
-                    them. See{" "}
+                    Alternatively, <k-code>kallisto.lite.css</k-code> bundles all the lite components. See{" "}
                     <a hx-boost="true" href={url("styling/stylesheets")}>
                         Stylesheets
                     </a>

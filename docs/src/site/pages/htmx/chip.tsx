@@ -1,10 +1,13 @@
+import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
 export default function Chip() {
     return (
         <Layout title="Chip" path="/htmx/chip">
             <k-section variant="title" label="Chip">
-                <p>Taking advantage of htmx features for chips.</p>
+                <p>
+                    Recipes for using <ComponentTag component="chip" /> with htmx.
+                </p>
             </k-section>
 
             <k-section label="Telling the server about a deletion" link indent:desktop flex="column" gap="card">
