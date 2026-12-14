@@ -37,8 +37,7 @@ export default function Options() {
 
                 <p>
                     For scripts, call <k-code>configure</k-code> from <k-code>kallisto/config</k-code> with an object
-                    that has a key for each group. The option keys are camel cased. A call replaces the markup
-                    configuration and any earlier call, so a group left out is not configured.
+                    that has a key for each group. The option keys are camel cased.
                 </p>
                 <k-code-block
                     language="javascript"
@@ -108,8 +107,8 @@ export default function Options() {
                             <k-td></k-td>
                             <k-td>A map of names to URLs</k-td>
                             <k-td>
-                                Where to fetch icons named <k-code>prefix:name</k-code> from. In markup, each
-                                one is a <k-code>namedbases:prefix=url</k-code> pair. See{" "}
+                                Where to fetch icons named <k-code>prefix:name</k-code> from. In markup, each one is a{" "}
+                                <k-code>namedbases:prefix=url</k-code> pair. See{" "}
                                 <a hx-boost="true" href={url("configuration/providing-icons")}>
                                     Providing icons
                                 </a>

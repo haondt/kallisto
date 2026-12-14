@@ -20,7 +20,7 @@ export default function Home() {
                             </k-a>
                         </k-lite-frame>
                         <k-lite-frame align="center" justify="center" flex="row" gap="card">
-                        <p class="text-align-center fg-text-weak">{kallistoVersion}</p>
+                            <p class="text-align-center fg-text-weak">{kallistoVersion}</p>
                             <a href="https://github.com/haondt/kallisto">
                                 <k-icon class="clickable fg-text-weak" size="l" name="github"></k-icon>
                             </a>

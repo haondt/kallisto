@@ -13,7 +13,6 @@ export default function Events() {
                     Every event has <k-code>detail.source</k-code>, which is the element that sent it. The field is
                     optional, consumers may omit it.
                 </p>
-                <p>Events pass through shadow roots, so a listener outside a component can hear its events.</p>
             </k-section>
 
             <k-section label="Before, after and trigger events" link flex="column" gap="line" indent:desktop>
@@ -21,8 +20,8 @@ export default function Events() {
                     Some processes, such as components responding to user input, are gated by request and response
                     events. A <k-code>k:before:*</k-code> signals an action is going to be taken, and a{" "}
                     <k-code>k:after:*</k-code>
-                    signals an action was taken. A<k-code>k:trigger:*</k-code> may be provided to allow the action to be
-                    triggered programatically.
+                    signals an action was taken. Some components listen for <k-code>k:trigger:*</k-code> events, which
+                    can trigger the action programatically.
                 </p>
                 <k-table maxwidth="full">
                     <k-thead>
@@ -55,10 +54,7 @@ export default function Events() {
                             </k-td>
                             <k-td>Fires after the action.</k-td>
                             <k-td>No</k-td>
-                            <k-td>
-                                Since <k-code>[passive]</k-code> components do not act on their own, they do not emit{" "}
-                                <k-code>k:after:*</k-code> events.
-                            </k-td>
+                            <k-td>Not emitted.</k-td>
                         </k-tr>
                         <k-tr>
                             <k-td>
@@ -77,9 +73,8 @@ export default function Events() {
 
             <k-section label="Readiness" link flex="column" gap="line" indent:desktop>
                 <p>
-                    Every component fires <k-code>k:after:ready</k-code> once, after its first render. It also gets the{" "}
-                    <k-code>:state(ready)</k-code> custom state at that moment, so a stylesheet can tell a component
-                    that has rendered from one that has not.
+                    After components complete their first render, they gain <k-code>:state(ready)</k-code> and fire a{" "}
+                    <k-code>k:after:ready</k-code>.
                 </p>
                 <k-code-block
                     language="js"

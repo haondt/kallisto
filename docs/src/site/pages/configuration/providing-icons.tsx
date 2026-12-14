@@ -59,9 +59,7 @@ export default function ProvidingIcons() {
                             </li>
                         </ul>
                     </p>
-                    <p>
-                        Both can be configured in markup or in script.
-                    </p>
+                    <p>Both can be configured in markup or in script.</p>
                     <k-tabbed-layout>
                         <k-tab name="markup">Markup</k-tab>
                         <k-tab name="script">Script</k-tab>
@@ -104,7 +102,6 @@ export default function ProvidingIcons() {
                             <k-icon name="tabler:key"></k-icon>
                         `}
                     />
-
                 </k-section>
             </k-section>
 
@@ -129,8 +126,8 @@ export default function ProvidingIcons() {
                         </k-frame>
                         <k-frame slot="bundler" flex="column" gap="card">
                             <p>
-                                Use the <k-code>registerLucideIcons</k-code> helper to register just the icons you use, in a
-                                tree-shakeable manner. These have the same priority as the built-in icons.
+                                Use the <k-code>registerLucideIcons</k-code> helper to register just the icons you use,
+                                in a tree-shakeable manner. These have the same priority as the built-in icons.
                             </p>
                             <k-code-block
                                 language="javascript"
@@ -171,8 +168,8 @@ export default function ProvidingIcons() {
                         </k-frame>
                         <k-frame slot="bundler" flex="column" gap="card">
                             <p>
-                                Use the <k-code>defineIcons</k-code> helper. Each Simple Icons export
-                                has its SVG in <k-code>svg</k-code>, and its <k-code>slug</k-code> makes a valid name.
+                                Use the <k-code>defineIcons</k-code> helper. Each Simple Icons export has its SVG in{" "}
+                                <k-code>svg</k-code>, and its <k-code>slug</k-code> makes a valid name.
                             </p>
                             <k-code-block
                                 language="javascript"

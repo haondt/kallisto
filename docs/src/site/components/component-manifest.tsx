@@ -1,5 +1,4 @@
 import { url } from "../../config.ts";
-import { ComponentTag } from "./component-tag.tsx";
 
 interface ComponentEntry {
     component: string;
@@ -77,9 +76,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     },
     {
         component: "menu",
-        description: (
-            <>A list of items that opens beside an element, or at the pointer.</>
-        ),
+        description: <>A list of items that opens beside an element, or at the pointer.</>,
         keywords: ["dropdown", "popup", "actions"],
     },
     {
@@ -104,11 +101,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     },
     {
         component: "popover",
-        description: (
-            <>
-                A floating surface shown next to an element and drawn above everything else.
-            </>
-        ),
+        description: <>A floating surface shown next to an element and drawn above everything else.</>,
         keywords: ["floating", "popup", "overlay"],
     },
     { component: "section", description: <>A titled block of content.</>, keywords: ["heading", "title", "block"] },
@@ -140,11 +133,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     },
     {
         component: "tabs",
-        description: (
-            <>
-                A row of tab components.
-            </>
-        ),
+        description: <>A row of tab components.</>,
         keywords: ["navigation", "tab bar"],
     },
     {
@@ -154,9 +143,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     },
     {
         component: "tooltip",
-        description: (
-            <>A label that shows when the pointer rests on it.</>
-        ),
+        description: <>A label that shows when the pointer rests on it.</>,
         keywords: ["hint", "hover", "help"],
     },
 ];
