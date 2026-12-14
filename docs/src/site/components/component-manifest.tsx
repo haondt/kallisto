@@ -14,15 +14,14 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
         component: "a",
         description: (
             <>
-                Applies additional styling to an <k-code safe>{"<a>"}</k-code>. The <k-code safe>{"<a>"}</k-code> is
-                provided by the consumer, so it may participate in light DOM interactions.
+                Applies additional styling to a slotted <k-code safe>{"<a>"}</k-code>.
             </>
         ),
         keywords: ["link", "anchor", "hyperlink"],
     },
     {
         component: "button",
-        description: <>A button with a few looks, colors, a loading spinner and form support.</>,
+        description: <>A component for the user to click on, often to trigger some kind of action.</>,
         keywords: ["click", "submit", "action"],
     },
     {
@@ -32,7 +31,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     },
     {
         component: "context-menu",
-        description: <>A menu that opens at the pointer when an element is right-clicked.</>,
+        description: <>A panel that opens at the pointer when an element is right-clicked.</>,
         keywords: ["right-click", "popup", "menu"],
     },
     {
@@ -52,7 +51,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
         component: "dialog",
         description: (
             <>
-                A modal dialog shown over the page while <k-code>[open]</k-code>. The page behind it can't be reached or
+                A modal panel shown over the page while <k-code>[open]</k-code>. The page behind it can't be reached or
                 scrolled.
             </>
         ),
@@ -70,8 +69,8 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
                 An SVG icon shown by name. See{" "}
                 <a hx-boost="true" href={url("configuration/providing-icons")}>
                     Providing icons
-                </a>{" "}
-                for how to wire up a library of icons.
+                </a>
+                .
             </>
         ),
         keywords: ["svg", "lucide", "glyph"],
@@ -79,7 +78,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     {
         component: "menu",
         description: (
-            <>A list of items that opens beside an element, or at the pointer, when events on that element say so.</>
+            <>A list of items that opens beside an element, or at the pointer.</>
         ),
         keywords: ["dropdown", "popup", "actions"],
     },
@@ -107,8 +106,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
         component: "popover",
         description: (
             <>
-                A floating surface shown next to an element and drawn above everything else, so no ancestor clips it. It
-                is shown while <k-code>[open]</k-code>, and the default slot provides the content.
+                A floating surface shown next to an element and drawn above everything else.
             </>
         ),
         keywords: ["floating", "popup", "overlay"],
@@ -116,13 +114,13 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     { component: "section", description: <>A titled block of content.</>, keywords: ["heading", "title", "block"] },
     {
         component: "skeleton-card",
-        description: <>A card-shaped placeholder to show while the content of a card loads.</>,
+        description: <>A card-shaped indicator to communicate missing or empty content.</>,
         keywords: ["placeholder", "loading"],
     },
     { component: "spinner", description: <>A spinning indicator.</>, keywords: ["loading", "progress", "busy"] },
     {
         component: "status",
-        description: <>A general-purpose status indicator, with optional pop-up message.</>,
+        description: <>A general-purpose indicator meant to reflect the condition or progression of something else.</>,
         keywords: ["indicator", "state"],
     },
     {
@@ -137,27 +135,27 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     },
     {
         component: "table",
-        description: <>A table whose rows can be sorted and filtered, and whose cells can span columns and rows.</>,
+        description: <>A grid of header and body cells, whose rows can be sorted and filtered.</>,
         keywords: ["rows", "columns", "grid", "data", "sort", "filter"],
     },
     {
         component: "tabs",
         description: (
             <>
-                A row of <ComponentTag component="tab" /> components.
+                A row of tab components.
             </>
         ),
         keywords: ["navigation", "tab bar"],
     },
     {
         component: "text-control",
-        description: <>A basic text input.</>,
+        description: <>An input component for text, emails, phone numbers and other text-based data.</>,
         keywords: ["input", "field", "form", "textbox"],
     },
     {
         component: "tooltip",
         description: (
-            <>A label that shows when the mouse rests on, a touch lands on, or the keyboard focuses, its anchor.</>
+            <>A label that shows when the pointer rests on it.</>
         ),
         keywords: ["hint", "hover", "help"],
     },
