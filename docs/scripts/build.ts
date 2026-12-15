@@ -70,13 +70,10 @@ async function build() {
         process.exit(1);
     }
 
-    // The playground's preview loads the library as a CDN consumer would, with a stylesheet per theme.
+    // The playground's preview loads the library as a CDN consumer would, with a stylesheet per theme and the loader.
     const previewFiles = [...PLAYGROUND_LIBRARY_FILES, ...PLAYGROUND_THEMES.map(getPlaygroundThemeFileName)];
-    for (const file of previewFiles) {
+    for (const file of [...previewFiles, LOADER_FILE])
         await Bun.write(`${out}/assets/${file}`, Bun.file(`${dir}/../dist/${file}`));
-    }
-
-    await Bun.write(`${out}/assets/${LOADER_FILE}`, Bun.file(`${dir}/../dist/${LOADER_FILE}`));
 
     for (const file of new Glob("**/*.tsx").scanSync({ cwd: `${dir}/src/site/pages` })) {
         const path = file.replace(/\.tsx$/, "").replace(/(^|\/)index$/, "");
