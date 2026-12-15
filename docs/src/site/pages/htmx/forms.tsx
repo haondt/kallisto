@@ -8,7 +8,7 @@ export default function Forms() {
             <k-section variant="title" label="Forms">
                 <p>
                     Recipes for using <ComponentTag component="form" /> and the various{" "}
-                    <k-code safe>{"<k-*-control>"}</k-code> elements with htmx.
+                    <k-code safe>{"<k-*-control>"}</k-code> components with htmx.
                 </p>
             </k-section>
             <k-section label="Select" link indent:desktop flex="column" gap="article">
