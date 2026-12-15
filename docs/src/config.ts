@@ -5,7 +5,9 @@ if (!/^\/(.*\/)?$/.test(base))
     throw new Error(`KALLISTO_DOCS_BASE must start and end with "/" (got ${JSON.stringify(base)})`);
 
 export const kallistoVersion = process.env.KALLISTO_DOCS_VERSION ?? "latest";
-export const kallistoCdn = `https://cdn.haondt.dev/npm/@haondt/kallisto/${kallistoVersion}/dist`;
+// The package name that the examples import from and the CDN serves.
+export const kallistoPackage = process.env.KALLISTO_DOCS_PACKAGE ?? "@haondt/kallisto";
+export const kallistoCdn = `https://cdn.haondt.dev/npm/${kallistoPackage}/${kallistoVersion}/dist`;
 
 export function url(path: string) {
     return base + path.replace(/^\//, "");

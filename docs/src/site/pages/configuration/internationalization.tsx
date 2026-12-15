@@ -1,3 +1,4 @@
+import { kallistoPackage } from "../../../config.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function Internationalization() {
@@ -25,7 +26,7 @@ export default function Internationalization() {
                 <k-code-block
                     language="javascript"
                     controls="copy"
-                    code={`import { registerTranslation } from "kallisto";
+                    code={`import { registerTranslation } from "${kallistoPackage}";
 
 registerTranslation("fr", {
   valueMissing: "Ce champ est obligatoire.",
@@ -39,7 +40,7 @@ registerTranslation("fr", {
                 <k-code-block
                     language="javascript"
                     controls="copy"
-                    code={`import { plural, registerTranslation } from "kallisto";
+                    code={`import { plural, registerTranslation } from "${kallistoPackage}";
 
 registerTranslation("pl", {
   tooShort: ({ min }, locale) =>
@@ -57,7 +58,11 @@ registerTranslation("pl", {
                     A translation can be its own module that registers itself, so a page loads only the languages it
                     uses. French is included.
                 </p>
-                <k-code-block language="javascript" controls="copy" code={`import "kallisto/i18n/languages/fr";`} />
+                <k-code-block
+                    language="javascript"
+                    controls="copy"
+                    code={`import "${kallistoPackage}/i18n/languages/fr";`}
+                />
             </k-section>
         </Layout>
     );

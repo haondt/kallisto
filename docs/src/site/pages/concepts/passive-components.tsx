@@ -11,11 +11,11 @@ export default function PassiveComponents() {
 
             <k-section flex="column" gap="line">
                 <p>
-                    When <k-code>[passive]</k-code>, a components stops responding to interactions, but continues to
+                    When <k-code>[passive]</k-code>, a component stops responding to interactions, but continues to
                     reflect its attributes. For example, a <k-code>[passive]</k-code>{" "}
                     <ComponentTag component="section" /> won't collapse when its header is clicked, but it will if you
-                    add the <k-code>[collapsed]</k-code> attribute.
-                    <k-code>[passive]</k-code> components do not respond to{" "}
+                    add the <k-code>[collapsed]</k-code> attribute. <k-code>[passive]</k-code> components do not respond
+                    to{" "}
                     <a hx-boost="true" href={url("concepts/events/#before-after-and-trigger-events")}>
                         trigger events
                     </a>

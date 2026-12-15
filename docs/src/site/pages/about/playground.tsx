@@ -29,7 +29,7 @@ const PREVIEW_DOCUMENT = `<!doctype html>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="kallisto-config" data-k-icon="base=https://cdn.haondt.dev/lucide-static/latest/icons/" />
+        <meta name="kallisto-config" data-k-icon="base=https://cdn.haondt.dev/npm/lucide-static/latest/icons/" />
         <link rel="stylesheet" href="${getAssetUrl("kallisto.min.css")}" />
         <link rel="stylesheet" href="${getAssetUrl("kallisto.extras.min.css")}" />
         <link id="${PLAYGROUND_THEME_LINK_ID}" rel="stylesheet" href="${getAssetUrl(getPlaygroundThemeFileName(PLAYGROUND_DEFAULT_THEME))}" />

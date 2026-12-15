@@ -1,4 +1,4 @@
-import { url } from "../../../config.ts";
+import { kallistoPackage, url } from "../../../config.ts";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -36,14 +36,14 @@ export default function Options() {
                 />
 
                 <p>
-                    For scripts, call <k-code>configure</k-code> from <k-code>kallisto/config</k-code> with an object
-                    that has a key for each group. The option keys are camel cased.
+                    For scripts, call <k-code>configure</k-code> from <k-code>{`${kallistoPackage}/config`}</k-code>{" "}
+                    with an object that has a key for each group. The option keys are camel cased.
                 </p>
                 <k-code-block
                     language="javascript"
                     controls="copy"
                     code={`
-                        import { configure } from "kallisto/config";
+                        import { configure } from "${kallistoPackage}/config";
 
                         configure({
                             progressive: {
@@ -64,7 +64,7 @@ export default function Options() {
                     controls="copy"
                     code={`
                         import "./kallisto-config.js"; // contains the above
-                        import "kallisto"; // defines all the elements, so config must be registered earlier
+                        import "${kallistoPackage}"; // defines all the elements, so config must be registered earlier
                     `}
                 />
             </k-section>
