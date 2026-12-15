@@ -76,6 +76,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/configuration/providing-icons", text: "Providing icons" },
             { href: "/configuration/progressive-loading", text: "Progressive loading" },
             { href: "/configuration/internationalization", text: "Internationalization" },
+            { href: "/configuration/code-languages", text: "Code languages" },
         ],
     },
     {
@@ -136,6 +137,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/components/a", text: "A" },
             { href: "/components/button", text: "Button" },
             { href: "/components/card", text: "Card" },
+            { href: "/components/code-block", text: "Code block" },
             { href: "/components/context-menu", text: "Context menu" },
             { href: "/components/device", text: "Device" },
             { href: "/components/dialog", text: "Dialog" },

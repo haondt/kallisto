@@ -29,6 +29,11 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
         keywords: ["box", "panel", "container"],
     },
     {
+        component: "code-block",
+        description: <>A syntax-highlighted block of code, or other preformatted text.</>,
+        keywords: ["pre", "snippet", "syntax", "highlight"],
+    },
+    {
         component: "context-menu",
         description: <>A panel that opens at the pointer when an element is right-clicked.</>,
         keywords: ["right-click", "popup", "menu"],

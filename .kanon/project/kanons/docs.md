@@ -25,8 +25,7 @@ kanon:
 ## Sidebar
 
 - The line in the sidebar separates pages about components (below) from pages about everything else (above)
-- The user decides where every component page goes: ask, don't infer
-- A component's page goes in its category's section (`Overlays`, `Navigation`, `Layout`, etc). `Proxies` and `Components` hold the ones with no category
+- The user decides where every page above the line goes: ask, don't infer
 
 ## Other pages
 
