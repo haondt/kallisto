@@ -50,14 +50,14 @@ export default function MorphSwaps() {
                             <a href="https://four.htmx.org/reference/attributes/hx-morph-skip">
                                 <k-code>[hx-morph-skip]</k-code>
                             </a>
-                            ,
+                            ,{" "}
                             <a href="https://four.htmx.org/reference/attributes/hx-preserve">
                                 <k-code>[hx-preserve]</k-code>
                             </a>
                             : skip the swap completely
                         </li>
                         <li>
-                            <k-code>innerHtml</k-code>, <k-code>outerHtml</k-code>: non-morphing swaps
+                            <k-code>innerHTML</k-code>, <k-code>outerHTML</k-code>: non-morphing swaps
                         </li>
                     </ul>
                 </div>

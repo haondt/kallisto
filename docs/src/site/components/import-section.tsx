@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { kallistoPackage } from "../../config.ts";
 import { ComponentTag } from "./component-tag.tsx";
 
 const COMPONENTS_DIR = `${import.meta.dir}/../../../../src/components`;
@@ -19,7 +20,7 @@ export function ImportSection({ component }: { component: string }) {
     const dependencies = getDependencies(component);
     return (
         <k-section label="Import" link indent:desktop flex="column" gap="line">
-            <k-code-block language="javascript" controls="copy" code={`import "kallisto/${component}";`} />
+            <k-code-block language="javascript" controls="copy" code={`import "${kallistoPackage}/${component}";`} />
             {dependencies.length > 0 && (
                 <p>
                     Also imports{" "}

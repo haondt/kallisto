@@ -1,4 +1,4 @@
-import { kallistoCdn, url } from "../../../config.ts";
+import { kallistoCdn, kallistoPackage, url } from "../../../config.ts";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -21,18 +21,18 @@ export default function Installation() {
             </k-section>
 
             <k-section label="Bundler" link indent:desktop flex="column" gap="card">
-                <k-code-block language="shell" controls="copy" code={`bun add @haondt/kallisto`} />
+                <k-code-block language="shell" controls="copy" code={`bun add ${kallistoPackage}`} />
                 <k-code-block
                     language="javascript"
                     controls="copy"
                     code={`
-                        import "@haondt/kallisto/kallisto.css";
+                        import "${kallistoPackage}/kallisto.css";
                         // Option 1: import all components
-                        import "@haondt/kallisto";
+                        import "${kallistoPackage}";
                         // Option 2: import individual components
-                        import "@haondt/kallisto/button";
+                        import "${kallistoPackage}/button";
                         // Theme (optional)
-                        import "@haondt/kallisto/kallisto.ichor.css";
+                        import "${kallistoPackage}/kallisto.ichor.css";
                     `}
                 />
             </k-section>

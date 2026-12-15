@@ -1,4 +1,4 @@
-import { url } from "../../../config.ts";
+import { kallistoPackage, url } from "../../../config.ts";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -26,7 +26,7 @@ export default function LiteComponents() {
                 <k-code-block
                     language="javascript"
                     controls="copy"
-                    code={`import "@haondt/kallisto/kallisto.lite-frame.css";`}
+                    code={`import "${kallistoPackage}/kallisto.lite-frame.css";`}
                 />
                 <p>
                     Alternatively, <k-code>kallisto.lite.css</k-code> bundles all the lite components. See{" "}

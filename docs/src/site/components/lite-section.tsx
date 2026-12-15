@@ -1,5 +1,5 @@
 import type { Children } from "@kitajs/html";
-import { url } from "../../config.ts";
+import { kallistoPackage, url } from "../../config.ts";
 import { ComponentTag } from "./component-tag.tsx";
 
 /**
@@ -29,7 +29,7 @@ export function LiteSection({
             <k-code-block
                 language="javascript"
                 controls="copy"
-                code={`import "kallisto/kallisto.lite-${component}.css";`}
+                code={`import "${kallistoPackage}/kallisto.lite-${component}.css";`}
             />
             <p>
                 Supported attributes:{" "}

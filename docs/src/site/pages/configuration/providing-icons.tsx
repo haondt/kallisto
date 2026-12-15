@@ -1,4 +1,4 @@
-import { url } from "../../../config.ts";
+import { kallistoPackage, url } from "../../../config.ts";
 import { Layout } from "../../layout.tsx";
 
 export default function ProvidingIcons() {
@@ -22,7 +22,7 @@ export default function ProvidingIcons() {
                         language="javascript"
                         controls="copy"
                         code={`
-                            import { defineIcons } from "kallisto/icon";
+                            import { defineIcons } from "${kallistoPackage}/icon";
 
                             defineIcons({ logo: "<svg viewBox='0 0 24 24'>…</svg>" });
                         `}
@@ -81,14 +81,16 @@ export default function ProvidingIcons() {
                             language="javascript"
                             controls="copy"
                             code={`
-                                import { configureIcon } from "kallisto/config";
+                                import { configure } from "${kallistoPackage}/config";
 
-                                configureIcon({
-                                    base: "https://cdn.haondt.dev/npm/lucide-static/latest/icons/"
-                                    namedBases: {
-                                        simple: "https://cdn.haondt.dev/npm/simple-icons/latest/icons/",
-                                        tabler: "https://cdn.haondt.dev/npm/@tabler/icons/latest/icons/outline/"
-                                    }
+                                configure({
+                                    icon: {
+                                        base: "https://cdn.haondt.dev/npm/lucide-static/latest/icons/",
+                                        namedBases: {
+                                            simple: "https://cdn.haondt.dev/npm/simple-icons/latest/icons/",
+                                            tabler: "https://cdn.haondt.dev/npm/@tabler/icons/latest/icons/outline/",
+                                        },
+                                    },
                                 });
                             `}
                         />
@@ -133,7 +135,7 @@ export default function ProvidingIcons() {
                                 language="javascript"
                                 controls="copy"
                                 code={`
-                                    import { registerLucideIcons } from "kallisto/icon";
+                                    import { registerLucideIcons } from "${kallistoPackage}/icon";
                                     import { Star } from "lucide-static";
 
                                     registerLucideIcons({ Star }); // referenced as <k-icon name="star"></k-icon>
@@ -175,7 +177,7 @@ export default function ProvidingIcons() {
                                 language="javascript"
                                 controls="copy"
                                 code={`
-                                    import { defineIcons } from "kallisto/icon";
+                                    import { defineIcons } from "${kallistoPackage}/icon";
                                     import { siGithub } from "simple-icons";
 
                                     defineIcons({ [siGithub.slug]: siGithub.svg });
