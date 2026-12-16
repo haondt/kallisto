@@ -1,4 +1,4 @@
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection, VARIANT_DESCRIPTION } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -31,13 +31,14 @@ export default function MenuButton() {
                 attributes={[
                     {
                         name: "label",
+                        values: [ANY_VALUE],
                         description: "The button's text",
                     },
                     {
                         name: "variant",
                         values: ["fill", "ghost", "plain", "outline", "border", "borderless"],
                         default: "fill",
-                        description: "The button's look",
+                        description: VARIANT_DESCRIPTION,
                     },
                     {
                         name: "color",

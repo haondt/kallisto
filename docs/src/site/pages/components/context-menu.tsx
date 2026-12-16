@@ -1,5 +1,5 @@
 import { url } from "../../../config.ts";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { AttributesSection, EXTENDED_SELECTOR } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -35,15 +35,8 @@ export default function ContextMenu() {
                 attributes={[
                     {
                         name: "anchor",
-                        required: true,
-                        description: (
-                            <>
-                                <a hx-boost="true" href={url("concepts/selecting-elements")}>
-                                    Extended CSS selector
-                                </a>{" "}
-                                for the element it opens beside.
-                            </>
-                        ),
+                        values: [EXTENDED_SELECTOR],
+                        description: "The element it opens beside",
                     },
                     {
                         name: "open",

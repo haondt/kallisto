@@ -1,3 +1,4 @@
+import { url } from "../../../config.ts";
 import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -24,7 +25,14 @@ export default function Icon() {
                 attributes={[
                     {
                         name: "name",
-                        required: true,
+                        valuesText: (
+                            <>
+                                Any{" "}
+                                <a hx-boost="true" href={url("configuration/providing-icons")}>
+                                    registered icon
+                                </a>
+                            </>
+                        ),
                         description: <>The name of the icon to show.</>,
                     },
                     {

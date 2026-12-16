@@ -1,4 +1,9 @@
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import {
+    ANY_VALUE,
+    AttributesSection,
+    TEMPLATE_DESCRIPTION,
+    VARIANT_DESCRIPTION,
+} from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -44,11 +49,7 @@ export default function Card() {
                         name: "variant",
                         values: ["fill", "outline"],
                         default: "outline",
-                        description: (
-                            <>
-                                <k-code>outline</k-code> colors the border, <k-code>fill</k-code> the background
-                            </>
-                        ),
+                        description: VARIANT_DESCRIPTION,
                     },
                     {
                         name: "color",
@@ -58,20 +59,13 @@ export default function Card() {
                     },
                     {
                         name: "label",
-                        description: (
-                            <>
-                                The text of the header, which the <k-code>label</k-code> slot replaces
-                            </>
-                        ),
+                        values: [ANY_VALUE],
+                        description: <>The text of the header</>,
                     },
                     {
                         name: "template",
                         values: TEMPLATES,
-                        description: (
-                            <>
-                                Sets the <k-code>[color]</k-code> and a label made of an icon and text
-                            </>
-                        ),
+                        description: TEMPLATE_DESCRIPTION,
                     },
                 ]}
             />

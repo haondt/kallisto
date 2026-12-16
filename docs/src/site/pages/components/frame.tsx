@@ -1,4 +1,4 @@
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { AttributesSection, TEMPLATE_DESCRIPTION } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -50,7 +50,7 @@ export default function Frame() {
                     {
                         name: "template",
                         values: TEMPLATES,
-                        description: "A set of defaults for other attributes, each of which may be overridden",
+                        description: TEMPLATE_DESCRIPTION,
                     },
                     {
                         name: "flex",

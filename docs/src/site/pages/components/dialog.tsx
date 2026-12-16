@@ -1,4 +1,4 @@
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -34,7 +34,7 @@ export default function Dialog() {
                         name: "dismissible",
                         description: "Lets Escape and a click on the backdrop close it",
                     },
-                    { name: "label", description: "The dialog's name, for assistive technology" },
+                    { name: "label", values: [ANY_VALUE], description: "The dialog's name, for assistive technology" },
                 ]}
             />
 

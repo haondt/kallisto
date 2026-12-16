@@ -4,14 +4,22 @@ import { url } from "../../config.ts";
 export const ANY_VALUE = Symbol("any value");
 export const ELEMENT_ID = Symbol("element id");
 export const EVENT_NAMES = Symbol("event names");
+export const REGEX = Symbol("regex");
+export const NUMBER = Symbol("number");
 export const TIMESPAN = Symbol("timespan");
 export const EXTENDED_SELECTOR = Symbol("extended selector");
+
+export const TEMPLATE_DESCRIPTION = "A set of defaults for other attributes, which can be selectively overridden";
+
+export const VARIANT_DESCRIPTION = "The visual style";
 
 type AttributeValue =
     | string
     | typeof ANY_VALUE
     | typeof ELEMENT_ID
     | typeof EVENT_NAMES
+    | typeof REGEX
+    | typeof NUMBER
     | typeof TIMESPAN
     | typeof EXTENDED_SELECTOR;
 
@@ -29,6 +37,8 @@ function AttributeValueCode({ value }: { value: AttributeValue }) {
             </>
         );
     if (value === EVENT_NAMES) return <>Whitespace-delimited list of event names</>;
+    if (value === REGEX) return <>A regular expression</>;
+    if (value === NUMBER) return <>A number</>;
     if (value === TIMESPAN)
         return (
             <a hx-boost="true" href={url("concepts/timespans")}>

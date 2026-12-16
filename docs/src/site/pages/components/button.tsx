@@ -5,6 +5,7 @@ import {
     EVENT_NAMES,
     EXTENDED_SELECTOR,
     TIMESPAN,
+    VARIANT_DESCRIPTION,
 } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -35,7 +36,7 @@ export default function Button() {
                         name: "variant",
                         values: ["fill", "ghost", "plain", "outline", "border", "borderless"],
                         default: "fill",
-                        description: "The look",
+                        description: VARIANT_DESCRIPTION,
                     },
                     {
                         name: "color",

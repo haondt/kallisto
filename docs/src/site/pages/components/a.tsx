@@ -1,4 +1,4 @@
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { AttributesSection, VARIANT_DESCRIPTION } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -38,11 +38,7 @@ export default function A() {
                             "button:borderless",
                         ],
                         default: "ghost",
-                        description: (
-                            <>
-                                How the <k-code safe>{"<a>"}</k-code> will be styled
-                            </>
-                        ),
+                        description: VARIANT_DESCRIPTION,
                     },
                     {
                         name: "color",

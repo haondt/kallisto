@@ -1,5 +1,5 @@
 import { url } from "../../../config.ts";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { AttributesSection, EVENT_NAMES, EXTENDED_SELECTOR } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -52,14 +52,8 @@ export default function Menu() {
                     },
                     {
                         name: "anchor",
-                        description: (
-                            <>
-                                <a hx-boost="true" href={url("concepts/selecting-elements")}>
-                                    Extended CSS selector
-                                </a>{" "}
-                                for the element it opens beside.
-                            </>
-                        ),
+                        values: [EXTENDED_SELECTOR],
+                        description: "The element it opens beside",
                     },
                     {
                         name: "noflip",
@@ -67,28 +61,38 @@ export default function Menu() {
                     },
                     {
                         name: "show",
-                        description: "Space-separated events on the anchor that open the menu",
+                        values: [EVENT_NAMES],
+                        description: "Events on the anchor that open the menu",
                     },
                     {
                         name: "hide",
-                        description: "Space-separated events on the anchor that close the menu",
+                        values: [EVENT_NAMES],
+                        description: "Events on the anchor that close the menu",
                     },
                     {
                         name: "toggle",
+                        values: [EVENT_NAMES],
                         description:
-                            "Space-separated events on the anchor that open the menu when it is closed and close it when it is open",
+                            "Events on the anchor that open the menu when it is closed and close it when it is open",
                     },
                     {
                         name: "atpointer",
                         description:
-                            "Opens the menu at the pointer position of the event that showed it, in place of beside the anchor",
+                            "When an event opens the menu, it will open at the pointer position of the event",
                     },
                 ]}
             />
 
             <SlotsSection
                 slots={[
-                    { name: "anchor", description: "The element that opens the menu" },
+                    {
+                        name: "anchor",
+                        description: (
+                            <>
+                                The element that opens the menu, in place of the <k-code>anchor</k-code> attribute
+                            </>
+                        ),
+                    },
                     { description: "The menu items, and menu hrs between them" },
                 ]}
             />

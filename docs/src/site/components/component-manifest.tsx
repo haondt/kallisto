@@ -68,15 +68,7 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
     },
     {
         component: "icon",
-        description: (
-            <>
-                An SVG icon shown by name. See{" "}
-                <a hx-boost="true" href={url("configuration/providing-icons")}>
-                    Providing icons
-                </a>
-                .
-            </>
-        ),
+        description: <>An SVG icon.</>,
         keywords: ["svg", "lucide", "glyph"],
     },
     {

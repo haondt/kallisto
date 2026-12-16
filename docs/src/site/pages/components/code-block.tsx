@@ -1,6 +1,6 @@
 import { url } from "../../../config.ts";
 import { ApiSection } from "../../components/api-section.tsx";
-import { ANY_VALUE, AttributesSection, EMPTY_VALUE } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -28,17 +28,16 @@ export default function CodeBlock() {
                 attributes={[
                     {
                         name: "language",
-                        values: [ANY_VALUE],
-                        default: EMPTY_VALUE,
-                        description: (
+                        valuesText: (
                             <>
-                                The language to use for syntax highlighting, see{" "}
+                                Any{" "}
                                 <a hx-boost="true" href={url("configuration/code-languages")}>
-                                    Code languages
+                                    supported language
                                 </a>
-                                .
                             </>
                         ),
+                        default: "plain",
+                        description: "The language to use for syntax highlighting",
                     },
                     {
                         name: "code",
@@ -49,19 +48,16 @@ export default function CodeBlock() {
                     {
                         name: "controls",
                         values: ["copy", "wrap"],
-                        default: EMPTY_VALUE,
                         description: "Whitespace-delimited list of controls to show",
                     },
                     {
                         name: "label",
                         values: [ANY_VALUE],
-                        default: EMPTY_VALUE,
                         description: "Adds a label at the top of the block",
                     },
                     {
                         name: "label:filename",
                         values: [ANY_VALUE],
-                        default: EMPTY_VALUE,
                         description: "Adds a label at the top of the block, styled as a file name",
                     },
                     {
@@ -73,11 +69,13 @@ export default function CodeBlock() {
                     {
                         name: "trim:start",
                         values: [ANY_VALUE],
+                        default: "[trim]",
                         description: "Remove characters from the start of the content",
                     },
                     {
                         name: "trim:end",
                         values: [ANY_VALUE],
+                        default: "[trim]",
                         description: "Remove characters from the end of the content",
                     },
                     {
@@ -85,13 +83,6 @@ export default function CodeBlock() {
                         values: [ANY_VALUE],
                         defaultText: "Spaces and tabs",
                         description: "Remove characters from the start of every line",
-                    },
-                    { name: "trim:none", description: "Disables trimming" },
-                    { name: "trim:start:none", description: "Disables start trimming" },
-                    { name: "trim:end:none", description: "Disables end trimming" },
-                    {
-                        name: "trim:margin:none",
-                        description: "Disables margin trimming",
                     },
                     {
                         name: "wrap",
@@ -156,7 +147,8 @@ export default function CodeBlock() {
                     <Demo block>
                         <k-code-block
                             language="javascript"
-                            trim:none
+                            trim=""
+                            trim:margin=""
                             code={`
                                 if (ready) {
                                     start();
