@@ -34,8 +34,7 @@ export default function Spinner() {
                     {
                         name: "color",
                         values: COLORS,
-                        default: "",
-                        description: "Override the spinner's color",
+                        description: "Set the spinner's color",
                     },
                 ]}
             />

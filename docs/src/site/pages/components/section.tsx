@@ -1,5 +1,5 @@
 import { url } from "../../../config.ts";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection, VARIANT_DESCRIPTION } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -13,6 +13,21 @@ import { VariablesSection } from "../../components/variables-section.tsx";
 import { STATUS_COLOR_NAMES } from "../../domain/status.ts";
 import { Layout } from "../../layout.tsx";
 
+const SPACINGS = ["none", "line", "control", "card", "panel", "article", "s", "m", "l", "xl", "2xl"];
+const GRIDS = [
+    "2",
+    "2-collapsible",
+    "fill-2",
+    "fill-2-collapsible",
+    "3",
+    "3-collapsible",
+    "fill-3",
+    "fill-3-collapsible",
+    "4",
+    "4-collapsible",
+    "fill-4",
+    "fill-4-collapsible",
+];
 const VARIANTS = ["title", "subtitle", "label"] as const;
 
 export default function Section() {
@@ -29,25 +44,47 @@ export default function Section() {
             <ImportSection component="section" />
             <AttributesSection
                 attributes={[
-                    { name: "label", description: "The header text" },
+                    { name: "label", values: [ANY_VALUE], description: "The header text" },
                     {
                         name: "variant",
                         values: [...VARIANTS],
                         default: "subtitle",
-                        description: "The header's style",
+                        description: VARIANT_DESCRIPTION,
                     },
                     { name: "color", values: STATUS_COLOR_NAMES, description: "The header's color" },
                     { name: "collapsible", description: "Lets the header open and close the section" },
                     { name: "collapsed", description: "Whether a collapsible section is closed" },
                     { name: "indent", description: "Adds a border and padding on the left side of the content" },
-                    { name: "indent:desktop", description: "indent, on desktop only" },
-                    { name: "indent:mobile", description: "indent, on mobile only" },
+                    {
+                        name: "indent:desktop",
+                        description: (
+                            <>
+                                <k-code>[indent]</k-code>, on{" "}
+                                <a hx-boost="true" href={url("styling/breakpoints")}>
+                                    desktop
+                                </a>{" "}
+                                only
+                            </>
+                        ),
+                    },
+                    {
+                        name: "indent:mobile",
+                        description: (
+                            <>
+                                <k-code>[indent]</k-code>, on{" "}
+                                <a hx-boost="true" href={url("styling/breakpoints")}>
+                                    mobile
+                                </a>{" "}
+                                only
+                            </>
+                        ),
+                    },
                     {
                         name: "link",
                         description: (
                             <>
-                                Shows an anchor link to the section using the existing <k-code>id</k-code>, or generates
-                                one.
+                                Shows an anchor link to the section and generates an <k-code>[id]</k-code> if the
+                                section doesn't already have one.
                             </>
                         ),
                     },
@@ -55,16 +92,36 @@ export default function Section() {
                         name: "link:path",
                         description: (
                             <>
-                                <k-code>[link]</k-code>, but will consider ancestor <ComponentTag component="section" />
-                                components when generating the <k-code>id</k-code>.
+                                <k-code>[link]</k-code>, but includes ancestor sections in generated{" "}
+                                <k-code>[id]</k-code> attributes.
                             </>
                         ),
                     },
-                    { name: "flex", description: "Lays the content out as a flex container, in the given direction" },
-                    { name: "grid", description: "Lays the content out as a grid with the given columns" },
-                    { name: "gap", description: "The spacing between the content's children" },
-                    { name: "justify", description: "How the content's children are distributed along the main axis" },
-                    { name: "align", description: "How the content's children are aligned on the cross axis" },
+                    {
+                        name: "flex",
+                        values: ["column", "row", "column-wrap", "row-wrap", "responsive"],
+                        description: "Lays the content out as a flex container, in the given direction",
+                    },
+                    {
+                        name: "grid",
+                        values: GRIDS,
+                        description: "Lays the content out as a grid with the given columns",
+                    },
+                    {
+                        name: "gap",
+                        values: SPACINGS,
+                        description: "The spacing between the content's children",
+                    },
+                    {
+                        name: "justify",
+                        values: ["start", "end", "center", "space-between", "space-around"],
+                        description: "How the content's children are distributed along the main axis",
+                    },
+                    {
+                        name: "align",
+                        values: ["start", "end", "center", "stretch"],
+                        description: "How the content's children are aligned on the cross axis",
+                    },
                 ]}
             />
 

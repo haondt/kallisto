@@ -70,11 +70,11 @@ type AttributeDescriptor = {
     /** The value the attribute has when it is given with no value. */
     empty?: AttributeValue;
     /** What the attribute does when it is given with no value, for a behavior that isn't a value. */
-    emptyText?: string;
+    emptyText?: Children;
     /** The value the attribute has when it is omitted. */
     default?: AttributeValue;
     /** What the attribute does when it is omitted, for a behavior that isn't a value, so it isn't set in code. */
-    defaultText?: string;
+    defaultText?: Children;
     description: Children;
 };
 

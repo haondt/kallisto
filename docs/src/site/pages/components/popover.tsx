@@ -1,6 +1,6 @@
 import { url } from "../../../config.ts";
 import { ApiSection } from "../../components/api-section.tsx";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { AttributesSection, EXTENDED_SELECTOR } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -66,14 +66,8 @@ export default function Popover() {
                     },
                     {
                         name: "anchor",
-                        description: (
-                            <>
-                                <a hx-boost="true" href={url("concepts/selecting-elements")}>
-                                    Extended CSS selector
-                                </a>{" "}
-                                for the element it opens beside.
-                            </>
-                        ),
+                        values: [EXTENDED_SELECTOR],
+                        description: "The element it opens beside",
                     },
                     {
                         name: "fit",
@@ -89,6 +83,7 @@ export default function Popover() {
                     {
                         name: "fit:x",
                         values: FITS.map(([value]) => value),
+                        default: "[fit]",
                         description: (
                             <>
                                 <k-code>[fit]</k-code> along the x axis
@@ -98,6 +93,7 @@ export default function Popover() {
                     {
                         name: "fit:y",
                         values: FITS.map(([value]) => value),
+                        default: "[fit]",
                         description: (
                             <>
                                 <k-code>[fit]</k-code> along the y axis
@@ -107,6 +103,7 @@ export default function Popover() {
                     {
                         name: "fit:window",
                         values: FITS.map(([value]) => value),
+                        default: "[fit]",
                         description: (
                             <>
                                 <k-code>[fit]</k-code> for the window only
@@ -116,6 +113,12 @@ export default function Popover() {
                     {
                         name: "fit:window:x",
                         values: FITS.map(([value]) => value),
+                        defaultText: (
+                            <>
+                                <k-code>[fit:x]</k-code>, then <k-code>[fit:window]</k-code>, then{" "}
+                                <k-code>[fit]</k-code>
+                            </>
+                        ),
                         description: (
                             <>
                                 <k-code>[fit]</k-code> for the window only, along the x axis
@@ -125,6 +128,12 @@ export default function Popover() {
                     {
                         name: "fit:window:y",
                         values: FITS.map(([value]) => value),
+                        defaultText: (
+                            <>
+                                <k-code>[fit:y]</k-code>, then <k-code>[fit:window]</k-code>, then{" "}
+                                <k-code>[fit]</k-code>
+                            </>
+                        ),
                         description: (
                             <>
                                 <k-code>[fit]</k-code> for the window only, along the y axis
@@ -145,6 +154,7 @@ export default function Popover() {
                     {
                         name: "overflow:x",
                         values: OVERFLOWS.map(([value]) => value),
+                        default: "[overflow]",
                         description: (
                             <>
                                 <k-code>[overflow]</k-code> along the x axis
@@ -154,6 +164,7 @@ export default function Popover() {
                     {
                         name: "overflow:y",
                         values: OVERFLOWS.map(([value]) => value),
+                        default: "[overflow]",
                         description: (
                             <>
                                 <k-code>[overflow]</k-code> along the y axis
@@ -172,7 +183,17 @@ export default function Popover() {
             />
 
             <SlotsSection
-                slots={[{ name: "anchor", description: "The element it sits next to" }, { description: "The content" }]}
+                slots={[
+                    {
+                        name: "anchor",
+                        description: (
+                            <>
+                                The element it sits next to, in place of the <k-code>anchor</k-code> attribute
+                            </>
+                        ),
+                    },
+                    { description: "The content" },
+                ]}
             />
 
             <PartsSection parts={[{ name: "surface", description: "The floating surface" }]} />

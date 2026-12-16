@@ -1,5 +1,5 @@
 import { KTriggerStatusEvent } from "../../../../../src/core/events/common.ts";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -27,20 +27,20 @@ export default function Status() {
                     {
                         name: "state",
                         values: [...STATUS_STATE_NAMES],
-                        description: "Which symbol to show",
+                        description: "Which symbol and color to show",
                     },
                     {
                         name: "color",
                         values: STATUS_COLOR_NAMES,
                         description: (
                             <>
-                                The symbol's color, which will override the default color associated with the given{" "}
-                                <k-code>[state]</k-code>
+                                Overrides the symbol's color
                             </>
                         ),
                     },
                     {
                         name: "message",
+                        values: [ANY_VALUE],
                         description: "The tooltip text",
                     },
                     {

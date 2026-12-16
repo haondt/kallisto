@@ -77,8 +77,7 @@ export default function Menu() {
                     },
                     {
                         name: "atpointer",
-                        description:
-                            "When an event opens the menu, it will open at the pointer position of the event",
+                        description: "When an event opens the menu, it will open at the pointer position of the event",
                     },
                 ]}
             />

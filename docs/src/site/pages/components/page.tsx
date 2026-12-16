@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from "@kitajs/html";
 import { url } from "../../../config.ts";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { AttributesSection, VARIANT_DESCRIPTION } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -56,23 +56,22 @@ export default function Page() {
                         name: "flow",
                         values: ["document", "fill"],
                         default: "document",
-                        description: (
-                            <>
-                                How the page flows in its parent.
-                                <k-code>document</k-code> grows with its content, and
-                                <k-code>fill</k-code> fills its parent.
-                            </>
-                        ),
+                        description: <>How the page flows in its parent.</>,
                     },
                     {
                         name: "variant",
                         values: ["default", "seamless:sidebar", "seamless"],
                         default: "default",
-                        description: "Applies styling modifications",
+                        description: VARIANT_DESCRIPTION,
                     },
                     {
                         name: "rail",
-                        description: "Shows the sidebar-rail-* slots in place of the sidebar's header and footer",
+                        description: (
+                            <>
+                                Shows the <k-code>[sidebar-rail-*]</k-code> slots in place of the{" "}
+                                <k-code>[sidebar-*]</k-code> ones
+                            </>
+                        ),
                     },
                     {
                         name: "railtoggle",

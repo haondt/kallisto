@@ -36,7 +36,8 @@ export default function MenuItem() {
                         name: "toggleable",
                         description: (
                             <>
-                                Choosing the item toggles <k-code>[active]</k-code>
+                                Choosing the item toggles <k-code>[active]</k-code> on it's{" "}
+                                <ComponentTag component="menu" />.
                             </>
                         ),
                     },
@@ -44,7 +45,7 @@ export default function MenuItem() {
                         name: "active",
                         description: (
                             <>
-                                Whether a <k-code>[toggleable]</k-code> item is on, shown by a check
+                                Whether a <k-code>[toggleable]</k-code> menu item is toggled on
                             </>
                         ),
                     },
