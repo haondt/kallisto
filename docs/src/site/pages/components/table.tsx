@@ -1,5 +1,10 @@
 import { TABLE_ALIGNS, TABLE_VARIANTS } from "kallisto";
-import { AttributesSection, SubcomponentsTable } from "../../components/attributes-section.tsx";
+import {
+    AttributesSection,
+    describeWrap,
+    SubcomponentsTable,
+    VARIANT_DESCRIPTION,
+} from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -59,7 +64,7 @@ export default function Table() {
                         name: "variant",
                         values: Object.values(TABLE_VARIANTS),
                         default: "table",
-                        description: "Apply different styles to the table",
+                        description: VARIANT_DESCRIPTION,
                     },
                     {
                         name: "maxwidth",
@@ -110,7 +115,7 @@ export default function Table() {
                                         name: "wrap",
                                         values: ["wrap", "nowrap"],
                                         default: "wrap",
-                                        description: "Text wrapping for the cells of this column",
+                                        description: describeWrap("long cell content"),
                                     },
                                     {
                                         name: "grow",

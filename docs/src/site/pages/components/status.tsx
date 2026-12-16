@@ -32,11 +32,7 @@ export default function Status() {
                     {
                         name: "color",
                         values: STATUS_COLOR_NAMES,
-                        description: (
-                            <>
-                                Overrides the symbol's color
-                            </>
-                        ),
+                        description: <>Overrides the symbol's color</>,
                     },
                     {
                         name: "message",

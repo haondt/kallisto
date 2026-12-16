@@ -13,6 +13,10 @@ export const TEMPLATE_DESCRIPTION = "A set of defaults for other attributes, whi
 
 export const VARIANT_DESCRIPTION = "The visual style";
 
+export function describeWrap(subject = "long content") {
+    return `Whether ${subject} wraps onto new lines`;
+}
+
 type AttributeValue =
     | string
     | typeof ANY_VALUE

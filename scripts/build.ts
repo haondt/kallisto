@@ -10,7 +10,7 @@
 import { watch } from "node:fs";
 import { Glob } from "bun";
 import { cssPlugin } from "./css/plugin.ts";
-import { generateLanguages } from "./prism-languages.ts";
+import { generateLanguages, globalPrismPlugin } from "./prism-languages.ts";
 
 const common = {
     outdir: "./dist",
@@ -54,6 +54,15 @@ async function build() {
         Bun.build({ ...common, target: "bun", root: "./src", entrypoints: stylesheets, plugins: [cssPlugin] }),
         Bun.build({ ...common, entrypoints: ["./src/index.ts"], format: "iife", naming: "kallisto.min.[ext]" }),
         Bun.build({ ...common, entrypoints: ["./src/loader.ts"], format: "iife", naming: "kallisto.loader.min.[ext]" }),
+        // Loaded after kallisto.min.js, one per language: `code/languages/python.min.js`.
+        Bun.build({
+            ...common,
+            root: "./src/components/code/languages",
+            entrypoints: languages,
+            format: "iife",
+            naming: "code/languages/[dir].min.[ext]",
+            plugins: [globalPrismPlugin],
+        }),
     ]);
     for (const result of builds) {
         if (result.success) continue;

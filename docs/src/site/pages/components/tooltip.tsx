@@ -1,5 +1,5 @@
 import { url } from "../../../config.ts";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection, EXTENDED_SELECTOR } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -30,6 +30,7 @@ export default function Tooltip() {
                 attributes={[
                     {
                         name: "text",
+                        values: [ANY_VALUE],
                         description: "The label, in place of the default slot",
                     },
                     {
@@ -46,14 +47,8 @@ export default function Tooltip() {
                     },
                     {
                         name: "anchor",
-                        description: (
-                            <>
-                                <a hx-boost="true" href={url("concepts/selecting-elements")}>
-                                    Extended CSS selector
-                                </a>{" "}
-                                for the element it opens beside.
-                            </>
-                        ),
+                        values: [EXTENDED_SELECTOR],
+                        description: "The element it opens beside",
                     },
                     {
                         name: "noflip",
@@ -73,7 +68,14 @@ export default function Tooltip() {
 
             <SlotsSection
                 slots={[
-                    { name: "anchor", description: "The element to watch and sit next to" },
+                    {
+                        name: "anchor",
+                        description: (
+                            <>
+                                The element to watch and sit next to, in place of the <k-code>anchor</k-code> attribute
+                            </>
+                        ),
+                    },
                     {
                         description: (
                             <>

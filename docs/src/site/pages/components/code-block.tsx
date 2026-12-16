@@ -1,6 +1,6 @@
 import { url } from "../../../config.ts";
 import { ApiSection } from "../../components/api-section.tsx";
-import { ANY_VALUE, AttributesSection } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection, describeWrap } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -88,7 +88,7 @@ export default function CodeBlock() {
                         name: "wrap",
                         values: ["wrap", "nowrap"],
                         default: "nowrap",
-                        description: "Wrap long lines",
+                        description: describeWrap(),
                     },
                 ]}
             />

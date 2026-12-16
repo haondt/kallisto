@@ -20,7 +20,8 @@ const SECTION_COMPONENTS = {
 const SECTION_LABELS = Object.keys(SECTION_COMPONENTS);
 const OPTIONAL_SECTION_LABELS = ["Usage", "Lite component"];
 const MAX_SENTENCES = { Attributes: 1, Slots: 1, Parts: 1, Events: 2 } as const;
-const CLOSING_TAG_BEFORE_OPENING_TAG = /<\/[\w-]+>[ \t]*<[A-Za-z]/;
+const INLINE_TAGS = ["a", "em", "strong", "span", "code", "k-code", "ComponentTag"];
+const CLOSING_TAG_BEFORE_OPENING_TAG = /<\/([\w-]+)>[ \t]*<([A-Za-z][\w-]*)/g;
 const HTMX_ATTRIBUTE = /\bhx-[a-z]/;
 const INTERNAL_LINK = /<a\b[^>]*\bhref=\{url\([^>]*>/g;
 // A demo, or a code block, whether it is self-closing or has children. The tag may hold template strings with `>` in them.
@@ -146,7 +147,10 @@ for await (const path of new Glob("**/*.tsx").scan({ cwd: SITE_DIR })) {
     }
     const lines = source.split("\n");
     lines.forEach((text, index) => {
-        if (CLOSING_TAG_BEFORE_OPENING_TAG.test(text)) {
+        const hasBlockBoundary = [...text.matchAll(CLOSING_TAG_BEFORE_OPENING_TAG)].some(
+            ([, closing = "", opening = ""]) => !INLINE_TAGS.includes(closing) || !INLINE_TAGS.includes(opening),
+        );
+        if (hasBlockBoundary) {
             report(`${SITE_DIR}/${path}`, "a closing tag precedes an opening tag", {
                 line: index + 1,
                 text: text.trim(),

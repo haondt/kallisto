@@ -1,5 +1,5 @@
 import { KTriggerStatusEvent } from "../../../../../src/core/events/common.ts";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection, NUMBER, REGEX } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -30,9 +30,9 @@ export default function TextControl() {
             <ImportSection component="text-control" />
             <AttributesSection
                 attributes={[
-                    { name: "name", description: "The name the value is submitted under" },
-                    { name: "value", description: "The text" },
-                    { name: "placeholder", description: "Text shown while the control is empty" },
+                    { name: "name", values: [ANY_VALUE], description: "The name the value is submitted under" },
+                    { name: "value", values: [ANY_VALUE], description: "The text" },
+                    { name: "placeholder", values: [ANY_VALUE], description: "Text shown while the control is empty" },
                     {
                         name: "type",
                         values: ["text", "email", "url", "tel", "password", "search"],
@@ -41,14 +41,20 @@ export default function TextControl() {
                     },
                     { name: "required", description: "Whether the control must have a value" },
                     { name: "disabled", description: "Stops the control taking input and being submitted" },
-                    { name: "autocomplete", default: "off", description: "Hints what the browser may fill in" },
+                    {
+                        name: "autocomplete",
+                        values: ["off", "on", ANY_VALUE],
+                        default: "off",
+                        description: "Hints what the browser may fill in",
+                    },
                     { name: "inputmode", values: INPUT_MODES, description: "Hints which keyboard to show" },
-                    { name: "pattern", description: "A regular expression the value must match" },
-                    { name: "minlength", description: "The fewest characters the value may have" },
-                    { name: "maxlength", description: "The most characters the value may have" },
+                    { name: "pattern", values: [REGEX], description: "A regular expression the value must match" },
+                    { name: "minlength", values: [NUMBER], description: "The fewest characters the value may have" },
+                    { name: "maxlength", values: [NUMBER], description: "The most characters the value may have" },
                     { name: "autoselect", description: "Selects the text when the control first shows" },
                     {
                         name: "error",
+                        values: [ANY_VALUE],
                         description: "An error message, which manually invalidates the field",
                     },
                     {
@@ -71,6 +77,7 @@ export default function TextControl() {
                     },
                     {
                         name: "status:message",
+                        values: [ANY_VALUE],
                         description: (
                             <>
                                 Overrides the <k-code>[status]</k-code> message

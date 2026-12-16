@@ -1,4 +1,4 @@
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { ANY_VALUE, AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -26,10 +26,12 @@ export default function Tab() {
                 attributes={[
                     {
                         name: "name",
-                        description: <>Identifies the tab, typically within the scope of its sibling tabs</>,
+                        values: [ANY_VALUE],
+                        description: <>Identifies the tab</>,
                     },
                     {
                         name: "href",
+                        values: [ANY_VALUE],
                         description: "Makes the tab a link to this address",
                     },
                     {

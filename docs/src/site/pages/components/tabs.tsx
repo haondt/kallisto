@@ -1,5 +1,5 @@
 import { TABS_JUSTIFIES } from "kallisto";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import { AttributesSection, describeWrap } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -36,7 +36,7 @@ export default function Tabs() {
                         name: "wrap",
                         values: ["wrap", "nowrap"],
                         default: "nowrap",
-                        description: "Whether to overflow tabs to a new line or scroll the row",
+                        description: describeWrap("a long tab list"),
                     },
                     {
                         name: "justify",
