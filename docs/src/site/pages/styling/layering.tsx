@@ -3,7 +3,7 @@ import { Layout } from "../../layout.tsx";
 
 export default function Layering() {
     return (
-        <Layout title="Layering" path="/composition/layering">
+        <Layout title="Layering" path="/styling/layering">
             <k-section variant="title" label="Layering">
                 <p>How components are positioned at different z-indices.</p>
             </k-section>

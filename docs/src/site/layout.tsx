@@ -94,13 +94,10 @@ const NAVIGATION: NavigationGroup[] = [
         entries: [
             { href: "/styling/breakpoints", text: "Breakpoints" },
             { href: "/styling/fonts", text: "Fonts" },
+            { href: "/styling/layering", text: "Layering" },
             { href: "/styling/stylesheets", text: "Stylesheets" },
             { href: "/styling/themes", text: "Themes" },
         ],
-    },
-    {
-        label: "Composition",
-        entries: [{ href: "/composition/layering", text: "Layering" }],
     },
     {
         label: "Kallisto × htmx",

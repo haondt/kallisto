@@ -332,7 +332,7 @@ export class KPage extends KallistoElement {
                     useSidebarDrawer
                         ? html`<k-dialog
                               class=${PAGE_CLASSES.sidebar}
-                              passive
+                              data-k-passive
                               dismissible
                               label=${t(msg("pageMenu"))}
                               ?open=${this.sidebaropen}

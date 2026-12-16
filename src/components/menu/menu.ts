@@ -183,7 +183,7 @@ export class KMenu extends KallistoElement {
                 .anchorpoint=${this.#isAtPointer ? this.#pointer : null}
                 ?open=${this.open}
                 closeonscroll
-                passive
+                data-k-passive
                 @k:before:off=${this.#closeOnScrollHandler}
                 placement=${this.placement}
                 align=${this.align}

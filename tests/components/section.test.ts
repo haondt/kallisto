@@ -264,7 +264,7 @@ test("expanding for a hash fires the toggle events, and cancelling the request k
 });
 
 test("a passive section does not expand for a hash", async () => {
-    const el = await make({ label: "Details", id: "details4", collapsible: "", collapsed: "", passive: "" });
+    const el = await make({ label: "Details", id: "details4", collapsible: "", collapsed: "", "data-k-passive": "" });
 
     await goToHash("#details4");
     expect(el.collapsed).toBe(true);

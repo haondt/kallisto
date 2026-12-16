@@ -89,7 +89,7 @@ test("k:before:status carries the requested fields, and cancelling it keeps the 
 });
 
 test("a passive status fires the request event and stays as it is", async () => {
-    const status = await mount(`<k-status passive state="info"></k-status>`);
+    const status = await mount(`<k-status data-k-passive state="info"></k-status>`);
     const seen: string[] = [];
     for (const type of ["k:before:status", "k:after:status"]) status.addEventListener(type, () => seen.push(type));
 

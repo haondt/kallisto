@@ -62,7 +62,7 @@ export class KMenuButton extends KallistoElement {
             placement=${this.placement}
             align=${this.align}
             ?noflip=${this.noflip}
-            ?passive=${this.isPassive}
+            ?data-k-passive=${this.isPassive}
         >
             <k-button slot="anchor" variant=${this.variant} color=${this.color} ?disabled=${this.disabled} ?loading=${this.loading}
                 >${this.label}<slot name="label"></slot

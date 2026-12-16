@@ -22,7 +22,7 @@ export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) 
             <k-section label="Passive behavior" link indent:desktop>
                 <k-skeleton-card>
                     <p>
-                        <k-code>[passive]</k-code> has no effect on this component
+                        <k-code>[data-k-passive]</k-code> has no effect on this component
                     </p>
                 </k-skeleton-card>
             </k-section>
@@ -31,7 +31,7 @@ export function PassiveSection({ behaviors }: { behaviors: PassiveBehavior[] }) 
     return (
         <k-section label="Passive behavior" link indent:desktop flex="column" gap="card">
             <p>
-                <k-code>[passive]</k-code> turns off the behavior in the Active column. See{" "}
+                <k-code>[data-k-passive]</k-code> turns off the behavior in the Active column. See{" "}
                 <a hx-boost="true" href={url("concepts/passive-components")}>
                     Passive components
                 </a>

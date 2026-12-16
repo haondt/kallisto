@@ -55,7 +55,7 @@ Bun (runtime, bundler, test runner, server), TypeScript 7 (strict, checked with 
 ## Domain concepts
 
 - **Anchor and placement**: `AnchorBinding` finds the element a surface sits next to; `Positioner` places the surface using the `placement`, `align`, `fit` and `overflow` settings. `<k-popover>` is the base; `<k-menu>`, `<k-tooltip>` and `<k-select-control>` render one
-- **Passive**: `[passive]` and `[passive:inherited]` make an element fire its events without acting on them, so the consumer decides
+- **Passive**: `[data-k-passive]` and `[data-k-passive:inherited]` make an element fire its events without acting on them, so the consumer decides
 - **Device**: `[device]` and `[device:inherited]` make an element and its descendants act as mobile or desktop, whatever the viewport is; `<k-device>` sets it for a region
 - **Context**: `core/context.ts` hands state from an ancestor to its descendants (control, validation, device, page, sidebar, section)
 - **Ready**: an element gets the `ready` custom state after its first render and fires `k:after:ready`; `until-ready.css` hides a tag until then and styles only the page shell (`k-content`, `k-page`, `k-site-header`)

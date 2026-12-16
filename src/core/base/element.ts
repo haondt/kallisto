@@ -15,8 +15,9 @@ export class KallistoElement extends LitElement {
 
     #htmxSwapListeners = new Set<HtmxSwapListener>();
 
-    @property({ type: Boolean, reflect: true }) accessor passive = false;
-    @property({ type: Boolean, reflect: true, attribute: "passive:inherited" }) accessor passiveInherited = false;
+    @property({ type: Boolean, reflect: true, attribute: "data-k-passive" }) accessor passive = false;
+    @property({ type: Boolean, reflect: true, attribute: "data-k-passive:inherited" }) accessor passiveInherited =
+        false;
 
     #elementInternals?: ElementInternals;
     #deviceScope?: DeviceScope;
@@ -152,7 +153,7 @@ export class KallistoElement extends LitElement {
 
     /** `passive`, set on this element or inherited from an ancestor. */
     protected get isPassive() {
-        return this.passive || this.closest("[passive\\:inherited]") !== null;
+        return this.passive || this.closest("[data-k-passive\\:inherited]") !== null;
     }
 
     addDirectEventListener<Type extends keyof HTMLElementEventMap>(

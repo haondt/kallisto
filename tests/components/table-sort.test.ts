@@ -14,7 +14,7 @@ function tick() {
 
 async function make(content: string, attributes = "") {
     const el = document.createElement("k-table") as KTable;
-    if (attributes.includes("passive")) el.setAttribute("passive", "");
+    if (attributes.includes("passive")) el.setAttribute("data-k-passive", "");
     el.innerHTML = content;
     document.body.append(el);
     await el.updateComplete;
@@ -212,7 +212,7 @@ test("cancelling k:before:sort leaves the table alone", async () => {
 });
 
 test("a passive table fires k:before:sort and changes nothing", async () => {
-    const el = await make(simple, "passive");
+    const el = await make(simple, "data-k-passive");
     let fired = 0;
     el.addEventListener("k:before:sort", () => fired++);
     await click(th(el, "name"));
@@ -223,7 +223,7 @@ test("a passive table fires k:before:sort and changes nothing", async () => {
 });
 
 test("a passive table still sorts when the page sets a sort", async () => {
-    const el = await make(simple, "passive");
+    const el = await make(simple, "data-k-passive");
     th(el, "name").setAttribute("sort", "ascending");
     await tick();
 
@@ -247,7 +247,7 @@ test("k:after:sort fires once the header has its new sort, and not when cancelle
 });
 
 test("a passive table fires no k:after:sort", async () => {
-    const el = await make(simple, "passive");
+    const el = await make(simple, "data-k-passive");
     let fired = 0;
     el.addEventListener("k:after:sort", () => fired++);
     await click(th(el, "name"));
@@ -329,7 +329,7 @@ test("cancelling k:before:sort stops k:trigger:sort", async () => {
 });
 
 test("a passive table fires k:before:sort for k:trigger:sort and changes nothing", async () => {
-    const el = await make(simple, "passive");
+    const el = await make(simple, "data-k-passive");
     const log = logSortEvents(el);
     el.dispatchEvent(new KTriggerSortEvent(null, th(el, "name")));
 

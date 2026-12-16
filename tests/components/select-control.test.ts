@@ -216,7 +216,7 @@ test("searchable filters by the typed text and fires k:before:search, which can 
 });
 
 test("passive fires k:before:search but doesn't filter the options", async () => {
-    const el = await make({ searchable: "", passive: "" });
+    const el = await make({ searchable: "", "data-k-passive": "" });
     const queries: string[] = [];
     el.addEventListener("k:before:search", (e) => queries.push((e as KBeforeSearchEvent).detail.query));
     trigger(el).click();

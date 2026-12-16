@@ -55,7 +55,7 @@ test("hovering and leaving the anchor fires the on and off events around showing
 });
 
 test("a passive tooltip fires the request event and stays hidden", async () => {
-    const tooltip = await mount(`<k-tooltip passive instant text="Hi"><i slot="anchor">?</i></k-tooltip>`);
+    const tooltip = await mount(`<k-tooltip data-k-passive instant text="Hi"><i slot="anchor">?</i></k-tooltip>`);
     const seen: string[] = [];
     for (const type of ["k:before:on", "k:after:on"]) tooltip.addEventListener(type, () => seen.push(type));
 
@@ -135,7 +135,7 @@ test("k:trigger:on shows it with no delay, k:trigger:off hides it and k:trigger:
 });
 
 test("a passive tooltip fires the request event for a trigger and stays hidden", async () => {
-    const tooltip = await mount(`<k-tooltip passive text="Hi"><i slot="anchor">?</i></k-tooltip>`);
+    const tooltip = await mount(`<k-tooltip data-k-passive text="Hi"><i slot="anchor">?</i></k-tooltip>`);
     const seen: string[] = [];
     for (const type of ["k:before:on", "k:after:on"]) tooltip.addEventListener(type, () => seen.push(type));
 

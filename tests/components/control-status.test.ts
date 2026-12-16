@@ -62,7 +62,7 @@ test("cancelling k:before:status keeps the control's status empty", async () => 
 });
 
 test("a passive control fires the request event and its status stays empty", async () => {
-    const control = await mount(`<k-text-control passive></k-text-control>`);
+    const control = await mount(`<k-text-control data-k-passive></k-text-control>`);
     const requests = recordWhetherStatusEventsCameFrom(control, "k:before:status");
     const changes = recordWhetherStatusEventsCameFrom(control, "k:after:status");
 

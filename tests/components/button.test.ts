@@ -119,7 +119,7 @@ test("a click fires the toggle events around toggling a toggleable button", asyn
 });
 
 test("a passive toggleable button fires the request event and stays as it is", async () => {
-    const { el, seen, inner } = await mountToggleable("passive");
+    const { el, seen, inner } = await mountToggleable("data-k-passive");
 
     inner.click();
 
@@ -128,7 +128,7 @@ test("a passive toggleable button fires the request event and stays as it is", a
 });
 
 test("a passive button doesn't turn loading on", async () => {
-    document.body.innerHTML = `<k-button passive showloading="work:started" loadingdelay="0">Save</k-button>`;
+    document.body.innerHTML = `<k-button data-k-passive showloading="work:started" loadingdelay="0">Save</k-button>`;
     const el = document.querySelector("k-button") as KButton;
     await el.updateComplete;
 

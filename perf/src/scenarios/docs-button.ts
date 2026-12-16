@@ -120,7 +120,7 @@ export const CODE_SAMPLES = [
     `<k-button loading>Button</k-button>`,
     `<form id="demo">\n    <k-button type="submit">Send</k-button>\n    <k-button type="reset">Clear</k-button>\n</form>`,
     `button.addEventListener("k:before:click", (event) => event.preventDefault());`,
-    `<k-button passive>Button</k-button>`,
+    `<k-button data-k-passive>Button</k-button>`,
     `k-button {\n    --k-button-height: 3rem;\n}`,
 ];
 

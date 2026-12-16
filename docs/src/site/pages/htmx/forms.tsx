@@ -25,7 +25,7 @@ export default function Forms() {
   <k-select-control
     name="person"
     searchable
-    passive
+    data-k-passive
     placeholder="Find a person"
     hx-get="/people"
     hx-trigger="k:before:search delay:250ms"
@@ -36,7 +36,7 @@ export default function Forms() {
                     />
                     <p>
                         <a hx-boost="true" href={url("concepts/passive-components")}>
-                            <k-code>[passive]</k-code>
+                            <k-code>[data-k-passive]</k-code>
                         </a>{" "}
                         stops the select from doing any client-side filtering, <k-code>delay:250ms</k-code> waits for a
                         pause in typing, and <k-code>hx-sync</k-code> drops a response that is out of date.

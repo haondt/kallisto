@@ -64,7 +64,7 @@ kanon:
 
 ### Passive behavior
 - Every piece of wiring that passive turns off gets a row: `active` says what the component does on its own, `passive` what it does in place of that. `input` says what sets it off, and is given on every row or none
-- With none, `behaviors` is empty and the section says `[passive]` has no effect
+- With none, `behaviors` is empty and the section says `[data-k-passive]` has no effect
 
 ### Lite component
 - Lists the attributes the lite component supports, then each way it behaves differently from the component

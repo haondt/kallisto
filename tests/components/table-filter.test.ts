@@ -184,7 +184,7 @@ test("filter shows a bundle that has any matching row", async () => {
 
 test("a passive table still applies its filters", async () => {
     const el = document.createElement("k-table") as KTable;
-    el.setAttribute("passive", "");
+    el.setAttribute("data-k-passive", "");
     el.innerHTML = people('filter="grace"');
     document.body.append(el);
     await el.updateComplete;

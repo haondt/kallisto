@@ -31,7 +31,7 @@ export default function Events() {
                             <k-th>Cancelable</k-th>
                             <k-th>
                                 <a hx-boost="true" href={url("concepts/passive-components")}>
-                                    <k-code>[passive]</k-code>
+                                    <k-code>[data-k-passive]</k-code>
                                 </a>{" "}
                                 behavior
                             </k-th>
@@ -45,7 +45,7 @@ export default function Events() {
                             <k-td>Fires before the action.</k-td>
                             <k-td>Yes. Cancelling prevents the action from being taken.</k-td>
                             <k-td>
-                                Emitted regardless of <k-code>[passive]</k-code>.
+                                Emitted regardless of <k-code>[data-k-passive]</k-code>.
                             </k-td>
                         </k-tr>
                         <k-tr>

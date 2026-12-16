@@ -49,7 +49,7 @@ export class KContextMenu extends KallistoElement {
             atpointer
             .anchor=${this.#anchorBinding.element}
             ?open=${this.open}
-            ?passive=${this.isPassive}
+            ?data-k-passive=${this.isPassive}
             ><slot></slot
         ></k-menu>`;
     }

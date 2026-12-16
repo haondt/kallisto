@@ -57,7 +57,7 @@ test("cancelling the layout's request keeps the tabs as they are", async () => {
 });
 
 test("a passive layout fires the request and keeps the tabs as they are", async () => {
-    const { layout, one, two } = await mount("passive");
+    const { layout, one, two } = await mount("data-k-passive");
     const log = record(layout);
     chooseInTabs(layout, two);
     expect(one.active).toBe(true);
@@ -75,7 +75,7 @@ test("a trigger sent to the layout finds its items from the layout", async () =>
 });
 
 test("a trigger sent to a passive layout fires the request only", async () => {
-    const { layout, two } = await mount("passive");
+    const { layout, two } = await mount("data-k-passive");
     const log = record(layout);
     layout.dispatchEvent(new KTriggerSelectEvent(null, two));
     expect(two.active).toBe(false);

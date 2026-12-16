@@ -58,7 +58,7 @@ export default function Sidebar() {
                 <p>
                     If you prefer to have htmx handle the sidebar state, use{" "}
                     <a hx-boost="true" href={url("concepts/passive-components")}>
-                        <k-code>[passive:inherited]</k-code>
+                        <k-code>[data-k-passive:inherited]</k-code>
                     </a>
                     . Clicks will fire <k-code>k:before:select</k-code> and leave <k-code>[active]</k-code> alone, so
                     the swap can decide which item is active. .
@@ -66,7 +66,7 @@ export default function Sidebar() {
                 <k-code-block
                     language="html"
                     code={`
-                        <k-sidebar id="nav" passive:inherited  hx-boost:inherited="true" hx-target:inherited="true">
+                        <k-sidebar id="nav" data-k-passive:inherited  hx-boost:inherited="true" hx-target:inherited="true">
                           <k-sidebar-item active><a href="/inbox">Inbox</a></k-sidebar-item>
                           <k-sidebar-item><a href="/sent">Sent</a></k-sidebar-item>
                         </k-sidebar>
@@ -80,7 +80,7 @@ export default function Sidebar() {
                         <!-- the response from GET /sent -->
                         <div>...the Sent page...</div>
 
-                        <k-sidebar id="nav" passive:inherited  hx-boost:inherited="true" hx-target:inherited="true" hx-swap-oob="true">
+                        <k-sidebar id="nav" data-k-passive:inherited  hx-boost:inherited="true" hx-target:inherited="true" hx-swap-oob="true">
                           <k-sidebar-item><a href="/inbox">Inbox</a></k-sidebar-item>
                           <k-sidebar-item active><a href="/sent">Sent</a></k-sidebar-item>
                         </k-sidebar>

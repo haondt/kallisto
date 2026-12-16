@@ -60,7 +60,7 @@ test("cancelling the request keeps the tabs as they are", async () => {
 });
 
 test("a passive group fires the request event and stays as it is", async () => {
-    const { tabs, one, two } = await mount("passive");
+    const { tabs, one, two } = await mount("data-k-passive");
     const log = record(tabs);
     click(two);
     expect(one.active).toBe(true);
@@ -134,7 +134,7 @@ test("a trigger with no match or an invalid selector does nothing", async () => 
 });
 
 test("a passive group fires the request event for a trigger and stays as it is", async () => {
-    const { tabs, one, two } = await mount("passive");
+    const { tabs, one, two } = await mount("data-k-passive");
     const log = record(tabs);
     tabs.dispatchEvent(new KTriggerSelectEvent(null, two));
     expect(one.active).toBe(true);

@@ -11,16 +11,15 @@ export default function PassiveComponents() {
 
             <k-section flex="column" gap="line">
                 <p>
-                    When <k-code>[passive]</k-code>, a component stops responding to interactions, but continues to
-                    reflect its attributes. For example, a <k-code>[passive]</k-code>{" "}
-                    <ComponentTag component="section" /> won't collapse when its header is clicked, but it will if you
-                    add the <k-code>[collapsed]</k-code> attribute. <k-code>[passive]</k-code> components do not respond
-                    to{" "}
+                    With <k-code>[data-k-passive]</k-code>, a component stops responding to interactions, but continues
+                    to reflect its attributes. For example, a passive <ComponentTag component="section" /> won't
+                    collapse when its header is clicked, but it will if you add the <k-code>[collapsed]</k-code>{" "}
+                    attribute. Passive components do not respond to{" "}
                     <a hx-boost="true" href={url("concepts/events/#before-after-and-trigger-events")}>
                         trigger events
                     </a>
-                    . Use <k-code>[passive]</k-code> when you want to handle triggering the action yourself, but want
-                    Kallisto to reconcile the state.
+                    . Use <k-code>[data-k-passive]</k-code> when you want to handle triggering the action yourself, but
+                    want Kallisto to reconcile the state.
                 </p>
                 <p>
                     Most passive components still emit events that signal when they would have done some mutation. A
@@ -33,7 +32,7 @@ export default function PassiveComponents() {
             <k-code-block
                 language="html"
                 controls="copy"
-                code={`<k-section label="Details" collapsible passive>...</k-section>`}
+                code={`<k-section label="Details" collapsible data-k-passive>...</k-section>`}
             />
             <k-table>
                 <k-thead>
@@ -45,13 +44,13 @@ export default function PassiveComponents() {
                 <k-tbody>
                     <k-tr>
                         <k-td>
-                            <k-code>[passive]</k-code>
+                            <k-code>[data-k-passive]</k-code>
                         </k-td>
                         <k-td>The component</k-td>
                     </k-tr>
                     <k-tr>
                         <k-td>
-                            <k-code>[passive:inherited]</k-code>
+                            <k-code>[data-k-passive:inherited]</k-code>
                         </k-td>
                         <k-td>The component and every component inside it</k-td>
                     </k-tr>

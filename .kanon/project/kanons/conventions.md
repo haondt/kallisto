@@ -6,7 +6,7 @@ kanon:
 # Kallisto conventions
 
 - Compose components rather than extending them
-- Attribute names are lowercase with no hyphens, native or invented (`readonly`, `validateon`)
+- Attribute names are lowercase with no hyphens, native or invented (`readonly`, `validateon`), apart from the `data-k-` and `data-kallisto-` prefixes
 
 ## Custom properties
 - `--k-*` tokens are the only custom properties a consumer sets. Every other custom property is `--_*`: internal to Kallisto, including one a component hands to another
@@ -44,8 +44,8 @@ kanon:
 ## Passive
 
 - Passive components listen to their inputs but don't perform the corresponding changes
-- A component that wraps another and owns its state renders the inner one as `passive`, answers its request event, and stops that event so listeners see only the outer component's
-- `passive` hands off operation of the control, not its internal mechanisms: state outside a component's public API (value entry in a form control, a highlighted option, search text, focus) is unaffected
+- A component that wraps another and owns its state renders the inner one as `data-k-passive`, answers its request event, and stops that event so listeners see only the outer component's
+- `data-k-passive` hands off operation of the control, not its internal mechanisms: state outside a component's public API (value entry in a form control, a highlighted option, search text, focus) is unaffected
 
 ## Events
 

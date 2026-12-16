@@ -28,7 +28,7 @@ test("a click toggles the icon button and fires each toggle event once", async (
 });
 
 test("a passive icon button fires the request event and stays as it is", async () => {
-    const { el, seen, inner } = await mount("passive");
+    const { el, seen, inner } = await mount("data-k-passive");
 
     inner.click();
 

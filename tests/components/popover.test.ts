@@ -54,7 +54,7 @@ test("cancelling k:before:on keeps it closed", async () => {
 });
 
 test("a passive popover fires the request event for a trigger and stays closed", async () => {
-    const popover = await mount("passive");
+    const popover = await mount("data-k-passive");
     const seen = listen(popover);
 
     popover.dispatchEvent(new KTriggerOnEvent(null));

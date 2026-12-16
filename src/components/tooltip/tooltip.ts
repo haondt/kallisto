@@ -106,7 +106,7 @@ export class KTooltip extends KallistoElement {
             .anchor=${this.#anchorBinding.element}
             ?open=${this.open}
             closeonscroll
-            passive
+            data-k-passive
             @k:before:off=${this.#closeOnScrollHandler}
             fit:y=${this.noflip ? FITS.none : FITS.flip}
             fit:window:x=${FITS.shift}

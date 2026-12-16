@@ -104,7 +104,7 @@ test("a close the browser makes is taken in, and a cancelled one shows it again"
 });
 
 test("passive fires the request and leaves open to the owner", async () => {
-    const { host, dialog } = await mount("open dismissible passive");
+    const { host, dialog } = await mount("open dismissible data-k-passive");
     await host.updateComplete;
     const seen = listen(host);
 
