@@ -155,3 +155,10 @@ test("a k:trigger:off cancels a pending delay", async () => {
 
     expect(tooltip.open).toBe(false);
 });
+
+test("an empty placement and align are the same as omitting them", async () => {
+    const tooltip = await mount(`<k-tooltip placement="" align="" text="Hi"></k-tooltip>`);
+
+    expect(tooltip.placement).toBe("top");
+    expect(tooltip.align).toBe("center");
+});

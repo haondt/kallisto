@@ -95,3 +95,11 @@ test("a k-device keeps its device when an htmx morph removes an attribute it nev
     expect(device!.value).toBe("mobile");
     expect(hasDrawerButton(page)).toBe(true);
 });
+
+test("an empty value is the same as omitting it", async () => {
+    const { device } = await mount(`<k-device value="mobile"><k-page><k-sidebar></k-sidebar></k-page></k-device>`);
+
+    device!.setAttribute("value", "");
+
+    expect(device!.value).toBeNull();
+});

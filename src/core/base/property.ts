@@ -8,6 +8,11 @@ export function getDeclaredDefault(options: PropertyDeclaration) {
     return declaredDefaults.get(options);
 }
 
+export type KallistoPropertyDeclaration = PropertyDeclaration & {
+    /** An attribute given with no value is treated as if it were omitted: the property returns to its default. */
+    emptyMeansOmitted?: boolean;
+};
+
 interface PropertyDecorator {
     <This, Value>(
         target: ClassAccessorDecoratorTarget<This, Value>,
@@ -24,7 +29,7 @@ interface PropertyDecorator {
  * holds a property's default before an attribute or a script touches the element, so it is taken when the first
  * element is constructed. A setter has no field, so it records nothing.
  */
-export function property(options: PropertyDeclaration = {}): PropertyDecorator {
+export function property(options: KallistoPropertyDeclaration = {}): PropertyDecorator {
     // `@property()` with no options shares Lit's one default object, which can't tell the properties apart.
     const own = { ...options };
     const decorate = litProperty(own) as unknown as PropertyDecorator;

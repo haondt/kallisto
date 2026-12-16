@@ -151,6 +151,9 @@
 .fg-success {
     color: var(--k-color-success) !important;
 }
+.fg-warning {
+    color: var(--k-color-warning) !important;
+}
 .fg-secret {
     color: var(--k-color-secret) !important;
 }

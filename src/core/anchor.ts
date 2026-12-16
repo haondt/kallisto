@@ -7,12 +7,13 @@ import { ElementObservers } from "./observe.ts";
 import type { Releasable } from "./releasable.ts";
 
 /**
- * The element `host` sits next to. That is the first element `anchor` names. Without an `anchor`, it is the element in the
- * host's `anchor` slot.
+ * The element `host` sits next to. That is the element in the host's `anchor` slot, or without one the first element
+ * `anchor` names.
  */
 export function findAnchor(host: HTMLElement, anchor: ElementReference | null): Element | null {
-    if (anchor) return tryResolveElementReference(host, anchor);
-    return host.querySelector(':scope > [slot="anchor"]');
+    const slotted = host.querySelector(':scope > [slot="anchor"]');
+    if (slotted) return slotted;
+    return anchor === null ? null : tryResolveElementReference(host, anchor);
 }
 
 /** A listener the host puts on its anchor. */
@@ -37,7 +38,7 @@ export class AnchorBinding implements ReactiveController, HtmxSwapListener {
     constructor(
         host: KallistoElement,
         options: {
-            /** The host's `anchor`: an element, a selector, or none to use the element in its `anchor` slot. */
+            /** The host's `anchor`: an element or a selector, which the element in its `anchor` slot takes the place of. */
             getAnchor: () => ElementReference | null;
             /** The host's listeners for the anchor, which are dropped when the anchor changes. */
             getAnchorListeners?: () => AnchorListener[];

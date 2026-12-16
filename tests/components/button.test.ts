@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, spyOn, test } from "bun:test";
 import "../../src/components/button/button.ts";
 import type { KButton } from "../../src/components/button/button.ts";
 
@@ -11,6 +11,17 @@ test("renders slotted content and reflects variant", async () => {
 
     expect(el.getAttribute("variant")).toBe("outline");
     expect(el.shadowRoot?.querySelector("button")).not.toBeNull();
+});
+
+test("an empty variant and color are the same as omitting them", async () => {
+    const el = document.createElement("k-button") as KButton;
+    el.setAttribute("variant", "");
+    el.setAttribute("color", "");
+    document.body.append(el);
+    await el.updateComplete;
+
+    expect(el.variant).toBe("fill");
+    expect(el.color).toBe("text");
 });
 
 test("disabled disables the inner button", async () => {
@@ -39,6 +50,39 @@ test("loadingsource follows events that don't bubble", async () => {
 
     source.dispatchEvent(new Event("work:done"));
     expect(el.loading).toBe(false);
+});
+
+test("an empty loadingsource is an invalid selector: it warns once and no event counts", async () => {
+    const warn = spyOn(console, "warn").mockImplementation(() => {});
+    const el = document.createElement("k-button") as KButton;
+    el.setAttribute("loadingsource", "");
+    el.setAttribute("showloading", "work:started");
+    el.setAttribute("loadingdelay", "0");
+    document.body.append(el);
+    await el.updateComplete;
+
+    document.body.dispatchEvent(new Event("work:started"));
+    document.body.dispatchEvent(new Event("work:started"));
+    await new Promise((resolve) => setTimeout(resolve, 5));
+
+    expect(el.loading).toBe(false);
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+});
+
+test("an empty loadingdelay is an invalid timespan: it warns once and the token is used", async () => {
+    const warn = spyOn(console, "warn").mockImplementation(() => {});
+    const el = document.createElement("k-button") as KButton;
+    el.setAttribute("loadingdelay", "");
+    el.setAttribute("showloading", "work:started");
+    document.body.append(el);
+    await el.updateComplete;
+
+    el.dispatchEvent(new Event("work:started"));
+    el.dispatchEvent(new Event("work:started"));
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
 });
 
 test("aria-label on the host names the inner button", async () => {

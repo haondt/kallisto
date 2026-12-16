@@ -204,3 +204,17 @@ test("the cells stay clear of the sticky bars when scrolled to", () => {
     expect(css).toContain("scroll-margin-top: var(--_sticky-bars-height, 0px)");
     expect(css).toContain("scroll-margin-bottom: var(--_sticky-docks-height, 0px)");
 });
+
+test("an empty sort is the same as omitting it", async () => {
+    const table = await mount(`
+        <k-thead><k-tr><k-th sortable sort="">A</k-th></k-tr></k-thead>
+        <k-tbody><k-tr><k-td>2</k-td></k-tr><k-tr><k-td>1</k-td></k-tr></k-tbody>`);
+    const header = table.querySelector("k-th") as HTMLElement;
+    expect(bodyRows(table)).toEqual(["2", "1"]);
+    expect(header.getAttribute("aria-sort")).toBe("none");
+
+    clickSortButton(header);
+    await settle();
+
+    expect([readSort(header), bodyRows(table)]).toEqual(["ascending", ["1", "2"]]);
+});

@@ -35,9 +35,11 @@ test("submits its value, and reset restores the value attribute", async () => {
 test("autocomplete is off unless set", async () => {
     const plain = await make();
     const set = await make({ autocomplete: "email" });
+    const empty = await make({ autocomplete: "" });
 
     expect(input(plain).getAttribute("autocomplete")).toBe("off");
     expect(input(set).getAttribute("autocomplete")).toBe("email");
+    expect(input(empty).getAttribute("autocomplete")).toBe("");
 });
 
 test("draws only the input", async () => {
@@ -64,4 +66,12 @@ test("the value attribute changes the value until the user edits it, and reset g
     el.setAttribute("value", "b");
     await el.updateComplete;
     expect(el.value).toBe("b");
+});
+
+test("an empty status:color is the same as omitting it", async () => {
+    document.body.innerHTML = `<k-text-control status:color=""></k-text-control>`;
+    const el = document.querySelector("k-text-control") as KTextControl;
+    await el.updateComplete;
+
+    expect(el.statusColor).toBeNull();
 });

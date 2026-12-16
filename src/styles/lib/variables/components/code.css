@@ -4,4 +4,6 @@
     --k-code-padding-x: 0.4em;
     --k-code-padding-y: 0.075em;
     --k-code-border-radius: 0.45em;
+    --k-code-block-label-background: var(--k-color-border-weak);
+    --k-code-block-label-color: var(--k-color-text);
 }

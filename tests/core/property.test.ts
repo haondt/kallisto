@@ -5,6 +5,9 @@ import { getDeclaredDefault, property } from "../../src/core/base/property.ts";
 class Probe extends KallistoElement {
     @property({ reflect: true }) accessor placement = "bottom";
     @property({ reflect: true }) accessor align = "start";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor justify = "start";
+    @property({ reflect: true, attribute: "justify:x", emptyMeansOmitted: true }) accessor justifyX: string | null =
+        null;
     @property() accessor first = "a";
     @property() accessor second = "b";
     @property({ type: Boolean, reflect: true }) accessor flag = false;
@@ -115,4 +118,39 @@ test("no component declares a property with Lit's own decorator, which records n
         if (litImports.some(([, names]) => /\bproperty\b/.test(names ?? ""))) offenders.push(path);
     }
     expect(offenders).toEqual([]);
+});
+
+test("an attribute given with no value returns its property to the default when emptyMeansOmitted", async () => {
+    const probe = new Probe();
+    document.body.append(probe);
+    probe.setAttribute("justify", "end");
+    await probe.updateComplete;
+
+    probe.setAttribute("justify", "");
+    await probe.updateComplete;
+
+    expect(probe.justify).toBe("start");
+    expect(probe.getAttribute("justify")).toBe("start");
+    probe.remove();
+});
+
+test("an empty attribute is a value for a property without emptyMeansOmitted", () => {
+    const probe = new Probe();
+
+    probe.setAttribute("first", "");
+
+    expect(probe.first).toBe("");
+});
+
+test("an empty attribute puts a property declared with no default back to null", async () => {
+    const probe = new Probe();
+    document.body.append(probe);
+    probe.setAttribute("justify:x", "end");
+    await probe.updateComplete;
+
+    probe.setAttribute("justify:x", "");
+    await probe.updateComplete;
+
+    expect(probe.justifyX).toBeNull();
+    probe.remove();
 });

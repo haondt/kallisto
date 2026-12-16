@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test";
 
-// Prism's core assigns a global `Prism` when it runs somewhere with a `global`, and Bun's browser bundles provide one.
-// Bundle the languages as a browser would load them, give the bundle a `global`, and check that a `Prism` the page
-// already has is left alone.
-test("loading the languages leaves the page's own global Prism in place", async () => {
+// Kallisto's Prism is the page's global `Prism`, which is what the language scripts register into. It is set to manual,
+// so Prism doesn't highlight the page's own code elements. Prism reads the page's `window.Prism` only in a browser, so the
+// script is given a `window`, and exits itself, because with a `window` and no `document` Prism's core waits for
+// messages as a web worker.
+test("loading the languages installs Kallisto's Prism as the global, set to manual", async () => {
     const build = await Bun.build({
         entrypoints: [`${import.meta.dir}/../../src/components/code/default-languages.ts`],
         format: "iife",
@@ -12,11 +13,21 @@ test("loading the languages leaves the page's own global Prism in place", async 
     expect(build.success).toBe(true);
     const bundle = await build.outputs[0]!.text();
     const script = `
+        globalThis.window = globalThis;
         globalThis.Prism = { page: true };
         (function (global) { ${bundle} })(globalThis);
-        Promise.resolve().then(() => console.log(JSON.stringify({ mine: globalThis.Prism?.page === true })));
+        Promise.resolve().then(() => console.log(JSON.stringify({
+            replaced: globalThis.Prism?.page !== true,
+            manual: globalThis.Prism?.manual === true,
+            javascript: typeof globalThis.Prism?.languages?.javascript,
+        })));
+        Promise.resolve().then(() => process.exit(0));
     `;
     const out = await Bun.$`bun -e ${script}`.text();
 
-    expect(JSON.parse(out.trim().split("\n").at(-1)!)).toEqual({ mine: true });
+    expect(JSON.parse(out.trim().split("\n").at(-1)!)).toEqual({
+        replaced: true,
+        manual: true,
+        javascript: "object",
+    });
 });

@@ -59,9 +59,10 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     @property({ type: Boolean, reflect: true }) accessor required = false;
     @property({ type: Boolean, reflect: true }) accessor disabled = false;
     /** Shows a symbol for the state of the control, such as `loading` or `danger`. Slotted `status` content shows in place of it. */
-    @property({ reflect: true }) accessor status: StatusState = "";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor status: StatusState = "";
     /** A color name, in place of the status's color. */
-    @property({ reflect: true, attribute: "status:color" }) accessor statusColor: StatusColor | null = null;
+    @property({ reflect: true, attribute: "status:color", emptyMeansOmitted: true })
+    accessor statusColor: StatusColor | null = null;
     /** Shows in a tooltip over the status symbol. Slotted `status:message` content shows in place of it. */
     @property({ attribute: "status:message" }) accessor statusMessage = "";
     // An error from outside, such as a server's. A write through here is the page's own.

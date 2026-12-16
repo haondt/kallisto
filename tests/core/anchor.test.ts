@@ -87,9 +87,18 @@ test("without an anchor, the element in the anchor slot is used, and the parent 
     expect(findAnchor(bare, null)).toBeNull();
 });
 
-test("an anchor set on the host wins over the anchor slot", () => {
+test("the anchor slot wins over an anchor set on the host", () => {
     const host = mount(`<div id="host"><button slot="anchor"></button></div><button id="target"></button>`);
-    expect(findAnchor(host, "#target")).toBe(document.querySelector("#target"));
+    expect(findAnchor(host, "#target")).toBe(host.querySelector('[slot="anchor"]'));
+});
+
+test("an empty anchor is an invalid selector, and warns once", () => {
+    const warn = spyOn(console, "warn").mockImplementation(() => {});
+    const host = mount(`<div id="host"></div>`);
+    expect(findAnchor(host, "")).toBeNull();
+    expect(findAnchor(host, "")).toBeNull();
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
 });
 
 test("a keyword selector anchors to the first match around the host", () => {

@@ -31,7 +31,7 @@ test("wrapper wraps the source in a function that first registers its requiremen
     expect(out).toContain("export function register(Prism) {");
     expect(out.indexOf("need0(Prism);")).toBeLessThan(out.indexOf("need1(Prism);"));
     expect(out.indexOf("need1(Prism);")).toBeLessThan(out.indexOf("Prism.languages.jsx = {};"));
-    expect(out).toContain("register(core);");
+    expect(out).toContain(`registerLanguage("jsx", register, core);`);
 });
 
 test("a language with no requirements imports no other language", () => {
@@ -39,19 +39,27 @@ test("a language with no requirements imports no other language", () => {
 });
 
 test("registering twice on the same Prism runs the source once", async () => {
-    const out = wrapper(languages, "markup", "globalThis.__count = (globalThis.__count ?? 0) + 1;").replace(
-        'import { Prism as core } from "../../../../core/prism/prism.ts";',
-        "const core = {};",
-    );
+    const out = wrapper(languages, "markup", "globalThis.__count = (globalThis.__count ?? 0) + 1;")
+        .replace('import { Prism as core } from "../../../../core/prism/prism.ts";', "const core = undefined;")
+        .replace(/import \{ registerLanguage \}.*\n/, "const registerLanguage = () => {};");
     const dir = await mkdtemp(join(tmpdir(), "kallisto-register-"));
     try {
         const file = join(dir, "wrapper.ts");
-        await Bun.write(file, `${out}\nregister(core);\nconsole.log(String(globalThis.__count));`);
+        await Bun.write(
+            file,
+            `${out}\nconst Prism = { languages: {} };\nregister(Prism);\nregister(Prism);\nconsole.log(String(globalThis.__count));`,
+        );
 
         expect((await Bun.$`bun ${file}`.text()).trim()).toBe("1");
     } finally {
         await rm(dir, { recursive: true, force: true });
     }
+});
+
+test("a language already defined on the Prism is not registered again", () => {
+    const out = wrapper(languages, "markup", "x;");
+
+    expect(out).toContain('Prism.languages["markup"]');
 });
 
 test("every language in Prism's components.json has a loadable order", async () => {

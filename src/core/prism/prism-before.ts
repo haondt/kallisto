@@ -1,4 +1,2 @@
-// Evaluated before Prism's core, to remember the page's own global `Prism`.
-const g = globalThis as { Prism?: unknown };
-
-export const saved = { had: "Prism" in g, value: g.Prism };
+// Evaluated before Prism's core, which reads `manual` from a `Prism` that already exists.
+(globalThis as { Prism?: unknown }).Prism = { manual: true };

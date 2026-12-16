@@ -58,3 +58,15 @@ test("wrap is nowrap by default, and follows its attribute", async () => {
     el.removeAttribute("wrap");
     expect(el.wrap).toBe("nowrap");
 });
+
+test("re-highlights when its language is registered after it rendered", async () => {
+    const el = await make({ language: "late-language" }, "keyword");
+    expect(code(el).querySelector(".token")).toBeNull();
+
+    const { Prism } = await import("../../src/core/prism/prism.ts");
+    Prism.languages["late-language"] = { keyword: /keyword/ };
+    document.dispatchEvent(new CustomEvent("k:code:language", { detail: { language: "late-language" } }));
+    await el.updateComplete;
+
+    expect(code(el).querySelector(".token.keyword")?.textContent).toBe("keyword");
+});

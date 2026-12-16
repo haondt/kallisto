@@ -5,7 +5,7 @@ import { DEVICE_ATTRIBUTE, DEVICE_INHERITED_ATTRIBUTE, DeviceScope } from "../re
 import type { Device } from "../responsive/devices.ts";
 import { COMPONENT_STATES } from "./component-states.ts";
 import { type HtmxSwapListener, isHtmxSwapListener } from "./htmx.ts";
-import { getDeclaredDefault, property } from "./property.ts";
+import { getDeclaredDefault, type KallistoPropertyDeclaration, property } from "./property.ts";
 import { ReadyReporter } from "./ready.ts";
 import { renderQueue } from "./render-queue.ts";
 import { baseStyles } from "./styles.ts";
@@ -58,13 +58,14 @@ export class KallistoElement extends LitElement {
             this.requestUpdate();
             return;
         }
-        if (value !== null) return;
+        if (value !== null && value !== "") return;
         const { elementProperties } = this.constructor as typeof KallistoElement;
         for (const [key, options] of elementProperties) {
+            if (value === "" && !(options as KallistoPropertyDeclaration).emptyMeansOmitted) continue;
             const attributeName = typeof options.attribute === "string" ? options.attribute : String(key).toLowerCase();
             const defaultValue = getDeclaredDefault(options);
-            if (attributeName === name && options.type !== Boolean && defaultValue != null)
-                this[key as keyof this] = defaultValue as this[keyof this];
+            if (attributeName === name && options.type !== Boolean && (defaultValue != null || value === ""))
+                this[key as keyof this] = (defaultValue ?? null) as this[keyof this];
         }
     }
 
