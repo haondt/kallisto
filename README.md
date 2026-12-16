@@ -21,5 +21,4 @@ A web component library intended to be used with server-rendered (SSR) apps. Pla
 </k-frame>
 ```
 
-Checks the docs to get started: https://docs.haondt.dev/kallisto/about/overview
-
+Check out the docs to get started: https://docs.haondt.dev/kallisto/about/overview
