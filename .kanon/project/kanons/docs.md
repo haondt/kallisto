@@ -43,7 +43,6 @@ kanon:
 
 ### Attributes
 - Every attribute the component declares gets a row. `values` is for enumerations only, and `default` is left empty when there is none
-- `required` marks an attribute the component doesn't work without, and is left out otherwise
 - Accepted formats (a duration, a selector) go in the description
 
 ### Slots and parts

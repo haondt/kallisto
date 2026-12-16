@@ -1,9 +1,11 @@
 import type { Children } from "@kitajs/html";
+import { url } from "../../config.ts";
 
 export const ANY_VALUE = Symbol("any value");
-export const EMPTY_VALUE = Symbol("empty value");
+export const TIMESPAN = Symbol("timespan");
+export const EXTENDED_SELECTOR = Symbol("extended selector");
 
-type AttributeValue = string | typeof ANY_VALUE | typeof EMPTY_VALUE;
+type AttributeValue = string | typeof ANY_VALUE | typeof TIMESPAN | typeof EXTENDED_SELECTOR;
 
 function AttributeValueCode({ value }: { value: AttributeValue }) {
     if (value === ANY_VALUE)
@@ -12,22 +14,41 @@ function AttributeValueCode({ value }: { value: AttributeValue }) {
                 {"*"}
             </k-code>
         );
-    if (value === EMPTY_VALUE)
+    if (value === TIMESPAN)
         return (
-            <k-code class="fg-secret" safe>
-                {"<empty>"}
-            </k-code>
+            <a hx-boost="true" href={url("concepts/timespans")}>
+                Timespan
+            </a>
+        );
+    if (value === EXTENDED_SELECTOR)
+        return (
+            <a hx-boost="true" href={url("concepts/selecting-elements")}>
+                Extended CSS selector
+            </a>
         );
     return <k-code>{value}</k-code>;
 }
 
+function isEmptyIgnored(attribute: AttributeDescriptor) {
+    return (
+        attribute.values?.every((value) => typeof value === "string") &&
+        attribute.empty === undefined &&
+        attribute.emptyText === undefined
+    );
+}
+
 type AttributeDescriptor = {
     name: string;
-    /** The component doesn't work without it. */
-    required?: boolean;
     values?: AttributeValue[];
+    /** What the attribute accepts, for values that can't be listed. */
+    valuesText?: Children;
+    /** The value the attribute has when it is given with no value. */
+    empty?: AttributeValue;
+    /** What the attribute does when it is given with no value, for a behavior that isn't a value. */
+    emptyText?: string;
+    /** The value the attribute has when it is omitted. */
     default?: AttributeValue;
-    /** A default that is a description rather than a value, so it isn't set in code. */
+    /** What the attribute does when it is omitted, for a behavior that isn't a value, so it isn't set in code. */
     defaultText?: string;
     description: Children;
 };
@@ -47,12 +68,17 @@ function AttributeCells({ attribute }: { attribute: AttributeDescriptor }) {
                         ))}
                     </k-frame>
                 )}
+                {attribute.valuesText}
+            </k-td>
+            <k-td>
+                {isEmptyIgnored(attribute) && <p class="fg-text-weak">ignored</p>}
+                {attribute.empty !== undefined && <AttributeValueCode value={attribute.empty} />}
+                {attribute.emptyText}
             </k-td>
             <k-td>
                 {attribute.default !== undefined && <AttributeValueCode value={attribute.default} />}
                 {attribute.defaultText}
             </k-td>
-            <k-td>{attribute.required && "Yes"}</k-td>
         </>
     );
 }
@@ -68,8 +94,8 @@ export function AttributesTable({ attributes }: { attributes: AttributeDescripto
                         Description
                     </k-th>
                     <k-th>Values</k-th>
-                    <k-th>Default</k-th>
-                    <k-th>Required</k-th>
+                    <k-th>Empty</k-th>
+                    <k-th>Omitted</k-th>
                 </k-tr>
             </k-thead>
             <k-tbody>
@@ -100,8 +126,8 @@ export function SubcomponentsTable({ subcomponents }: { subcomponents: Subcompon
                         Description
                     </k-th>
                     <k-th>Values</k-th>
-                    <k-th>Default</k-th>
-                    <k-th>Required</k-th>
+                    <k-th>Empty</k-th>
+                    <k-th>Omitted</k-th>
                 </k-tr>
             </k-thead>
             <k-tbody>
@@ -136,7 +162,7 @@ export function SubcomponentsTable({ subcomponents }: { subcomponents: Subcompon
 }
 
 /**
- * The "Attributes" section of a component page: a table of each attribute: what it does, its values and default, and whether it is required.
+ * The "Attributes" section of a component page: a table of each attribute: what it does, its values, what an empty or omitted attribute means.
  * With no attributes, it says so in place of the table.
  */
 export function AttributesSection({ attributes }: { attributes: AttributeDescriptor[] }) {
