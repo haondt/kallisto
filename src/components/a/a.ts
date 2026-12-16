@@ -31,8 +31,8 @@ export type AnchorVariant = (typeof ANCHOR_VARIANTS)[keyof typeof ANCHOR_VARIANT
 export class KA extends KallistoElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor variant: AnchorVariant = "ghost";
-    @property({ reflect: true }) accessor color: Color = "accent";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: AnchorVariant = "ghost";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: Color = "accent";
 
     protected override render() {
         return html`<slot></slot>`;

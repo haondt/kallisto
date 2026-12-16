@@ -20,7 +20,7 @@ export class KIcon extends KallistoElement {
     static override styles = styles;
 
     @property({ reflect: true }) accessor name = "";
-    @property({ reflect: true }) accessor size: IconSize = "m";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor size: IconSize = "m";
 
     @state() accessor svg = "";
 

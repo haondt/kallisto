@@ -6,6 +6,7 @@ import { property } from "../../core/base/property.ts";
 import type { Wrap } from "../../core/layout.ts";
 import { ElementObservers } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
+import { ReloadOnLanguageController } from "../../core/prism/reload-on-language.ts";
 import "./default-languages.ts";
 import { styles } from "./code.styles.ts";
 import { K_CODE } from "./tag.ts";
@@ -21,7 +22,7 @@ export class KCode extends KallistoElement {
 
     @property({ reflect: true }) accessor language = "";
     /** `nowrap` keeps the code on one line. */
-    @property({ reflect: true }) accessor wrap: Wrap = "nowrap";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor wrap: Wrap = "nowrap";
     /** The code, instead of the element's content. */
     @property() accessor code: string | null = null;
 
@@ -29,6 +30,7 @@ export class KCode extends KallistoElement {
 
     constructor() {
         super();
+        new ReloadOnLanguageController(this);
         new ElementObservers(this).observeHostMutations({ childList: true, characterData: true, subtree: true }, () =>
             this.#readContent(),
         );

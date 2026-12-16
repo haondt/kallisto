@@ -18,9 +18,9 @@ export class KButtons extends KallistoElement {
     static override styles = styles;
 
     /** Where the buttons sit along the row. */
-    @property({ reflect: true }) accessor justify: FrameJustify = "end";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor justify: FrameJustify = "end";
     /** `nowrap` keeps them on one line. */
-    @property({ reflect: true }) accessor wrap: Wrap = "wrap";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor wrap: Wrap = "wrap";
 
     protected override render() {
         return html`<k-lite-frame

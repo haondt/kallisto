@@ -71,9 +71,9 @@ const SCROLLING_PARTS = ["banner", "footer", "main-footer"] as const;
 export class KPage extends KallistoElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor flow: PageFlow = "document";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor flow: PageFlow = "document";
     /** `seamless:sidebar` removes the sidebar's border on the side facing the main area. `seamless` also removes the header's. */
-    @property({ reflect: true }) accessor variant: PageVariant = "default";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: PageVariant = "default";
     /** Whether the sidebar drawer is showing. Only meaningful on mobile. */
     @property({ type: Boolean, reflect: true }) accessor sidebaropen = false;
     /** Shows the `sidebar-rail-*` slots in place of the sidebar's header and footer. Ignored on small screens. */

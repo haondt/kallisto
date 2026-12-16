@@ -3,8 +3,10 @@ import { customElement, state } from "lit/decorators.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import { WRAPS, type Wrap } from "../../core/layout.ts";
 import { ElementObservers } from "../../core/observe.ts";
 import { highlight } from "../../core/prism/highlight.ts";
+import { ReloadOnLanguageController } from "../../core/prism/reload-on-language.ts";
 import { splitLines, splitTokens, trimEnds, trimMargin } from "../../core/string.ts";
 import "../code/default-languages.ts";
 import "../copy-button/copy-button.ts";
@@ -16,45 +18,48 @@ import { K_CODE_BLOCK } from "./tag.ts";
 export const CODE_CONTROLS = { copy: "copy", wrap: "wrap" } as const;
 export type CodeControl = (typeof CODE_CONTROLS)[keyof typeof CODE_CONTROLS];
 
-const TRIM_DISABLED = "none";
-
 /**
  * A highlighted block of code.
  *
  * Markup in the element is parsed as HTML, so escape `<` and `&`, put the code in `<script type="text/plain">`, or use `code`.
  *
  * @csspart box - the block
+ * @csspart header - the bar above the code, when there is a label
+ * @csspart label - the label
  * @csspart controls - the row of buttons
+ *
+ * @slot label - the label, in place of the `label` attribute
  * @csspart pre - the scrolling `pre`
  */
 @customElement(K_CODE_BLOCK)
 export class KCodeBlock extends KallistoElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor language = "";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor language = "";
     /** The code, instead of the element's content. */
     @property() accessor code: string | null = null;
     @property({ type: Boolean, reflect: true }) accessor lineNumbers = false;
-    @property() accessor controls = "";
+    @property({ emptyMeansOmitted: true }) accessor controls = "";
+    @property() accessor label = "";
+    /** The label as a filename, shown in a monospace font in place of `label`. */
+    @property({ attribute: "label:filename" }) accessor labelFilename = "";
 
-    /**
-     * The characters removed from both ends of the code: whitespace when empty, none of them for `none`.
-     * Applied after `trim:margin`.
-     */
-    @property() accessor trim = "";
+    /** The characters removed from both ends of the code, whitespace when omitted and none when empty. Applied after `trim:margin`. */
+    @property() accessor trim: string | null = null;
     /** The characters removed from the start, in place of `trim`. */
     @property({ attribute: "trim:start" }) accessor trimStart: string | null = null;
     /** The characters removed from the end, in place of `trim`. */
     @property({ attribute: "trim:end" }) accessor trimEnd: string | null = null;
-    /** The leading characters the lines share, removed from every line: spaces and tabs when empty, none of them for `none`. */
-    @property({ attribute: "trim:margin" }) accessor trimMargin = "";
+    /** The leading characters the lines share, removed from every line: spaces and tabs when omitted, none when empty. */
+    @property({ attribute: "trim:margin" }) accessor trimMargin: string | null = null;
 
-    /** Whether lines wrap. The wrap button toggles it. */
-    @property({ type: Boolean, reflect: true }) accessor wrapped = false;
+    /** Whether long lines wrap. The wrap button toggles it. */
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor wrap: Wrap = WRAPS.nowrap;
     @state() accessor content = "";
 
     constructor() {
         super();
+        new ReloadOnLanguageController(this);
         new ElementObservers(this).observeHostMutations({ childList: true, characterData: true, subtree: true }, () =>
             this.#readContent(),
         );
@@ -66,33 +71,38 @@ export class KCodeBlock extends KallistoElement {
     }
 
     #readContent() {
-        this.content = this.textContent ?? "";
+        this.content = [...this.childNodes]
+            .filter((node) => !(node instanceof Element && node.getAttribute("slot") === "label"))
+            .map((node) => node.textContent)
+            .join("");
     }
 
-    #resolveTrimCharacters(characters: string | null) {
-        return characters === TRIM_DISABLED ? null : characters;
+    #resolveTrimCharacters(specific: string | null, general: string | null) {
+        const characters = specific ?? general;
+        if (characters === null) return "";
+        return characters === "" ? null : characters;
     }
 
     get source() {
         let text = (this.code ?? this.content).replace(/\r\n?/g, "\n");
-        const margin = this.#resolveTrimCharacters(this.trimMargin);
+        const margin = this.#resolveTrimCharacters(this.trimMargin, null);
         if (margin !== null) text = trimMargin(text, margin);
         return trimEnds(
             text,
-            this.#resolveTrimCharacters(this.trimStart ?? this.trim),
-            this.#resolveTrimCharacters(this.trimEnd ?? this.trim),
+            this.#resolveTrimCharacters(this.trimStart, this.trim),
+            this.#resolveTrimCharacters(this.trimEnd, this.trim),
         );
     }
 
     // The button toggles itself, so wrapping takes its state from it.
     #syncWrapped(e: Event) {
-        this.wrapped = (e.currentTarget as KIconButton).toggled;
+        this.wrap = (e.currentTarget as KIconButton).toggled ? WRAPS.wrap : WRAPS.nowrap;
     }
 
-    #controls() {
+    #renderControls(placement: string) {
         const wanted = splitTokens(this.controls);
         if (!Object.values(CODE_CONTROLS).some((c) => wanted.includes(c))) return nothing;
-        return html`<div part="controls" class="controls">
+        return html`<div part="controls" class="controls ${placement}">
             ${
                 wanted.includes("wrap")
                     ? html`<k-icon-button
@@ -101,7 +111,7 @@ export class KCodeBlock extends KallistoElement {
                           label="Wrap lines"
                           color="accent"
                           toggleable
-                          ?toggled=${this.wrapped}
+                          ?toggled=${this.wrap === WRAPS.wrap}
                           @click=${this.#syncWrapped}
                       ></k-icon-button>`
                     : nothing
@@ -112,13 +122,23 @@ export class KCodeBlock extends KallistoElement {
 
     protected override render() {
         const lines = splitLines(highlight(this.source, this.language));
+        const labelText = this.labelFilename || this.label;
+        const hasLabel = labelText !== "" || this.hasSlotted("label");
         const rows = lines.map((line) => `<span class="line"><span class="text">${line}</span></span>`).join("");
         return html`<div part="box" class="box">
-            ${this.#controls()}
+            ${
+                hasLabel
+                    ? html`<div part="header" class="header">
+                          <span part="label" class=${this.labelFilename && !this.hasSlotted("label") ? "label filename" : "label"}
+                              ><slot name="label" @slotchange=${() => this.requestUpdate()}>${labelText}</slot></span
+                          >${this.#renderControls("in-header")}
+                      </div>`
+                    : this.#renderControls("in-corner")
+            }
             <pre
                 part="pre"
                 tabindex="0"
-                class=${[this.wrapped ? "wrapped" : "", this.lineNumbers ? "numbered" : ""].join(" ")}
+                class=${this.lineNumbers ? "numbered" : ""}
                 style="--_digits: ${String(lines.length).length}"
             ><code>${unsafeHTML(rows)}</code></pre>
         </div>`;

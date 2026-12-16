@@ -20,9 +20,9 @@ export type SpinnerSize = IconSize;
 export class KSpinner extends KallistoElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor size: SpinnerSize = "m";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor size: SpinnerSize = "m";
     /** Defaults to the color of the surrounding text. */
-    @property({ reflect: true }) accessor color: Color | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: Color | null = null;
 
     constructor() {
         super();

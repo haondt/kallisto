@@ -29,11 +29,11 @@ export class KHr extends KallistoElement {
     static override styles = styles;
 
     /** Space above and below the line. In a flex container with a gap, it adds to the gap. */
-    @property({ reflect: true }) accessor spacing: HrSpacing | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor spacing: HrSpacing | null = null;
     /** The colour of the line and its label. Without it, the border colour. */
-    @property({ reflect: true }) accessor color: Color | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: Color | null = null;
     /** The most the line stretches. */
-    @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor maxWidth: MaxWidth = "full";
 
     protected override render() {
         const hasLabel = this.hasDefaultSlotContent();

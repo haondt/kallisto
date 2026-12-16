@@ -74,18 +74,18 @@ export type FrameRadius = (typeof FRAME_RADII)[keyof typeof FRAME_RADII];
 export class KFrame extends KallistoElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor template: FrameTemplate | null = null;
-    @property({ reflect: true }) accessor flex: FrameFlex | null = null;
-    @property({ reflect: true }) accessor grid: FrameGrid | null = null;
-    @property({ reflect: true }) accessor justify: FrameJustify | null = null;
-    @property({ reflect: true }) accessor align: FrameAlign | null = null;
-    @property({ reflect: true }) accessor gap: FrameSpacing | null = null;
-    @property({ reflect: true }) accessor padding: FrameSpacing | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor template: FrameTemplate | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor flex: FrameFlex | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor grid: FrameGrid | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor justify: FrameJustify | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor align: FrameAlign | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor gap: FrameSpacing | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor padding: FrameSpacing | null = null;
     /** Sets both gap and padding. */
-    @property({ reflect: true }) accessor spacing: FrameSpacing | null = null;
-    @property({ reflect: true }) accessor border: FrameBorder | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor spacing: FrameSpacing | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor border: FrameBorder | null = null;
     /** Defaults to the border's radius. */
-    @property({ reflect: true }) accessor radius: FrameRadius | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor radius: FrameRadius | null = null;
     @property({ type: Boolean, reflect: true }) accessor clickable = false;
 
     constructor() {

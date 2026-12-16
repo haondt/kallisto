@@ -45,6 +45,11 @@ type RowspanMatch = "all" | "any";
 type ColumnFilter = { columns: number[]; test: (value: string) => boolean; rowspanMatch: RowspanMatch };
 
 const collator = new Intl.Collator(undefined, { numeric: true });
+function readSortDirection(header: Element): SortDirection | null {
+    const direction = header.getAttribute(TABLE_ATTRIBUTES.sort);
+    return direction === SORT_DIRECTIONS.ascending || direction === SORT_DIRECTIONS.descending ? direction : null;
+}
+
 function getNextSortDirection(direction: SortDirection | null) {
     if (direction === null) return SORT_DIRECTIONS.ascending;
     return direction === SORT_DIRECTIONS.ascending ? SORT_DIRECTIONS.descending : null;
@@ -76,10 +81,10 @@ export type TableAlign = (typeof TABLE_ALIGNS)[keyof typeof TABLE_ALIGNS];
 export class KTable extends KallistoElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor variant: TableVariant = "table";
-    @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: TableVariant = "table";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor maxWidth: MaxWidth = "full";
     /** Where the content of every cell sits across the cell. */
-    @property({ reflect: true }) accessor align: TableAlign | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor align: TableAlign | null = null;
     /** Turns off the sideways scroll and its fade. */
     @property({ type: Boolean, reflect: true }) accessor noscroll = false;
 
@@ -110,8 +115,7 @@ export class KTable extends KallistoElement {
             const sortButton = target instanceof Element ? target.closest(`[${SORT_BUTTON_ATTRIBUTE}]`) : null;
             const header = sortButton?.parentElement;
             if (!header || !this.#headers.includes(header)) return;
-            const direction = header.getAttribute(TABLE_ATTRIBUTES.sort) as SortDirection | null;
-            this.#setHeaderSort(header, getNextSortDirection(direction));
+            this.#setHeaderSort(header, getNextSortDirection(readSortDirection(header)));
         });
         this.addDirectEventListener(
             KTriggerSortEvent.type,
@@ -130,7 +134,7 @@ export class KTable extends KallistoElement {
     }
 
     #setHeaderSort(header: HTMLElement, direction: SortDirection | null) {
-        if (header.getAttribute(TABLE_ATTRIBUTES.sort) === direction) return;
+        if (readSortDirection(header) === direction) return;
         if (!this.shouldProceed(new KBeforeSortEvent(this, header, direction))) return;
         for (const other of this.#headers)
             syncAttribute(other, TABLE_ATTRIBUTES.sort, direction ?? "", other === header && direction !== null);
@@ -177,7 +181,7 @@ export class KTable extends KallistoElement {
             syncAttribute(
                 cell.element,
                 "aria-sort",
-                cell.element.getAttribute(TABLE_ATTRIBUTES.sort) ?? "none",
+                readSortDirection(cell.element) ?? "none",
                 cell.element.hasAttribute(TABLE_ATTRIBUTES.sortable),
             );
         }
@@ -186,7 +190,7 @@ export class KTable extends KallistoElement {
     #updateSortButtons() {
         for (const header of this.#headers) {
             const isSortable = header.hasAttribute(TABLE_ATTRIBUTES.sortable);
-            const direction = header.getAttribute(TABLE_ATTRIBUTES.sort) as SortDirection | null;
+            const direction = readSortDirection(header);
             let button = header.querySelector(`:scope > [${SORT_BUTTON_ATTRIBUTE}]`);
             if (!isSortable) {
                 button?.remove();
@@ -260,12 +264,7 @@ export class KTable extends KallistoElement {
     }
 
     #orderRows() {
-        const { ascending, descending } = SORT_DIRECTIONS;
-        const sort = TABLE_ATTRIBUTES.sort;
-        const header = this.#headers.find((cell) => {
-            const direction = cell.getAttribute(sort);
-            return direction === ascending || direction === descending;
-        });
+        const header = this.#headers.find((cell) => readSortDirection(cell) !== null);
         if (!header && !this.#unsortedRows.size) return;
         this.#restoreUnsortedRows();
         if (header) this.#reorderRowsBy(header);
@@ -379,7 +378,7 @@ export class KTable extends KallistoElement {
         const layout = this.#gridLayout;
         const headerPlacement = layout?.cells.find(({ cell }) => cell.element === header);
         if (!layout || !headerPlacement) return;
-        const directionSign = header.getAttribute(TABLE_ATTRIBUTES.sort) === SORT_DIRECTIONS.descending ? -1 : 1;
+        const directionSign = readSortDirection(header) === SORT_DIRECTIONS.descending ? -1 : 1;
         const sortColumns = getRangeFrom(headerPlacement.column, headerPlacement.columnSpan);
         for (const rowGroup of this.#rowGroups) {
             if (rowGroup.element.localName !== K_TBODY) continue;

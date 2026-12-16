@@ -43,8 +43,8 @@ export class KChip extends KallistoElement implements Htmx4FormElement {
     static override styles = styles;
     static formAssociated = true;
 
-    @property({ reflect: true }) accessor variant: ChipVariant = "default";
-    @property({ reflect: true }) accessor color: ChipColor = "text";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: ChipVariant = "default";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: ChipColor = "text";
     @property() accessor label: string | null = null;
     @property({ type: Boolean, reflect: true }) accessor monospace = false;
     @property({ type: Boolean, reflect: true }) accessor deletable = false;

@@ -31,13 +31,13 @@ export class KMenuButton extends KallistoElement {
 
     /** The button's text. */
     @property() accessor label = "";
-    @property({ reflect: true }) accessor variant: ButtonVariant = "fill";
-    @property({ reflect: true }) accessor color: Color = "text";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: ButtonVariant = "fill";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: Color = "text";
     @property({ type: Boolean, reflect: true }) accessor disabled = false;
     @property({ type: Boolean, reflect: true }) accessor loading = false;
     @property({ type: Boolean, reflect: true }) accessor open = false;
-    @property({ reflect: true }) accessor placement: Placement = "bottom";
-    @property({ reflect: true }) accessor align: Align = "start";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor placement: Placement = "bottom";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor align: Align = "start";
     @property({ type: Boolean, reflect: true }) accessor noflip = false;
 
     constructor() {

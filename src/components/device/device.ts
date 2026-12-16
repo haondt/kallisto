@@ -17,7 +17,7 @@ export class KDevice extends KallistoElement {
     static override styles = styles;
 
     /** The device the components inside act as. `auto` follows the viewport, and unset follows what is set around the element. */
-    @property({ reflect: true })
+    @property({ reflect: true, emptyMeansOmitted: true })
     set value(device: Device | null) {
         this.deviceScope.device = device;
     }

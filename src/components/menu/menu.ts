@@ -39,10 +39,10 @@ export class KMenu extends KallistoElement {
     static override styles = styles;
 
     @property({ type: Boolean, reflect: true }) accessor open = false;
-    /** The element that opens the menu, or a selector for exactly one element. Without one, it uses the element in its `anchor` slot. */
+    /** The element that opens the menu, or a selector for exactly one element. The element in its `anchor` slot takes its place. */
     @property() accessor anchor: ElementReference | null = null;
-    @property({ reflect: true }) accessor placement: Placement = "bottom";
-    @property({ reflect: true }) accessor align: Align = "start";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor placement: Placement = "bottom";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor align: Align = "start";
     /** Keeps the menu on its side of the anchor when its scroll container would cover it, instead of moving it to the opposite side. */
     @property({ type: Boolean, reflect: true }) accessor noflip = false;
     /** Space-separated events on the anchor that open the menu. */

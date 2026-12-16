@@ -34,10 +34,12 @@ export class KStatus extends KallistoElement {
 
     @property({ reflect: true }) accessor state: StatusState = "";
     /** A color name, in place of the state's color. */
-    @property({ reflect: true }) accessor color: StatusColor | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: StatusColor | null = null;
     @property({ reflect: true }) accessor message = "";
-    @property({ reflect: true, attribute: "message:placement" }) accessor messagePlacement: Placement = "top";
-    @property({ reflect: true, attribute: "message:align" }) accessor messageAlign: Align = "center";
+    @property({ reflect: true, attribute: "message:placement", emptyMeansOmitted: true })
+    accessor messagePlacement: Placement = "top";
+    @property({ reflect: true, attribute: "message:align", emptyMeansOmitted: true }) accessor messageAlign: Align =
+        "center";
 
     constructor() {
         super();

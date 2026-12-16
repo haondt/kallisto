@@ -42,8 +42,8 @@ export class KField extends KallistoElement {
      * `seamless` shows no label, description or messages, and tells the controls inside to look like the text around
      * them. The controls are still named and described.
      */
-    @property({ reflect: true }) accessor variant: FieldVariant = "default";
-    @property({ reflect: true }) accessor maxWidth: MaxWidth = "full";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: FieldVariant = "default";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor maxWidth: MaxWidth = "full";
 
     // What the field says about itself to the controls inside it, which decide what to do with it.
     #provider = new ContextProvider(this, CONTROL_CONTEXT);

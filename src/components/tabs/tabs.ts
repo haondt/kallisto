@@ -29,9 +29,9 @@ export class KTabs extends KallistoElement {
         this.addDirectEventListener(KTriggerSelectEvent.type, this.#selectRequestedTabs);
     }
 
-    @property({ reflect: true }) accessor wrap: Wrap = "nowrap";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor wrap: Wrap = "nowrap";
     @property({ type: Boolean, reflect: true }) accessor multi = false;
-    @property({ reflect: true }) accessor justify: TabsJustify = "start";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor justify: TabsJustify = "start";
     @property({ type: Boolean, reflect: true }) accessor sticky = false;
 
     protected override render() {

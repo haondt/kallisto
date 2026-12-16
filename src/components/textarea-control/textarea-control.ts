@@ -25,7 +25,7 @@ export class KTextareaControl extends KallistoFormControl implements Htmx4FormEl
     @property() accessor value = "";
     @property() accessor placeholder = "";
     @property({ type: Number }) accessor rows = 3;
-    @property() accessor autocomplete = "";
+    @property() accessor autocomplete: string | null = null;
     @property({ type: Number }) accessor minlength: number | undefined;
     @property({ type: Number }) accessor maxlength: number | undefined;
     /** Selects the text once, when it first renders. */
@@ -74,7 +74,7 @@ export class KTextareaControl extends KallistoFormControl implements Htmx4FormEl
             rows=${this.rows}
             .value=${this.value}
             placeholder=${this.placeholder}
-            autocomplete=${ifDefined(this.autocomplete || "off")}
+            autocomplete=${this.autocomplete ?? "off"}
             maxlength=${ifDefined(this.maxlength)}
             ?required=${this.required}
             ?disabled=${this.disabled}

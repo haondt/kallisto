@@ -37,7 +37,7 @@ const logger = getLogger(K_NUMBER_CONTROL);
 export class KNumberControl extends KallistoTextBackedControl implements Htmx4FormElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor type: QuantityType = "number";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor type: QuantityType = "number";
     /** The lowest value, written as a value of the type. */
     @property() accessor min = "";
     /** The highest value, written as a value of the type. */

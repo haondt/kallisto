@@ -50,10 +50,10 @@ export class KSidebar extends KallistoElement {
     @property({ type: Boolean, reflect: true }) accessor rail = false;
 
     /** `seamless` removes the space around the entries. */
-    @property({ reflect: true }) accessor variant: SidebarVariant = "default";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: SidebarVariant = "default";
 
     /** The space between the entries. */
-    @property({ reflect: true }) accessor gap: SidebarGap = "line";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor gap: SidebarGap = "line";
 
     /** Stops a click on an item from asking the page to close its drawer. */
     @property({ type: Boolean, reflect: true, attribute: "page:noclosesidebar" }) accessor pageNoCloseSidebar = false;

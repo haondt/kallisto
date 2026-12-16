@@ -29,14 +29,14 @@ export class KTooltip extends KallistoElement {
     static override styles = styles;
 
     @property() accessor text = "";
-    @property({ reflect: true }) accessor placement: Placement = "top";
-    @property({ reflect: true }) accessor align: Align = "center";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor placement: Placement = "top";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor align: Align = "center";
     @property({ type: Boolean, reflect: true }) accessor open = false;
     /** Shows straight away, instead of after `--k-tooltip-delay`. */
     @property({ type: Boolean, reflect: true }) accessor instant = false;
     /** Keeps the tooltip on its side of the anchor when its scroll container would cover it, instead of moving it to the opposite side. */
     @property({ type: Boolean, reflect: true }) accessor noflip = false;
-    /** The element to watch and sit next to, or a selector for exactly one element. Without one, it uses the element in its `anchor` slot. */
+    /** The element to watch and sit next to, or a selector for exactly one element. The element in its `anchor` slot takes its place. */
     @property() accessor anchor: ElementReference | null = null;
 
     #onOff = new OnOffStateController(this, {

@@ -38,10 +38,10 @@ export type CardTemplate = (typeof CARD_TEMPLATES)[keyof typeof CARD_TEMPLATES];
 export class KCard extends KallistoElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor variant: CardVariant = "outline";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: CardVariant = "outline";
     /** `outline` colors the border and `fill` the background. Defaults to `default`, or the template's color. */
-    @property({ reflect: true }) accessor color: CardColor | null = null;
-    @property({ reflect: true }) accessor template: CardTemplate | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: CardColor | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor template: CardTemplate | null = null;
     @property() accessor label = "";
 
     constructor() {

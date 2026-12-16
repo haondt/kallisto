@@ -24,8 +24,8 @@ export class KIconButton extends KallistoElement {
     @property() accessor icon = "";
     /** The button's accessible name. There is no visible text, so it defaults to the icon's name. */
     @property() accessor label = "";
-    @property() accessor color: Color = "text";
-    @property() accessor variant: ButtonVariant = "ghost";
+    @property({ emptyMeansOmitted: true }) accessor color: Color = "text";
+    @property({ emptyMeansOmitted: true }) accessor variant: ButtonVariant = "ghost";
     @property({ type: Boolean, reflect: true }) accessor disabled = false;
     @property({ type: Boolean, reflect: true }) accessor toggleable = false;
     @property({ type: Boolean, reflect: true }) accessor toggled = false;

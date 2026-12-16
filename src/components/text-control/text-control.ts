@@ -26,8 +26,8 @@ export class KTextControl extends KallistoFormControl implements Htmx4FormElemen
 
     @property() accessor value = "";
     @property() accessor placeholder = "";
-    @property({ reflect: true }) accessor type: TextInputType = "text";
-    @property() accessor autocomplete = "";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor type: TextInputType = "text";
+    @property() accessor autocomplete: string | null = null;
     @property() accessor inputmode = "";
     @property() accessor pattern: string | undefined;
     @property({ type: Number }) accessor minlength: number | undefined;
@@ -73,7 +73,7 @@ export class KTextControl extends KallistoFormControl implements Htmx4FormElemen
             type=${this.type}
             .value=${this.value}
             placeholder=${this.placeholder}
-            autocomplete=${ifDefined(this.autocomplete || "off")}
+            autocomplete=${this.autocomplete ?? "off"}
             inputmode=${ifDefined(this.inputmode || undefined)}
             maxlength=${ifDefined(this.maxlength)}
             ?required=${this.required}

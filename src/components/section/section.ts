@@ -50,9 +50,9 @@ export class KSection extends KallistoElement {
     @property({ type: Boolean, reflect: true, attribute: "indent:desktop" }) accessor indentDesktop = false;
     /** `indent`, only on mobile. */
     @property({ type: Boolean, reflect: true, attribute: "indent:mobile" }) accessor indentMobile = false;
-    @property({ reflect: true }) accessor color: SectionColor | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: SectionColor | null = null;
     /** The header's look and role: `title` and `subtitle` are headings (levels 1 and 2), `label` looks like a subtitle but isn't one. */
-    @property({ reflect: true }) accessor variant: SectionVariant = "subtitle";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: SectionVariant = "subtitle";
     /** Shows a link to the section in the header. Without an `id` on the section, it gets one made from the label. */
     @property({ type: Boolean, reflect: true }) accessor link = false;
     /** `link`, with the id made from the sections it is inside as well as its own label. */

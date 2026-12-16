@@ -1,4 +1,5 @@
 import { type CSSResult, css, unsafeCSS } from "lit";
+import { SORT_DIRECTIONS } from "../../core/events/common.ts";
 import { STICKY_BARS_HEIGHT, STICKY_DOCKS_HEIGHT } from "../../core/scroll/offset.ts";
 import { TABLE_ATTRIBUTES } from "./attributes.ts";
 import { CELL_PROPERTIES } from "./cell-properties.ts";
@@ -33,7 +34,8 @@ const ROWS = `:where(${K_TR})`;
 const CELLS = `:where(${K_TD}, ${K_TH})`;
 const HEADERS = `:where(${K_TH})`;
 const SORTABLE_HEADERS = `:where(${K_TH}[${TABLE_ATTRIBUTES.sortable}])`;
-const UNSORTED_SORT_BUTTONS = `:where(${K_TH}:not([${TABLE_ATTRIBUTES.sort}])) > :where([${SORT_BUTTON_ATTRIBUTE}])`;
+const UNSORTED_HEADERS = `${K_TH}:not([${TABLE_ATTRIBUTES.sort}="${SORT_DIRECTIONS.ascending}"]):not([${TABLE_ATTRIBUTES.sort}="${SORT_DIRECTIONS.descending}"])`;
+const UNSORTED_SORT_BUTTONS = `:where(${UNSORTED_HEADERS}) > :where([${SORT_BUTTON_ATTRIBUTE}])`;
 
 export const tableCellStyles = css`
     @layer k-component {

@@ -28,8 +28,8 @@ export type ContentLayout = (typeof CONTENT_LAYOUTS)[keyof typeof CONTENT_LAYOUT
 export class KContent extends KallistoElement {
     static override styles = styles;
 
-    @property({ reflect: true }) accessor layout: ContentLayout = "top";
-    @property({ reflect: true }) accessor maxWidth: MaxWidth = "m";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor layout: ContentLayout = "top";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor maxWidth: MaxWidth = "m";
     /** Turns off the fade at an edge that has more to scroll to. */
     @property({ type: Boolean, reflect: true }) accessor nofade = false;
 

@@ -3,11 +3,13 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
+import { resolveElementReferences } from "../../core/dom/element-reference.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { resolveEventTypes } from "../../core/events/resolve.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
+import { getLogger } from "../../core/log.ts";
 import "../spinner/spinner.ts";
 import { styles } from "./button.styles.ts";
 import { K_BUTTON } from "./tag.ts";
@@ -24,14 +26,16 @@ export type ButtonVariant = (typeof BUTTON_VARIANTS)[keyof typeof BUTTON_VARIANT
 export const BUTTON_TYPES = { button: "button", submit: "submit", reset: "reset" } as const;
 export type ButtonType = (typeof BUTTON_TYPES)[keyof typeof BUTTON_TYPES];
 
+const logger = getLogger(K_BUTTON);
+
 @customElement(K_BUTTON)
 export class KButton extends KallistoElement {
     static override styles = styles;
     static override shadowRootOptions = { ...KallistoElement.shadowRootOptions, delegatesFocus: true };
 
-    @property({ reflect: true }) accessor variant: ButtonVariant = "fill";
-    @property({ reflect: true }) accessor color: Color = "text";
-    @property({ reflect: true }) accessor type: ButtonType = "button";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor variant: ButtonVariant = "fill";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: Color = "text";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor type: ButtonType = "button";
     /** Makes the button a switch: clicking it toggles `toggled`, and while it isn't toggled the button is faded. */
     @property({ type: Boolean, reflect: true }) accessor toggleable = false;
     @property({ type: Boolean, reflect: true }) accessor toggled = false;
@@ -90,7 +94,8 @@ export class KButton extends KallistoElement {
 
     #isFromSource(event: Event) {
         if (this.loadingSource === null) return true;
-        return event.target instanceof Element && event.target.matches(this.loadingSource);
+        if (!(event.target instanceof Element)) return false;
+        return resolveElementReferences(this, this.loadingSource).includes(event.target);
     }
 
     #showLoadingHandler = (event: Event) => {
@@ -102,11 +107,10 @@ export class KButton extends KallistoElement {
     };
 
     #loadingDelay() {
-        return (
-            parseDuration(this.loadingDelay) ??
-            parseDuration(getComputedStyle(this).getPropertyValue("--_button-loading-delay")) ??
-            0
-        );
+        const delay = parseDuration(this.loadingDelay);
+        if (this.loadingDelay !== null && delay === null)
+            logger.warnOnce(`"${this.loadingDelay}" is not a valid timespan`);
+        return delay ?? parseDuration(getComputedStyle(this).getPropertyValue("--_button-loading-delay")) ?? 0;
     }
 
     #hideLoadingHandler = (event: Event) => {

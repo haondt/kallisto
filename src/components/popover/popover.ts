@@ -29,32 +29,37 @@ export class KPopover extends KallistoElement {
 
     @property({ type: Boolean, reflect: true }) accessor open = false;
     /** Which side of the anchor it sits on. `start` and `end` follow the text direction. */
-    @property({ reflect: true }) accessor placement: Placement = "bottom";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor placement: Placement = "bottom";
     /** The anchor's edge it lines up with. */
-    @property({ reflect: true }) accessor align: Align = "start";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor align: Align = "start";
     /** How it moves to stay inside the window and the anchor's scroll container, when there is room to. */
-    @property({ reflect: true }) accessor fit: Fit = FITS.none;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor fit: Fit = FITS.none;
     /** `fit` along the x axis. */
-    @property({ reflect: true, attribute: "fit:x" }) accessor fitX: Fit | null = null;
+    @property({ reflect: true, attribute: "fit:x", emptyMeansOmitted: true }) accessor fitX: Fit | null = null;
     /** `fit` along the y axis. */
-    @property({ reflect: true, attribute: "fit:y" }) accessor fitY: Fit | null = null;
+    @property({ reflect: true, attribute: "fit:y", emptyMeansOmitted: true }) accessor fitY: Fit | null = null;
     /** `fit` for the window only. */
-    @property({ reflect: true, attribute: "fit:window" }) accessor fitWindow: Fit | null = null;
+    @property({ reflect: true, attribute: "fit:window", emptyMeansOmitted: true }) accessor fitWindow: Fit | null =
+        null;
     /** `fit` for the window only, along the x axis. */
-    @property({ reflect: true, attribute: "fit:window:x" }) accessor fitWindowX: Fit | null = null;
+    @property({ reflect: true, attribute: "fit:window:x", emptyMeansOmitted: true }) accessor fitWindowX: Fit | null =
+        null;
     /** `fit` for the window only, along the y axis. */
-    @property({ reflect: true, attribute: "fit:window:y" }) accessor fitWindowY: Fit | null = null;
+    @property({ reflect: true, attribute: "fit:window:y", emptyMeansOmitted: true }) accessor fitWindowY: Fit | null =
+        null;
     /** What happens to it when `fit` couldn't keep it inside the window and the anchor's scroll container. */
-    @property({ reflect: true }) accessor overflow: Overflow = OVERFLOWS.spill;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor overflow: Overflow = OVERFLOWS.spill;
     /** `overflow` along the x axis. */
-    @property({ reflect: true, attribute: "overflow:x" }) accessor overflowX: Overflow | null = null;
+    @property({ reflect: true, attribute: "overflow:x", emptyMeansOmitted: true }) accessor overflowX: Overflow | null =
+        null;
     /** `overflow` along the y axis. */
-    @property({ reflect: true, attribute: "overflow:y" }) accessor overflowY: Overflow | null = null;
+    @property({ reflect: true, attribute: "overflow:y", emptyMeansOmitted: true }) accessor overflowY: Overflow | null =
+        null;
     /** Closes it when the window or one of the anchor's scroll containers scrolls. */
     @property({ type: Boolean, reflect: true }) accessor closeonscroll = false;
     /** Turns off the soft fade around the surface. */
     @property({ type: Boolean, reflect: true }) accessor nofade = false;
-    /** The element it sits next to, or a selector for exactly one element. Without one, it sits next to the element in its `anchor` slot. */
+    /** The element it sits next to, or a selector for exactly one element. The element in its `anchor` slot takes its place. */
     @property() accessor anchor: ElementReference | null = null;
     /** A point in the window, in place of the anchor, for the popover to sit next to. */
     @property({ attribute: false }) accessor anchorpoint: AnchorPoint | null = null;
