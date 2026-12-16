@@ -324,7 +324,7 @@ test("blurring an empty required control shows its message", async () => {
 });
 
 test("validateon picks the triggers, and none turns them off", async () => {
-    const el = await make({ validateon: "focus" }, '<k-text-control name="n" required></k-text-control>');
+    const el = await make({}, '<k-text-control name="n" required validateon="focus"></k-text-control>');
     const c = control(el);
     await fire(el, c, "focusout");
     expect(shown(el)).toBe("");
@@ -332,14 +332,14 @@ test("validateon picks the triggers, and none turns them off", async () => {
     expect(shown(el)).toBe(c.problems[0]?.message ?? "");
 
     const message = shown(el);
-    el.setAttribute("validateon", "none");
-    el.setAttribute("clearvalidationon", "none");
+    c.setAttribute("validateon", "none");
+    c.setAttribute("clearvalidationon", "none");
     await type(el, c, "x");
     expect(shown(el)).toBe(message);
 });
 
 test("valid: and invalid: are whether the control is showing a message", async () => {
-    const el = await make({ validateon: "invalid:blur" }, '<k-text-control name="n" required></k-text-control>');
+    const el = await make({}, '<k-text-control name="n" required validateon="invalid:blur"></k-text-control>');
     const c = control(el);
     await fire(el, c, "focusout");
     expect(shown(el)).toBe("");
@@ -350,14 +350,14 @@ test("valid: and invalid: are whether the control is showing a message", async (
     await fire(el, c, "focusout");
     expect(shown(el)).toBe("");
 
-    el.setAttribute("validateon", "valid:blur");
+    c.setAttribute("validateon", "valid:blur");
     await type(el, c, "");
     await fire(el, c, "focusout");
     expect(shown(el)).toBe(c.problems[0]?.message ?? "");
 });
 
 test("input doesn't fire on focus, so focus validates only when asked", async () => {
-    const el = await make({ validateon: "focus" }, '<k-text-control name="n" required></k-text-control>');
+    const el = await make({}, '<k-text-control name="n" required validateon="focus"></k-text-control>');
     const c = control(el);
     await fire(el, c, "focusin");
     expect(shown(el)).toBe(c.problems[0]?.message ?? "");
@@ -366,8 +366,8 @@ test("input doesn't fire on focus, so focus validates only when asked", async ()
 
 test("a clear and a validate on the same event go straight to the new state", async () => {
     const el = await make(
-        { validateon: "invalid:input", clearvalidationon: "invalid:input" },
-        '<k-text-control name="n" required pattern="[0-9]+"></k-text-control>',
+        {},
+        '<k-text-control name="n" required pattern="[0-9]+" validateon="invalid:input" clearvalidationon="invalid:input"></k-text-control>',
     );
     const c = control(el);
     invalid(c);
@@ -387,8 +387,8 @@ test("a clear and a validate on the same event go straight to the new state", as
 
 test("clearvalidationon removes the message without validating", async () => {
     const el = await make(
-        { validateon: "none", clearvalidationon: "invalid:input" },
-        '<k-text-control name="n" required></k-text-control>',
+        {},
+        '<k-text-control name="n" required validateon="none" clearvalidationon="invalid:input"></k-text-control>',
     );
     const c = control(el);
     invalid(c);
@@ -400,14 +400,14 @@ test("clearvalidationon removes the message without validating", async () => {
 });
 
 test("a control's error is dropped by the same rules as a client message", async () => {
-    const el = await make({ validateon: "none" }, '<k-text-control name="n" error="Taken"></k-text-control>');
+    const el = await make({}, '<k-text-control name="n" error="Taken" validateon="none"></k-text-control>');
     const c = control(el);
     await c.updateComplete;
     await fire(el, c, "input");
     expect(c.error).toBe("Taken");
     expect(shown(el)).toBe("Taken");
 
-    el.setAttribute("clearvalidationon", "input");
+    c.setAttribute("clearvalidationon", "input");
     await fire(el, c, "input");
     expect(c.error).toBe("");
     expect(shown(el)).toBe("");

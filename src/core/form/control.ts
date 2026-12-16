@@ -171,8 +171,8 @@ export abstract class KallistoFormControl extends KallistoElement implements For
         return this.elementInternals.states;
     }
 
-    #tryGetAttributeFromAncestor(attribute: string, fallback: string): string {
-        return this.closest(`[${attribute}]`)?.getAttribute(attribute) ?? fallback;
+    #readValidationSetting(attribute: string, fallback: string): string {
+        return this.getAttribute(attribute) ?? fallback;
     }
 
     // Report the given problems via k:after:validate event
@@ -191,7 +191,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
 
         const hasReportedProblems = this.#reportedProblems.length > 0;
         const shouldClear = validationTriggerMatches(
-            this.#tryGetAttributeFromAncestor(
+            this.#readValidationSetting(
                 VALIDATION_SETTINGS.clearValidationOn.attribute,
                 VALIDATION_SETTINGS.clearValidationOn.fallback,
             ),
@@ -199,7 +199,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
             hasReportedProblems,
         );
         const shouldValidate = validationTriggerMatches(
-            this.#tryGetAttributeFromAncestor(
+            this.#readValidationSetting(
                 VALIDATION_SETTINGS.validateOn.attribute,
                 VALIDATION_SETTINGS.validateOn.fallback,
             ),

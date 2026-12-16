@@ -136,23 +136,18 @@ test("a control on its own validates on blur by default, then on every input", a
     expect(inner(el).getAttribute("aria-invalid")).toBe("true");
 });
 
-test("the settings come from the control, or the nearest element around it that has them", async () => {
-    const own = await make({ required: "", validateon: "focus" }, '<div validateon="blur">');
+test("the settings come from the control alone, not from an element around it", async () => {
+    const own = await make({ required: "", validateon: "focus" });
     const events = heard(own);
     await fire(own, "focusout");
     expect(events).toEqual([]);
     await fire(own, "focusin");
     expect(events).toHaveLength(1);
 
-    const outer = document.createElement("section");
-    outer.setAttribute("validateon", "none");
-    outer.innerHTML = '<div validateon="blur"><k-text-control required></k-text-control></div>';
-    document.body.append(outer);
-    const nested = outer.querySelector("k-text-control")!;
-    await nested.updateComplete;
-    const nestedEvents = heard(nested);
-    await fire(nested, "focusout");
-    expect(nestedEvents).toHaveLength(1);
+    const wrapped = await make({ required: "" }, '<div validateon="none">');
+    const wrappedEvents = heard(wrapped);
+    await fire(wrapped, "focusout");
+    expect(wrappedEvents).toHaveLength(1);
 
     const none = await make({ required: "", validateon: "none" });
     const noneEvents = heard(none);
