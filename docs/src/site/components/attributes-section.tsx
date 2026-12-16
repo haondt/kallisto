@@ -2,10 +2,18 @@ import type { Children } from "@kitajs/html";
 import { url } from "../../config.ts";
 
 export const ANY_VALUE = Symbol("any value");
+export const ELEMENT_ID = Symbol("element id");
+export const EVENT_NAMES = Symbol("event names");
 export const TIMESPAN = Symbol("timespan");
 export const EXTENDED_SELECTOR = Symbol("extended selector");
 
-type AttributeValue = string | typeof ANY_VALUE | typeof TIMESPAN | typeof EXTENDED_SELECTOR;
+type AttributeValue =
+    | string
+    | typeof ANY_VALUE
+    | typeof ELEMENT_ID
+    | typeof EVENT_NAMES
+    | typeof TIMESPAN
+    | typeof EXTENDED_SELECTOR;
 
 function AttributeValueCode({ value }: { value: AttributeValue }) {
     if (value === ANY_VALUE)
@@ -14,6 +22,13 @@ function AttributeValueCode({ value }: { value: AttributeValue }) {
                 {"*"}
             </k-code>
         );
+    if (value === ELEMENT_ID)
+        return (
+            <>
+                An element <k-code>id</k-code>
+            </>
+        );
+    if (value === EVENT_NAMES) return <>Whitespace-delimited list of event names</>;
     if (value === TIMESPAN)
         return (
             <a hx-boost="true" href={url("concepts/timespans")}>

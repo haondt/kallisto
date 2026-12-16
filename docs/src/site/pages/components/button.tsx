@@ -1,5 +1,11 @@
-import { url } from "../../../config.ts";
-import { AttributesSection } from "../../components/attributes-section.tsx";
+import {
+    ANY_VALUE,
+    AttributesSection,
+    ELEMENT_ID,
+    EVENT_NAMES,
+    EXTENDED_SELECTOR,
+    TIMESPAN,
+} from "../../components/attributes-section.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
 import { EventsSection } from "../../components/events-section/events-section.tsx";
@@ -54,11 +60,13 @@ export default function Button() {
                     },
                     {
                         name: "form",
+                        values: [ELEMENT_ID],
                         defaultText: "enclosing form",
-                        description: "The id of the form to submit or reset",
+                        description: "The form to submit or reset",
                     },
                     {
                         name: "name",
+                        values: [ANY_VALUE],
                         description: (
                             <>
                                 The name the button submits its <k-code>[value]</k-code> under when it submits the form
@@ -67,6 +75,7 @@ export default function Button() {
                     },
                     {
                         name: "value",
+                        values: [ANY_VALUE],
                         description: (
                             <>
                                 What the button submits under its <k-code>[name]</k-code>
@@ -103,35 +112,41 @@ export default function Button() {
                     },
                     {
                         name: "showloading",
+                        values: [EVENT_NAMES],
                         description: (
                             <>
-                                Space-separated events that turn <k-code>[loading]</k-code> on
+                                Events that turn <k-code>[loading]</k-code> on
                             </>
                         ),
                     },
                     {
                         name: "hideloading",
+                        values: [EVENT_NAMES],
                         description: (
                             <>
-                                Space-separated events that turn <k-code>[loading]</k-code> off
+                                Events that turn <k-code>[loading]</k-code> off
                             </>
                         ),
                     },
                     {
                         name: "loadingsource",
+                        values: [EXTENDED_SELECTOR],
+
                         defaultText: "this button",
-                        description: "A selector for the elements the loading events must come from",
+                        description: (
+                            <>
+                                Elements that dispatch the <k-code>[*loading]</k-code> events
+                            </>
+                        ),
                     },
                     {
                         name: "loadingdelay",
+                        values: [TIMESPAN],
+
                         default: "--k-loading-delay",
                         description: (
                             <>
-                                How long a <k-code>show</k-code> event waits before the spinner appears, as a{" "}
-                                <a hx-boost="true" href={url("concepts/timespans")}>
-                                    timespan
-                                </a>
-                                .
+                                How long a <k-code>show</k-code> event waits before the spinner appears
                             </>
                         ),
                     },
