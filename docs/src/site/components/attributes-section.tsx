@@ -1,11 +1,32 @@
 import type { Children } from "@kitajs/html";
 
+export const ANY_VALUE = Symbol("any value");
+export const EMPTY_VALUE = Symbol("empty value");
+
+type AttributeValue = string | typeof ANY_VALUE | typeof EMPTY_VALUE;
+
+function AttributeValueCode({ value }: { value: AttributeValue }) {
+    if (value === ANY_VALUE)
+        return (
+            <k-code class="fg-secret" safe>
+                {"*"}
+            </k-code>
+        );
+    if (value === EMPTY_VALUE)
+        return (
+            <k-code class="fg-secret" safe>
+                {"<empty>"}
+            </k-code>
+        );
+    return <k-code>{value}</k-code>;
+}
+
 type AttributeDescriptor = {
     name: string;
     /** The component doesn't work without it. */
     required?: boolean;
-    values?: string[];
-    default?: string;
+    values?: AttributeValue[];
+    default?: AttributeValue;
     /** A default that is a description rather than a value, so it isn't set in code. */
     defaultText?: string;
     description: Children;
@@ -22,13 +43,13 @@ function AttributeCells({ attribute }: { attribute: AttributeDescriptor }) {
                 {attribute.values && (
                     <k-frame flex="row-wrap" gap="line">
                         {attribute.values.map((value) => (
-                            <k-code>{value}</k-code>
+                            <AttributeValueCode value={value} />
                         ))}
                     </k-frame>
                 )}
             </k-td>
             <k-td>
-                {attribute.default && <k-code>{attribute.default}</k-code>}
+                {attribute.default !== undefined && <AttributeValueCode value={attribute.default} />}
                 {attribute.defaultText}
             </k-td>
             <k-td>{attribute.required && "Yes"}</k-td>
