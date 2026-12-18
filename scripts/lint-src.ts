@@ -11,6 +11,7 @@ import { Glob } from "bun";
 
 const SRC_DIR = resolve(import.meta.dir, "../src");
 const COMPONENTS_DIR = `${SRC_DIR}/components`;
+const STYLE_GENERATORS_PREFIX = "styles/";
 const COMPONENT_INDEX = /^components\/([^/]+)\/index\.ts$/;
 const COMPONENT_TAG = /<k-([a-z0-9-]+)/g;
 const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g;
@@ -27,6 +28,7 @@ const transpiler = new Bun.Transpiler({ loader: "ts" });
 const sources = new Map<string, string>();
 const rawSources = new Map<string, string>();
 for await (const path of new Glob("**/*.ts").scan({ cwd: SRC_DIR })) {
+    if (path.startsWith(STYLE_GENERATORS_PREFIX)) continue;
     const source = await Bun.file(`${SRC_DIR}/${path}`).text();
     rawSources.set(`${SRC_DIR}/${path}`, source);
     sources.set(`${SRC_DIR}/${path}`, source.replace(BLOCK_COMMENT, "").replace(LINE_COMMENT, ""));

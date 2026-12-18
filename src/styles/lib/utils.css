@@ -517,29 +517,6 @@
         height: var(--k-border-width);
         background: var(--k-color-border);
     }
-    /* A block, so that a table wider than its parent scrolls sideways. */
-    table {
-        display: block;
-        max-width: 100%;
-        overflow-x: auto;
-    }
-    th,
-    td {
-        padding: var(--k-line-spacing);
-        text-align: left;
-        vertical-align: top;
-        border-bottom: var(--k-border-width) solid var(--k-color-border);
-    }
-    th {
-        font-weight: 500;
-        color: var(--k-color-title);
-    }
-    thead :is(th, td) {
-        border-bottom-color: var(--k-color-border-strong);
-    }
-    :is(thead, tbody, tfoot):last-child > tr:last-child > :is(th, td) {
-        border-bottom: 0;
-    }
     img {
         max-width: 100%;
         height: auto;

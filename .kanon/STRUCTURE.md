@@ -24,11 +24,11 @@ src/
     responsive/            breakpoints (also read by the build), devices, DeviceScope
     scroll/, prism/, i18n/ (en built in; other languages under languages/<code>/, imported separately)
     *.ts                   controllers and helpers: context, anchor, on-off, pointer, observe, listeners, htmx, dom, math, cron, quantity
-  styles/                  see Stylesheets
+  styles/                  see Stylesheets; `lib/*.ts` generate stylesheets, imported with `@import "virtual:lib/<name>.css"` (a default export returning CSS)
 scripts/
   build.ts                 builds dist/: split ESM, CSS, IIFE bundle, .d.ts; `--watch` skips the .d.ts step
   lint-docs.ts             checks docs pages against the conventions that can be checked mechanically
-  css/                     Bun plugin: expands `(-k-breakpoint: name)` and provides the virtual `until-ready.css`, `scoped.css` and `lite-<name>.css`
+  css/                     Bun plugin: expands `(-k-breakpoint: name)` and resolves `virtual:<path>.css` to the default export of `src/styles/<path>.ts`; helpers `readStyleSheet` and `componentTags`
 tests/                     mirrors src; setup.ts registers happy-dom and stubs `attachInternals`
 docs/                      own package, imports the built library from ../dist
   src/site/                layout.tsx (`NAVIGATION` is the sidebar), pages/<section>/<name>.tsx (one per URL; component pages are pages/components/<name>.tsx), components/ (page building blocks)
@@ -47,6 +47,21 @@ perf/                      own package, see perf/vision.md; perf.ts is generated
 | `kallisto.elements.css` | Styles for plain HTML elements and the document |
 | `kallisto.lite.css` | Imports each `kallisto.lite-<name>.css`: the styles of a lite component, a CSS-only `<k-lite-*>` version of a component that is never registered. Its rules are `LITE_<NAME>_CSS` in `components/<name>/<name>.lite.ts`, shared with the component that renders it |
 | `kallisto.extras.css` | Every optional stylesheet that isn't a theme: currently utils, elements and lite |
+
+## Commands
+
+Run project tasks through the `justfile`, not the underlying tools directly:
+
+| Recipe | Does |
+|---|---|
+| `just test [args]` | `bun test`; pass a path or filter as `args` |
+| `just lint` | `bun check` (library and docs), Biome, the docs lint and `scripts/lint-src.ts` |
+| `just fix` | Biome with `--write --unsafe` |
+| `just build` | builds `dist/` |
+| `just build-docs` | `just build`, then the docs site into `docs/dist` |
+| `just demo [-p port]` | watches and rebuilds the library and docs, and serves `docs/dist` (default port 3000) |
+| `just perf [contender] [-n runs]` | `just build`, then the perf benchmarks |
+| `just setup`, `just perf-setup`, `just clean` | install dependencies (plus Prism languages), install Playwright's Chromium, remove `dist` and `node_modules` |
 
 ## Tech stack
 

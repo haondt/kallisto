@@ -292,3 +292,7 @@ sections:
       ## `k-page` sidebar and aside attributes
 
       Move `variant="seamless"` on the sidebar to `sidebar:variant="seamless"`, `sidebaropen` to `sidebar:open`, `rail` to `sidebar:rail` and `railtoggle` to `sidebar:railtoggle`. Add `aside:position` (`end|top|bottom|hidden`), with `aside:position:mobile` and `aside:position:desktop` taking the same values for each breakpoint. Update the docs rows, tests and `src` uses.
+    - |-
+      ## `controls` attribute on `k-*-control`
+
+      Give the `k-*-control` components a `controls` attribute like `k-code-block`'s. The only values for now are `copy` and `clear`.

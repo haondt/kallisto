@@ -17,7 +17,7 @@ const DEFAULT_MARKUP = `<k-section class="p-card" label="Newsletter signup" inde
     <k-text-control placeholder="you@example.com" type="email"></k-text-control>
   </k-field>
   <k-button color="primary">Register</k-button>
-</k-frame>`;
+</k-section>`;
 
 const DEVICES = [
     { text: "Desktop", device: "desktop" },
