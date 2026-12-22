@@ -11,18 +11,10 @@ import { parseDuration } from "../../core/humanize.ts";
 import { EventListeners } from "../../core/listeners.ts";
 import { getLogger } from "../../core/log.ts";
 import "../spinner/spinner.ts";
+import type { ButtonVariant } from "./button.spec.ts";
 import { styles } from "./button.styles.ts";
 import { K_BUTTON } from "./tag.ts";
 
-export const BUTTON_VARIANTS = {
-    fill: "fill",
-    ghost: "ghost",
-    plain: "plain",
-    outline: "outline",
-    border: "border",
-    borderless: "borderless",
-} as const;
-export type ButtonVariant = (typeof BUTTON_VARIANTS)[keyof typeof BUTTON_VARIANTS];
 export const BUTTON_TYPES = { button: "button", submit: "submit", reset: "reset" } as const;
 export type ButtonType = (typeof BUTTON_TYPES)[keyof typeof BUTTON_TYPES];
 

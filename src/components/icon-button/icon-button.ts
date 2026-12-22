@@ -7,7 +7,7 @@ import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core
 import { ProxyEvents } from "../../core/events/proxy.ts";
 import { K_BUTTON } from "../button/tag.ts";
 import "../button/button.ts";
-import type { ButtonVariant } from "../button/button.ts";
+import type { ButtonVariant } from "../button/button.spec.ts";
 import "../icon/icon.ts";
 import { styles } from "./icon-button.styles.ts";
 import { K_ICON_BUTTON } from "./tag.ts";

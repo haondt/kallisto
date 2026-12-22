@@ -9,6 +9,7 @@
 //
 import { watch } from "node:fs";
 import { Glob } from "bun";
+import { COMPONENT_SPECS } from "../src/spec.ts";
 import { cssPlugin } from "./css/plugin.ts";
 import { generateLanguages, globalPrismPlugin } from "./prism-languages.ts";
 
@@ -41,6 +42,7 @@ async function build() {
             entrypoints: [
                 "./src/index.ts",
                 "./src/core/config/configuration.ts",
+                "./src/spec.ts",
                 ...components,
                 ...translations,
                 ...languages,
@@ -73,6 +75,8 @@ async function build() {
     for (const path of new Glob("dist/styles/kallisto*.css").scanSync()) {
         await Bun.write(path.replace("dist/styles/", "dist/").replace(/\.css$/, ".min.css"), Bun.file(path));
     }
+
+    await Bun.write("dist/kallisto.spec.json", `${JSON.stringify({ components: COMPONENT_SPECS }, null, 2)}\n`);
 
     if (!watching) await Bun.$`bun tsc -p tsconfig.build.json`;
     return true;

@@ -26,6 +26,11 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./kallisto.spec.json": "./dist/kallisto.spec.json",
+    "./spec": {
+      "types": "./dist/spec.d.ts",
+      "default": "./dist/spec.js"
+    },
     "./kallisto.css": "./dist/styles/kallisto.css",
     "./kallisto.ichor.css": "./dist/styles/kallisto.ichor.css",
     "./kallisto.anemone.css": "./dist/styles/kallisto.anemone.css",

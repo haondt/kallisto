@@ -9,7 +9,7 @@ import { ON_OFF_AFTER_EVENTS, ON_OFF_BEFORE_EVENTS, ON_OFF_TRIGGER_EVENTS } from
 import type { Align, Placement } from "../../core/placement/place.ts";
 import { K_MENU } from "../menu/tag.ts";
 import "../button/button.ts";
-import type { ButtonVariant } from "../button/button.ts";
+import type { ButtonVariant } from "../button/button.spec.ts";
 import "../menu/menu.ts";
 import { styles } from "./menu-button.styles.ts";
 import { K_MENU_BUTTON } from "./tag.ts";
