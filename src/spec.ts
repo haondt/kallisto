@@ -4,11 +4,14 @@ import type { ComponentSpec } from "./core/spec/define.ts";
 export type {
     AttributeSpec,
     BooleanAttributeSpec,
+    CustomAttributeSpec,
     EnumerationAttributeSpec,
-    RichText,
     TextAttributeSpec,
     TimespanAttributeSpec,
 } from "./core/spec/attribute.ts";
 export type { ComponentSpec } from "./core/spec/define.ts";
+export type { RichText } from "./core/spec/rich-text.ts";
 
-export const COMPONENT_SPECS: readonly ComponentSpec[] = [BUTTON_SPEC];
+export const COMPONENT_SPECS: Readonly<Record<string, ComponentSpec>> = {
+    button: BUTTON_SPEC,
+};

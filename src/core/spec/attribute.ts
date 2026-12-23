@@ -1,3 +1,5 @@
+import type { RichText } from "./rich-text.ts";
+
 interface EnumerationAttributeOptions<Value extends string> {
     description: RichText;
     values: readonly Value[];
@@ -6,11 +8,6 @@ interface EnumerationAttributeOptions<Value extends string> {
 
 export interface EnumerationAttributeSpec<Value extends string = string> extends EnumerationAttributeOptions<Value> {
     kind: "enumeration";
-}
-
-export interface RichText {
-    text: string;
-    html?: string;
 }
 
 interface TextAttributeOptions {
@@ -56,13 +53,24 @@ export interface TimespanAttributeSpec extends TimespanAttributeOptions {
     kind: "timespan";
 }
 
+interface CustomAttributeOptions {
+    description: RichText;
+    values: RichText;
+    omitted?: RichText;
+}
+
+export interface CustomAttributeSpec extends CustomAttributeOptions {
+    kind: "custom";
+}
+
 export type AttributeSpec =
     | EnumerationAttributeSpec
     | TextAttributeSpec
     | BooleanAttributeSpec
     | EventNamesAttributeSpec
     | ExtendedSelectorAttributeSpec
-    | TimespanAttributeSpec;
+    | TimespanAttributeSpec
+    | CustomAttributeSpec;
 
 export const attribute = {
     enumeration<const Value extends string>(
@@ -84,6 +92,9 @@ export const attribute = {
     },
     timespan(options: TimespanAttributeOptions): TimespanAttributeSpec {
         return { kind: "timespan", ...options };
+    },
+    custom(options: CustomAttributeOptions): CustomAttributeSpec {
+        return { kind: "custom", ...options };
     },
 };
 

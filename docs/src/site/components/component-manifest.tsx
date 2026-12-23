@@ -1,14 +1,17 @@
+import type { Children } from "@kitajs/html";
+import { COMPONENT_SPECS } from "kallisto/spec";
 import { url } from "../../config.ts";
+import { renderRichText } from "./render-rich-text.ts";
 
 interface ComponentEntry {
     component: string;
     /** Shown under the title of the component's page and in the component list. */
-    description: JSX.Element;
+    description: Children;
     /** Words a reader might search for that the name and description don't contain. */
     keywords: string[];
 }
 
-export const COMPONENT_ENTRIES: ComponentEntry[] = [
+const HAND_WRITTEN_ENTRIES: ComponentEntry[] = [
     {
         component: "a",
         description: (
@@ -17,11 +20,6 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
             </>
         ),
         keywords: ["link", "anchor", "hyperlink"],
-    },
-    {
-        component: "button",
-        description: <>A component for the user to click on, often to trigger some kind of action.</>,
-        keywords: ["click", "submit", "action"],
     },
     {
         component: "card",
@@ -144,3 +142,13 @@ export const COMPONENT_ENTRIES: ComponentEntry[] = [
         keywords: ["hint", "hover", "help"],
     },
 ];
+
+const SPEC_ENTRIES: ComponentEntry[] = Object.entries(COMPONENT_SPECS).map(([component, spec]) => ({
+    component,
+    description: renderRichText(spec.description),
+    keywords: [...spec.keywords],
+}));
+
+export const COMPONENT_ENTRIES: ComponentEntry[] = [...HAND_WRITTEN_ENTRIES, ...SPEC_ENTRIES].sort((a, b) =>
+    a.component.localeCompare(b.component),
+);

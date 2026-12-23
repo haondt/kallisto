@@ -9,6 +9,7 @@
             "kallisto": ["../dist/index"],
             "kallisto/kallisto.css": ["../dist/styles/kallisto.css"],
             "kallisto/kallisto.*.css": ["../dist/styles/kallisto.*.css"],
+            "kallisto/spec": ["../dist/spec"],
             "kallisto/*": ["../dist/components/*/index"]
         }
     },

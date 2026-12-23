@@ -6,7 +6,7 @@ import { COMPONENT_SPECS } from "../src/spec.ts";
 const BASE_ATTRIBUTES: readonly string[] = (KallistoElement as unknown as { observedAttributes: string[] })
     .observedAttributes;
 
-for (const spec of COMPONENT_SPECS) {
+for (const spec of Object.values(COMPONENT_SPECS)) {
     test(`${spec.tag} spec defaults match the element`, () => {
         const element = document.createElement(spec.tag);
         for (const [name, attribute] of Object.entries(spec.attributes)) {

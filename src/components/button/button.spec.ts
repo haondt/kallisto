@@ -5,6 +5,10 @@ import { K_BUTTON } from "./tag.ts";
 
 export const BUTTON_SPEC = defineComponentSpec({
     tag: K_BUTTON,
+    description: {
+        text: "A component for the user to click on, often to trigger some kind of action.",
+    },
+    keywords: ["click", "submit", "action"],
     attributes: {
         variant: attribute.enumeration({
             values: ["fill", "ghost", "plain", "outline", "border", "borderless"],
@@ -14,12 +18,17 @@ export const BUTTON_SPEC = defineComponentSpec({
         color: attribute.enumeration({
             values: Object.values(COLORS),
             omitted: "text",
-            description: { text: "The color the variant draws with" },
+            description: { text: "The color the look is drawn in" },
         }),
         type: attribute.enumeration({
             values: ["button", "submit", "reset"],
             omitted: "button",
             description: { text: "What a click does to the form" },
+        }),
+        form: attribute.custom({
+            description: { text: "The form to submit or reset" },
+            values: { text: "An element id", html: "An element <code>id</code>" },
+            omitted: { text: "enclosing form" },
         }),
         name: attribute.text({
             description: {
@@ -32,10 +41,6 @@ export const BUTTON_SPEC = defineComponentSpec({
                 text: "What the button submits under its [name]",
                 html: "What the button submits under its <code>[name]</code>",
             },
-        }),
-        form: attribute.text({
-            description: { text: "The form to submit or reset" },
-            omitted: { text: "enclosing form" },
         }),
         formnovalidate: attribute.boolean({ description: { text: "Submits without validating the form" } }),
         disabled: attribute.boolean({ description: { text: "Faded and not clickable" } }),

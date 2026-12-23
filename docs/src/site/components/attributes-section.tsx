@@ -1,5 +1,7 @@
 import type { Children } from "@kitajs/html";
+import { type AttributeSpec, COMPONENT_SPECS } from "kallisto/spec";
 import { url } from "../../config.ts";
+import { renderRichText } from "./render-rich-text.ts";
 
 export const ANY_VALUE = Symbol("any value");
 export const ELEMENT_ID = Symbol("element id");
@@ -81,6 +83,47 @@ type AttributeDescriptor = {
     defaultText?: Children;
     description: Children;
 };
+
+function describeSpecAttribute(name: string, spec: AttributeSpec): AttributeDescriptor {
+    const description = renderRichText(spec.description);
+    switch (spec.kind) {
+        case "enumeration":
+            return { name, description, values: [...spec.values], default: spec.omitted };
+        case "boolean":
+            return { name, description };
+        case "text":
+            return {
+                name,
+                description,
+                values: [ANY_VALUE],
+                defaultText: spec.omitted && renderRichText(spec.omitted),
+            };
+        case "eventNames":
+            return { name, description, values: [EVENT_NAMES] };
+        case "extendedSelector":
+            return {
+                name,
+                description,
+                values: [EXTENDED_SELECTOR],
+                defaultText: spec.omitted && renderRichText(spec.omitted),
+            };
+        case "timespan":
+            return { name, description, values: [TIMESPAN], defaultText: spec.omitted && renderRichText(spec.omitted) };
+        case "custom":
+            return {
+                name,
+                description,
+                valuesText: renderRichText(spec.values),
+                defaultText: spec.omitted && renderRichText(spec.omitted),
+            };
+    }
+}
+
+function describeComponentSpec(component: string): AttributeDescriptor[] {
+    const spec = COMPONENT_SPECS[component];
+    if (!spec) throw new Error(`no spec for ${component}`);
+    return Object.entries(spec.attributes).map(([name, attribute]) => describeSpecAttribute(name, attribute));
+}
 
 function AttributeCells({ attribute }: { attribute: AttributeDescriptor }) {
     return (
@@ -194,7 +237,8 @@ export function SubcomponentsTable({ subcomponents }: { subcomponents: Subcompon
  * The "Attributes" section of a component page: a table of each attribute: what it does, its values, what an empty or omitted attribute means.
  * With no attributes, it says so in place of the table.
  */
-export function AttributesSection({ attributes }: { attributes: AttributeDescriptor[] }) {
+export function AttributesSection(props: { attributes: AttributeDescriptor[] } | { component: string }) {
+    const attributes = "component" in props ? describeComponentSpec(props.component) : props.attributes;
     if (attributes.length === 0) {
         return (
             <k-section label="Attributes" link indent:desktop>
