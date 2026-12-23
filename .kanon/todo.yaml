@@ -296,3 +296,7 @@ sections:
       ## `controls` attribute on `k-*-control`
 
       Give the `k-*-control` components a `controls` attribute like `k-code-block`'s. The only values for now are `copy` and `clear`.
+    - |-
+      ## Events in the component spec
+
+      Add each component's events to its spec (`<name>.spec.ts`), so they land in `kallisto.spec.json` and the docs events tables can be generated from them. Per event: its name, its `detail` fields with descriptions, what cancelling does (`cancelEffect`), and when it fires, as in the docs' `EventsSection`. The spec so far covers attributes only, for `k-button`.

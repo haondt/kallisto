@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import type { CSSResultGroup } from "lit";
+import { BUTTON_SPEC } from "../../src/components/button/button.spec.ts";
 import { styles as buttonStyles } from "../../src/components/button/button.styles.ts";
-import { BUTTON_VARIANTS } from "../../src/components/button/button.ts";
 import { styles as chipStyles } from "../../src/components/chip/chip.styles.ts";
 import { CHIP_COLORS, CHIP_VARIANTS } from "../../src/components/chip/chip.ts";
 import { styles as contentStyles } from "../../src/components/content/content.styles.ts";
@@ -25,7 +25,7 @@ function text(group: CSSResultGroup): string {
 }
 
 const cases: [string, CSSResultGroup, string, readonly string[]][] = [
-    ["k-button", buttonStyles, "variant", Object.values(BUTTON_VARIANTS)],
+    ["k-button", buttonStyles, "variant", BUTTON_SPEC.attributes.variant.values],
     ["k-button", buttonStyles, "color", Object.values(COLORS)],
     ["k-hr", hrStyles, "color", Object.values(COLORS)],
     ["k-chip", chipStyles, "variant", Object.values(CHIP_VARIANTS).filter((v) => v !== "default")],

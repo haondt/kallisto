@@ -1,5 +1,5 @@
 interface EnumerationAttributeOptions<Value extends string> {
-    description: string;
+    description: RichText;
     values: readonly Value[];
     omitted: NoInfer<Value>;
 }
@@ -8,15 +8,61 @@ export interface EnumerationAttributeSpec<Value extends string = string> extends
     kind: "enumeration";
 }
 
+export interface RichText {
+    text: string;
+    html?: string;
+}
+
 interface TextAttributeOptions {
-    description: string;
+    description: RichText;
+    omitted?: RichText;
 }
 
 export interface TextAttributeSpec extends TextAttributeOptions {
     kind: "text";
 }
 
-export type AttributeSpec = EnumerationAttributeSpec | TextAttributeSpec;
+interface BooleanAttributeOptions {
+    description: RichText;
+}
+
+export interface BooleanAttributeSpec extends BooleanAttributeOptions {
+    kind: "boolean";
+}
+
+interface EventNamesAttributeOptions {
+    description: RichText;
+}
+
+export interface EventNamesAttributeSpec extends EventNamesAttributeOptions {
+    kind: "eventNames";
+}
+
+interface ExtendedSelectorAttributeOptions {
+    description: RichText;
+    omitted?: RichText;
+}
+
+export interface ExtendedSelectorAttributeSpec extends ExtendedSelectorAttributeOptions {
+    kind: "extendedSelector";
+}
+
+interface TimespanAttributeOptions {
+    description: RichText;
+    omitted?: RichText;
+}
+
+export interface TimespanAttributeSpec extends TimespanAttributeOptions {
+    kind: "timespan";
+}
+
+export type AttributeSpec =
+    | EnumerationAttributeSpec
+    | TextAttributeSpec
+    | BooleanAttributeSpec
+    | EventNamesAttributeSpec
+    | ExtendedSelectorAttributeSpec
+    | TimespanAttributeSpec;
 
 export const attribute = {
     enumeration<const Value extends string>(
@@ -26,6 +72,18 @@ export const attribute = {
     },
     text(options: TextAttributeOptions): TextAttributeSpec {
         return { kind: "text", ...options };
+    },
+    boolean(options: BooleanAttributeOptions): BooleanAttributeSpec {
+        return { kind: "boolean", ...options };
+    },
+    eventNames(options: EventNamesAttributeOptions): EventNamesAttributeSpec {
+        return { kind: "eventNames", ...options };
+    },
+    extendedSelector(options: ExtendedSelectorAttributeOptions): ExtendedSelectorAttributeSpec {
+        return { kind: "extendedSelector", ...options };
+    },
+    timespan(options: TimespanAttributeOptions): TimespanAttributeSpec {
+        return { kind: "timespan", ...options };
     },
 };
 
