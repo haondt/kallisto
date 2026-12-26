@@ -14,14 +14,14 @@ import {
 import { KPageCloseSidebarEvent, KPageRailSidebarEvent, KPageUnrailSidebarEvent } from "../../core/events/page.ts";
 import { KSidebarActivatedEvent, KSidebarSelectEvent } from "../../core/events/sidebar.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
-import { K_PAGE } from "../page/tag.ts";
+import { K_PAGE } from "../page/page.tag.ts";
 import "../sidebar-hr/sidebar-hr.ts";
 import "../sidebar-item/sidebar-item.ts";
 import "../sidebar-section/sidebar-section.ts";
 import { SIDEBAR_CONTEXT } from "../../core/sidebar.ts";
 import { PAGE_CONTEXT } from "../page/page-context.ts";
 import { styles } from "./sidebar.styles.ts";
-import { K_SIDEBAR } from "./tag.ts";
+import { K_SIDEBAR } from "./sidebar.tag.ts";
 
 export const SIDEBAR_GAPS = { line: "line", card: "card", panel: "panel" } as const;
 export type SidebarGap = (typeof SIDEBAR_GAPS)[keyof typeof SIDEBAR_GAPS];

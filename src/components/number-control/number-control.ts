@@ -16,7 +16,7 @@ import {
     type Unit,
 } from "../../core/quantity.ts";
 import { KallistoTextBackedControl } from "../text-control/text-backed-control.ts";
-import { K_NUMBER_CONTROL } from "./tag.ts";
+import { K_NUMBER_CONTROL } from "./number-control.tag.ts";
 import "../text-control/text-control.ts";
 import { styles } from "./number-control.styles.ts";
 import "../status/status.ts";

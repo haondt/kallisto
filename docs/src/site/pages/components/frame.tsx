@@ -1,4 +1,4 @@
-import { AttributesSection, TEMPLATE_DESCRIPTION } from "../../components/attributes-section.tsx";
+import { AttributesSection } from "../../components/attributes-section.tsx";
 import { ComponentTag } from "../../components/component-tag.tsx";
 import { ComponentTitle } from "../../components/component-title.tsx";
 import { Demo } from "../../components/demo.tsx";
@@ -11,26 +11,6 @@ import { SlotsSection } from "../../components/slots-section.tsx";
 import { UsageSection } from "../../components/usage-section.tsx";
 import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
-
-const SPACINGS = ["none", "line", "control", "card", "panel", "article", "s", "m", "l", "xl", "2xl"];
-const TEMPLATES = ["panel", "card", "button-container", "chip-container"];
-const FLEXES = ["column", "row", "column-wrap", "row-wrap", "responsive"];
-const GRIDS = [
-    "2",
-    "2-collapsible",
-    "fill-2",
-    "fill-2-collapsible",
-    "3",
-    "3-collapsible",
-    "fill-3",
-    "fill-3-collapsible",
-    "4",
-    "4-collapsible",
-    "fill-4",
-    "fill-4-collapsible",
-];
-const BORDERS = ["none", "control", "card", "panel"];
-const RADII = ["none", "default", "card", "panel"];
 
 export default function Frame() {
     return (
@@ -45,49 +25,7 @@ export default function Frame() {
             </Demo>
 
             <ImportSection component="frame" />
-            <AttributesSection
-                attributes={[
-                    {
-                        name: "template",
-                        values: TEMPLATES,
-                        description: TEMPLATE_DESCRIPTION,
-                    },
-                    {
-                        name: "flex",
-                        values: FLEXES,
-                        description: "Lays the content out as a flex container",
-                    },
-                    {
-                        name: "grid",
-                        values: GRIDS,
-                        description: "Lays the content out as a grid",
-                    },
-                    {
-                        name: "justify",
-                        values: ["start", "end", "center", "space-between", "space-around"],
-                        description: "How the children are distributed along the main axis",
-                    },
-                    {
-                        name: "align",
-                        values: ["start", "end", "center", "stretch"],
-                        description: "How the children are aligned on the cross axis",
-                    },
-                    { name: "gap", values: SPACINGS, description: "The spacing between the children" },
-                    {
-                        name: "padding",
-                        values: SPACINGS,
-                        description: "The spacing between the border and the children",
-                    },
-                    { name: "spacing", values: SPACINGS, description: "Sets both gap and padding" },
-                    {
-                        name: "border",
-                        values: BORDERS,
-                        description: "Styling templates for the frame's border",
-                    },
-                    { name: "radius", values: RADII, description: "The border radius" },
-                    { name: "clickable", description: "Adds styling to indicate the frame is clickable" },
-                ]}
-            />
+            <AttributesSection component="frame" />
 
             <SlotsSection slots={[{ description: "The content" }]} />
 
@@ -168,19 +106,6 @@ export default function Frame() {
 
             <LiteSection
                 component="frame"
-                attributes={[
-                    "template",
-                    "flex",
-                    "grid",
-                    "justify",
-                    "align",
-                    "gap",
-                    "padding",
-                    "spacing",
-                    "border",
-                    "radius",
-                    "clickable",
-                ]}
                 differences={[
                     <>
                         <k-code>[flex="responsive"]</k-code> follows the viewport, or <k-code>[device]</k-code> set on

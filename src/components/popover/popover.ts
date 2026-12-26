@@ -9,7 +9,7 @@ import type { AnchorPoint } from "../../core/placement/measure.ts";
 import { type Align, FITS, type Fit, OVERFLOWS, type Overflow, type Placement } from "../../core/placement/place.ts";
 import { Positioner } from "../../core/placement/positioner.ts";
 import { styles } from "./popover.styles.ts";
-import { K_POPOVER } from "./tag.ts";
+import { K_POPOVER } from "./popover.tag.ts";
 
 /**
  * A floating surface next to an anchor, drawn above everything else so no ancestor clips it. It only shows while

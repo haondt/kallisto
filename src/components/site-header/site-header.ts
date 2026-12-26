@@ -4,7 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
 import { styles } from "./site-header.styles.ts";
-import { K_SITE_HEADER } from "./tag.ts";
+import { K_SITE_HEADER } from "./site-header.tag.ts";
 
 /**
  * The bar across the top of a site: a brand, a growing middle, and an end. The `brand` text is styled as a brand

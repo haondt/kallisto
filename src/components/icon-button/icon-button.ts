@@ -5,12 +5,12 @@ import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ProxyEvents } from "../../core/events/proxy.ts";
-import { K_BUTTON } from "../button/tag.ts";
+import { K_BUTTON } from "../button/button.tag.ts";
 import "../button/button.ts";
 import type { ButtonVariant } from "../button/button.spec.ts";
 import "../icon/icon.ts";
 import { styles } from "./icon-button.styles.ts";
-import { K_ICON_BUTTON } from "./tag.ts";
+import { K_ICON_BUTTON } from "./icon-button.tag.ts";
 
 /**
  * A `k-button` with only an icon, sized for the corner of a block. Listen for `click` on the element.

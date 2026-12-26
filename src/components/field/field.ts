@@ -9,7 +9,7 @@ import { CONTROL_CONTEXT } from "../../core/form/control-context.ts";
 import type { LanguageLocalizedProblem } from "../../core/form/validity.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { styles } from "./field.styles.ts";
-import { K_FIELD } from "./tag.ts";
+import { K_FIELD } from "./field.tag.ts";
 
 type Control = KallistoFormControl;
 

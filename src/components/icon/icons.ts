@@ -21,9 +21,9 @@ import {
     X,
 } from "lucide-static";
 import { getLogger } from "../../core/log.ts";
+import { K_ICON } from "./icon.tag.ts";
 import { registerIcon, registerLucideIcons, tryGetRegisteredIcon } from "./registry.ts";
 import { tryGetRemoteIcon } from "./remote.ts";
-import { K_ICON } from "./tag.ts";
 import { isValidIconName } from "./utils.ts";
 
 const logger = getLogger(K_ICON);

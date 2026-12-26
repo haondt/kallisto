@@ -1,6 +1,7 @@
 import type { Children } from "@kitajs/html";
 import { COMPONENT_SPECS } from "kallisto/spec";
 import { url } from "../../config.ts";
+import { LITE_SECTION_ID } from "./lite-section.tsx";
 import { renderRichText } from "./render-rich-text.ts";
 
 interface ComponentEntry {
@@ -58,11 +59,6 @@ const HAND_WRITTEN_ENTRIES: ComponentEntry[] = [
             </>
         ),
         keywords: ["modal", "popup", "overlay"],
-    },
-    {
-        component: "frame",
-        description: <>A general-purpose layout container.</>,
-        keywords: ["layout", "flex", "grid", "stack"],
     },
     {
         component: "icon",
@@ -152,3 +148,11 @@ const SPEC_ENTRIES: ComponentEntry[] = Object.entries(COMPONENT_SPECS).map(([com
 export const COMPONENT_ENTRIES: ComponentEntry[] = [...HAND_WRITTEN_ENTRIES, ...SPEC_ENTRIES].sort((a, b) =>
     a.component.localeCompare(b.component),
 );
+
+const LITE_PREFIX = "lite-";
+
+/** The page of a component, or the section of the component's page that documents it when it is a lite component. */
+export function getComponentPath(component: string) {
+    if (!component.startsWith(LITE_PREFIX)) return `components/${component}`;
+    return `components/${component.slice(LITE_PREFIX.length)}#${LITE_SECTION_ID}`;
+}

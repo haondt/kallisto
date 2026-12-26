@@ -3,7 +3,7 @@ import type { RichText } from "./rich-text.ts";
 interface EnumerationAttributeOptions<Value extends string> {
     description: RichText;
     values: readonly Value[];
-    omitted: NoInfer<Value>;
+    omitted?: NoInfer<Value>;
 }
 
 export interface EnumerationAttributeSpec<Value extends string = string> extends EnumerationAttributeOptions<Value> {

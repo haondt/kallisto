@@ -7,8 +7,8 @@ import { CHIP_COLORS, CHIP_VARIANTS } from "../../src/components/chip/chip.ts";
 import { styles as contentStyles } from "../../src/components/content/content.styles.ts";
 import { CONTENT_LAYOUTS } from "../../src/components/content/content.ts";
 import { styles as fieldStyles } from "../../src/components/field/field.styles.ts";
+import { FRAME_SPEC } from "../../src/components/frame/frame.spec.ts";
 import { styles as frameStyles } from "../../src/components/frame/frame.styles.ts";
-import * as frame from "../../src/components/frame/frame.ts";
 import { styles as hrStyles } from "../../src/components/hr/hr.styles.ts";
 import { HR_SPACINGS } from "../../src/components/hr/hr.ts";
 import { styles as sectionStyles } from "../../src/components/section/section.styles.ts";
@@ -36,16 +36,16 @@ const cases: [string, CSSResultGroup, string, readonly string[]][] = [
     ["k-table", tableStyles, "align", Object.values(TABLE_ALIGNS)],
     ["k-table", tableStyles, "variant", Object.values(TABLE_VARIANTS).filter((v) => v !== "table")],
     ["k-field", fieldStyles, "maxwidth", Object.values(MAX_WIDTHS)],
-    ["k-frame", frameStyles, "template", Object.values(frame.FRAME_TEMPLATES)],
-    ["k-frame", frameStyles, "flex", Object.values(frame.FRAME_FLEXES)],
-    ["k-frame", frameStyles, "grid", Object.values(frame.FRAME_GRIDS)],
-    ["k-frame", frameStyles, "justify", Object.values(frame.FRAME_JUSTIFIES)],
-    ["k-frame", frameStyles, "align", Object.values(frame.FRAME_ALIGNS)],
-    ["k-frame", frameStyles, "gap", Object.values(frame.FRAME_SPACINGS)],
-    ["k-frame", frameStyles, "padding", Object.values(frame.FRAME_SPACINGS)],
-    ["k-frame", frameStyles, "spacing", Object.values(frame.FRAME_SPACINGS)],
-    ["k-frame", frameStyles, "border", Object.values(frame.FRAME_BORDERS)],
-    ["k-frame", frameStyles, "radius", Object.values(frame.FRAME_RADII)],
+    ["k-frame", frameStyles, "template", FRAME_SPEC.attributes.template.values],
+    ["k-frame", frameStyles, "flex", FRAME_SPEC.attributes.flex.values],
+    ["k-frame", frameStyles, "grid", FRAME_SPEC.attributes.grid.values],
+    ["k-frame", frameStyles, "justify", FRAME_SPEC.attributes.justify.values],
+    ["k-frame", frameStyles, "align", FRAME_SPEC.attributes.align.values],
+    ["k-frame", frameStyles, "gap", FRAME_SPEC.attributes.gap.values],
+    ["k-frame", frameStyles, "padding", FRAME_SPEC.attributes.padding.values],
+    ["k-frame", frameStyles, "spacing", FRAME_SPEC.attributes.spacing.values],
+    ["k-frame", frameStyles, "border", FRAME_SPEC.attributes.border.values],
+    ["k-frame", frameStyles, "radius", FRAME_SPEC.attributes.radius.values],
     ["k-hr", hrStyles, "spacing", Object.values(HR_SPACINGS)],
     ["k-hr", hrStyles, "maxwidth", Object.values(MAX_WIDTHS)],
     ["k-tabs", tabsStyles, "wrap", Object.values(WRAPS).filter((w) => w !== "nowrap")],

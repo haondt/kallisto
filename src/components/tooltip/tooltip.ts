@@ -10,8 +10,8 @@ import { OnOffStateController } from "../../core/on-off.ts";
 import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import "../popover/popover.ts";
-import { K_TOOLTIP } from "./tag.ts";
 import { styles } from "./tooltip.styles.ts";
+import { K_TOOLTIP } from "./tooltip.tag.ts";
 
 /**
  * A label that shows when the mouse rests on, a touch lands on, or the keyboard focuses, its anchor. It hides when the

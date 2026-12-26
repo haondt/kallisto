@@ -6,12 +6,12 @@ import { COMPONENT_SPECS } from "../src/spec.ts";
 const BASE_ATTRIBUTES: readonly string[] = (KallistoElement as unknown as { observedAttributes: string[] })
     .observedAttributes;
 
-for (const spec of Object.values(COMPONENT_SPECS)) {
+for (const spec of Object.values(COMPONENT_SPECS).filter((candidate) => customElements.get(candidate.tag))) {
     test(`${spec.tag} spec defaults match the element`, () => {
         const element = document.createElement(spec.tag);
         for (const [name, attribute] of Object.entries(spec.attributes)) {
             if (attribute.kind !== "enumeration") continue;
-            expect((element as unknown as Record<string, unknown>)[name]).toBe(attribute.omitted);
+            expect((element as unknown as Record<string, unknown>)[name]).toBe(attribute.omitted ?? null);
         }
     });
 

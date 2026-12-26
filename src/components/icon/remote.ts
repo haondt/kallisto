@@ -1,6 +1,6 @@
 import { getConfig } from "../../core/config/configuration.ts";
 import { getLogger } from "../../core/log.ts";
-import { K_ICON } from "./tag.ts";
+import { K_ICON } from "./icon.tag.ts";
 
 const logger = getLogger(K_ICON);
 

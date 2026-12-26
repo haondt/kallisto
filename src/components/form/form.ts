@@ -4,7 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { KAfterValidateEvent } from "../../core/events/common.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { styles } from "./form.styles.ts";
-import { K_FORM } from "./tag.ts";
+import { K_FORM } from "./form.tag.ts";
 
 const MULTIPART_FORM_DATA = "multipart/form-data";
 

@@ -6,11 +6,11 @@ import type { Color } from "../../core/colors.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
+import { K_ICON } from "../icon/icon.tag.ts";
 import { ICON_SIZES, type IconSize } from "../icon/icon.ts";
-import { K_ICON } from "../icon/tag.ts";
 import "../icon/icon.ts";
 import { styles } from "./spinner.styles.ts";
-import { K_SPINNER } from "./tag.ts";
+import { K_SPINNER } from "./spinner.tag.ts";
 
 export const SPINNER_SIZES = ICON_SIZES;
 export type SpinnerSize = IconSize;

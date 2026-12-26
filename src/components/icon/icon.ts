@@ -4,8 +4,8 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { styles } from "./icon.styles.ts";
+import { K_ICON } from "./icon.tag.ts";
 import { tryGetIcon } from "./icons.ts";
-import { K_ICON } from "./tag.ts";
 
 export const ICON_SIZES = { s: "s", m: "m", l: "l", xl: "xl" } as const;
 export type IconSize = (typeof ICON_SIZES)[keyof typeof ICON_SIZES];

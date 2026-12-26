@@ -16,8 +16,8 @@ import {
     type TocEntry,
 } from "./entries.ts";
 import { TOC_STATES } from "./states.ts";
-import { K_TOC } from "./tag.ts";
 import { styles } from "./toc.styles.ts";
+import { K_TOC } from "./toc.tag.ts";
 
 const SOURCE_ATTRIBUTES = ["label", "variant", "id", TOC_LEVEL_ATTRIBUTE];
 

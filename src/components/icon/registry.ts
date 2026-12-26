@@ -1,7 +1,7 @@
 import { getLogger } from "../../core/log.ts";
+import { K_ICON } from "./icon.tag.ts";
 import { toLucideName } from "./lucide.ts";
 import { cleanSvg } from "./svg.ts";
-import { K_ICON } from "./tag.ts";
 import { isValidIconName } from "./utils.ts";
 
 const logger = getLogger(K_ICON);

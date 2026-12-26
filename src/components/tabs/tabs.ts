@@ -13,7 +13,7 @@ import type { Wrap } from "../../core/layout.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { KTab } from "../tab/tab.ts";
 import { styles } from "./tabs.styles.ts";
-import { K_TABS } from "./tag.ts";
+import { K_TABS } from "./tabs.tag.ts";
 
 export const TABS_JUSTIFIES = ["start", "center", "end", "stretch"] as const;
 export type TabsJustify = (typeof TABS_JUSTIFIES)[number];

@@ -3,7 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import "../hr/hr.ts";
 import { styles } from "./sidebar-hr.styles.ts";
-import { K_SIDEBAR_HR } from "./tag.ts";
+import { K_SIDEBAR_HR } from "./sidebar-hr.tag.ts";
 
 /** A divider for a `k-sidebar`. */
 @customElement(K_SIDEBAR_HR)

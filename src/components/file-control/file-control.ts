@@ -8,7 +8,7 @@ import { KallistoFormControl } from "../../core/form/control.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { styles } from "./file-control.styles.ts";
-import { K_FILE_CONTROL } from "./tag.ts";
+import { K_FILE_CONTROL } from "./file-control.tag.ts";
 import "../status/status.ts";
 
 /**

@@ -10,7 +10,7 @@ import { KallistoTextBackedControl } from "../text-control/text-backed-control.t
 import "../section/section.ts";
 import "../text-control/text-control.ts";
 import { styles } from "./cron-control.styles.ts";
-import { K_CRON_CONTROL } from "./tag.ts";
+import { K_CRON_CONTROL } from "./cron-control.tag.ts";
 import "../status/status.ts";
 
 /**

@@ -7,8 +7,8 @@ import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { forwardTextHints } from "../../core/form/forward.ts";
 import { textProblems } from "../../core/form/validity.ts";
-import { K_TEXTAREA_CONTROL } from "./tag.ts";
 import { styles } from "./textarea-control.styles.ts";
+import { K_TEXTAREA_CONTROL } from "./textarea-control.tag.ts";
 import "../status/status.ts";
 
 /**

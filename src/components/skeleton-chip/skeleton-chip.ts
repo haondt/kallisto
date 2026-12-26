@@ -6,7 +6,7 @@ import { property } from "../../core/base/property.ts";
 import "../chip/chip.ts";
 import type { ChipColor, ChipVariant } from "../chip/chip.ts";
 import { styles } from "./skeleton-chip.styles.ts";
-import { K_SKELETON_CHIP } from "./tag.ts";
+import { K_SKELETON_CHIP } from "./skeleton-chip.tag.ts";
 
 /** A chip-shaped placeholder of a given width. */
 @customElement(K_SKELETON_CHIP)

@@ -13,7 +13,7 @@ import { getLogger } from "../../core/log.ts";
 import "../spinner/spinner.ts";
 import type { ButtonType, ButtonVariant } from "./button.spec.ts";
 import { styles } from "./button.styles.ts";
-import { K_BUTTON } from "./tag.ts";
+import { K_BUTTON } from "./button.tag.ts";
 
 const logger = getLogger(K_BUTTON);
 

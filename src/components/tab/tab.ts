@@ -3,7 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import { styles } from "./tab.styles.ts";
-import { K_TAB } from "./tag.ts";
+import { K_TAB } from "./tab.tag.ts";
 
 @customElement(K_TAB)
 export class KTab extends KallistoElement {

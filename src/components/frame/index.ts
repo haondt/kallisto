@@ -1,19 +1,11 @@
-export {
-    FRAME_ALIGNS,
-    FRAME_BORDERS,
-    FRAME_FLEXES,
-    FRAME_GRIDS,
-    FRAME_JUSTIFIES,
-    FRAME_RADII,
-    FRAME_SPACINGS,
-    FRAME_TEMPLATES,
-    type FrameAlign,
-    type FrameBorder,
-    type FrameFlex,
-    type FrameGrid,
-    type FrameJustify,
-    type FrameRadius,
-    type FrameSpacing,
-    type FrameTemplate,
-    KFrame,
-} from "./frame.ts";
+export type {
+    FrameAlign,
+    FrameBorder,
+    FrameFlex,
+    FrameGrid,
+    FrameJustify,
+    FrameRadius,
+    FrameSpacing,
+    FrameTemplate,
+} from "./frame.spec.ts";
+export { KFrame } from "./frame.ts";

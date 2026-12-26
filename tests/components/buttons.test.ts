@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import "../../src/components/buttons/buttons.ts";
 import type { KButtons } from "../../src/components/buttons/buttons.ts";
-import { FRAME_JUSTIFIES } from "../../src/components/frame/frame.ts";
+import { FRAME_SPEC } from "../../src/components/frame/frame.spec.ts";
 
 async function make(attrs: Record<string, string> = {}) {
     const el = document.createElement("k-buttons") as KButtons;
@@ -33,7 +33,7 @@ test("defaults to justify end and wrapping, and reflects them", async () => {
 });
 
 test("justify is passed to the frame, for every value the frame has", async () => {
-    for (const value of Object.values(FRAME_JUSTIFIES)) {
+    for (const value of FRAME_SPEC.attributes.justify.values) {
         const el = await make({ justify: value });
 
         expect(frame(el).getAttribute("justify")).toBe(value);

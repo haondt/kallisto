@@ -4,7 +4,7 @@ import {
     COMPONENT_SEARCH_ROW_ATTRIBUTE,
 } from "../../../component-search.ts";
 import { url } from "../../../config.ts";
-import { COMPONENT_ENTRIES } from "../../components/component-manifest.tsx";
+import { COMPONENT_ENTRIES, getComponentPath } from "../../components/component-manifest.tsx";
 import { getComponentName } from "../../components/component-title.tsx";
 import { Layout } from "../../layout.tsx";
 
@@ -35,7 +35,7 @@ export default function BrowseComponents() {
                             <k-tr {...{ [COMPONENT_SEARCH_ROW_ATTRIBUTE]: keywords.join(" ") }}>
                                 <k-td>
                                     <k-frame flex="row-wrap" gap="line" align="center">
-                                        <a hx-boost="true" href={url(`components/${component}`)}>
+                                        <a hx-boost="true" href={url(getComponentPath(component))}>
                                             {getComponentName(component)}
                                         </a>
                                         <k-code safe>{`<k-${component}>`}</k-code>

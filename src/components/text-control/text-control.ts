@@ -7,8 +7,8 @@ import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { forwardTextHints } from "../../core/form/forward.ts";
 import { type TextType, textProblems } from "../../core/form/validity.ts";
-import { K_TEXT_CONTROL } from "./tag.ts";
 import { styles } from "./text-control.styles.ts";
+import { K_TEXT_CONTROL } from "./text-control.tag.ts";
 import "../status/status.ts";
 
 export type TextInputType = TextType;

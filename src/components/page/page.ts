@@ -19,8 +19,8 @@ import "../icon-button/icon-button.ts";
 import "../tooltip/tooltip.ts";
 import type { Releasable } from "../../core/releasable.ts";
 import { BLENDED_CLASS, PAGE_CLASSES, STICKY_BOTTOM, STICKY_TOP, styles } from "./page.styles.ts";
+import { K_PAGE } from "./page.tag.ts";
 import { PAGE_CONTEXT } from "./page-context.ts";
-import { K_PAGE } from "./tag.ts";
 
 export const PAGE_FLOWS = { document: "document", fill: "fill" } as const;
 export type PageFlow = (typeof PAGE_FLOWS)[keyof typeof PAGE_FLOWS];

@@ -8,7 +8,7 @@ import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import "../icon-button/icon-button.ts";
 import { styles } from "./copy-button.styles.ts";
-import { K_COPY_BUTTON } from "./tag.ts";
+import { K_COPY_BUTTON } from "./copy-button.tag.ts";
 
 async function copyText(text: string) {
     try {

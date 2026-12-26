@@ -10,11 +10,11 @@ import {
 import { ProxyEvents } from "../../core/events/proxy.ts";
 import { ForwardAttributes } from "../../core/form/forward.ts";
 import { ElementObservers } from "../../core/observe.ts";
-import { K_TAB } from "../tab/tag.ts";
-import { K_TABS } from "../tabs/tag.ts";
+import { K_TAB } from "../tab/tab.tag.ts";
+import { K_TABS } from "../tabs/tabs.tag.ts";
 import "../tabs/tabs.ts";
 import { styles } from "./tabbed-layout.styles.ts";
-import { K_TABBED_LAYOUT } from "./tag.ts";
+import { K_TABBED_LAYOUT } from "./tabbed-layout.tag.ts";
 
 /** The `k-tabs` attributes that the layout passes on to its bar. */
 const TABS_ATTRIBUTES = ["justify", "wrap", "sticky"] as const;

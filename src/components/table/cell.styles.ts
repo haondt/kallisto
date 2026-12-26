@@ -4,7 +4,7 @@ import { STICKY_BARS_HEIGHT, STICKY_DOCKS_HEIGHT } from "../../core/scroll/offse
 import { TABLE_ATTRIBUTES } from "./attributes.ts";
 import { CELL_PROPERTIES } from "./cell-properties.ts";
 import { SORT_BUTTON_ATTRIBUTE } from "./sort-button.ts";
-import { K_TABLE, K_TBODY, K_TD, K_TH, K_THEAD, K_TR } from "./tag.ts";
+import { K_TABLE, K_TBODY, K_TD, K_TH, K_THEAD, K_TR } from "./table.tag.ts";
 
 export const cellPropertyCss = Object.fromEntries(
     Object.entries(CELL_PROPERTIES).map(([name, customProperty]) => [name, unsafeCSS(customProperty)]),

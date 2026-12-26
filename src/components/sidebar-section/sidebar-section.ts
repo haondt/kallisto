@@ -5,13 +5,13 @@ import { property } from "../../core/base/property.ts";
 import { ContextConsumer } from "../../core/context.ts";
 import { KAfterToggleEvent, KBeforeToggleEvent, TOGGLE_STATES } from "../../core/events/common.ts";
 import { ProxyEvents } from "../../core/events/proxy.ts";
-import { K_SECTION } from "../section/tag.ts";
+import { K_SECTION } from "../section/section.tag.ts";
 import "../icon/icon.ts";
 import "../section/section.ts";
 import { SIDEBAR_CONTEXT } from "../../core/sidebar.ts";
 import "../tooltip/tooltip.ts";
 import { styles } from "./sidebar-section.styles.ts";
-import { K_SIDEBAR_SECTION } from "./tag.ts";
+import { K_SIDEBAR_SECTION } from "./sidebar-section.tag.ts";
 
 /**
  * A titled, indented group of `k-sidebar-item`s in a `k-sidebar`. In the sidebar's rail the title becomes a dot

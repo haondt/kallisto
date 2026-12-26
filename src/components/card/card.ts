@@ -11,7 +11,7 @@ import { STATUS_TEMPLATES } from "../../core/status.ts";
 import "../icon/icon.ts";
 import "../section/section.ts";
 import { styles } from "./card.styles.ts";
-import { K_CARD } from "./tag.ts";
+import { K_CARD } from "./card.tag.ts";
 
 export const CARD_VARIANTS = { fill: "fill", outline: "outline" } as const;
 export type CardVariant = (typeof CARD_VARIANTS)[keyof typeof CARD_VARIANTS];

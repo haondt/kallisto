@@ -6,7 +6,7 @@ import type { Htmx4Checkable } from "../../core/form/contracts.ts";
 import { KallistoFormControl } from "../../core/form/control.ts";
 import { missingProblem } from "../../core/form/validity.ts";
 import { styles } from "./checkbox-control.styles.ts";
-import { K_CHECKBOX_CONTROL } from "./tag.ts";
+import { K_CHECKBOX_CONTROL } from "./checkbox-control.tag.ts";
 import "../status/status.ts";
 
 /**

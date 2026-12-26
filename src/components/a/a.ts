@@ -4,7 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import { styles } from "./a.styles.ts";
-import { K_A } from "./tag.ts";
+import { K_A } from "./a.tag.ts";
 
 export const ANCHOR_VARIANTS = {
     buttonFill: "button:fill",

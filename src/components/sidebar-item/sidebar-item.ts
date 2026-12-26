@@ -12,7 +12,7 @@ import "../icon/icon.ts";
 import "../tooltip/tooltip.ts";
 import "../a/a.ts";
 import { styles } from "./sidebar-item.styles.ts";
-import { K_SIDEBAR_ITEM } from "./tag.ts";
+import { K_SIDEBAR_ITEM } from "./sidebar-item.tag.ts";
 
 /**
  * One entry in a `k-sidebar`. In the sidebar's rail it shrinks to its icon, or the first letter of its label.

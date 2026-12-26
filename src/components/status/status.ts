@@ -17,7 +17,7 @@ import "../icon/icon.ts";
 import "../spinner/spinner.ts";
 import "../tooltip/tooltip.ts";
 import { styles } from "./status.styles.ts";
-import { K_STATUS } from "./tag.ts";
+import { K_STATUS } from "./status.tag.ts";
 
 const LOADING_COLOR = "text-weak";
 

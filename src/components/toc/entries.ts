@@ -1,7 +1,7 @@
 import { compareByDocumentOrder } from "../../core/dom/document-order.ts";
 import { resolveElementReferences } from "../../core/dom/element-reference.ts";
 import { slugify } from "../../core/string.ts";
-import { K_SECTION } from "../section/tag.ts";
+import { K_SECTION } from "../section/section.tag.ts";
 
 /** The level of an element in the list, for an element that isn't a heading. A lower number is less indented. */
 export const TOC_LEVEL_ATTRIBUTE = "data-k-toc-level";

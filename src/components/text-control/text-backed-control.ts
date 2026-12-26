@@ -6,7 +6,7 @@ import { EditCommitListener } from "../../core/form/edit-commit-listener.ts";
 import { forwardTextHints } from "../../core/form/forward.ts";
 import { provideValidation } from "../../core/form/validation-context.ts";
 import { CONTROL_STATUS_SLOTS } from "../../core/status.ts";
-import { K_TEXT_CONTROL } from "./tag.ts";
+import { K_TEXT_CONTROL } from "./text-control.tag.ts";
 
 /**
  * The base of the controls whose value is text that the user types into a `k-text-control` inside them, such as a

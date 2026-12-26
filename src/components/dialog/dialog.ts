@@ -7,7 +7,7 @@ import { DismissOnOutsidePress } from "../../core/pointer.ts";
 import type { Releasable } from "../../core/releasable.ts";
 import { lockScrolling } from "../../core/scroll/lock.ts";
 import { styles } from "./dialog.styles.ts";
-import { K_DIALOG } from "./tag.ts";
+import { K_DIALOG } from "./dialog.tag.ts";
 
 @customElement(K_DIALOG)
 export class KDialog extends KallistoElement {

@@ -13,7 +13,7 @@ import "../copy-button/copy-button.ts";
 import "../icon-button/icon-button.ts";
 import type { KIconButton } from "../icon-button/icon-button.ts";
 import { styles } from "./code-block.styles.ts";
-import { K_CODE_BLOCK } from "./tag.ts";
+import { K_CODE_BLOCK } from "./code-block.tag.ts";
 
 export const CODE_CONTROLS = { copy: "copy", wrap: "wrap" } as const;
 export type CodeControl = (typeof CODE_CONTROLS)[keyof typeof CODE_CONTROLS];

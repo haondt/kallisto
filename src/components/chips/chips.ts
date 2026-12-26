@@ -3,9 +3,9 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Wrap } from "../../core/layout.ts";
-import type { FrameJustify } from "../frame/frame.ts";
+import type { FrameJustify } from "../frame/frame.spec.ts";
 import { styles } from "./chips.styles.ts";
-import { K_CHIPS } from "./tag.ts";
+import { K_CHIPS } from "./chips.tag.ts";
 
 /**
  * A wrapping row of chips: centred, line gap. Shorthand for `<k-lite-frame template="chip-container">`:

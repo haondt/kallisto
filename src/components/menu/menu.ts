@@ -10,11 +10,11 @@ import { OnOffStateController } from "../../core/on-off.ts";
 import type { AnchorPoint } from "../../core/placement/measure.ts";
 import { type Align, FITS, OVERFLOWS, type Placement } from "../../core/placement/place.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
-import { K_MENU_ITEM } from "../menu-item/tag.ts";
+import { K_MENU_ITEM } from "../menu-item/menu-item.tag.ts";
 import "../popover/popover.ts";
 import { KMenuItem } from "../menu-item/menu-item.ts";
 import { styles } from "./menu.styles.ts";
-import { K_MENU } from "./tag.ts";
+import { K_MENU } from "./menu.tag.ts";
 
 /** The reasons a menu closes that return focus to its anchor. */
 export const MENU_CLOSE_REASONS = { escape: "escape", select: "select" } as const;

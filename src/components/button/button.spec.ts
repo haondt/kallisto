@@ -1,7 +1,8 @@
 import { COLORS } from "../../core/colors.ts";
 import { type AttributeValue, attribute } from "../../core/spec/attribute.ts";
 import { defineComponentSpec } from "../../core/spec/define.ts";
-import { K_BUTTON } from "./tag.ts";
+import { COLOR_DESCRIPTION, VARIANT_DESCRIPTION } from "../../core/spec/descriptions.ts";
+import { K_BUTTON } from "./button.tag.ts";
 
 export const BUTTON_SPEC = defineComponentSpec({
     tag: K_BUTTON,
@@ -13,12 +14,12 @@ export const BUTTON_SPEC = defineComponentSpec({
         variant: attribute.enumeration({
             values: ["fill", "ghost", "plain", "outline", "border", "borderless"],
             omitted: "fill",
-            description: { text: "The visual style" },
+            description: VARIANT_DESCRIPTION,
         }),
         color: attribute.enumeration({
             values: Object.values(COLORS),
             omitted: "text",
-            description: { text: "The color the look is drawn in" },
+            description: COLOR_DESCRIPTION,
         }),
         type: attribute.enumeration({
             values: ["button", "submit", "reset"],

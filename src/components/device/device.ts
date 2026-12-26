@@ -4,7 +4,7 @@ import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Device } from "../../core/responsive/devices.ts";
 import { styles } from "./device.styles.ts";
-import { K_DEVICE } from "./tag.ts";
+import { K_DEVICE } from "./device.tag.ts";
 
 /**
  * Sets the device that the components inside it act as, for where there is no component to put `device:inherited` on.

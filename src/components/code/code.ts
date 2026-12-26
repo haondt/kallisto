@@ -9,7 +9,7 @@ import { highlight } from "../../core/prism/highlight.ts";
 import { ReloadOnLanguageController } from "../../core/prism/reload-on-language.ts";
 import "./default-languages.ts";
 import { styles } from "./code.styles.ts";
-import { K_CODE } from "./tag.ts";
+import { K_CODE } from "./code.tag.ts";
 
 /**
  * Highlighted inline code. Markup in the element is parsed as HTML, so escape `<` and `&`, or use `code`.

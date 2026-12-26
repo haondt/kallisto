@@ -9,15 +9,15 @@ import { ForwardAttributes } from "../../core/form/forward.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { DeviceController } from "../../core/responsive/device.ts";
-import { K_LITE_FRAME } from "../frame/tag.ts";
+import { K_LITE_FRAME } from "../frame/frame.tag.ts";
 import "../icon/icon.ts";
 import { findHashTarget, listenForHashChange } from "../../core/location.ts";
 import { ElementObservers } from "../../core/observe.ts";
 import type { Releasable } from "../../core/releasable.ts";
 import { slugify } from "../../core/string.ts";
 import { styles } from "./section.styles.ts";
+import { K_SECTION } from "./section.tag.ts";
 import { SECTION_CONTEXT } from "./section-context.ts";
-import { K_SECTION } from "./tag.ts";
 
 export const SECTION_COLORS = { ...COLORS, warning: "warning" } as const;
 export type SectionColor = (typeof SECTION_COLORS)[keyof typeof SECTION_COLORS];

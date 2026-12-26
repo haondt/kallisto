@@ -19,14 +19,14 @@ import { ElementObservers } from "../../core/observe.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { compilePattern } from "../../core/string.ts";
 import "../icon-button/icon-button.ts";
-import { K_ICON_BUTTON } from "../icon-button/tag.ts";
+import { K_ICON_BUTTON } from "../icon-button/icon-button.tag.ts";
 import { TABLE_ATTRIBUTES } from "./attributes.ts";
 import { tableCellStyles } from "./cell.styles.ts";
 import { CELL_PROPERTIES } from "./cell-properties.ts";
 import { type GridLayout, placeCells } from "./layout.ts";
 import { SORT_BUTTON_ATTRIBUTE } from "./sort-button.ts";
 import { styles, TABLE_TRACKS_PROPERTY } from "./table.styles.ts";
-import { K_TABLE, K_TBODY, K_TD, K_TH, K_THEAD, K_TR } from "./tag.ts";
+import { K_TABLE, K_TBODY, K_TD, K_TH, K_THEAD, K_TR } from "./table.tag.ts";
 import { readCellValue } from "./value.ts";
 
 const FILTER_ATTRIBUTES = {

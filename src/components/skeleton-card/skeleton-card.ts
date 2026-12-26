@@ -2,7 +2,7 @@ import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { styles } from "./skeleton-card.styles.ts";
-import { K_SKELETON_CARD } from "./tag.ts";
+import { K_SKELETON_CARD } from "./skeleton-card.tag.ts";
 
 /**
  * A card-shaped placeholder.

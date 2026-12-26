@@ -5,7 +5,7 @@ import { property } from "../../core/base/property.ts";
 import type { Color } from "../../core/colors.ts";
 import type { MaxWidth } from "../../core/layout.ts";
 import { styles } from "./hr.styles.ts";
-import { K_HR } from "./tag.ts";
+import { K_HR } from "./hr.tag.ts";
 
 export const HR_SPACINGS = {
     none: "none",

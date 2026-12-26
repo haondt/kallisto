@@ -6,7 +6,7 @@ import type { MaxWidth } from "../../core/layout.ts";
 import { findHashTarget } from "../../core/location.ts";
 import { EdgeFade } from "../../core/scroll/edge-fade.ts";
 import { styles } from "./content.styles.ts";
-import { K_CONTENT } from "./tag.ts";
+import { K_CONTENT } from "./content.tag.ts";
 
 export const CONTENT_LAYOUTS = {
     top: "top",

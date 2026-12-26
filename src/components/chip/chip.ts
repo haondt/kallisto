@@ -8,7 +8,7 @@ import { LanguageController } from "../../core/i18n/controller.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import "../icon/icon.ts";
 import { styles } from "./chip.styles.ts";
-import { K_CHIP } from "./tag.ts";
+import { K_CHIP } from "./chip.tag.ts";
 
 export const CHIP_VARIANTS = {
     default: "default",

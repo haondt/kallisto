@@ -5,6 +5,8 @@
 // `class` whose base can't be traced to a declaration is reported rather than skipped.
 //
 // Each component folder, and `core` as a whole, is one module. Modules must not import each other in a cycle.
+//
+// Every `<name>.spec.ts` in a component folder must be imported by `src/spec.ts`, which is where the specs are collected.
 
 import { dirname, resolve } from "node:path";
 import { Glob } from "bun";
@@ -175,6 +177,20 @@ function reportImportCycles() {
 }
 
 reportImportCycles();
+
+function reportUnregisteredSpecs() {
+    const specsFile = `${SRC_DIR}/spec.ts`;
+    const registered = new Set(
+        transpiler.scan(sources.get(specsFile) ?? "").imports.map(({ path }) => resolve(dirname(specsFile), path)),
+    );
+    for (const file of sources.keys()) {
+        if (file.startsWith(`${COMPONENTS_DIR}/`) && file.endsWith(".spec.ts") && !registered.has(file)) {
+            report(file, "is not imported by src/spec.ts");
+        }
+    }
+}
+
+reportUnregisteredSpecs();
 
 if (problems.length) {
     console.error([...new Set(problems)].join("\n"));

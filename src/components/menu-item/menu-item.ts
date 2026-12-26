@@ -5,7 +5,7 @@ import { property } from "../../core/base/property.ts";
 import { KAfterSelectEvent, KBeforeSelectEvent, type SelectState } from "../../core/events/common.ts";
 import "../icon/icon.ts";
 import { styles } from "./menu-item.styles.ts";
-import { K_MENU_ITEM } from "./tag.ts";
+import { K_MENU_ITEM } from "./menu-item.tag.ts";
 
 /**
  * One entry in a `k-menu`. Choosing it fires `k:before:select` and `k:after:select`, or listen for `click` on it, and

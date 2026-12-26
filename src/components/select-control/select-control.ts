@@ -12,13 +12,13 @@ import { missingProblem } from "../../core/form/validity.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { ElementObservers } from "../../core/observe.ts";
 import { DismissOnOutsidePress } from "../../core/pointer.ts";
-import { K_POPOVER } from "../popover/tag.ts";
+import { K_POPOVER } from "../popover/popover.tag.ts";
 import "../icon/icon.ts";
 import "../popover/popover.ts";
 import "../text-control/text-control.ts";
 import type { KTextControl } from "../text-control/text-control.ts";
 import { styles } from "./select-control.styles.ts";
-import { K_SELECT_CONTROL } from "./tag.ts";
+import { K_SELECT_CONTROL } from "./select-control.tag.ts";
 import "../status/status.ts";
 
 type Choice = { value: string; text: string };
