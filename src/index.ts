@@ -45,6 +45,7 @@ export * from "./components/table/index.ts";
 export * from "./components/tabs/index.ts";
 export * from "./components/text-control/index.ts";
 export * from "./components/textarea-control/index.ts";
+export * from "./components/toast/index.ts";
 export * from "./components/toc/index.ts";
 export * from "./components/tooltip/index.ts";
 

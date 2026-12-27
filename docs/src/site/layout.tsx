@@ -155,6 +155,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/components/table", text: "Table" },
             { href: "/components/tabs", text: "Tabs" },
             { href: "/components/text-control", text: "Text control" },
+            { href: "/components/toast", text: "Toast" },
             { href: "/components/tooltip", text: "Tooltip" },
         ],
     },

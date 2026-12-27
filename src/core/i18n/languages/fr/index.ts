@@ -175,6 +175,7 @@ const fr = {
         `${count} ${plural(locale, count, { one: "sélectionné", other: "sélectionnés" })}`,
     chipRemove: "Retirer",
     spinnerLabel: "Chargement",
+    toastCloseLabel: "Fermer",
     copyButtonLabel: "Copier",
     copyButtonCopied: "Copié",
     cardInfo: "Info",

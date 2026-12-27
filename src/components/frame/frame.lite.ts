@@ -3,7 +3,7 @@ import { BREAKPOINTS } from "../../core/responsive/breakpoints.ts";
 
 /**
  * The CSS-only version of `k-frame`: the rules for `k-lite-frame`, which is never registered. A later rule wins:
- * spacing, then template defaults, then the explicit attributes. `kallisto.lite-frame.css` is made from it, in
+ * template defaults, then spacing, then the explicit attributes. `kallisto.lite-frame.css` is made from it, in
  * `@layer kallisto`.
  */
 export const LITE_FRAME_CSS = `:where(k-lite-frame) {
@@ -19,6 +19,31 @@ export const LITE_FRAME_CSS = `:where(k-lite-frame) {
 :where(k-lite-frame) > *,
 :where(k-lite-frame) > slot::slotted(*) {
     margin: 0;
+}
+k-lite-frame[template="panel"] {
+    gap: var(--k-panel-spacing);
+    padding: var(--k-panel-spacing);
+    border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
+    --_frame-radius: var(--k-panel-border-radius);
+}
+k-lite-frame[template="card"] {
+    gap: var(--k-card-spacing);
+    padding: var(--k-card-spacing);
+    border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
+    --_frame-radius: var(--k-card-border-radius);
+}
+k-lite-frame[template="button-container"] {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--k-line-spacing);
+}
+k-lite-frame[template="chip-container"] {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--k-line-spacing);
 }
 k-lite-frame[spacing="none"] {
     gap: 0;
@@ -63,31 +88,6 @@ k-lite-frame[spacing="xl"] {
 k-lite-frame[spacing="2xl"] {
     gap: calc(var(--k-spacing-multiplier-2xl) * var(--k-spacing-base));
     padding: calc(var(--k-spacing-multiplier-2xl) * var(--k-spacing-base));
-}
-k-lite-frame[template="panel"] {
-    gap: var(--k-panel-spacing);
-    padding: var(--k-panel-spacing);
-    border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
-    --_frame-radius: var(--k-panel-border-radius);
-}
-k-lite-frame[template="card"] {
-    gap: var(--k-card-spacing);
-    padding: var(--k-card-spacing);
-    border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
-    --_frame-radius: var(--k-card-border-radius);
-}
-k-lite-frame[template="button-container"] {
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: var(--k-line-spacing);
-}
-k-lite-frame[template="chip-container"] {
-    display: flex;
-    flex-flow: row wrap;
-    align-items: center;
-    gap: var(--k-line-spacing);
 }
 k-lite-frame[border="none"] {
     border: 0;

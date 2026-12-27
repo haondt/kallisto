@@ -17,12 +17,6 @@ sections:
         plain list or as tabs? Should `k-more` take any content, or only items?
       - `k-menu` and `k-popover` exist now; `k-more` would be a trigger for a `k-menu`.
     - |-
-      ## Pieces of the old `base.css` for future components
-
-      The page-wide layer was removed; some of what was in it belongs in components that don't exist yet:
-      `.input` (control height, padding, border, focus ring) for a field/input component, `.validation-error`,
-      `[data-loading]`, and the `spin` keyframes for a loading button or field.
-    - |-
       ## Trim unused tokens
 
       `src/styles/lib/variables.css` still has tokens only the removed layer used (`--k-blend-*`,
@@ -84,14 +78,6 @@ sections:
         whether editing and selection work inside a shadow root. Candidates: Quill, Tiptap (ProseMirror), Lexical, Trix.
       - Its size is enough to leave it out of the aggregate bundle (`kallisto`, `kallisto.min.js`).
       - Probably an extension rather than part of the core package; see "Extensions: a separate package per heavy component".
-    - |-
-      ## Mobile address bar doesn't collapse in `k-page`
-
-      On Firefox Android the address bar stays put while scrolling the docs site, unlike sites whose document scrolls. `k-page` is `height: 100%` and `k-content` is `overflow: auto`, so only an inner container scrolls; mobile browsers collapse the bar when the document scrolls. Seen on Firefox Android, not checked elsewhere.
-
-      - Idea: on `mobile`, let the document scroll. `k-page` gets `min-height: 100dvh`, `k-content` reads its overflow from a custom property that `k-page` sets (`overflow: var(--k-content-overflow, auto)`), the header becomes `position: sticky; top: 0`, and the drawer sidebar becomes `position: fixed` instead of `absolute` (the host's `overflow: clip` would need to change so the off-screen drawer doesn't scroll sideways).
-      - Costs: the edge fade and blend on `k-content` rely on it being the scroll container, and the `show:top` note in the htmx docs about `k-content` keeping its scroll position would no longer apply.
-      - Open: automatic on `mobile`, or an opt-in attribute such as `scroll="document"` at all sizes (which also needs a sticky sidebar on desktop).
     - |-
       ## `k-dial-control` / `k-stepper-control`
 
@@ -159,10 +145,6 @@ sections:
       ## `k-vr`
 
       A vertical rule, the counterpart of `k-hr`, for separating items in a row.
-    - |-
-      ## `k-spinner`
-
-      A loading spinner. Check whether it can share its animation with `k-status state="loading"` and the loading button.
     - |-
       ## `k-slider-control`
 
@@ -245,14 +227,6 @@ sections:
       - No `variant` on the host and no wrapper component around `k-dialogs` and `k-toasts`: slot fallback is shadow DOM, so htmx can't target a default container.
       - Prior art: Hermes and Odyssey's `ModalContainer` and `ModalPanel` (one fixed container, a form template and a dialog template). Add the pages under `docs/htmx` for the swap pattern, the sidebar entries and tests.
     - |-
-      ## Fill out the events page
-
-      Fill out the Events page under Concepts, which is an empty title section now.
-    - |-
-      ## Fill out the internationalization page
-
-      Fill out the Internationalization page under Configuration, which is an empty title section now.
-    - |-
       ## Declare slots and parts through a `KallistoElement` helper
 
       Add a helper on `KallistoElement` for defining a component's slots and parts, so every implementation has to declare them, with a description for each. The docs site's `SlotsSection` and `PartsSection` tables would read from those declarations instead of being written by hand.
@@ -300,3 +274,13 @@ sections:
       ## Events in the component spec
 
       Add each component's events to its spec (`<name>.spec.ts`), so they land in `kallisto.spec.json` and the docs events tables can be generated from them. Per event: its name, its `detail` fields with descriptions, what cancelling does (`cancelEffect`), and when it fires, as in the docs' `EventsSection`. The spec so far covers attributes only, for `k-button`.
+    - |-
+      ## Mobile address bar doesn't collapse in `k-page`
+
+      On Firefox Android the address bar stays put while scrolling the docs site, unlike sites whose document scrolls. `k-page` is `height: 100%` and `k-content` is `overflow: auto`, so only an inner container scrolls; mobile browsers collapse the bar when the document scrolls. Seen on Firefox Android, not checked elsewhere.
+
+      - Idea: on `mobile`, let the document scroll. `k-page` gets `min-height: 100dvh`, `k-content` reads its overflow from a custom property that `k-page` sets (`overflow: var(--k-content-overflow, auto)`), the header becomes `position: sticky; top: 0`, and the drawer sidebar becomes `position: fixed` instead of `absolute` (the host's `overflow: clip` would need to change so the off-screen drawer doesn't scroll sideways).
+      - Costs: the edge fade and blend on `k-content` rely on it being the scroll container, and the `show:top` note in the htmx docs about `k-content` keeping its scroll position would no longer apply.
+      - Open: automatic on `mobile`, or an opt-in attribute such as `scroll="document"` at all sizes (which also needs a sticky sidebar on desktop).
+    - |-
+      Rename `k-tooltip`'s `[text]` attribute to `[body]`, matching `k-toast`. Update the docs page, tests and uses.

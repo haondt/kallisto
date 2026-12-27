@@ -1,0 +1,6 @@
+:root {
+    /* How long a `k-toast` without a `duration` stays. */
+    --k-toast-duration: 5s;
+    /* The least a `k-toast` stays after the pointer and focus leave it. */
+    --k-toast-leave-duration: 2s;
+}

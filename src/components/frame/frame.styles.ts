@@ -6,7 +6,7 @@ import { DEVICES } from "../../core/responsive/devices.ts";
 
 const lteS = unsafeCSS(BREAKPOINTS["lte-s"]);
 
-// Later rules win, so the order is: spacing, then template defaults, then the explicit attributes.
+// Later rules win, so the order is: template defaults, then spacing, then the explicit attributes.
 export const styles = [
     KallistoElement.styles,
     css`
@@ -22,6 +22,34 @@ export const styles = [
             /* The frame spaces its children with gap, so the browser's default margins would add to it. */
             ::slotted(*) {
                 margin: 0;
+            }
+
+            :host([template="panel"]) {
+                gap: var(--k-panel-spacing);
+                padding: var(--k-panel-spacing);
+                border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
+                --_frame-radius: var(--k-panel-border-radius);
+            }
+            :host([template="card"]) {
+                gap: var(--k-card-spacing);
+                padding: var(--k-card-spacing);
+                border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
+                --_frame-radius: var(--k-card-border-radius);
+            }
+
+            /* Rows that wrap: what k-buttons and k-chips are. */
+            :host([template="button-container"]) {
+                display: flex;
+                flex-flow: row wrap;
+                justify-content: flex-end;
+                align-items: center;
+                gap: var(--k-line-spacing);
+            }
+            :host([template="chip-container"]) {
+                display: flex;
+                flex-flow: row wrap;
+                align-items: center;
+                gap: var(--k-line-spacing);
             }
 
             :host([spacing="none"]) {
@@ -67,34 +95,6 @@ export const styles = [
             :host([spacing="2xl"]) {
                 gap: calc(var(--k-spacing-multiplier-2xl) * var(--k-spacing-base));
                 padding: calc(var(--k-spacing-multiplier-2xl) * var(--k-spacing-base));
-            }
-
-            :host([template="panel"]) {
-                gap: var(--k-panel-spacing);
-                padding: var(--k-panel-spacing);
-                border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
-                --_frame-radius: var(--k-panel-border-radius);
-            }
-            :host([template="card"]) {
-                gap: var(--k-card-spacing);
-                padding: var(--k-card-spacing);
-                border: var(--k-border-width) solid var(--_frame-border-color, var(--k-color-border));
-                --_frame-radius: var(--k-card-border-radius);
-            }
-
-            /* Rows that wrap: what k-buttons and k-chips are. */
-            :host([template="button-container"]) {
-                display: flex;
-                flex-flow: row wrap;
-                justify-content: flex-end;
-                align-items: center;
-                gap: var(--k-line-spacing);
-            }
-            :host([template="chip-container"]) {
-                display: flex;
-                flex-flow: row wrap;
-                align-items: center;
-                gap: var(--k-line-spacing);
             }
 
             :host([border="none"]) {

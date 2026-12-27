@@ -202,6 +202,7 @@ export const en = {
     selectCount: ({ count }: { count: number }) => `${count} selected`,
     chipRemove: "Remove",
     spinnerLabel: "Loading",
+    toastCloseLabel: "Close",
     copyButtonLabel: "Copy",
     copyButtonCopied: "Copied",
     cardInfo: "Info",
