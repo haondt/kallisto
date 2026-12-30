@@ -53,6 +53,9 @@ test("follows changes to the frame attributes", async () => {
 
 test("hides the content when collapsed", async () => {
     const el = await make({ collapsible: "" });
+    el.textContent = "Content";
+    await Promise.resolve();
+    await el.updateComplete;
     expect(content(el).hidden).toBe(false);
 
     el.collapsed = true;

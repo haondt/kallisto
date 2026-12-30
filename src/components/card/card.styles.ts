@@ -10,6 +10,8 @@ export const styles = [
             :host {
                 display: block;
                 text-align: start;
+                --_card-color: initial;
+                --_card-fg: initial;
                 --_card-label-gap: var(--k-line-spacing);
             }
 

@@ -68,7 +68,11 @@ export class KSection extends KallistoElement {
         super();
         new LanguageController(this);
         this.#device = new DeviceController(this);
-        new ElementObservers(this).observeHostMutations({ attributes: true, attributeFilter: ["id"] });
+        new ElementObservers(this).observeHostMutations({
+            childList: true,
+            attributes: true,
+            attributeFilter: ["id"],
+        });
         new ForwardAttributes(this, {
             target: () => this.renderRoot.querySelector(K_LITE_FRAME),
             names: SECTION_FRAME_ATTRIBUTES,
@@ -178,7 +182,7 @@ export class KSection extends KallistoElement {
     }
 
     protected override render() {
-        const hidden = this.collapsible && this.collapsed;
+        const hidden = (this.collapsible && this.collapsed) || !this.hasDefaultSlotContent();
         return html`${this.#header()}
             <k-lite-frame part="content" class="content" device=${this.#device.device} ?hidden=${hidden}><slot></slot></k-lite-frame>`;
     }

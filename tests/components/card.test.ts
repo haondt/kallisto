@@ -36,7 +36,7 @@ test("passes the label and color to the section", async () => {
 });
 
 test("does not color the section for the default color", async () => {
-    const el = await make({ color: "default" });
+    const el = await make({ label: "Title", color: "default" });
 
     expect(section(el).hasAttribute("color")).toBe(false);
 });

@@ -15,6 +15,8 @@ import { K_CARD } from "./card.tag.ts";
 
 export const CARD_VARIANTS = { fill: "fill", outline: "outline" } as const;
 export type CardVariant = (typeof CARD_VARIANTS)[keyof typeof CARD_VARIANTS];
+export const CARD_SPACINGS = { card: "card", panel: "panel", line: "line" } as const;
+export type CardSpacing = (typeof CARD_SPACINGS)[keyof typeof CARD_SPACINGS];
 export const CARD_COLORS = { ...COLORS, default: "default" } as const;
 export type CardColor = (typeof CARD_COLORS)[keyof typeof CARD_COLORS];
 export const CARD_TEMPLATES = {
@@ -43,6 +45,7 @@ export class KCard extends KallistoElement {
     @property({ reflect: true, emptyMeansOmitted: true }) accessor color: CardColor | null = null;
     @property({ reflect: true, emptyMeansOmitted: true }) accessor template: CardTemplate | null = null;
     @property() accessor label = "";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor spacing: CardSpacing = "card";
 
     constructor() {
         super();
@@ -67,14 +70,18 @@ export class KCard extends KallistoElement {
         const hue = isDefault
             ? {}
             : { "--_card-color": `var(--k-color-${color})`, "--_card-fg": "var(--k-color-background)" };
-        return html`<k-lite-frame part="frame" template="card" style=${styleMap(hue)}>
-            <k-section
-                label=${this.label}
-                color=${ifDefined(isDefault ? undefined : color)}
-                flex="column"
-                gap="card"
-                >${this.#renderLabelContent(template)}<slot></slot
-            ></k-section>
+        const isTitled = !!this.label || !!template || this.hasSlotted("label");
+        const content = isTitled
+            ? html`<k-section
+                  label=${this.label}
+                  color=${ifDefined(isDefault ? undefined : color)}
+                  flex="column"
+                  gap=${this.spacing}
+                  >${this.#renderLabelContent(template)}${this.hasDefaultSlotContent() ? html`<slot></slot>` : nothing}</k-section
+              >`
+            : html`<k-lite-frame flex="column" gap=${this.spacing}><slot></slot></k-lite-frame>`;
+        return html`<k-lite-frame part="frame" template="card" spacing=${this.spacing} style=${styleMap(hue)}>
+            ${content}
         </k-lite-frame>`;
     }
 }

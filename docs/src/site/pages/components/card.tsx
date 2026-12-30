@@ -67,6 +67,12 @@ export default function Card() {
                         values: TEMPLATES,
                         description: TEMPLATE_DESCRIPTION,
                     },
+                    {
+                        name: "spacing",
+                        values: ["card", "panel", "line"],
+                        default: "card",
+                        description: "The padding, and the gap between the content",
+                    },
                 ]}
             />
 
@@ -138,6 +144,19 @@ export default function Card() {
                             Content
                         </k-card>
                         <k-card>Without a label</k-card>
+                    </Demo>
+                </k-section>
+                <k-section label="Spacing" link:path gap="card" flex="column">
+                    <p>
+                        The <k-code>[spacing]</k-code> attribute makes a card tighter or roomier.
+                    </p>
+                    <Demo>
+                        {["line", "card", "panel"].map((spacing) => (
+                            <k-card spacing={spacing} label={spacing}>
+                                <span>First</span>
+                                <span>Second</span>
+                            </k-card>
+                        ))}
                     </Demo>
                 </k-section>
                 <k-section label="Templates" link:path gap="card" flex="column">

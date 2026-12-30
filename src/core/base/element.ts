@@ -146,9 +146,10 @@ export class KallistoElement extends LitElement {
 
     /** Whether the default slot has an element (or non-whitespace text) */
     protected hasDefaultSlotContent() {
-        return [...this.childNodes].some((node) =>
-            node instanceof Element ? !node.hasAttribute("slot") : !!node.textContent?.trim(),
-        );
+        return [...this.childNodes].some((node) => {
+            if (node instanceof Element) return !node.hasAttribute("slot");
+            return !(node instanceof Comment) && !!node.textContent?.trim();
+        });
     }
 
     /** `passive`, set on this element or inherited from an ancestor. */
