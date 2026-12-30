@@ -111,6 +111,7 @@ const NAVIGATION: NavigationGroup[] = [
                     { href: "/htmx/chip", text: "Chip" },
                     { href: "/htmx/forms", text: "Forms" },
                     { href: "/htmx/sidebar", text: "Sidebar" },
+                    { href: "/htmx/toasts", text: "Toasts" },
                 ],
             },
         ],
@@ -133,6 +134,7 @@ const NAVIGATION: NavigationGroup[] = [
         entries: [
             { href: "/components/a", text: "A" },
             { href: "/components/button", text: "Button" },
+            { href: "/components/buttons", text: "Buttons" },
             { href: "/components/card", text: "Card" },
             { href: "/components/code-block", text: "Code block" },
             { href: "/components/context-menu", text: "Context menu" },
@@ -156,6 +158,7 @@ const NAVIGATION: NavigationGroup[] = [
             { href: "/components/tabs", text: "Tabs" },
             { href: "/components/text-control", text: "Text control" },
             { href: "/components/toast", text: "Toast" },
+            { href: "/components/toasts", text: "Toasts" },
             { href: "/components/tooltip", text: "Tooltip" },
         ],
     },

@@ -53,6 +53,15 @@ export interface TimespanAttributeSpec extends TimespanAttributeOptions {
     kind: "timespan";
 }
 
+interface NonNegativeIntegerAttributeOptions {
+    description: RichText;
+    omitted?: RichText;
+}
+
+export interface NonNegativeIntegerAttributeSpec extends NonNegativeIntegerAttributeOptions {
+    kind: "nonNegativeInteger";
+}
+
 interface CustomAttributeOptions {
     description: RichText;
     values: RichText;
@@ -70,6 +79,7 @@ export type AttributeSpec =
     | EventNamesAttributeSpec
     | ExtendedSelectorAttributeSpec
     | TimespanAttributeSpec
+    | NonNegativeIntegerAttributeSpec
     | CustomAttributeSpec;
 
 export const attribute = {
@@ -92,6 +102,9 @@ export const attribute = {
     },
     timespan(options: TimespanAttributeOptions): TimespanAttributeSpec {
         return { kind: "timespan", ...options };
+    },
+    nonNegativeInteger(options: NonNegativeIntegerAttributeOptions): NonNegativeIntegerAttributeSpec {
+        return { kind: "nonNegativeInteger", ...options };
     },
     custom(options: CustomAttributeOptions): CustomAttributeSpec {
         return { kind: "custom", ...options };

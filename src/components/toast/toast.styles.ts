@@ -11,12 +11,14 @@ export const styles = [
                 display: block;
                 text-align: start;
                 --_toast-color: initial;
+                --_toast-shadow: var(--k-blend-box-shadow);
                 --_toast-duration: var(--k-toast-duration);
                 --_toast-leave-duration: var(--k-toast-leave-duration);
             }
             [part="frame"] {
                 --_frame-border-color: var(--_toast-color, var(--k-color-border));
                 background: var(--k-color-background);
+                box-shadow: var(--_toast-shadow);
             }
             .title {
                 display: flex;

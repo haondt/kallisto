@@ -8,6 +8,7 @@ export const ELEMENT_ID = Symbol("element id");
 export const EVENT_NAMES = Symbol("event names");
 export const REGEX = Symbol("regex");
 export const NUMBER = Symbol("number");
+export const NON_NEGATIVE_INTEGER = Symbol("non-negative integer");
 export const TIMESPAN = Symbol("timespan");
 export const EXTENDED_SELECTOR = Symbol("extended selector");
 
@@ -26,6 +27,7 @@ type AttributeValue =
     | typeof EVENT_NAMES
     | typeof REGEX
     | typeof NUMBER
+    | typeof NON_NEGATIVE_INTEGER
     | typeof TIMESPAN
     | typeof EXTENDED_SELECTOR;
 
@@ -45,6 +47,7 @@ function AttributeValueCode({ value }: { value: AttributeValue }) {
     if (value === EVENT_NAMES) return <>Whitespace-delimited list of event names</>;
     if (value === REGEX) return <>A regular expression</>;
     if (value === NUMBER) return <>A number</>;
+    if (value === NON_NEGATIVE_INTEGER) return <>A non-negative integer</>;
     if (value === TIMESPAN)
         return (
             <a hx-boost="true" href={url("concepts/timespans")}>
@@ -109,6 +112,13 @@ function describeSpecAttribute(name: string, spec: AttributeSpec): AttributeDesc
             };
         case "timespan":
             return { name, description, values: [TIMESPAN], defaultText: spec.omitted && renderRichText(spec.omitted) };
+        case "nonNegativeInteger":
+            return {
+                name,
+                description,
+                values: [NON_NEGATIVE_INTEGER],
+                defaultText: spec.omitted && renderRichText(spec.omitted),
+            };
         case "custom":
             return {
                 name,
