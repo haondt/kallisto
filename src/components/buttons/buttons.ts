@@ -3,7 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
 import type { Wrap } from "../../core/layout.ts";
-import type { FrameJustify } from "../frame/frame.spec.ts";
+import type { ButtonsJustify } from "./buttons.spec.ts";
 import { styles } from "./buttons.styles.ts";
 import { K_BUTTONS } from "./buttons.tag.ts";
 
@@ -18,7 +18,7 @@ export class KButtons extends KallistoElement {
     static override styles = styles;
 
     /** Where the buttons sit along the row. */
-    @property({ reflect: true, emptyMeansOmitted: true }) accessor justify: FrameJustify = "end";
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor justify: ButtonsJustify = "end";
     /** `nowrap` keeps them on one line. */
     @property({ reflect: true, emptyMeansOmitted: true }) accessor wrap: Wrap = "wrap";
 
