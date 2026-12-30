@@ -1,8 +1,9 @@
 import type { TemplateResult } from "lit";
+import type { Color } from "../colors.ts";
 import { type ElementReference, resolveElementReferences } from "../dom/element-reference.ts";
 import type { FormValue } from "../form/control.ts";
 import type { LanguageLocalizedProblem } from "../form/validity.ts";
-import type { StatusColor, StatusState } from "../status.ts";
+import type { StatusState } from "../status.ts";
 import { KallistoAfterEvent, KallistoEvent, KallistoTriggerEvent, type NoDetail } from "./base.ts";
 
 export const TOGGLE_STATES = { on: "on", off: "off" } as const;
@@ -238,7 +239,7 @@ export class KControlNoteEvent extends KallistoAfterEvent<{ note: ControlNote }>
 // stays as it was, and `""` clears it.
 export type RequestedStatus = {
     state?: StatusState | null;
-    color?: StatusColor | "" | null;
+    color?: Color | "" | null;
     message?: string | null;
 };
 
@@ -260,7 +261,7 @@ export class KBeforeStatusEvent extends KallistoEvent<RequestedStatus> {
 
 // What a `k-status` or a control shows, once a `k:trigger:status` has changed it. `color` is `null` when the state's own
 // color is used.
-export type ShownStatus = { state: StatusState; color: StatusColor | null; message: string };
+export type ShownStatus = { state: StatusState; color: Color | null; message: string };
 
 // A `k-status` or a control changed what it shows. It reports the status it now shows, not the one that was asked for.
 export class KAfterStatusEvent extends KallistoAfterEvent<ShownStatus> {

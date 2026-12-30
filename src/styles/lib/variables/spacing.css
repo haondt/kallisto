@@ -10,10 +10,10 @@
 
     --k-line-spacing-base: 0.5em;
     --k-line-spacing: var(--k-line-spacing-base);
-    --k-card-spacing-base: 16px;
+    --k-card-spacing-base: var(--k-spacing-base);
     --k-card-spacing: var(--k-card-spacing-base);
-    --k-panel-spacing-base: 32px;
+    --k-panel-spacing-base: calc(2 * var(--k-spacing-base));
     --k-panel-spacing: var(--k-panel-spacing-base);
     --k-article-end-spacing: 100px;
-    --k-list-indent: 1.25rem;
+    --k-list-indent: calc(1.25 * var(--k-text-font-size-base));
 }

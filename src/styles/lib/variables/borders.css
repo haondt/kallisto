@@ -1,9 +1,9 @@
 :root {
-    --k-border-radius-base: 6px;
+    --k-border-radius-base: calc(0.375 * var(--k-spacing-base));
     --k-border-radius: var(--k-border-radius-base);
-    --k-card-border-radius-base: 10px;
+    --k-card-border-radius-base: calc(0.625 * var(--k-spacing-base));
     --k-card-border-radius: var(--k-card-border-radius-base);
-    --k-panel-border-radius-base: 10px;
+    --k-panel-border-radius-base: calc(0.625 * var(--k-spacing-base));
     --k-panel-border-radius: var(--k-panel-border-radius-base);
 
     --k-border-width-base: 1px;

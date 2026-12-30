@@ -1,16 +1,3 @@
-#tasks:
-#  - type: docs
-#    sources:
-#      - subpath: kallisto
-#        type: bun
-#        repository: https://gitlab.com/haondt/kallisto.git
-#        ref: v0.0.1
-#        context: .
-#        dist: docs/dist
-#        run:
-#          - build
-#          - docs:install
-#          - docs:build
 tasks:
   - type: bun-build
     auto:

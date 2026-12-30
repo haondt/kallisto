@@ -142,7 +142,7 @@ export default function Blend() {
                                 <k-code>--k-blend-height</k-code>
                             </k-td>
                             <k-td>
-                                <k-code>16px</k-code>
+                                <k-code>--k-spacing-base</k-code>
                             </k-td>
                         </k-tr>
                         <k-tr>

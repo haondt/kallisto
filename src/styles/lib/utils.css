@@ -12,6 +12,12 @@
 .text-align-center {
     text-align: center !important;
 }
+.text-align-end {
+    text-align: end !important;
+}
+.text-align-start {
+    text-align: start !important;
+}
 
 .white-space-pre-wrap {
     white-space: pre-wrap !important;
@@ -28,38 +34,45 @@
 }
 
 .font-xs {
-    font-size: 0.75rem !important;
+    font-size: calc(0.75 * var(--k-text-font-size-base)) !important;
 }
 .font-s {
-    font-size: 0.875rem !important;
+    font-size: calc(0.875 * var(--k-text-font-size-base)) !important;
 }
 .font-m {
-    font-size: 1rem !important;
+    font-size: var(--k-text-font-size-base) !important;
 }
 .font-l {
-    font-size: 1.125rem !important;
+    font-size: calc(1.125 * var(--k-text-font-size-base)) !important;
 }
 .font-xl {
-    font-size: 1.3125rem !important;
+    font-size: calc(1.3125 * var(--k-text-font-size-base)) !important;
 }
 .font-2xl {
-    font-size: 1.5rem !important;
+    font-size: calc(1.5 * var(--k-text-font-size-base)) !important;
 }
 .font-3xl {
-    font-size: 2.625rem !important;
+    font-size: calc(2.625 * var(--k-text-font-size-base)) !important;
 }
 .font-4xl {
-    font-size: 4rem !important;
+    font-size: calc(4 * var(--k-text-font-size-base)) !important;
+}
+
+.font-title {
+    font-size: var(--k-title-font-size) !important;
+}
+.font-subtitle {
+    font-size: var(--k-subtitle-font-size) !important;
 }
 
 .font-display-s {
-    font-size: 64px !important;
+    font-size: calc(4 * var(--k-text-font-size-base)) !important;
 }
 .font-display-m {
-    font-size: 128px !important;
+    font-size: calc(8 * var(--k-text-font-size-base)) !important;
 }
 .font-display-l {
-    font-size: 192px !important;
+    font-size: calc(12 * var(--k-text-font-size-base)) !important;
 }
 
 /* flexbox */
@@ -197,6 +210,9 @@
 .bg-success {
     background-color: var(--k-color-success) !important;
 }
+.bg-warning {
+    background-color: var(--k-color-warning) !important;
+}
 .bg-secret {
     background-color: var(--k-color-secret) !important;
 }
@@ -257,6 +273,9 @@
 .border-color-success {
     border-color: var(--k-color-success) !important;
 }
+.border-color-warning {
+    border-color: var(--k-color-warning) !important;
+}
 .border-color-secret {
     border-color: var(--k-color-secret) !important;
 }
@@ -287,6 +306,12 @@
 }
 .border-radius-initial {
     border-radius: initial !important;
+}
+.border-radius-card {
+    border-radius: var(--k-card-border-radius);
+}
+.border-radius-panel {
+    border-radius: var(--k-panel-border-radius);
 }
 
 /* spacing */

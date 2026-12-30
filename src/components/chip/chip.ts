@@ -2,6 +2,7 @@ import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import { COLORS } from "../../core/colors.ts";
 import { KAfterDeleteEvent, KBeforeDeleteEvent } from "../../core/events/common.ts";
 import type { Htmx4FormElement } from "../../core/form/contracts.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
@@ -20,10 +21,7 @@ export const CHIP_VARIANTS = {
 } as const;
 export type ChipVariant = (typeof CHIP_VARIANTS)[keyof typeof CHIP_VARIANTS];
 export const CHIP_COLORS = {
-    textStrong: "text-strong",
-    text: "text",
-    textWeak: "text-weak",
-    primary: "primary",
+    ...COLORS,
     border: "border",
     backgroundStrong: "background-strong",
     chipBackground: "chip-background",

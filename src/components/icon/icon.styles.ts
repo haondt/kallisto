@@ -16,13 +16,13 @@ export const styles = [
                 color: inherit;
             }
             :host([size="s"]) {
-                --_icon-size: 12px;
+                --_icon-size: calc(0.75 * var(--k-icon-size));
             }
             :host([size="l"]) {
-                --_icon-size: 24px;
+                --_icon-size: calc(1.5 * var(--k-icon-size));
             }
             :host([size="xl"]) {
-                --_icon-size: 32px;
+                --_icon-size: calc(2 * var(--k-icon-size));
             }
             span {
                 display: flex;

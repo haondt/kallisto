@@ -62,6 +62,9 @@ export default function Button() {
                                         <k-code>success</k-code>
                                     </k-th>
                                     <k-th>
+                                        <k-code>warning</k-code>
+                                    </k-th>
+                                    <k-th>
                                         <k-code>secret</k-code>
                                     </k-th>
                                 </k-tr>
@@ -103,6 +106,11 @@ export default function Button() {
                                     </k-td>
                                     <k-td>
                                         <k-button variant="fill" color="success">
+                                            Button
+                                        </k-button>
+                                    </k-td>
+                                    <k-td>
+                                        <k-button variant="fill" color="warning">
                                             Button
                                         </k-button>
                                     </k-td>
@@ -152,6 +160,11 @@ export default function Button() {
                                         </k-button>
                                     </k-td>
                                     <k-td>
+                                        <k-button variant="ghost" color="warning">
+                                            Button
+                                        </k-button>
+                                    </k-td>
+                                    <k-td>
                                         <k-button variant="ghost" color="secret">
                                             Button
                                         </k-button>
@@ -193,6 +206,11 @@ export default function Button() {
                                     </k-td>
                                     <k-td>
                                         <k-button variant="plain" color="success">
+                                            Button
+                                        </k-button>
+                                    </k-td>
+                                    <k-td>
+                                        <k-button variant="plain" color="warning">
                                             Button
                                         </k-button>
                                     </k-td>
@@ -242,6 +260,11 @@ export default function Button() {
                                         </k-button>
                                     </k-td>
                                     <k-td>
+                                        <k-button variant="outline" color="warning">
+                                            Button
+                                        </k-button>
+                                    </k-td>
+                                    <k-td>
                                         <k-button variant="outline" color="secret">
                                             Button
                                         </k-button>
@@ -287,6 +310,11 @@ export default function Button() {
                                         </k-button>
                                     </k-td>
                                     <k-td>
+                                        <k-button variant="border" color="warning">
+                                            Button
+                                        </k-button>
+                                    </k-td>
+                                    <k-td>
                                         <k-button variant="border" color="secret">
                                             Button
                                         </k-button>
@@ -328,6 +356,11 @@ export default function Button() {
                                     </k-td>
                                     <k-td>
                                         <k-button variant="borderless" color="success">
+                                            Button
+                                        </k-button>
+                                    </k-td>
+                                    <k-td>
+                                        <k-button variant="borderless" color="warning">
                                             Button
                                         </k-button>
                                     </k-td>

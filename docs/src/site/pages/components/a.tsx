@@ -50,6 +50,7 @@ export default function A() {
                             "accent",
                             "danger",
                             "success",
+                            "warning",
                             "secret",
                         ],
                         default: "accent",
@@ -105,6 +106,9 @@ export default function A() {
                                         <k-code>success</k-code>
                                     </k-th>
                                     <k-th>
+                                        <k-code>warning</k-code>
+                                    </k-th>
+                                    <k-th>
                                         <k-code>secret</k-code>
                                     </k-th>
                                 </k-tr>
@@ -146,6 +150,11 @@ export default function A() {
                                     </k-td>
                                     <k-td>
                                         <k-a variant="ghost" color="success">
+                                            <a href="#">anchor</a>
+                                        </k-a>
+                                    </k-td>
+                                    <k-td>
+                                        <k-a variant="ghost" color="warning">
                                             <a href="#">anchor</a>
                                         </k-a>
                                     </k-td>
@@ -195,6 +204,11 @@ export default function A() {
                                         </k-a>
                                     </k-td>
                                     <k-td>
+                                        <k-a variant="underline" color="warning">
+                                            <a href="#">anchor</a>
+                                        </k-a>
+                                    </k-td>
+                                    <k-td>
                                         <k-a variant="underline" color="secret">
                                             <a href="#">anchor</a>
                                         </k-a>
@@ -236,6 +250,11 @@ export default function A() {
                                     </k-td>
                                     <k-td>
                                         <k-a variant="plain" color="success">
+                                            <a href="#">anchor</a>
+                                        </k-a>
+                                    </k-td>
+                                    <k-td>
+                                        <k-a variant="plain" color="warning">
                                             <a href="#">anchor</a>
                                         </k-a>
                                     </k-td>
@@ -285,6 +304,11 @@ export default function A() {
                                         </k-a>
                                     </k-td>
                                     <k-td>
+                                        <k-a variant="button:fill" color="warning">
+                                            <a href="#">anchor</a>
+                                        </k-a>
+                                    </k-td>
+                                    <k-td>
                                         <k-a variant="button:fill" color="secret">
                                             <a href="#">anchor</a>
                                         </k-a>
@@ -326,6 +350,11 @@ export default function A() {
                                     </k-td>
                                     <k-td>
                                         <k-a variant="button:ghost" color="success">
+                                            <a href="#">anchor</a>
+                                        </k-a>
+                                    </k-td>
+                                    <k-td>
+                                        <k-a variant="button:ghost" color="warning">
                                             <a href="#">anchor</a>
                                         </k-a>
                                     </k-td>
@@ -375,6 +404,11 @@ export default function A() {
                                         </k-a>
                                     </k-td>
                                     <k-td>
+                                        <k-a variant="button:outline" color="warning">
+                                            <a href="#">anchor</a>
+                                        </k-a>
+                                    </k-td>
+                                    <k-td>
                                         <k-a variant="button:outline" color="secret">
                                             <a href="#">anchor</a>
                                         </k-a>
@@ -420,6 +454,11 @@ export default function A() {
                                         </k-a>
                                     </k-td>
                                     <k-td>
+                                        <k-a variant="button:border" color="warning">
+                                            <a href="#">anchor</a>
+                                        </k-a>
+                                    </k-td>
+                                    <k-td>
                                         <k-a variant="button:border" color="secret">
                                             <a href="#">anchor</a>
                                         </k-a>
@@ -461,6 +500,11 @@ export default function A() {
                                     </k-td>
                                     <k-td>
                                         <k-a variant="button:borderless" color="success">
+                                            <a href="#">anchor</a>
+                                        </k-a>
+                                    </k-td>
+                                    <k-td>
+                                        <k-a variant="button:borderless" color="warning">
                                             <a href="#">anchor</a>
                                         </k-a>
                                     </k-td>

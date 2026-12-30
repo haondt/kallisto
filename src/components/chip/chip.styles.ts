@@ -69,6 +69,21 @@ export const styles = [
             :host([color="primary"]) {
                 --_chip-text: var(--k-color-primary);
             }
+            :host([color="accent"]) {
+                --_chip-text: var(--k-color-accent);
+            }
+            :host([color="danger"]) {
+                --_chip-text: var(--k-color-danger);
+            }
+            :host([color="success"]) {
+                --_chip-text: var(--k-color-success);
+            }
+            :host([color="secret"]) {
+                --_chip-text: var(--k-color-secret);
+            }
+            :host([color="warning"]) {
+                --_chip-text: var(--k-color-warning);
+            }
             :host([color="border"]) {
                 --_chip-text: var(--k-color-border);
             }

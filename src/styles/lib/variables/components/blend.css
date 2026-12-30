@@ -1,5 +1,5 @@
 :root {
-    --k-blend-height: 16px;
+    --k-blend-height: var(--k-spacing-base);
     --k-blend-box-shadow-h-offset: 0;
     --k-blend-box-shadow-v-offset: 0;
     --k-blend-box-shadow-blur: calc(var(--k-blend-height) * 0.5625);

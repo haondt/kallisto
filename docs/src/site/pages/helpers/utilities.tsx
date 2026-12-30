@@ -20,6 +20,7 @@ const COLORS = [
     "accent",
     "danger",
     "success",
+    "warning",
     "secret",
     "text",
     "text-weak",
@@ -135,16 +136,16 @@ const POSITIONING_ENTRIES: ClassEntry[] = [
 ];
 
 const FONT_SIZES: Record<string, string> = {
-    xs: "0.75rem",
-    s: "0.875rem",
-    m: "1rem",
-    l: "1.125rem",
-    xl: "1.3125rem",
-    "2xl": "1.5rem",
-    "3xl": "2.625rem",
-    "4xl": "4rem",
+    xs: "0.75 × text size",
+    s: "0.875 × text size",
+    m: "1 × text size",
+    l: "1.125 × text size",
+    xl: "1.3125 × text size",
+    "2xl": "1.5 × text size",
+    "3xl": "2.625 × text size",
+    "4xl": "4 × text size",
 };
-const FONT_DISPLAY_SIZES: Record<string, string> = { s: "64px", m: "128px", l: "192px" };
+const FONT_DISPLAY_SIZES: Record<string, string> = { s: "4 × text size", m: "8 × text size", l: "12 × text size" };
 const FONT_WEIGHTS: Record<string, string> = {
     normal: "--k-text-font-weight",
     bold: "--k-strong-font-weight",
@@ -166,6 +167,8 @@ const TEXT_ENTRIES: ClassEntry[] = [
     }),
     ...declareClasses("font-size", [
         ...Object.entries(FONT_SIZES).map(([name, value]) => ({ names: [`.font-${name}`], value })),
+        { names: [".font-title"], value: "--k-title-font-size" },
+        { names: [".font-subtitle"], value: "--k-subtitle-font-size" },
         ...Object.entries(FONT_DISPLAY_SIZES).map(([name, value]) => ({ names: [`.font-display-${name}`], value })),
     ]),
     ...declareClasses(
@@ -175,7 +178,11 @@ const TEXT_ENTRIES: ClassEntry[] = [
     ...declareClasses("font-style", [{ names: [".italic"], value: "italic" }]),
     ...declareClasses("text-transform", [{ names: [".uppercase"], value: "uppercase" }]),
     ...declareClasses("font-family", [{ names: [".monospace"], value: "--k-monospace-fonts" }]),
-    ...declareClasses("text-align", [{ names: [".text-align-center"], value: "center" }]),
+    ...declareClasses("text-align", [
+        { names: [".text-align-start"], value: "start" },
+        { names: [".text-align-center"], value: "center" },
+        { names: [".text-align-end"], value: "end" },
+    ]),
     ...declareClasses("white-space", [
         { names: [".white-space-nowrap"], value: "nowrap" },
         { names: [".white-space-pre-wrap"], value: "pre-wrap" },

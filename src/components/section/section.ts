@@ -19,7 +19,7 @@ import { styles } from "./section.styles.ts";
 import { K_SECTION } from "./section.tag.ts";
 import { SECTION_CONTEXT } from "./section-context.ts";
 
-export const SECTION_COLORS = { ...COLORS, warning: "warning" } as const;
+export const SECTION_COLORS = COLORS;
 export type SectionColor = (typeof SECTION_COLORS)[keyof typeof SECTION_COLORS];
 export const SECTION_VARIANTS = { subtitle: "subtitle", title: "title", label: "label" } as const;
 export type SectionVariant = (typeof SECTION_VARIANTS)[keyof typeof SECTION_VARIANTS];

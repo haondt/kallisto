@@ -50,6 +50,7 @@ export default function MenuButton() {
                             "accent",
                             "danger",
                             "success",
+                            "warning",
                             "secret",
                         ],
                         default: "text",

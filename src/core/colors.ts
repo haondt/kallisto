@@ -7,6 +7,7 @@ export const COLORS = {
     accent: "accent",
     danger: "danger",
     success: "success",
+    warning: "warning",
     secret: "secret",
 } as const;
 export type Color = (typeof COLORS)[keyof typeof COLORS];

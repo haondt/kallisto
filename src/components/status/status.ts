@@ -2,17 +2,12 @@ import { html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
 import { KallistoElement } from "../../core/base/element.ts";
 import { property } from "../../core/base/property.ts";
+import type { Color } from "../../core/colors.ts";
 import { KAfterStatusEvent, KBeforeStatusEvent, KTriggerStatusEvent } from "../../core/events/common.ts";
 import { LanguageController } from "../../core/i18n/controller.ts";
 import { ElementObservers } from "../../core/observe.ts";
 import type { Align, Placement } from "../../core/placement/place.ts";
-import {
-    STATUS_SLOTS,
-    STATUS_STATES,
-    STATUS_TEMPLATES,
-    type StatusColor,
-    type StatusState,
-} from "../../core/status.ts";
+import { STATUS_SLOTS, STATUS_STATES, STATUS_TEMPLATES, type StatusState } from "../../core/status.ts";
 import "../icon/icon.ts";
 import "../spinner/spinner.ts";
 import "../tooltip/tooltip.ts";
@@ -34,7 +29,7 @@ export class KStatus extends KallistoElement {
 
     @property({ reflect: true }) accessor state: StatusState = "";
     /** A color name, in place of the state's color. */
-    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: StatusColor | null = null;
+    @property({ reflect: true, emptyMeansOmitted: true }) accessor color: Color | null = null;
     @property({ reflect: true }) accessor message = "";
     @property({ reflect: true, attribute: "message:placement", emptyMeansOmitted: true })
     accessor messagePlacement: Placement = "top";

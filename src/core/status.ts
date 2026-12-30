@@ -1,4 +1,3 @@
-import { COLORS } from "./colors.ts";
 import { msg, t } from "./i18n/index.ts";
 
 /** The tag name of `k-status`, which form controls look up in their own templates. */
@@ -26,10 +25,6 @@ export const STATUS_STATES = {
     secret: "secret",
     loading: "loading",
 } as const;
-/** The colors a `k-status` can be drawn in: the usual colors, and `warning`. */
-export const STATUS_COLORS = { ...COLORS, warning: "warning" } as const;
-export type StatusColor = (typeof STATUS_COLORS)[keyof typeof STATUS_COLORS];
-
 /** A state to show, or `""` to show nothing. */
 export type StatusState = (typeof STATUS_STATES)[keyof typeof STATUS_STATES] | "";
 

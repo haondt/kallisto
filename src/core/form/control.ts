@@ -2,6 +2,7 @@ import { html, nothing, type TemplateResult } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { KallistoElement } from "../base/element.ts";
 import { property } from "../base/property.ts";
+import type { Color } from "../colors.ts";
 import {
     type ControlNote,
     KAfterStatusEvent,
@@ -14,14 +15,7 @@ import { ProxyEvents } from "../events/proxy.ts";
 import { LanguageController } from "../i18n/controller.ts";
 import { t } from "../i18n/index.ts";
 import { ElementObservers } from "../observe.ts";
-import {
-    CONTROL_STATUS_SLOTS,
-    K_STATUS,
-    STATUS_CLASS,
-    STATUS_SLOTS,
-    type StatusColor,
-    type StatusState,
-} from "../status.ts";
+import { CONTROL_STATUS_SLOTS, K_STATUS, STATUS_CLASS, STATUS_SLOTS, type StatusState } from "../status.ts";
 import type { FormAssociated, ReportsProblems } from "./contracts.ts";
 import { CONTROL_STATES } from "./control-states.ts";
 import { formStyles } from "./styles.ts";
@@ -62,7 +56,7 @@ export abstract class KallistoFormControl extends KallistoElement implements For
     @property({ reflect: true, emptyMeansOmitted: true }) accessor status: StatusState = "";
     /** A color name, in place of the status's color. */
     @property({ reflect: true, attribute: "status:color", emptyMeansOmitted: true })
-    accessor statusColor: StatusColor | null = null;
+    accessor statusColor: Color | null = null;
     /** Shows in a tooltip over the status symbol. Slotted `status:message` content shows in place of it. */
     @property({ attribute: "status:message" }) accessor statusMessage = "";
     // An error from outside, such as a server's. A write through here is the page's own.

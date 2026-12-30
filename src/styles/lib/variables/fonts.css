@@ -9,7 +9,7 @@
 
     --k-strong-font-weight: 500;
 
-    --k-title-font-size-base: 2.25rem;
+    --k-title-font-size-base: calc(2.25 * var(--k-text-font-size-base));
     --k-title-font-size: var(--k-title-font-size-base);
     --k-title-font-weight: 300;
 
@@ -22,6 +22,6 @@
     --k-brand-font-size: calc(2 * var(--k-text-font-size));
     --k-brand-font-weight: 400;
 
-    --k-hint-font-size-base: 0.875rem;
+    --k-hint-font-size-base: calc(0.875 * var(--k-text-font-size-base));
     --k-hint-font-size: var(--k-hint-font-size-base);
 }

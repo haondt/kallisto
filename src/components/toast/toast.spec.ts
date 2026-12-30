@@ -1,6 +1,7 @@
+import { COLORS } from "../../core/colors.ts";
 import { type AttributeValue, attribute } from "../../core/spec/attribute.ts";
 import { defineComponentSpec } from "../../core/spec/define.ts";
-import { STATUS_COLORS, STATUS_TEMPLATES } from "../../core/status.ts";
+import { STATUS_TEMPLATES } from "../../core/status.ts";
 import { K_TOAST } from "./toast.tag.ts";
 
 export const TOAST_SPEC = defineComponentSpec({
@@ -13,7 +14,7 @@ export const TOAST_SPEC = defineComponentSpec({
             description: { text: "Sets the color, icon, and title, which can be selectively overridden" },
         }),
         color: attribute.enumeration({
-            values: Object.values(STATUS_COLORS),
+            values: Object.values(COLORS),
             description: { text: "The toast's color" },
         }),
         label: attribute.text({ description: { text: "The title text" } }),

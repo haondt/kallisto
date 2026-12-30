@@ -47,6 +47,9 @@ export const styles = [
             :host([color="success"]) {
                 --_hr-color: var(--k-color-success);
             }
+            :host([color="warning"]) {
+                --_hr-color: var(--k-color-warning);
+            }
             :host([color="secret"]) {
                 --_hr-color: var(--k-color-secret);
             }

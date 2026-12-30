@@ -15,7 +15,7 @@ import { K_CARD } from "./card.tag.ts";
 
 export const CARD_VARIANTS = { fill: "fill", outline: "outline" } as const;
 export type CardVariant = (typeof CARD_VARIANTS)[keyof typeof CARD_VARIANTS];
-export const CARD_COLORS = { ...COLORS, default: "default", warning: "warning" } as const;
+export const CARD_COLORS = { ...COLORS, default: "default" } as const;
 export type CardColor = (typeof CARD_COLORS)[keyof typeof CARD_COLORS];
 export const CARD_TEMPLATES = {
     info: "info",

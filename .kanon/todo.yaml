@@ -284,3 +284,9 @@ sections:
       - Open: automatic on `mobile`, or an opt-in attribute such as `scroll="document"` at all sizes (which also needs a sticky sidebar on desktop).
     - |-
       Rename `k-tooltip`'s `[text]` attribute to `[body]`, matching `k-toast`. Update the docs page, tests and uses.
+    - |-
+      ## `k-number-control`: fixed decimal places
+
+      `decimals` only rounds, so trailing zeros are dropped: with `decimals="2"`, `12.50` shows as `12.5` and `0.0` as `0`. Money and similar values want the places always shown (`12.50`, `0.00`).
+
+      - Make `decimals` always show that many places, padding with zeros. No separate opt-in attribute.

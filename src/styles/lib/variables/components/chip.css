@@ -1,5 +1,5 @@
 :root {
-    --k-chip-font-size-base: 0.8rem;
+    --k-chip-font-size-base: calc(0.8 * var(--k-text-font-size-base));
     --k-chip-font-size: var(--k-chip-font-size-base);
     --k-chip-font-weight: 400;
 

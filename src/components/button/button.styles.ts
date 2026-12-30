@@ -51,6 +51,9 @@ export const styles = [
             :host([color="success"]) button {
                 --_button-color: var(--_button-color-override, var(--k-color-success));
             }
+            :host([color="warning"]) button {
+                --_button-color: var(--_button-color-override, var(--k-color-warning));
+            }
             :host([color="secret"]) button {
                 --_button-color: var(--_button-color-override, var(--k-color-secret));
             }

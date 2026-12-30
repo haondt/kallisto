@@ -11,7 +11,7 @@ import { VariablesSection } from "../../components/variables-section.tsx";
 import { Layout } from "../../layout.tsx";
 
 const SIZES = ["s", "m", "l", "xl"];
-const COLORS = ["text-strong", "text", "text-weak", "primary", "accent", "danger", "success", "secret"];
+const COLORS = ["text-strong", "text", "text-weak", "primary", "accent", "danger", "success", "warning", "secret"];
 
 export default function Spinner() {
     return (
